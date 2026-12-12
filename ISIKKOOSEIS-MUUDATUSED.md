@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-12.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-19-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-819-lightgrey)
+![uuendatud](https://img.shields.io/badge/uuendatud-12.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-27-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 12.12.2026 20:50 EET |
-| 📊 **Muudatusi kokku** | 19 |
+| 🕒 **Viimati uuendatud** | 12.12.2026 23:38 EET |
+| 📊 **Muudatusi kokku** | 27 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 📖 **Lugemisjuhend** | [Wiki: Isikkooseisu muudatuste jälgimine](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine) |
@@ -19,24 +19,32 @@
 
 ## 📌 Viimased muudatused
 
-- **12.12.2026 17:55** · 👥 **Anne & Stiil** — koosseis muutus (5 → 3 isikut; lisandus 0, lahkus 2)
-  - Arhiiv: [enne](https://web.archive.org/web/20261209094308/https://annestiil.delfi.ee/) → [pärast](https://web.archive.org/web/20261212155554/https://annestiil.delfi.ee/) · [Originaal](https://annestiil.delfi.ee/)
-- **12.12.2026 18:23** · 👥 **Delfi Arvamus** — koosseis muutus (9 → 5 isikut; lisandus 0, lahkus 4)
-  - Arhiiv: [enne](https://web.archive.org/web/20261212000538/https://arvamus.delfi.ee/) → [pärast](https://web.archive.org/web/20261212162349/https://arvamus.delfi.ee/) · [Originaal](https://arvamus.delfi.ee/)
-- **12.12.2026 18:02** · 👥 **Hiiu Leht** — koosseis muutus (12 → 9 isikut; lisandus 1, lahkus 4)
-  - Arhiiv: [enne](https://web.archive.org/web/20261210232614/https://hiiuleht.ee/) → [pärast](https://web.archive.org/web/20261212160216/https://hiiuleht.ee/) · [Originaal](https://hiiuleht.ee/)
-- **12.12.2026 05:53** · 👥 **Regionaal- ja Põllumajandusministeerium** — koosseis muutus (238 → 237 isikut; lisandus 0, lahkus 1)
-  - Arhiiv: [enne](https://web.archive.org/web/20261209190003/https://agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261212035317/https://agri.ee/kontakt) · [Originaal](https://agri.ee/kontakt)
-- **10.12.2026 16:59** · 👥 **Anija Vallavalitsus** — koosseis muutus (42 → 41 isikut; lisandus 0, lahkus 1)
-  - Arhiiv: [enne](https://web.archive.org/web/20261209175059/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261210145940/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) · [Originaal](https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/)
+- **12.12.2026 15:45** · 👥 **Põllumajandus- ja Toiduamet** — koosseis muutus (359 → 358 isikut; lisandus 0, lahkus 1)
+  - Arhiiv: [enne](https://web.archive.org/web/20261210220043/https://pta.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261212134505/https://pta.agri.ee/kontakt) · [Originaal](https://pta.agri.ee/kontakt)
+- **12.12.2026 06:10** · 👥 **Tartu Linnavalitsus** — koosseis muutus (279 → 278 isikut; lisandus 0, lahkus 1)
+  - Arhiiv: [enne](https://web.archive.org/web/20261210190548/https://tartu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261212041040/https://tartu.ee/kontaktid) · [Originaal](https://tartu.ee/kontaktid)
+- **12.12.2026 08:53** · 👥 **Transpordiamet** — koosseis muutus (681 → 680 isikut; lisandus 0, lahkus 1)
+  - Arhiiv: [enne](https://web.archive.org/web/20261210231014/https://transpordiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261212065306/https://transpordiamet.ee/kontakt) · [Originaal](https://transpordiamet.ee/kontakt)
+- **12.12.2026 07:54** · 📋 **SA Võrumaa Arenduskeskus** — ametikohad muutusid (56 → 56 isikut; ametikohamuutus 1)
+  - Arhiiv: [enne](https://web.archive.org/web/20261210194336/https://vorumaa.ee/meist/kontakt/) → [pärast](https://web.archive.org/web/20261212055437/https://vorumaa.ee/meist/kontakt/) · [Originaal](https://vorumaa.ee/meist/kontakt/)
+- **12.12.2026 05:39** · 👥 **Haridus- ja Teadusministeerium** — koosseis muutus (286 → 285 isikut; lisandus 0, lahkus 1)
+  - Arhiiv: [enne](https://web.archive.org/web/20261210190114/https://www.hm.ee/kontakt) → [pärast](https://web.archive.org/web/20261212033926/https://www.hm.ee/kontakt) · [Originaal](https://www.hm.ee/kontakt)
 
 ## 📜 Kogu ajalugu
 
 <details>
-<summary>Näita kõiki 19 kirjet</summary>
+<summary>Näita kõiki 27 kirjet</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| 12.12.2026 15:45 | **Põllumajandus- ja Toiduamet** | 👥 koosseis | 359 → 358 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261210220043/https://pta.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261212134505/https://pta.agri.ee/kontakt) | [Põllumajandus- ja Toiduamet](https://pta.agri.ee/kontakt) |
+| 12.12.2026 06:10 | **Tartu Linnavalitsus** | 👥 koosseis | 279 → 278 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261210190548/https://tartu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261212041040/https://tartu.ee/kontaktid) | [Tartu Linnavalitsus](https://tartu.ee/kontaktid) |
+| 12.12.2026 08:53 | **Transpordiamet** | 👥 koosseis | 681 → 680 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261210231014/https://transpordiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261212065306/https://transpordiamet.ee/kontakt) | [Transpordiamet](https://transpordiamet.ee/kontakt) |
+| 12.12.2026 07:54 | **SA Võrumaa Arenduskeskus** | 📋 ametikohad | 56 → 56 (ametikohamuutus 1) | [enne](https://web.archive.org/web/20261210194336/https://vorumaa.ee/meist/kontakt/) → [pärast](https://web.archive.org/web/20261212055437/https://vorumaa.ee/meist/kontakt/) | [SA Võrumaa Arenduskeskus](https://vorumaa.ee/meist/kontakt/) |
+| 12.12.2026 05:39 | **Haridus- ja Teadusministeerium** | 👥 koosseis | 286 → 285 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261210190114/https://www.hm.ee/kontakt) → [pärast](https://web.archive.org/web/20261212033926/https://www.hm.ee/kontakt) | [Haridus- ja Teadusministeerium](https://www.hm.ee/kontakt) |
+| 12.12.2026 05:45 | **Kambja Vallavalitsus** | 👥 koosseis | 52 → 52 (lisandus 1, lahkus 1) | [enne](https://web.archive.org/web/20261210182903/https://www.kambja.ee/kontakt) → [pärast](https://web.archive.org/web/20261212034515/https://www.kambja.ee/kontakt) | [Kambja Vallavalitsus](https://www.kambja.ee/kontakt) |
+| 12.12.2026 05:50 | **Kultuuriministeerium** | 👥 koosseis | 108 → 108 (lisandus 1, lahkus 1) | [enne](https://web.archive.org/web/20261210184055/https://www.kul.ee/kontakt) → [pärast](https://web.archive.org/web/20261212035043/https://www.kul.ee/kontakt) | [Kultuuriministeerium](https://www.kul.ee/kontakt) |
+| 12.12.2026 06:04 | **Muinsuskaitseamet** | 👥 koosseis | 88 → 86 (lisandus 0, lahkus 2) | [enne](https://web.archive.org/web/20261210181706/https://www.muinsuskaitseamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261212040446/https://www.muinsuskaitseamet.ee/kontakt) | [Muinsuskaitseamet](https://www.muinsuskaitseamet.ee/kontakt) |
 | 12.12.2026 17:55 | **Anne & Stiil** | 👥 koosseis | 5 → 3 (lisandus 0, lahkus 2) | [enne](https://web.archive.org/web/20261209094308/https://annestiil.delfi.ee/) → [pärast](https://web.archive.org/web/20261212155554/https://annestiil.delfi.ee/) | [Anne & Stiil](https://annestiil.delfi.ee/) |
 | 12.12.2026 18:23 | **Delfi Arvamus** | 👥 koosseis | 9 → 5 (lisandus 0, lahkus 4) | [enne](https://web.archive.org/web/20261212000538/https://arvamus.delfi.ee/) → [pärast](https://web.archive.org/web/20261212162349/https://arvamus.delfi.ee/) | [Delfi Arvamus](https://arvamus.delfi.ee/) |
 | 12.12.2026 18:02 | **Hiiu Leht** | 👥 koosseis | 12 → 9 (lisandus 1, lahkus 4) | [enne](https://web.archive.org/web/20261210232614/https://hiiuleht.ee/) → [pärast](https://web.archive.org/web/20261212160216/https://hiiuleht.ee/) | [Hiiu Leht](https://hiiuleht.ee/) |
