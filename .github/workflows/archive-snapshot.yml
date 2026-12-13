@@ -212,7 +212,11 @@ jobs:
   detect-isikkooseis:
     needs: archive
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    # NB! GitHubi 6 h limiit kehtib JOB-ILE, mitte tervele töövoole – seega ei
+    # pea archive ja detect olema eraldi töövood, et kumbki saaks mitu tundi.
+    # Detect saab siin oma eelarve (4 h tööd + ~1 h puhvrit), millest jõuab
+    # ~700-leheküljelise nimekirja ühe jooksuga läbi (~2,5 h juures 4 s/päring).
+    timeout-minutes: 300
     # Tuvastus on arhiveerimise kõrval teisejärguline lisaväärtus: isegi kui
     # siin midagi ebaõnnestub (nt commit/push), ei tohi kogu töövoog punaseks
     # minna – arhiveerimine on juba õnnestunud ja selle tervis peab jääma
@@ -253,10 +257,11 @@ jobs:
         # `--max-runtime` peab jääma `timeout` alla, et skript jõuaks osalised
         # tulemused graatsiliselt salvestada.
         #
-        # Ajaeelarve on viidud GitHubi runneri limiidi (job `timeout-minutes: 75`)
-        # lähedale: `timeout 4260` (71 min) + `--max-runtime 4200` (70 min) jätab
-        # ~4 min checkout'ile, commit'ile ja cleanup'ile. Nii jõuab üks jooks
-        # võimalikult palju lehti läbi, ilma et GitHub job-i tapaks.
+        # Ajaeelarve: `timeout 15000` (4 h 10 min) + `--max-runtime 14400`
+        # (4 h) jätab graatsiliseks salvestamiseks ~10 min varu ning
+        # checkout'ile/commit'ile ~50 min job-limiidi (300 min) sees. Ühe
+        # jooksuga jõuab detect kogu ~700-leheküljelise nimekirja läbi; kui
+        # ikkagi ei jõua, jätkab kalendripäeva ankruga järgmises jooksus.
         #
         # NB! Wayback Machine soft-banib (firewall: "Connection refused") liiga
         # kiire anonüümse kliendi. Seetõttu: --workers 1 (järjestikune) +
@@ -274,7 +279,7 @@ jobs:
           # väärtus tühi ja urllib/curl käituvad nagu enne (otseühendus).
           HTTPS_PROXY: ${{ secrets.HTTPS_PROXY }}
           HTTP_PROXY: ${{ secrets.HTTP_PROXY }}
-        run: timeout 4260 python3 detect_isikkooseis.py --workers 1 --delay 4.0 --max-runtime 4200
+        run: timeout 15000 python3 detect_isikkooseis.py --workers 1 --delay 4.0 --max-runtime 14400
 
       - name: Committi ja pushi isikkooseisu muudatused
         if: (success() || failure()) && steps.checkout.outcome == 'success'

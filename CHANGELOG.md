@@ -76,6 +76,16 @@ standardit.
   salvestata); lõpus trükitakse ja kirjutatakse GITHUB_STEP_SUMMARY-sse
   veatüüpide arvestus. Töövoog toetab nüüd ka valikulist `HTTPS_PROXY`/
   `HTTP_PROXY` secretit, et Wayback päringud ei läheks GitHubi datacenter-IP-lt.
+- **Detect-jobi ajaeelarve 75 min → 300 min** – GitHubi 6 h limiit kehtib
+  job-ile, mitte tervele töövoole, seega detect ei pea olema eraldi töövoog, et
+  saada mitu tundi. `--max-runtime` tõsteti 4200 → 14400 s (4 h), nii et üks
+  detect-jooks jõuab ~700-leheküljelise nimekirja lõpuni (varem jäi 75 minuti
+  jooksul ~361 lehe peale pooleli).
+- **Isikkooseisu tuvastuse tervisehoiatused** – detect on töövoos
+  `continue-on-error`, mistõttu selle vaikne seiskumine võis jääda märkamatuks.
+  Nüüd kirjutab `detect_isikkooseis.py` GitHub Actions'i `::warning::`
+  annotatsiooni, kui tööd oli oodata aga ühtki lehte ei töödeldud, või kui üle
+  poole töödeldud lehtedest ebaõnnestus.
 
 ### Lisatud
 

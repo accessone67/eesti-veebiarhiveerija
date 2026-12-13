@@ -605,6 +605,21 @@ class NetworkTest(unittest.TestCase):
     def test_failure_kind_http(self):
         self.assertEqual(detect._failure_kind(self._http_err(404)), "http_404")
 
+    @mock.patch("builtins.print")
+    def test_health_warning_when_no_work(self, print_):
+        detect._emit_health_warnings(0, 0, 0)
+        self.assertTrue(any("::warning::" in str(c) for c in print_.call_args_list))
+
+    @mock.patch("builtins.print")
+    def test_health_warning_when_high_failure(self, print_):
+        detect._emit_health_warnings(100, 0, 60)
+        self.assertTrue(any("::warning::" in str(c) for c in print_.call_args_list))
+
+    @mock.patch("builtins.print")
+    def test_no_health_warning_when_healthy(self, print_):
+        detect._emit_health_warnings(361, 56, 32)
+        print_.assert_not_called()
+
     @mock.patch("detect_isikkooseis.http_get")
     def test_download_snapshot_rejects_missing_marker(self, http_get):
         http_get.return_value = b"Wayback Machine has not archived that URL"

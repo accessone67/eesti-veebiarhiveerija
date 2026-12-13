@@ -46,6 +46,11 @@ CDX-vahemälu (`state/roster-cdx-cache.tsv`) sisaldab **ainult** lehtede URL-e
 ja Waybacki ajatempleid – sinna ei kirjutata lehtede HTML-i, nimesid, ametikohti
 ega muid isikuandmeid.
 
+**Tervisehoiatused:** kui tuvastus ei töötle ühtki lehte või üle poole lehtedest
+ebaõnnestub, kirjutab skript GitHub Actions'i jooksu `::warning::` annotatsiooni –
+nii ei jää detecti vaikne seiskumine märkamatuks, ilma et kogu töövoog punaseks
+läheks.
+
 > ℹ️ **Mis jääb alles?** Ainult viide muutusele: asutuse nimi, muutuse tüüp,
 > isikute arvu muutus (enne → pärast) ning lingid arhiveeritud koopiatele ja
 > originaallehele. Konkreetseid nimesid, e-poste ega telefoninumbreid ei kopeerita.

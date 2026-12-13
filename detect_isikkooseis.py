@@ -422,6 +422,21 @@ def _failure_summary() -> str:
         return "tõrkeid: " + ", ".join("%s=%d" % (k, v) for k, v in parts)
 
 
+def _emit_health_warnings(processed: int, already_done: int, skipped: int) -> None:
+    """Kirjutab GitHub Actions'i `::warning::` annotatsioone ebatervisliku jooksu korral.
+
+    Detect on töövoos `continue-on-error`, nii et need hoiatused on ainus koht,
+    kus "detect vaikselt lakkas töötamast" tuleb nähtavale – ilma kogu jooksu
+    punaseks tegemata.
+    """
+    if processed == 0 and already_done == 0:
+        print("::warning::Isikkooseisu tuvastus ei töödelnud ühtki lehte "
+              "(jooks peatati kohe või tekkis viga).")
+    elif processed > 0 and skipped * 2 >= processed:
+        print("::warning::Isikkooseisu tuvastusel ebaõnnestus suur osa lehtedest "
+              "(%d/%d tõrkus)." % (skipped, processed))
+
+
 def http_get(url: str, timeout: int, retries: int = 4, delay: float = 4.0,
              limiter: "RateLimiter | None" = None, budget: float = 90.0) -> bytes | None:
     """Tagastab sisu baitidena (gzip lahti pakitud) või None (ebaõnnestumine).
@@ -1663,6 +1678,7 @@ def main() -> int:
     print("Töödeldud lehti: %d | juba kontrollitud: %d | muutusi: %d | kahtlaseid/vahele jäetud: %d" % (
         processed, already_done, changed, skipped))
     print("Veatüübid: %s" % _failure_summary())
+    _emit_health_warnings(processed, already_done, skipped)
 
     # GitHub Actions'i step-summary nähtavuseks.
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
