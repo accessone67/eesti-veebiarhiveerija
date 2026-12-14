@@ -59,3 +59,7 @@ veebilehitsejast ja tabelitarkvarast.
   töötab, kuidas tõrkeid käsitletakse ja millised on piirangud.
 - **[Õiguslik alus (AvTS)](Oiguslik-alus-AvTS)** – millel põhineb projekti
   seaduslikkus Avaliku teabe seaduse järgi ja mida projekt teadlikult ei tee.
+
+---
+
+Autor ja haldaja: **Tambet Paide** — [About me](https://github.com/accessone67/accessone67) · [@accessone67](https://github.com/accessone67)

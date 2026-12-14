@@ -13,6 +13,7 @@
 [![Veebivaade](https://img.shields.io/badge/veebivaade-GitHub_Pages-blue)](https://accessone67.github.io/eesti-veebiarhiveerija/)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Autor](https://img.shields.io/badge/autor-accessone67-2563eb)](https://github.com/accessone67/accessone67)
 
 **Eesti avaliku veebi automaatne arhiiv.** Projekt salvestab Eesti
 meediaväljaannete ning avaliku sektori asutuste avalikult kättesaadavaid
@@ -343,7 +344,9 @@ Turvaprobleemidest teavitamise juhised: [`SECURITY.md`](SECURITY.md).
 
 ## Autor ja litsents
 
-Projekti autor ja haldaja: **Tambet Paide** ([@accessone67](https://github.com/accessone67)).
+Projekti autor ja haldaja: **Tambet Paide**
+([@accessone67](https://github.com/accessone67) ·
+[About me](https://github.com/accessone67/accessone67)).
 
 Litsents: [MIT](LICENSE) © 2026 Tambet Paide (accessone67). Failis sisalduv
 ingliskeelne originaal on õiguslikult siduv; lisaks on kaasas informatiivne
