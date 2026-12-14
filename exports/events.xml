@@ -2,6 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Eesti veebiarhiiv – sündmused ja muudatused</title>
   <id>https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/events.xml</id>
-  <updated>2026-12-13T22:09:33Z</updated>
+  <updated>2026-12-14T07:34:43Z</updated>
   <link rel="self" href="https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/events.xml"/>
+  <entry>
+    <title>Ümbersuunamine muutus</title>
+    <id>https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/events.xml#2026-12-14T05:06:42Z-REDIRECT_CHANGED-0</id>
+    <updated>2026-12-14T05:06:42Z</updated>
+    <link href="https://web.archive.org/web/*/https://narvahaigla.ee/et/kontaktid"/>
+    <content type="html">&lt;p&gt;https://narvahaigla.ee/et/kontaktid -&gt; https://narvahaigla.ee/et/kontaktid.html&lt;/p&gt;&lt;p&gt;Nimekiri: master.txt · URL: https://narvahaigla.ee/et/kontaktid&lt;/p&gt;</content>
+  </entry>
 </feed>
