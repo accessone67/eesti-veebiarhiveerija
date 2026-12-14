@@ -4,6 +4,7 @@
 # Valikuline inimloetav nimetus kirjutatakse URL-i järele: URL # Nimetus.
 # Jaotus: '# ===== X =====' = põhikategooria, '# X' = alarühm.
 # Alammenüü tee eraldatakse ' - ' märgiga: iga '#' rida on tee juurest leheni.
+# Koondgrupp (nt 'Riik', 'Maakonnad') tuletatakse alarühma tee ESIMESEST ' - ' segmendist.
 # Sõlmenimedes EI kasutata eraldajat " - " (vajadusel mõttekriips – või sidekriips-).
 # Veebipuu PEAB säilitama siin failis toodud järjestuse (ei tohi tähestikuliselt sortida).
 

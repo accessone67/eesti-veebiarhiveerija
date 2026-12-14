@@ -42,10 +42,11 @@ https://www.riigikohus.ee/et/kontaktid # Riigikohus
 - Kasuta täisaadressi koos `https://` eesliitega (URL-i osa ei tohi sisaldada
   tühikuid).
 - `#` algusega read ja tühjad read jäetakse vahele.
-- `master.txt` struktuur on kolmetasandiline: põhikategooriad
-  (`# ===== Pealkiri =====`), koondgrupid (`# === Pealkiri ===`) ja nende sees
-  alarühmapealkirjad (`# Alarühm`); `STATUS.md` kuvab lingid koondgruppide ja
-  alarühmade kaupa samas järjekorras nagu failis.
+- `master.txt` struktuur on kahetasandiline: põhikategooriad
+  (`# ===== Pealkiri =====`) ja nende sees alarühmapealkirjad (`# Alarühm`),
+  kusjuures alarühma tee eraldatakse ` - ` märgiga. Koondgrupp (nt
+  `Riik` / `Maakonnad`) tuletatakse alarühma tee **esimesest** ` - ` segmendist.
+  `STATUS.md` kuvab lingid samas järjekorras ja sama grupeeringuga nagu failis.
 - Duplikaadid eemaldatakse automaatselt – `master.txt` on `community.txt`
   suhtes prioriteetne (esimene kirje jääb alles).
 - `community.txt` võib sisaldada kuni **500** aktiivset URL-i.
@@ -104,7 +105,7 @@ CI töövoog [`lint.yml`](.github/workflows/lint.yml) kontrollib iga PR-i korral
 - duplikaate (`bash dedupe.sh --check`),
 - suitsutesti (`archive.sh` kuivkäivitus + ekspordifailide kontroll).
 
-CI töövoog [`test.yml`](.github/workflows/test.yml) jooksutab 164 ühiktesti ning
+CI töövoog [`test.yml`](.github/workflows/test.yml) jooksutab 203 ühiktesti ning
 mõõdab seejärel katvust (`coverage.py`).
 
 ## Käsiraamatu (Wiki) muutmine

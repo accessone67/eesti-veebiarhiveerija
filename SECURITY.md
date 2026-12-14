@@ -52,9 +52,10 @@ Vastan nii kiiresti kui võimalik ja kinnitan paranduse enne avalikustamist.
   arvutab lehtedest ainult sõrmejäljed (räsid) ja isikute arvud; nimesid,
   ametikohti ega kontaktandmeid ei kirjutata gitti (vt `ISIKKOOSEIS-MUUDATUSED.md`,
   `state/roster-baseline.tsv`, `exports/roster-muudatused.json`).
-- **Skript ei käivita välist koodi** – see töötleb ainult URL-ide nimekirju ja
-  suhtleb üksnes `web.archive.org` API-ga (nii arhiveerimine kui isikkooseisu
-  võrdlus).
+- **Skript ei käivita välist koodi** – see töötleb ainult URL-ide nimekirju.
+  Põhipipeline suhtleb üksnes `web.archive.org` API-ga (arhiveerimine ja
+  isikkooseisu võrdlus); valikuline `mirror_archive_today.sh` suhtleb eraldi
+  archive.today-sse (mitteametlik sisestuspunkt, ei mõjuta põhipipeline'i).
 
 Projekti tegevuse õiguslik alus Avaliku teabe seaduse (AvTS) järgi on kirjeldatud
 failis [`OIGUSLIK-ANALUUS.md`](OIGUSLIK-ANALUUS.md) ja inimkeelselt Wiki lehel

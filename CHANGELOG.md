@@ -10,6 +10,54 @@ standardit.
 
 ### Muudetud
 
+- **Detect kasutab IPv4 ja ebaõnnestub timeout'iga kiiresti** –
+  `detect_isikkooseis.py` suunab nüüd kõik `web.archive.org` päringud **IPv4-le**
+  (nagu `curl -4`), sest GitHubi datacenter-IP-l on Waybacki IPv6-trakt tihti
+  katki/soft-bannitud (paistab "Connection refused" või timeout'ina, samal ajal
+  kui `curl -4` jõuab läbi). Lisaks loetakse **timeout** nüüd fail-fast veaks:
+  pärast esimese katse curl-fallback'i ei korrata urllib-päringut 4× (see
+  põletas varem kogu 4 h eelarve) – leht jäetakse järgmisse ööpäevatsüklisse.
+- **Isikkooseisu RSS on parandatud** – kirje `<link>` viib nüüd
+  **originaallehele** (mitte web.archive.org-le, nagu varem), `pubDate`/
+  `lastBuildDate` on Eesti ajavööndis (`+0200`/`+0300`), iga kirje saab
+  `<category>` sildi (alarühm, nt `Riik - Ministeeriumid`) ja kirjelduses on
+  **Valdkond** rida.
+- **STATUS.md näitab isikkooseisu muutusi** – `archive.sh` loeb
+  `exports/roster-muudatused.json`-ist muutunud lehed ja märgib need „Kogu
+  arhiiv" tabelis 👥 indikaatoriga (legend viitab ISIKKOOSEIS-MUUDATUSED.md-le).
+- **Suunaarvud ei näita enam eksitavaid nulle** – kui eelmise hetktõmmise
+  allalaadimine suuna (lisandus/lahkus) arvutamiseks on praegusega identne
+  (Wayback teenib samalt ajatemplilt nüüd teistsugust sisu), jäetakse suund
+  teadmata, mitte ei kuvata „lisandus 0, lahkus 0". Sama arvu piires toimuv
+  muutus kuvatakse selgesõnaliselt **„koosseis vahetus"**; ajaloolised
+  vastuolulised kanded normaliseeritakse laadimisel.
+- **Koondgrupid tuletatakse alarühmast** – `master.txt` ei kasutanud
+  sõnaselget `# === X ===` koondgrupi taset, mistõttu `STATUS.md` kuvas mõttetut
+  „Muud allikad" vahetaset ja `coverage.json` oli tühi. Nüüd tuletatakse
+  koondgrupp alarühma tee **esimesest ` - ` segmendist** (nt `Riik`, `Maakonnad`)
+  nii `archive.sh`-s kui `coverage_report.py`-s.
+- **`healthy_streak` ei nulli enam osalisi jookse** – „Osaline – ajapiirang"
+  (825+ URL-i ei mahu ühte jooksu) loetakse nüüd tervislikuks, kui tõrkeid ei
+  olnud; varem hoidis `QUEUED > 0` streak'i alatiseks nullis.
+- **Meedia/ignoreeritud lehed koristatakse baasist** – `read_all_watched_urls`
+  jätab nüüd vahele meediaväljaanded ja `IGNORED_DOMAINS`, nii et aegunud
+  baasikanded (nt meedia, mida enam ei kontrollita) eemaldatakse prügikoristusega.
+- **archive.today peegelduse töövoog** – uus `.github/workflows/mirror-archive-today.yml`
+  käivitab `mirror_archive_today.sh` `workflow_dispatch`-iga (limit/delay/failid
+  sisendid, logi artefaktina). Peegeldus on endiselt best-effort ega mõjuta
+  põhipipeline'i.
+- **`master.txt` struktuur korrastatud** – päästekeskused (Põhja/Lõuna/Ida/Lääne)
+  on nüüd maakondade all (`Maakonnad - [maakond] - Maakondlik - Pääste - ...`,
+  analoogselt politsei prefektuuridega; keskaparaat jääb `Riik` alla) ning
+  politsei prefektuuride/jaoskondade allüksused on hierarhiliselt grupeeritud
+  (büroo → talitus → grupp) URL-i teekonna järgi.
+- **GitHub Pagesi veebivaade täiendatud** – iga lehe juures 👥 märk, kui
+  isikkooseis on muutunud viimase **7 päeva** jooksul, ning puu rühma nimele
+  klõps avab/sulgeb nüüd rühma (mitte ei ava web.archive.org linki); rühma enda
+  leht kuvatakse rühma sees lehena.
+- **Eemaldatud kasutamata `rfc822()`** – asendati funktsiooniga `rfc822_local`
+  (RSS-i EET-ajas kuvamiseks).
+
 - **Ööpäevane arhiveerimistsükkel (kalendripäeva ankur)** – `archive.sh`
   arhiveerib nüüd iga lehe ööpäevas täpselt ühe korra. Tsükkel on ankurdatud
   UTC kalendripäevale (mitte libisevale 24 h aknale), nii et ükski leht ei jää

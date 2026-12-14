@@ -31,7 +31,8 @@ käsitsi haldamist pole vaja.
 
 > 🌐 **Veebivaade:** ava [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) —
 > otsitav, filtreeritav ja jagatav ülevaade kolmes vahekaardis (**Arhiiv · Muutused ·
-> Statistika**): grupeeritud vaade (valdkond → koondgrupp → alagrupp), muutused
+> Statistika**): grupeeritud vaade (valdkond → koondgrupp → alagrupp), 👥 märk
+> lehtedel, mille isikkooseis on muutunud viimase **7 päeva** jooksul, muutused
 > kuupäevade kaupa, jooksude ajalugu, stabiilsus, CSV-eksport ja tume režiim.
 
 ## Miks see projekt?
@@ -154,10 +155,11 @@ Lisaks lehtede arhiveerimisele tuvastab projekt automaatselt, kui mõne asutuse
 - tuvastus kasutab Internet Archive'i **API-võtit** (`IA_ACCESS_KEY` /
   `IA_SECRET_KEY`, samad mis arhiveerimisel) ja **rahulikku päringutempot**
   (≈15 päringut/min), et mitte ületada Wayback Machine'i limiiti ega saada
-  ajutist blokeeringut ("Connection refused"). Kui urllib siiski saab
-  `Connection refused`, proovitakse sama päringut **curl-iga** (nagu
-  `archive.sh`) ja ebaõnnestumisel **ei põletata aega kasutute kordustega** –
-  leht jäetakse järgmisse jooksu;
+  ajutist blokeeringut ("Connection refused"). Päringud suunatakse **IPv4-le**
+  (nagu `curl -4`), sest GitHubi datacenter-IP-l on `web.archive.org` IPv6-trakt
+  tihti katki; kui urllib siiski saab `Connection refused` või **timeout'i**,
+  proovitakse sama päringut **curl-iga** ja ebaõnnestumisel **ei põletata aega
+  kasutute kordustega** – leht jäetakse järgmisse jooksu;
 - tuvastus **ei hõlma meediaväljaandeid** (uudised, tele/raadio, ajakirjad):
   need jäetakse alarühma `Meedia` järgi vaikimisi välja, sest meedia toimetus
   ei ole asutuse personalinimekiri (tagasilülitamiseks: `--include-media`);
@@ -270,10 +272,11 @@ veel, et jooks ei tööta.
   järgmises jooksus uuesti.
 - **Duplikaadid** – `dedupe.sh` eemaldab korduvad URL-id igal jooksul
   (single-pass, atomaarne; esimene kirje jääb alles).
-- **Kategooriad ja nimetused** – nimekirjad toetavad kolme taset
-  (`# ===== Põhikategooria =====`, `# === Koondgrupp ===`, `# Alakategooria`)
-  ja valikulist `URL # Nimetus` vormingut, nii et aruanded kuvavad inimloetavaid
-  nimesid, valdkondi ja pesastatud koondgruppe.
+- **Kategooriad, koondgrupid ja nimetused** – nimekirjad kasutavad kahte
+  sõnaselget taset (`# ===== Põhikategooria =====`, `# Alakategooria`); koondgrupp
+  (nt `Riik` / `Maakonnad`) tuletatakse alarühma tee **esimesest ` - ` segmendist**.
+  Valikuline `URL # Nimetus` vorming annab aruannetesse inimloetavad nimed,
+  valdkondi ja pesastatud koondgruppe.
 - **Muudatuste jälgimine** – sündmuste logisse salvestatakse
   `REDIRECT_CHANGED` (ümbersuunamine muutus), `COMMENTED_OUT` (link peatati),
   `RECOVERED` (link taastus), `AUTH_EXPIRED` / `AUTH_RECOVERED` ja
@@ -305,15 +308,15 @@ veel, et jooks ei tööta.
 | [`wiki/`](https://github.com/accessone67/eesti-veebiarhiveerija/wiki) | Käsiraamatu lähtelehed – sünkroonitakse automaatselt GitHub Wiki-sse. |
 | [`site/`](site) | GitHub Pages'i veebivaate lähtefail (`index.html`) – avaldatakse töövooga `pages.yml`. |
 | [`state/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/state) | Masinloetavad olekufailid (jooksu ajalugu, sündmused, loendurid). |
-| [`.github/workflows/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/workflows) | Töövood: [`archive-snapshot.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml) (arhiveerimine), [`schedule-watchdog.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/schedule-watchdog.yml) (ajakava järelevalve), [`dead-links-alert.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/dead-links-alert.yml) (surnud linkide hoiatus), `lint.yml` (bash/python + ShellCheck + ruff + mypy), `test.yml` (195 testi + katvus), `sonarcloud.yml`, `wiki-sync.yml`, `pages.yml`, `dependabot-auto-merge.yml`. |
+| [`.github/workflows/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/workflows) | Töövood: [`archive-snapshot.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml) (arhiveerimine), [`schedule-watchdog.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/schedule-watchdog.yml) (ajakava järelevalve), [`dead-links-alert.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/dead-links-alert.yml) (surnud linkide hoiatus), [`mirror-archive-today.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/mirror-archive-today.yml) (archive.today peegeldus), `lint.yml` (bash/python + ShellCheck + ruff + mypy), `test.yml` (203 testi + katvus), `sonarcloud.yml`, `wiki-sync.yml`, `pages.yml`, `dependabot-auto-merge.yml`. |
 | [`.github/ISSUE_TEMPLATE/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/ISSUE_TEMPLATE) | Vormid: uue lehe soovitamine (`lisa-url.yml`) ja eemaldamistaotlus (`eemaldamistaotlus.yml`). |
 | [`archive.sh`](archive.sh) | Peamine arhiveerimisskript. |
 | [`detect_isikkooseis.py`](detect_isikkooseis.py) | Isikkooseisu muutuste tuvastamine Waybacki hetktõmmistelt (käivitatakse arhiveerimisjooksu järel). |
 | [`roster_extract.py`](roster_extract.py) | Isikkooseisu sõrmejälje ekstraktor (`detect_isikkooseis.py` sõltuvus). |
 | [`dedupe.sh`](dedupe.sh) | Duplikaatide kontroll ja eemaldamine. |
-| [`mirror_archive_today.sh`](mirror_archive_today.sh) | Valikuline best-effort peegeldus archive.today-sse (mitteametlik sisestuspunkt, käsitsi käivitatav). |
+| [`mirror_archive_today.sh`](mirror_archive_today.sh) | Valikuline best-effort peegeldus archive.today-sse (mitteametlik sisestuspunkt; käivitatav käsitsi või töövooga `mirror-archive-today.yml`). |
 | [`coverage_report.py`](coverage_report.py) | Katvuse aruanne: URL-id valdkondade/koondgruppide kaupa (`exports/coverage.json`) – käivitub automaatselt arhiveerimisjooksus. |
-| [`tests/`](tests) | Ühiktestid (195 testi: `archive.sh`, `detect_isikkooseis.py`, `roster_extract.py`, `coverage_report.py`, `site/index.html`, `dedupe.sh`) – CI töövoog `test.yml`. |
+| [`tests/`](tests) | Ühiktestid (203 testi: `archive.sh`, `detect_isikkooseis.py`, `roster_extract.py`, `coverage_report.py`, `site/index.html`, `dedupe.sh`) – CI töövoog `test.yml`. |
 | [`TEAVITUSED.md`](TEAVITUSED.md) | Vabatahtlike teavituste logi – kellele ja millal on projekti olemasolust teavitatud (ainult originaalrepositooriumi autori tegevuse kohta). |
 | [`AUTORLUS.md`](AUTORLUS.md) | Autorluse tõend – GPG-allkirjastatav deklaratsioon autorlusest. |
 | [`verify_autorsus.sh`](verify_autorsus.sh) | Autorluse tõendi kontrollskript (GPG-allkiri + commit'ide allkirjad). |

@@ -61,6 +61,7 @@ läheks.
 |---|---|---|
 | 👥 **Muudatuste logi** | [ISIKKOOSEIS-MUUDATUSED.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/ISIKKOOSEIS-MUUDATUSED.md) | Kumulatiivne, inimloetav nimekiri kõigist tuvastatud muutustest. |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) | Telli oma RSS-lugejasse ja saad muudatustest automaatselt teada. |
+| 🌐 **Veebivaade** | [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) | Puu vaates on 👥 märk lehtedel, mille isikkooseis on muutunud viimase **7 päeva** jooksul. |
 | 📊 **Alusandmed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) | Kõikide lehtede hetkeseis ja viited koopiatele. |
 
 ## Kuidas RSS-voogu tellida?
