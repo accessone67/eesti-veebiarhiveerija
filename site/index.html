@@ -93,6 +93,7 @@
   .leaf .lname { color: var(--ink); }
   .leaf .lname:hover { text-decoration: underline; }
   .leaf .ltime { margin-left: auto; color: var(--muted); font-size: .8rem; white-space: nowrap; }
+  .leaf .rbadge { flex: none; margin-left: -2px; font-size: .85rem; cursor: help; }
 
   section.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
   .panel h3 { margin: 0 0 10px; font-size: .95rem; font-weight: 600; }
@@ -230,6 +231,7 @@
   var expanded = {};
   var records = [], statusData = null, coverage = null;
   var rosterItems = [], eventsItems = [], runHistory = [];
+  var changeByUrl = {};
 
   // ---------- abifunktsioonid ----------
   function normUrl(u) {
@@ -338,6 +340,7 @@
       doc.querySelectorAll("item").forEach(function (it) {
         items.push({
           title: (it.querySelector("title") || {}).textContent || "",
+          link: (it.querySelector("link") || {}).textContent || "",
           pubDate: (it.querySelector("pubDate") || {}).textContent || "",
           desc: (it.querySelector("description") || {}).textContent || ""
         });
@@ -369,6 +372,18 @@
     if (m) return m[1];
     var d = new Date(it.pubDate);
     return isNaN(d.getTime()) ? "" : d.toLocaleDateString("et-EE");
+  }
+  function rosterDate(it) {
+    var d = new Date(it.pubDate);
+    if (!isNaN(d.getTime())) return d;
+    var m = (it.desc || "").match(/pärast \((\d{2})\.(\d{2})\.(\d{4})\)/);
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    return null;
+  }
+  function isRecentChange(u) {
+    var d = changeByUrl[normUrl(u)];
+    if (!d) return false;
+    return (Date.now() - d.getTime()) <= 7 * 24 * 3600 * 1000;
   }
 
   // ---------- laadimine ----------
@@ -412,6 +427,7 @@
           ajatempel_eesti: r[col.ajatempel_eesti] || "",
           ajatempel_utc: r[col.ajatempel_utc] || "",
           url: r[col.url] || "",
+          final_url: r[col.final_url] || "",
           onnestumine_protsent: r[col.onnestumine_protsent] || "",
           ava_koopia_url: r[col.ava_koopia_url] || ""
         };
@@ -420,6 +436,16 @@
         var g = groupMap[normUrl(r.url)];
         if (!g && r.nimetus && nameMap[r.nimetus]) g = nameMap[r.nimetus];
         r.group = g || { top: r.kategooria, cohort: "", path: [] };
+      });
+
+      // URL -> viimane isikkooseisu muutuse kuupäev (7-päeva indikaator jaoks).
+      changeByUrl = {};
+      rosterItems.forEach(function (it) {
+        var u = normUrl(it.link);
+        if (!/^https?:/.test(u)) return;
+        var d = rosterDate(it);
+        if (!d) return;
+        if (!(u in changeByUrl) || d > changeByUrl[u]) changeByUrl[u] = d;
       });
 
       renderSummary();
@@ -446,12 +472,6 @@
     if (olek === "Eelmine koopia") return "warn";
     if (olek === "Ajutine tõrge") return "bad";
     return "";
-  }
-  function selfUrl(node, label) {
-    for (var i = 0; i < node.rows.length; i++) {
-      if (node.rows[i].nimetus === label) return node.rows[i].ava_koopia_url || node.rows[i].url;
-    }
-    return null;
   }
   function buildTree(records) {
     function mk() { return { children: {}, rows: [], order: Infinity }; }
@@ -482,8 +502,6 @@
   }
   function treeHTML(node, keys, depth) {
     var h = "";
-    var label = keys.length ? keys[keys.length - 1] : "";
-    var self = label ? selfUrl(node, label) : null;
 
     var rows = node.rows.slice().sort(function (a, b) {
       var oa = (a.group && a.group.order != null) ? a.group.order : Infinity;
@@ -491,9 +509,10 @@
       return oa - ob;
     });
     rows.forEach(function (r) {
-      if (self && r.nimetus === label) return;
+      var changed = isRecentChange(r.final_url || r.url);
       h += '<li class="leaf"><span class="dot ' + dotClass(r.olek) + '"></span>' +
         '<a class="lname" href="' + esc(r.ava_koopia_url || r.url) + '" target="_blank" rel="noopener">' + esc(r.nimetus) + '</a>' +
+        (changed ? '<span class="rbadge" title="Isikkooseis muutus viimase 7 päeva jooksul">👥</span>' : '') +
         '<span class="ltime">' + esc(relTime(r.ajatempel_utc)) + '</span></li>';
     });
 
@@ -505,8 +524,9 @@
       var child = node.children[cl];
       var key = keys.concat([cl]).join("||");
       var open = isOpen(key);
-      var cself = selfUrl(child, cl);
-      var lbl = cself ? '<a href="' + esc(cself) + '" target="_blank" rel="noopener">' + esc(cl) + '</a>' : esc(cl);
+      // Rühma nimi on nüüd puhas tekst: klikk avab/sulgeb rühma (nagu kolmnurk).
+      // Rühma enda leht (kui on) kuvatakse rühma sees lehena, mitte nime lingina.
+      var lbl = esc(cl);
       var inner = open ? treeHTML(child, keys.concat([cl]), depth + 1) : "";
       return '<li><div class="group" data-key="' + esc(key) + '">' +
         '<span class="caret">' + (open ? "▾" : "▸") + '</span>' +
