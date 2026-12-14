@@ -1,0 +1,60 @@
+name: archive.today peegeldamine
+
+# Paralleelne, best-effort peegeldus archive.today-sse (archive.ph). Ei mõjuta
+# põhipipeline'i (archive-snapshot.yml) ega selle tulemusi mitte kuidagi.
+#
+# Miks eraldi töövoog, mitte archive.sh sees? archive.today-l PUUDUB avalik
+# stabiilne API (erinevalt Wayback Machine'i Save Page Now'st). Teenus võib
+# küsida CAPTCHA-t, piirata sagedust või muuta sisestuspunkti – seetõttu on
+# peegeldus teadlikult iseseisev, KÄSITSI käivitatav ja best-effort. Kui see
+# ebaõnnestub, ei tohi see kunagi mõjutada Waybacki arhiveerimise tervist.
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max URL-ide arv (0 = kõik)'
+        required: false
+        type: string
+        default: '0'
+      delay:
+        description: 'Paus sekundites esituste vahel'
+        required: false
+        type: string
+        default: '30'
+      files:
+        description: 'Nimekirjafailid (tühikuga eraldatud)'
+        required: false
+        type: string
+        default: 'master.txt community.txt'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-archive-today
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Lae repositoorium alla
+        uses: actions/checkout@v7
+
+      - name: Peegelda URL-id archive.today-sse
+        env:
+          MIRROR_LIMIT: ${{ inputs.limit }}
+          MIRROR_DELAY: ${{ inputs.delay }}
+          LINKS_FILES: ${{ inputs.files }}
+        run: bash mirror_archive_today.sh
+
+      - name: Salvesta logi artefaktina
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mirror-archive-today-log-${{ github.run_id }}
+          path: mirror_archive_today.log
+          if-no-files-found: ignore
+          retention-days: 7
