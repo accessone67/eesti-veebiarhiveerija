@@ -3,7 +3,10 @@
   "pohikategooriad": {
     "Eesti avalik veeb": {
       "urlid": 825,
-      "koondgrupid": {}
+      "koondgrupid": {
+        "Riik": 465,
+        "Maakonnad": 360
+      }
     }
   },
   "top_domeenid": [

@@ -141,9 +141,9 @@
       "final_url": "https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus",
       "isikuid_enne": 73,
       "isikuid_parast": 74,
-      "lisandus": 0,
-      "lahkus": 0,
-      "ametikoht_muutus": 0,
+      "lisandus": null,
+      "lahkus": null,
+      "ametikoht_muutus": null,
       "meetod": "tabel",
       "snapshot_enne_ts": "20261213081402",
       "snapshot_enne_iso": "2026-12-13T08:14:02Z",
@@ -1305,5 +1305,5 @@
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
   "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2026-12-14T11:35:22Z"
+  "generated_at_utc": "2026-12-14T14:52:30Z"
 }

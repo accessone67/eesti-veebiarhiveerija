@@ -65,6 +65,7 @@ import random
 import re
 import shutil
 import signal
+import socket
 import ssl
 import subprocess
 import sys
@@ -86,6 +87,26 @@ except Exception:  # pragma: no cover – fallback, kui tzdata puudub
     TALLINN_TZ = None
 
 import roster_extract
+
+# -----------------------------------------------------------------------------
+# IPv4 eelistus urllib-ile (vastab curl fallback'i `-4` lipule)
+# -----------------------------------------------------------------------------
+# GitHubi hosted runnerite (Azure datacenter) IPv6-trajektoor web.archive.org-i
+# on logide põhjal ebausaldusväärne: urllib saab IPv6 kaudu kas "Connection
+# refused" (soft-ban sümptom) või timeouti, samal ajal kui `curl -4` (IPv4)
+# jõuab läbi. Suuname protsessi getaddrinfo päringud IPv4-le, et urllib
+# käituks nagu curl -4 ega raiskaks aega IPv6 katsetele. Skript suhtleb
+# võrgu kaudu ainult web.archive.org-iga, seega on protsessiülene eelistus
+# ohutu (kohalikud faililugemised ei puuduta getaddrinfo't).
+_ORIG_GETADDRINFO = socket.getaddrinfo
+
+
+def _getaddrinfo_ipv4(host, port, family=0, type=0, proto=0, flags=0):
+    """Nagu socket.getaddrinfo, aga sunnib aadressipereks AF_INET (IPv4)."""
+    return _ORIG_GETADDRINFO(host, port, socket.AF_INET, type, proto, flags)
+
+
+socket.getaddrinfo = _getaddrinfo_ipv4
 
 # -----------------------------------------------------------------------------
 # Seaded
@@ -237,10 +258,18 @@ def estonian_time(utc_dt: datetime) -> datetime:
     return utc_dt + timedelta(hours=2)
 
 
-def rfc822(utc_dt: datetime) -> str:
-    return "%s, %02d %s %04d %02d:%02d:%02d GMT" % (
-        _WEEKDAYS[utc_dt.weekday()], utc_dt.day, _MONTHS[utc_dt.month - 1],
-        utc_dt.year, utc_dt.hour, utc_dt.minute, utc_dt.second)
+def rfc822_local(utc_dt: datetime) -> str:
+    """RFC 822 kuupäev Eesti kohalikus ajavööndis (EET/EEST), nt
+    'Mon, 14 Dec 2026 10:06:35 +0200'. RSS-i pubDate/lastBuildDate jaoks."""
+    if TALLINN_TZ is not None:
+        local = utc_dt.astimezone(TALLINN_TZ)
+        offset = local.strftime("%z")
+    else:  # pragma: no cover – fallback, kui tzdata puudub
+        local = utc_dt + timedelta(hours=2)
+        offset = "+0200"
+    return "%s, %02d %s %04d %02d:%02d:%02d %s" % (
+        _WEEKDAYS[local.weekday()], local.day, _MONTHS[local.month - 1],
+        local.year, local.hour, local.minute, local.second, offset)
 
 
 def ts_to_iso(ts: str) -> str:
@@ -376,9 +405,26 @@ def _is_ssl_handshake_error(err: Exception) -> bool:
     return isinstance(err, ssl.SSLError)
 
 
+def _is_timeout(err: Exception) -> bool:
+    """Kas tegu on aegumisega (timeout), mitte lehe sisu- ega HTTP-veaga.
+
+    Wayback Machine'i aeglane vastus (sh GitHubi datacenter-IP tuntud
+    IPv6/ühenduseprobleem, mille tõttu urllib jääb 20 s-ks rippuma, samal ajal
+    kui `curl -4` jõuab läbi) ei parane samas jooksus sama URL-i urllib-iga
+    mitu korda uuesti proovides. Tõhus taastumistee on juba olemas – curl
+    fallback (IPv4) esimesel katsel. Kui ka see ebaõnnestub, on korduskatsed
+    puhas ajaeelarve põletamine: leht tuleb järgmises ööpäevatsüklis uuesti
+    proovimisele. Seetõttu loeme timeouti kiire ebaõnnestumise vääriliseks
+    nagu connection refused / TLS-kätlust.
+    """
+    if isinstance(err, urllib.error.URLError):
+        return isinstance(err.reason, TimeoutError)
+    return isinstance(err, TimeoutError)
+
+
 def _should_fail_fast(err: Exception) -> bool:
-    """Ühenduse loomise tõrked → ära põleta eelarvet kasututele kordustele."""
-    return _is_connection_refused(err) or _is_ssl_handshake_error(err)
+    """Ühenduse loomise/edastuse tõrked → ära põleta eelarvet kasututele kordustele."""
+    return _is_connection_refused(err) or _is_ssl_handshake_error(err) or _is_timeout(err)
 
 
 def _failure_kind(err: Exception | None) -> str:
@@ -441,9 +487,10 @@ def http_get(url: str, timeout: int, retries: int = 4, delay: float = 4.0,
              limiter: "RateLimiter | None" = None, budget: float = 90.0) -> bytes | None:
     """Tagastab sisu baitidena (gzip lahti pakitud) või None (ebaõnnestumine).
 
-    Ajutisi tõrkeid (429/5xx, 403, timeout) korratakse kasvava taganemisega
-    (koos jitter'iga). Ühenduse loomise tõrked (connection refused, TLS-kätlus)
-    ebaõnnestuvad kiiresti – neid ei korrata samas jooksus. Järjestikused tõrked
+    Ajutisi HTTP-tõrkeid (429/5xx, 403) korratakse kasvava taganemisega
+    (koos jitter'iga). Ühenduse loomise/edastuse tõrked (connection refused,
+    TLS-kätlus, timeout) ebaõnnestuvad kiiresti – pärast esimese katse curl
+    fallback'i neid samas jooksus rohkem ei korrata. Järjestikused tõrked
     käivitavad kaitselüliti (vt RateLimiter). Kogu katse on piiratud `budget`
     sekundiga, et ükski leht ei sööks ebaproportsionaalselt aega.
     """
@@ -487,8 +534,8 @@ def http_get(url: str, timeout: int, retries: int = 4, delay: float = 4.0,
                     if limiter is not None:
                         limiter.register_success()
                     return _decode_content(curled)
-            # Ühenduse loomise tõrge on IP-blokk/TLS-tõrge, mitte hetkeline
-            # kõikumine: ära põleta eelarvet kasututele kordustele.
+            # Ühenduse loomise/edastuse tõrge on IP-blokk/TLS-tõrge/aeglus,
+            # mitte hetkeline kõikumine: ära põleta eelarvet kasututele kordustele.
             if _should_fail_fast(e):
                 break
 
@@ -744,6 +791,8 @@ def load_history(path: str) -> dict:
                 data = json.load(fh)
             if isinstance(data, dict) and isinstance(data.get("items"), list):
                 data.setdefault("hoiatused", {})
+                for it in data["items"]:
+                    _normalize_direction(it)
                 return data
         except Exception as e:
             # Ära lase rikutud failil ajalugu vaikselt nullida – tee varukoopia
@@ -830,11 +879,13 @@ def read_snapshot_entries(csv_path: str, category: str, skip_ignored: bool = Tru
 
 
 def read_all_watched_urls(csv_path: str) -> set[str]:
-    """Tagastab KÕIGI snapshots.csv-s olevate (jälgitavate) lehtede võtmed.
+    """Tagastab JÄLGITAVATE lehtede võtmed (ilma meedia/ignoreerituteta).
 
     Kasutatakse baseline'i prügikoristuseks: kui URL on nimekirjadest
-    (master.txt/community.txt) eemaldatud, kaob see ka snapshots.csv-st ja me
-    saame selle jäänukrea baasist ära koristada.
+    (master.txt/community.txt) eemaldatud VÕI kuulub vahelejäetud rühma
+    (meediaväljaanded, IGNORED_DOMAINS), ei ole see enam isikkooseisu
+    jälgimise all – eemaldame selle jäänukrea baasist, et aegunud kanded
+    (nt meedia, mille tuvastus jäeti vahele) ei jääks lõputult alles.
     """
     keys: set[str] = set()
     if not os.path.exists(csv_path):
@@ -842,8 +893,13 @@ def read_all_watched_urls(csv_path: str) -> set[str]:
     with open(csv_path, encoding="utf-8-sig", newline="") as fh:
         for row in csv.DictReader(fh):
             final = (row.get("final_url") or row.get("url") or "").strip()
-            if final.startswith("http"):
-                keys.add(final)
+            if not final.startswith("http"):
+                continue
+            if is_ignored_domain(final):
+                continue
+            if is_media_group(row.get("alarühm") or ""):
+                continue
+            keys.add(final)
     return keys
 
 
@@ -851,7 +907,8 @@ def read_status_lookup(csv_path: str) -> dict[str, dict]:
     """Loeb snapshots.csv-st STATUS.md-ga sama info iga lehe kohta.
 
     Tagastab `final_url -> {olek, aeg_eesti, onnestumine, ava_url, vordle_url,
-    ajalugu_url}` – kasutatakse RSS-i rikastamiseks praeguse arhiiviseisuga.
+    ajalugu_url, kategooria, alarühm}` – kasutatakse RSS-i rikastamiseks
+    praeguse arhiiviseisu ja asutuse liigitusega (master.txt struktuur).
     """
     out: dict[str, dict] = {}
     if not os.path.exists(csv_path):
@@ -868,6 +925,8 @@ def read_status_lookup(csv_path: str) -> dict[str, dict]:
                 "ava_url": (row.get("ava_koopia_url") or "").strip(),
                 "vordle_url": (row.get("vordle_muudatusi_url") or "").strip(),
                 "ajalugu_url": (row.get("ajalugu_url") or "").strip(),
+                "kategooria": (row.get("kategooria") or "").strip(),
+                "alarühm": (row.get("alarühm") or "").strip(),
             }
     return out
 
@@ -1122,11 +1181,34 @@ def _direction_detail(it: dict) -> str:
     """
     if it.get("muutus") == "koosseis":
         if it.get("lisandus") is None or it.get("lahkus") is None:
+            # Suund teadmata. Kui arv jäi samaks, on tegu koosseisu vahetusega
+            # sama arvu piires – näita seda selgesõnaliselt (mitte eksitavat
+            # paljast „5 → 5"), et lugeja ei peaks muutust veaks.
+            if int(it.get("isikuid_enne") or 0) == int(it.get("isikuid_parast") or 0):
+                return "koosseis vahetus"
             return ""
         return "lisandus %d, lahkus %d" % (it["lisandus"], it["lahkus"])
     if it.get("ametikoht_muutus") is None:
         return ""
     return "ametikohamuutus %d" % it["ametikoht_muutus"]
+
+
+def _normalize_direction(it: dict) -> dict:
+    """Parandab ajaloolised kanded, kus suunaarvud on arvumuutusega vastuolus.
+
+    Invariant: isikuid_parast - isikuid_enne == lisandus - lahkus. Kui see ei
+    kehti (nt vanem kande „73 → 74, lisandus 0, lahkus 0"), on suund
+    ebausaldusväärne – nullime selle, et logi/RSS ei näitaks eksitavaid arve.
+    Tagastab sama (muudetud) sõnastiku.
+    """
+    if (it.get("muutus") == "koosseis"
+            and it.get("lisandus") is not None and it.get("lahkus") is not None):
+        net = int(it.get("isikuid_parast") or 0) - int(it.get("isikuid_enne") or 0)
+        if net != int(it["lisandus"]) - int(it["lahkus"]):
+            it["lisandus"] = None
+            it["lahkus"] = None
+            it["ametikoht_muutus"] = None
+    return it
 
 
 def _status_icon(olek: str) -> str:
@@ -1161,7 +1243,7 @@ def render_rss(history: dict, feed_url: str, repo_url: str,
             "Automaatsed teavitused avaliku sektori asutuste isikkooseisu (personali) muutustest. "
             "Kirje sisaldab linki Wayback Machine'i arhiveeritud koopiale ja originaallehele."),
         "    <language>et</language>",
-        "    <lastBuildDate>%s</lastBuildDate>" % rfc822(now),
+        "    <lastBuildDate>%s</lastBuildDate>" % rfc822_local(now),
         "    <atom:link href=\"%s\" rel=\"self\" type=\"application/rss+xml\"/>" % xml_escape(feed_url),
     ]
     for it in items:
@@ -1199,8 +1281,12 @@ def render_rss(history: dict, feed_url: str, repo_url: str,
             "<li><strong>Originaal:</strong> <a href=\"%s\">%s</a></li>" % (orig, name),
         ]
 
-        # Praegune arhiiviseis STATUS.md-st (sama info, mis snapshots.csv-s).
+        # Praegune arhiiviseis STATUS.md-st (sama info, mis snapshots.csv-s) +
+        # asutuse valdkondlik liigitus (master.txt ' - ' struktuur).
         status = status_lookup.get(it.get("final_url") or "")
+        valdkond = (status.get("alarühm") or "").strip() if status else ""
+        if valdkond:
+            rows.append("<li><strong>Valdkond:</strong> %s</li>" % xml_escape(valdkond))
         links_row = ""
         if status and (status.get("olek") or status.get("aeg_eesti") or status.get("onnestumine")):
             parts = []
@@ -1230,9 +1316,18 @@ def render_rss(history: dict, feed_url: str, repo_url: str,
         lines += [
             "    <item>",
             "      <title>%s</title>" % xml_escape(title),
-            "      <link>%s</link>" % xml_escape(it.get("snapshot_parast_url") or ""),
+            # Kirje põhilink viib ORIGINAALLEHELE (asutuse leht), mitte Waybacki
+            # ümbrisele – nii avaneb RSS-lugejas asjakohane sisu, mitte
+            # web.archive.org leht. Waybacki koopiad on kirjelduses eraldi.
+            "      <link>%s</link>" % xml_escape(it.get("final_url") or ""),
             "      <guid isPermaLink=\"false\">%s</guid>" % xml_escape(it.get("id") or ""),
-            "      <pubDate>%s</pubDate>" % rfc822(dt),
+        ]
+        # Valdkondlik liigitus (nt 'Riik - Ministeeriumid') RSS-i kategooriana,
+        # et lugeja saaks voogu valdkonna järgi filtreerida.
+        if valdkond:
+            lines.append("      <category>%s</category>" % xml_escape(valdkond))
+        lines += [
+            "      <pubDate>%s</pubDate>" % rfc822_local(dt),
             # NB! HTML tuleb mähkida CDATA-sse: toored <p>/<a>-sildid oleksid
             # XML-i seisukohalt description'i ALAM-elemendid, mille tulemusel
             # liidab RSS-lugeja teksti üheks pidevaks joruks (vt. vigane feed).
@@ -1498,6 +1593,7 @@ def main() -> int:
         # Suunaarvud (lisandus/lahkus/ametikohamuutus) – ainult agregaatarvud,
         # mitte nimed ega ametikohad. Arvutatakse mälus kahe nimekirja vahena.
         lisandus = lahkus = amk = None
+        prev_eff = prev   # „enne" seis, mida kasutatakse kande arvväljades
         if muutus != "KAHTLANE":
             if "names" in prev:
                 lisandus, lahkus, amk = diff_counts(prev, cur)
@@ -1510,7 +1606,19 @@ def main() -> int:
                 if praw is not None:
                     prev_full = fingerprint(
                         praw, "%s_%s" % (entry["nimetus"], prev_ts), "wayback-prev")
-                    lisandus, lahkus, amk = diff_counts(prev_full, cur)
+                    # Kui värskelt alla laaditud eelmine seis on identne
+                    # praegusega, on suund ebausaldusväärne: baseline'i räsi
+                    # (esialgne allalaadimine) ütleb, et muutus on reaalne, aga
+                    # Wayback teenib samalt ajatemplilt nüüd teistsugust
+                    # (nt parandatud) sisu. Ära arvuta sellisel juhul eksitavaid
+                    # „lisandus 0, lahkus 0" arve – jäta suund teadmata (None)
+                    # ja näita ainult usaldusväärset arvumuutust (enne → pärast).
+                    if not (prev_full.get("koosseisu_sha") == cur["koosseisu_sha"]
+                            and prev_full.get("ametite_sha") == cur["ametite_sha"]):
+                        # Värske eelmine seis on kooskõlas – kasuta seda nii
+                        # suunaarvude kui „enne"-väljade alusena.
+                        prev_eff = prev_full
+                        lisandus, lahkus, amk = diff_counts(prev_full, cur)
 
         status = "kahtlane" if muutus == "KAHTLANE" else "muutus"
         record = {
@@ -1522,7 +1630,7 @@ def main() -> int:
             "nimetus": entry["nimetus"],
             "url": entry["url"],
             "final_url": key,
-            "isikuid_enne": int(prev.get("isikute_arv") or 0),
+            "isikuid_enne": int(prev_eff.get("isikute_arv") or 0),
             "isikuid_parast": int(cur["isikute_arv"] or 0),
             "lisandus": lisandus,
             "lahkus": lahkus,
@@ -1534,9 +1642,9 @@ def main() -> int:
             "snapshot_parast_ts": entry["wayback_ts"],
             "snapshot_parast_iso": ts_to_iso(entry["wayback_ts"]),
             "snapshot_parast_url": wayback_snapshot_url(entry["wayback_ts"], key),
-            "koosseisu_sha_enne": prev.get("koosseisu_sha", ""),
+            "koosseisu_sha_enne": prev_eff.get("koosseisu_sha", ""),
             "koosseisu_sha_parast": cur["koosseisu_sha"],
-            "ametite_sha_enne": prev.get("ametite_sha", ""),
+            "ametite_sha_enne": prev_eff.get("ametite_sha", ""),
             "ametite_sha_parast": cur["ametite_sha"],
         }
 

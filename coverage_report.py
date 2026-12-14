@@ -55,6 +55,11 @@ def parse_lists(files: list[str]) -> list[dict]:
                     elif top is not None:
                         # alakategooria või selgitav kommentaar koondgrupi sees
                         sub = line.lstrip("#").strip()
+                        # Koondgrupp = alarühma esimene ' - ' segment
+                        # (nt 'Riik - Ministeeriumid' → 'Riik'). master.txt ei
+                        # kasuta '# === X ===' koondgrupi taset, nii tuletame
+                        # selle teest, et coverage.json ei jääks tühjaks.
+                        cohort = sub.split(" - ", 1)[0].strip() if sub else ""
                     continue
 
                 url = line

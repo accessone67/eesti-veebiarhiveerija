@@ -39,8 +39,23 @@ class ParseListsTest(unittest.TestCase):
         self.assertEqual(len(rows), 3)
         self.assertEqual(rows[0]["url"], "https://www.sm.ee/kontakt")
         self.assertEqual(rows[0]["top"], "Eesti avalik veeb")
+        # Koondgrupp tuletatakse alarühma ESIMESEST ' - ' segmendist.
+        self.assertEqual(rows[0]["cohort"], "Riik")
         # Alarühma tee on nüüd osa sub-väärtusest (hierarhiline).
         self.assertEqual(rows[2]["sub"], "Riik - Meedia - Üleriigilised uudisteportaalid ja lehed")
+        self.assertEqual(rows[2]["cohort"], "Riik")
+
+    def test_master_cohort_from_first_segment(self):
+        content = (
+            "# ===== Eesti avalik veeb =====\n"
+            "# Maakonnad - Harjumaa - Linnad - Tallinn\n"
+            "https://www.tallinn.ee/kontakt\n"
+        )
+        with tempfile.TemporaryDirectory() as d:
+            p = _write(d, "master.txt", content)
+            rows = coverage_report.parse_lists([p])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["cohort"], "Maakonnad")
 
     def test_community_defaults(self):
         content = (

@@ -46,11 +46,12 @@ class TimeTest(unittest.TestCase):
     def test_ts_to_iso_short(self):
         self.assertEqual(detect.ts_to_iso("20260101"), "")
 
-    def test_rfc822(self):
-        # 02.01.2026 on reede.
+    def test_rfc822_local_uses_eet(self):
+        # 02.01.2026 on reede; EET (talveaeg) = UTC+2.
+        utc = datetime(2026, 1, 2, 3, 4, 5, tzinfo=timezone.utc)
         self.assertEqual(
-            detect.rfc822(datetime(2026, 1, 2, 3, 4, 5)),
-            "Fri, 02 Jan 2026 03:04:05 GMT")
+            detect.rfc822_local(utc),
+            "Fri, 02 Jan 2026 05:04:05 +0200")
 
     def test_estonian_time(self):
         utc = datetime(2026, 1, 1, 12, 0, 0, tzinfo=timezone.utc)
@@ -339,9 +340,23 @@ class CsvReadTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = self._write_csv(d, self.CSV)
             urls = detect.read_all_watched_urls(p)
+            # eesti.ee on ignoreeritud domeen – prügikoristus ei tohiks seda
+            # baasis alles hoida (see pole isikkooseisu jälgimise all).
             self.assertIn("https://a.ee/kontakt", urls)
-            self.assertIn("https://eesti.ee", urls)
-            self.assertEqual(len(urls), 3)
+            self.assertIn("https://b.ee", urls)
+            self.assertNotIn("https://eesti.ee", urls)
+            self.assertEqual(len(urls), 2)
+
+    def test_read_all_watched_urls_skips_media(self):
+        csv = (
+            "nimekiri,kategooria,alarühm,nimetus,url,final_url,ava_koopia_url,olek,ajatempel_eesti,vordle_muudatusi_url,ajalugu_url,onnestumine\n"
+            "master.txt,Eesti avalik veeb,Asutus,Asutus A,https://a.ee,https://a.ee,https://web.archive.org/web/20260101120000/https://a.ee,Värskelt salvestatud,01.01.2026 14:00 EET,,,100\n"
+            "master.txt,Eesti avalik veeb,Riik - Meedia - Üleriigilised uudisteportaalid,Delfi,https://www.delfi.ee/,https://www.delfi.ee/,https://web.archive.org/web/20260101120000/https://www.delfi.ee/,Värskelt salvestatud,01.01.2026 14:00 EET,,,100\n"
+        )
+        with tempfile.TemporaryDirectory() as d:
+            p = self._write_csv(d, csv)
+            urls = detect.read_all_watched_urls(p)
+            self.assertEqual(urls, {"https://a.ee"})
 
     def test_read_status_lookup(self):
         with tempfile.TemporaryDirectory() as d:
@@ -398,12 +413,37 @@ class EscapeTest(unittest.TestCase):
         self.assertEqual(detect._direction_detail(it), "lisandus 2, lahkus 1")
 
     def test_direction_detail_koosseis_puudub(self):
-        it = {"muutus": "koosseis", "lisandus": None, "lahkus": None}
+        # Suund teadmata JA arv muutus – suunda ei näita (aga arvud on näha).
+        it = {"muutus": "koosseis", "lisandus": None, "lahkus": None,
+              "isikuid_enne": 10, "isikuid_parast": 11}
         self.assertEqual(detect._direction_detail(it), "")
+
+    def test_direction_detail_koosseis_vahetus(self):
+        # Suund teadmata JA arv jäi samaks – koosseis vahetus sama arvu piires.
+        it = {"muutus": "koosseis", "lisandus": None, "lahkus": None,
+              "isikuid_enne": 5, "isikuid_parast": 5}
+        self.assertEqual(detect._direction_detail(it), "koosseis vahetus")
 
     def test_direction_detail_ametikohad(self):
         it = {"muutus": "ametikohad", "ametikoht_muutus": 3}
         self.assertEqual(detect._direction_detail(it), "ametikohamuutus 3")
+
+    def test_normalize_direction_fixes_inconsistent(self):
+        # 73 -> 74, aga „lisandus 0, lahkus 0" on vastuoluline – suund nullitakse.
+        it = {"muutus": "koosseis", "isikuid_enne": 73, "isikuid_parast": 74,
+              "lisandus": 0, "lahkus": 0, "ametikoht_muutus": 0}
+        detect._normalize_direction(it)
+        self.assertIsNone(it["lisandus"])
+        self.assertIsNone(it["lahkus"])
+        self.assertIsNone(it["ametikoht_muutus"])
+
+    def test_normalize_direction_keeps_consistent(self):
+        it = {"muutus": "koosseis", "isikuid_enne": 73, "isikuid_parast": 74,
+              "lisandus": 1, "lahkus": 0, "ametikoht_muutus": 0}
+        detect._normalize_direction(it)
+        self.assertEqual(it["lisandus"], 1)
+        self.assertEqual(it["lahkus"], 0)
+        self.assertEqual(it["ametikoht_muutus"], 0)
 
     def test_status_icon(self):
         self.assertEqual(detect._status_icon("Värskelt salvestatud"), "🟢")
@@ -518,6 +558,16 @@ class NetworkTest(unittest.TestCase):
     def _http_err(self, code: int):
         return detect.urllib.error.HTTPError("https://naide.ee", code, "err", {}, None)
 
+    def test_getaddrinfo_ipv4_forces_af_inet(self):
+        # IPv4 eelistus peab sunnima aadressipereks AF_INET (nagu curl -4).
+        with mock.patch.object(detect, "_ORIG_GETADDRINFO", return_value=[
+                (detect.socket.AF_INET, detect.socket.SOCK_STREAM, 6, "", ("1.2.3.4", 443))
+        ]) as ga:
+            detect._getaddrinfo_ipv4("web.archive.org", 443, 0,
+                                     detect.socket.SOCK_STREAM, 0, 0)
+            ga.assert_called_once_with("web.archive.org", 443, detect.socket.AF_INET,
+                                       detect.socket.SOCK_STREAM, 0, 0)
+
     @mock.patch("detect_isikkooseis.urllib.request.urlopen")
     def test_http_get_success(self, urlopen):
         urlopen.return_value = self._ok(b"abc")
@@ -592,6 +642,26 @@ class NetworkTest(unittest.TestCase):
         curl_get.return_value = None
         self.assertIsNone(detect.http_get("https://naide.ee", timeout=10, retries=2, delay=0.01))
         self.assertEqual(urlopen.call_count, 1)
+        sleep.assert_not_called()
+
+    @mock.patch("detect_isikkooseis._curl_get")
+    @mock.patch("detect_isikkooseis.urllib.request.urlopen")
+    def test_http_get_curl_fallback_on_timeout(self, urlopen, curl_get):
+        urlopen.side_effect = detect.urllib.error.URLError(TimeoutError("timed out"))
+        curl_get.return_value = b"abc"
+        self.assertEqual(detect.http_get("https://naide.ee", timeout=10, retries=2), b"abc")
+        curl_get.assert_called_once()
+
+    @mock.patch("detect_isikkooseis.time.sleep")
+    @mock.patch("detect_isikkooseis._curl_get")
+    @mock.patch("detect_isikkooseis.urllib.request.urlopen")
+    def test_http_get_timeout_fails_fast_after_curl(self, urlopen, curl_get, sleep):
+        urlopen.side_effect = detect.urllib.error.URLError(TimeoutError("timed out"))
+        curl_get.return_value = None
+        self.assertIsNone(detect.http_get("https://naide.ee", timeout=10, retries=4, delay=0.01))
+        # Timeout = aeglane server: pärast curl fallbacki ei korrata urllib-päringuid.
+        self.assertEqual(urlopen.call_count, 1)
+        curl_get.assert_called_once()
         sleep.assert_not_called()
 
     def test_failure_kind_connection_refused(self):

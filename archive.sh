@@ -340,6 +340,7 @@ declare -A URL_GROUP=()     # url -> alarühma pealkiri (sektsiooni sees)
 declare -A URL_COHORT=()    # url -> koondgrupi pealkiri ('# === X ===' sees)
 declare -A GROUP_PARENT=()  # alarühm -> ülemarühm (nt PPA allüksus -> "Ametid, ...")
 declare -A URL_LABEL=()     # url -> inimloetav nimetus (failis valikuline)
+declare -A ROSTER_CHANGED=()  # url -> "👥" (isikkooseisu muutus tuvastatud)
 declare -a ORDERED_URLS=()  # URL-id faili ilmumise järjekorras (deterministlik esitus)
 declare -A FAIL_SET=()      # url -> inimloetav põhjus (selle jooksu tõrked)
 declare -A QUEUE_SET=()     # url -> 1 (järjekorda jäänud)
@@ -1181,6 +1182,14 @@ collect_urls() {
         if [[ -n "${section}" ]]; then
           group="${t#\#}"
           group=$(printf '%s' "${group}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
+          # Koondgrupp tuletatakse alarühma ESIMESEST ' - ' segmendist
+          # (nt 'Maakonnad - Harjumaa - ...' → 'Maakonnad'). master.txt ei kasuta
+          # selgesõnalist '# === X ===' koondgrupi taset, nii et ilma selle
+          # tuletamiseta jääks URL_COHORT tühjaks ja STATUS.md kuvaks mõttetu
+          # 'Muud allikad' vahetaseme. Selgesõnaline '# === X ===' (kui peaks
+          # hiljem tekkima) seatakse siin üle, sest iga alarühm kuulub kindlale
+          # koondgrupile oma tee esimese segmendi järgi.
+          cohort="${group%% - *}"
           # PPA duplikaatpealkirja tuvastus: master.txt-s esineb
           # "Ametid, inspektsioonid ja jõustruktuurid" kaks korda. Esimese ja
           # teise vahele jäävad alarühmad on PPA sisestruktuur – seo need
@@ -1740,6 +1749,10 @@ render_link_row() {
   else
     name_cell="[**$(md_text "${name}")**]($(md_url "$u"))"
   fi
+  # 👥 = isikkooseisus on tuvastatud muutus (vt ISIKKOOSEIS-MUUDATUSED.md).
+  if [[ -n "${ROSTER_CHANGED[$u]:-}" ]]; then
+    name_cell="${name_cell} ${ROSTER_CHANGED[$u]}"
+  fi
   final="$u"; wayback=""; unix=""; fresh=0
   if [[ -n "${LAST_OK[$u]:-}" ]]; then
     rec="${LAST_OK[$u]}"; unix="${rec%%$'\t'*}"; rest="${rec#*$'\t'}"; wayback="${rest%%$'\t'*}"; final="${rest#*$'\t'}"; [[ -z "$final" ]] && final="$u"
@@ -1782,6 +1795,23 @@ render_link_row() {
 }
 
 # -----------------------------------------------------------------------------
+# Isikkooseisu muudatuste laadimine (detect_isikkooseis.py väljund).
+# -----------------------------------------------------------------------------
+# Loeb exports/roster-muudatused.json-ist lehed, millel on tuvastatud
+# isikkooseisu muutus, ja märgib need ROSTER_CHANGED-sse, et STATUS.md
+# "Kogu arhiiv" tabelis näidata 👥 indikaatorit.
+load_roster_changes() {
+  local f="${EXPORT_DIR:-exports}/roster-muudatused.json"
+  ROSTER_CHANGED=()
+  [[ -f "${f}" ]] || return 0
+  # jq: ainult 'muutus' staatusega kanded; tulemus = final_url read (üks URL-i kohta).
+  while IFS= read -r url; do
+    [[ -n "${url}" ]] || continue
+    ROSTER_CHANGED["${url}"]="👥"
+  done < <(jq -r '.items[]? | select(.staatus == "muutus") | .final_url' "${f}" 2>/dev/null || true)
+}
+
+# -----------------------------------------------------------------------------
 # STATUS.md aruanne – kogukonna- ja ajakirjandussõbralik, 11-osaline struktuur
 # -----------------------------------------------------------------------------
 write_status() {
@@ -1802,6 +1832,10 @@ write_status() {
   local key runs snaps sum_pct sum_dur avg_pct
   local h sc tot pct
   local label
+
+  # Laadi isikkooseisu muudatuste nimekiri (detect jobi eelmise jooksu väljund),
+  # et „Kogu arhiiv" tabel saaks näidata 👥 indikaatorit muutunud lehtedel.
+  load_roster_changes
 
   auth_label="EI (anonüümne)"; (( AUTH == 1 )) && auth_label="JAH (autenditud)"
   next_eet=$(ee_time "$(next_check_epoch)")
@@ -2041,6 +2075,10 @@ write_status() {
     echo "## Kogu arhiiv valdkondade kaupa"
     echo ""
     echo "Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **Võrdle muudatusi** (näitab, kuidas leht ajas muutus) ja **Ajalugu** (kõik salvestatud hetked). Veerg **Õnnestumine** näitab lehe ajaloolist õnnestumise määra: mitu protsenti selle lehe arhiveerimiskatsetest on õnnestunud (sulgudes õnnestunud/katsed)."
+    if (( ${#ROSTER_CHANGED[@]} > 0 )); then
+      echo ""
+      echo "👥 = lehe **isikkooseisus on tuvastatud muutus** – vaata [ISIKKOOSEIS-MUUDATUSED.md](./ISIKKOOSEIS-MUUDATUSED.md)."
+    fi
     echo ""
   } >> "${tmp}"
 
@@ -2834,9 +2872,11 @@ if [[ -z "${TOTALS_FIRST}" ]]; then
 fi
 TOTALS_RUNS=$((TOTALS_RUNS + 1))
 TOTALS_SNAPS=$((TOTALS_SNAPS + SUCCESS))
-# Tervislik jooks = ei tõrkeid ega järjekorda jäänuid; töö puudumine
-# (kõik täna juba värsked) loeb samuti tervislikuks, mitte veaks.
-if (( FAILED == 0 && QUEUED == 0 )); then
+# Tervislik jooks = ei tõrkeid (FAILED == 0). Järjekorda jäänud lehed
+# (QUEUED > 0) on ööpäevase tsükli NORMAALNE osa – 825+ URL-i ei mahu ühte
+# ajapiiranguga jooksu, seega ei tohi "Osaline – ajapiirang" streak'i nullida.
+# Töö puudumine (kõik täna juba värsked) loeb samuti tervislikuks, mitte veaks.
+if (( FAILED == 0 )); then
   TOTALS_STREAK=$((TOTALS_STREAK + 1))
 else
   TOTALS_STREAK=0
