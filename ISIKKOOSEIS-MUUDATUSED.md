@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-14.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-29-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
+![uuendatud](https://img.shields.io/badge/uuendatud-14.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-37-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 14.12.2026 03:57 EET |
-| 📊 **Muudatusi kokku** | 29 |
+| 🕒 **Viimati uuendatud** | 14.12.2026 13:35 EET |
+| 📊 **Muudatusi kokku** | 37 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 📖 **Lugemisjuhend** | [Wiki: Isikkooseisu muudatuste jälgimine](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine) |
@@ -19,24 +19,32 @@
 
 ## 📌 Viimased muudatused
 
-- **13.12.2026 10:34** · 👥 **Justiits- ja Digiministeerium** — koosseis muutus (240 → 241 isikut; lisandus 1, lahkus 0)
-  - Arhiiv: [enne](https://web.archive.org/web/20261212040051/https://www.justdigi.ee/kontakt) → [pärast](https://web.archive.org/web/20261213083414/https://www.justdigi.ee/kontakt) · [Originaal](https://www.justdigi.ee/kontakt)
-- **13.12.2026 13:46** · 👥 **Rapla piirkonnagrupp** — koosseis muutus (5 → 5 isikut)
-  - Arhiiv: [enne](https://web.archive.org/web/20261212055910/https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp) → [pärast](https://web.archive.org/web/20261213114635/https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp) · [Originaal](https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp)
-- **12.12.2026 15:45** · 👥 **Põllumajandus- ja Toiduamet** — koosseis muutus (359 → 358 isikut; lisandus 0, lahkus 1)
-  - Arhiiv: [enne](https://web.archive.org/web/20261210220043/https://pta.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261212134505/https://pta.agri.ee/kontakt) · [Originaal](https://pta.agri.ee/kontakt)
-- **12.12.2026 06:10** · 👥 **Tartu Linnavalitsus** — koosseis muutus (279 → 278 isikut; lisandus 0, lahkus 1)
-  - Arhiiv: [enne](https://web.archive.org/web/20261210190548/https://tartu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261212041040/https://tartu.ee/kontaktid) · [Originaal](https://tartu.ee/kontaktid)
-- **12.12.2026 08:53** · 👥 **Transpordiamet** — koosseis muutus (681 → 680 isikut; lisandus 0, lahkus 1)
-  - Arhiiv: [enne](https://web.archive.org/web/20261210231014/https://transpordiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261212065306/https://transpordiamet.ee/kontakt) · [Originaal](https://transpordiamet.ee/kontakt)
+- **14.12.2026 04:53** · 👥 **Kliimaministeerium** — koosseis muutus (311 → 312 isikut; lisandus 1, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261213082515/https://kliimaministeerium.ee/kontakt) → [pärast](https://web.archive.org/web/20261214025320/https://kliimaministeerium.ee/kontakt) · [Originaal](https://kliimaministeerium.ee/kontakt)
+- **14.12.2026 05:19** · 👥 **Põllumajandus- ja Toiduamet** — koosseis muutus (358 → 359 isikut; lisandus 1, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261213122857/https://pta.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261214031900/https://pta.agri.ee/kontakt) · [Originaal](https://pta.agri.ee/kontakt)
+- **14.12.2026 08:55** · 👥 **Riigilaevastik** — koosseis muutus (240 → 242 isikut; lisandus 2, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261213100208/https://riigilaevastik.ee/kontakt) → [pärast](https://web.archive.org/web/20261214065535/https://riigilaevastik.ee/kontakt) · [Originaal](https://riigilaevastik.ee/kontakt)
+- **14.12.2026 06:36** · 👥 **Transpordiamet** — koosseis muutus (680 → 682 isikut; lisandus 2, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261212065306/https://transpordiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261214043627/https://transpordiamet.ee/kontakt) · [Originaal](https://transpordiamet.ee/kontakt)
+- **14.12.2026 08:32** · 👥 **Tallinna Halduskohus** — koosseis muutus (47 → 46 isikut; lisandus 0, lahkus 1)
+  - Arhiiv: [enne](https://web.archive.org/web/20261213095336/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus) → [pärast](https://web.archive.org/web/20261214063235/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus) · [Originaal](https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus)
 
 ## 📜 Kogu ajalugu
 
 <details>
-<summary>Näita kõiki 29 kirjet</summary>
+<summary>Näita kõiki 37 kirjet</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| 14.12.2026 04:53 | **Kliimaministeerium** | 👥 koosseis | 311 → 312 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261213082515/https://kliimaministeerium.ee/kontakt) → [pärast](https://web.archive.org/web/20261214025320/https://kliimaministeerium.ee/kontakt) | [Kliimaministeerium](https://kliimaministeerium.ee/kontakt) |
+| 14.12.2026 05:19 | **Põllumajandus- ja Toiduamet** | 👥 koosseis | 358 → 359 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261213122857/https://pta.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261214031900/https://pta.agri.ee/kontakt) | [Põllumajandus- ja Toiduamet](https://pta.agri.ee/kontakt) |
+| 14.12.2026 08:55 | **Riigilaevastik** | 👥 koosseis | 240 → 242 (lisandus 2, lahkus 0) | [enne](https://web.archive.org/web/20261213100208/https://riigilaevastik.ee/kontakt) → [pärast](https://web.archive.org/web/20261214065535/https://riigilaevastik.ee/kontakt) | [Riigilaevastik](https://riigilaevastik.ee/kontakt) |
+| 14.12.2026 06:36 | **Transpordiamet** | 👥 koosseis | 680 → 682 (lisandus 2, lahkus 0) | [enne](https://web.archive.org/web/20261212065306/https://transpordiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261214043627/https://transpordiamet.ee/kontakt) | [Transpordiamet](https://transpordiamet.ee/kontakt) |
+| 14.12.2026 08:32 | **Tallinna Halduskohus** | 👥 koosseis | 47 → 46 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261213095336/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus) → [pärast](https://web.archive.org/web/20261214063235/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus) | [Tallinna Halduskohus](https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus) |
+| 14.12.2026 05:00 | **Tallinna Ringkonnakohus** | 👥 koosseis | 73 → 74 (lisandus 0, lahkus 0) | [enne](https://web.archive.org/web/20261213081402/https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus) → [pärast](https://web.archive.org/web/20261214030011/https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus) | [Tallinna Ringkonnakohus](https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus) |
+| 14.12.2026 04:12 | **Konkurentsiamet** | 📋 ametikohad | 55 → 55 (ametikohamuutus 1) | [enne](https://web.archive.org/web/20261213100114/https://www.konkurentsiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261214021208/https://www.konkurentsiamet.ee/kontakt) | [Konkurentsiamet](https://www.konkurentsiamet.ee/kontakt) |
+| 14.12.2026 07:01 | **Muinsuskaitseamet** | 👥 koosseis | 86 → 85 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261213091735/https://www.muinsuskaitseamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261214050100/https://www.muinsuskaitseamet.ee/kontakt) | [Muinsuskaitseamet](https://www.muinsuskaitseamet.ee/kontakt) |
 | 13.12.2026 10:34 | **Justiits- ja Digiministeerium** | 👥 koosseis | 240 → 241 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261212040051/https://www.justdigi.ee/kontakt) → [pärast](https://web.archive.org/web/20261213083414/https://www.justdigi.ee/kontakt) | [Justiits- ja Digiministeerium](https://www.justdigi.ee/kontakt) |
 | 13.12.2026 13:46 | **Rapla piirkonnagrupp** | 👥 koosseis | 5 → 5 | [enne](https://web.archive.org/web/20261212055910/https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp) → [pärast](https://web.archive.org/web/20261213114635/https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp) | [Rapla piirkonnagrupp](https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp) |
 | 12.12.2026 15:45 | **Põllumajandus- ja Toiduamet** | 👥 koosseis | 359 → 358 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261210220043/https://pta.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261212134505/https://pta.agri.ee/kontakt) | [Põllumajandus- ja Toiduamet](https://pta.agri.ee/kontakt) |
