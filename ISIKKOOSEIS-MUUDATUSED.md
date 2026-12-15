@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-14.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-43-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
+![uuendatud](https://img.shields.io/badge/uuendatud-15.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-60-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 14.12.2026 21:08 EET |
-| 📊 **Muudatusi kokku** | 43 |
+| 🕒 **Viimati uuendatud** | 15.12.2026 19:41 EET |
+| 📊 **Muudatusi kokku** | 60 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 📖 **Lugemisjuhend** | [Wiki: Isikkooseisu muudatuste jälgimine](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine) |
@@ -19,24 +19,41 @@
 
 ## 📌 Viimased muudatused
 
-- **14.12.2026 18:30** · 👥 **Keskkonnaamet** — koosseis muutus (477 → 477 isikut; lisandus 2, lahkus 2)
-  - Arhiiv: [enne](https://web.archive.org/web/20261213100503/https://keskkonnaamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261214163029/https://keskkonnaamet.ee/kontakt) · [Originaal](https://keskkonnaamet.ee/kontakt)
-- **14.12.2026 06:19** · 👥 **Maaelu Teadmuskeskus** — koosseis muutus (308 → 310 isikut; lisandus 2, lahkus 0)
-  - Arhiiv: [enne](https://web.archive.org/web/20261213121748/https://metk.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261214041906/https://metk.agri.ee/kontakt) · [Originaal](https://metk.agri.ee/kontakt)
-- **13.12.2026 23:31** · 👥 **Justiits- ja Digiministeerium** — koosseis muutus (241 → 240 isikut)
-  - Arhiiv: [enne](https://web.archive.org/web/20261213083414/https://www.justdigi.ee/kontakt) → [pärast](https://web.archive.org/web/20261213213139/https://www.justdigi.ee/kontakt) · [Originaal](https://www.justdigi.ee/kontakt)
-- **14.12.2026 18:34** · 👥 **Kastre Vallavalitsus** — koosseis muutus (40 → 41 isikut)
-  - Arhiiv: [enne](https://web.archive.org/web/20261213094726/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/) → [pärast](https://web.archive.org/web/20261214163403/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/) · [Originaal](https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/)
-- **14.12.2026 18:48** · 👥 **Peipsiääre Vallavalitsus** — koosseis muutus (45 → 44 isikut; lisandus 0, lahkus 1)
-  - Arhiiv: [enne](https://web.archive.org/web/20261213100326/https://www.peipsivald.ee/kontakt) → [pärast](https://web.archive.org/web/20261214164838/https://www.peipsivald.ee/kontakt) · [Originaal](https://www.peipsivald.ee/kontakt)
+- **15.12.2026 12:36** · 👥 **Anija Vallavalitsus** — koosseis muutus (41 → 42 isikut)
+  - Arhiiv: [enne](https://web.archive.org/web/20261214045432/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261215103647/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) · [Originaal](https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/)
+- **15.12.2026 14:45** · 👥 **Eesti Filmi Instituut** — koosseis muutus (8 → 7 isikut)
+  - Arhiiv: [enne](https://web.archive.org/web/20261214072234/https://filmi.ee/tegijale/instituut/noukogu/) → [pärast](https://web.archive.org/web/20261215124550/https://filmi.ee/tegijale/instituut/noukogu/) · [Originaal](https://filmi.ee/tegijale/instituut/noukogu/)
+- **15.12.2026 14:25** · 👥 **Järva Vallavalitsus** — koosseis muutus (38 → 39 isikut; lisandus 1, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261213073522/https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) → [pärast](https://web.archive.org/web/20261215122522/https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) · [Originaal](https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/)
+- **15.12.2026 13:22** · 👥 **Keskkonnainvesteeringute Keskus** — koosseis muutus (97 → 98 isikut; lisandus 1, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261214064233/https://kik.ee/et/kontaktid) → [pärast](https://web.archive.org/web/20261215112226/https://kik.ee/et/kontaktid) · [Originaal](https://kik.ee/et/kontaktid)
+- **15.12.2026 15:00** · 👥 **Märjamaa Vallavalitsus** — koosseis muutus (42 → 43 isikut; lisandus 1, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261214163808/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) → [pärast](https://web.archive.org/web/20261215130058/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) · [Originaal](https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad)
 
 ## 📜 Kogu ajalugu
 
 <details>
-<summary>Näita kõiki 43 kirjet</summary>
+<summary>Näita kõiki 60 kirjet</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| 15.12.2026 12:36 | **Anija Vallavalitsus** | 👥 koosseis | 41 → 42 | [enne](https://web.archive.org/web/20261214045432/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261215103647/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) | [Anija Vallavalitsus](https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
+| 15.12.2026 14:45 | **Eesti Filmi Instituut** | 👥 koosseis | 8 → 7 | [enne](https://web.archive.org/web/20261214072234/https://filmi.ee/tegijale/instituut/noukogu/) → [pärast](https://web.archive.org/web/20261215124550/https://filmi.ee/tegijale/instituut/noukogu/) | [Eesti Filmi Instituut](https://filmi.ee/tegijale/instituut/noukogu/) |
+| 15.12.2026 14:25 | **Järva Vallavalitsus** | 👥 koosseis | 38 → 39 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261213073522/https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) → [pärast](https://web.archive.org/web/20261215122522/https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) | [Järva Vallavalitsus](https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
+| 15.12.2026 13:22 | **Keskkonnainvesteeringute Keskus** | 👥 koosseis | 97 → 98 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261214064233/https://kik.ee/et/kontaktid) → [pärast](https://web.archive.org/web/20261215112226/https://kik.ee/et/kontaktid) | [Keskkonnainvesteeringute Keskus](https://kik.ee/et/kontaktid) |
+| 15.12.2026 15:00 | **Märjamaa Vallavalitsus** | 👥 koosseis | 42 → 43 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261214163808/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) → [pärast](https://web.archive.org/web/20261215130058/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) | [Märjamaa Vallavalitsus](https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) |
+| 15.12.2026 11:52 | **Viimsi Vallavalitsus** | 👥 koosseis | 120 → 121 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261214032453/https://viimsi.ee/kontaktid) → [pärast](https://web.archive.org/web/20261215095208/https://viimsi.ee/kontaktid) | [Viimsi Vallavalitsus](https://viimsi.ee/kontaktid) |
+| 15.12.2026 15:31 | **Eesti Kunstiakadeemia** | 👥 koosseis | 7 → 6 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261213094602/https://www.artun.ee/et/kontakt/) → [pärast](https://web.archive.org/web/20261215133112/https://www.artun.ee/et/kontakt/) | [Eesti Kunstiakadeemia](https://www.artun.ee/et/kontakt/) |
+| 15.12.2026 10:34 | **Eesti Maaülikool** | 👥 koosseis | 1095 → 1097 (lisandus 2, lahkus 0) | [enne](https://web.archive.org/web/20261214022036/https://www.emu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261215083452/https://www.emu.ee/kontaktid) | [Eesti Maaülikool](https://www.emu.ee/kontaktid) |
+| 15.12.2026 14:51 | **Pärnu Maakohus** | 👥 koosseis | 154 → 152 (lisandus 0, lahkus 2) | [enne](https://web.archive.org/web/20261213214653/https://www.kohus.ee/kohtute-kontaktid/maakohtud/parnu-maakohus) → [pärast](https://web.archive.org/web/20261215125100/https://www.kohus.ee/kohtute-kontaktid/maakohtud/parnu-maakohus) | [Pärnu Maakohus](https://www.kohus.ee/kohtute-kontaktid/maakohtud/parnu-maakohus) |
+| 15.12.2026 10:59 | **Jõhvi politseijaoskond** | 📋 ametikohad | 3 → 3 (ametikohamuutus 1) | [enne](https://web.archive.org/web/20261214022820/https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond) → [pärast](https://web.archive.org/web/20261215085923/https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond) | [Jõhvi politseijaoskond](https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond) |
+| 15.12.2026 10:20 | **Põltsamaa Vallavalitsus** | 👥 koosseis | 42 → 41 | [enne](https://web.archive.org/web/20261214020702/https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) → [pärast](https://web.archive.org/web/20261215082021/https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) | [Põltsamaa Vallavalitsus](https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) |
+| 15.12.2026 11:41 | **Prokuratuur** | 👥 koosseis | 318 → 317 | [enne](https://web.archive.org/web/20261214021010/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed) → [pärast](https://web.archive.org/web/20261215094135/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed) | [Prokuratuur](https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed) |
+| 15.12.2026 12:24 | **Räpina Vallavalitsus** | 👥 koosseis | 41 → 40 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261212062958/https://www.rapina.ee/kontakt/) → [pärast](https://web.archive.org/web/20261215102447/https://www.rapina.ee/kontakt/) | [Räpina Vallavalitsus](https://www.rapina.ee/kontakt/) |
+| 15.12.2026 13:24 | **Sotsiaalministeerium** | 👥 koosseis | 199 → 198 (lisandus 1, lahkus 2) | [enne](https://web.archive.org/web/20261213072956/https://www.sm.ee/kontakt) → [pärast](https://web.archive.org/web/20261215112428/https://www.sm.ee/kontakt) | [Sotsiaalministeerium](https://www.sm.ee/kontakt) |
+| 15.12.2026 11:30 | **Terviseamet** | 👥 koosseis | 257 → 258 | [enne](https://web.archive.org/web/20261213091855/https://www.terviseamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261215093029/https://www.terviseamet.ee/kontakt) | [Terviseamet](https://www.terviseamet.ee/kontakt) |
+| 15.12.2026 15:09 | **Tallinna Tervishoiu Kõrgkool** | 📋 ametikohad | 314 → 314 (ametikohamuutus 1) | [enne](https://web.archive.org/web/20261213091353/https://www.ttk.ee/et/kontaktileht) → [pärast](https://web.archive.org/web/20261215130955/https://www.ttk.ee/et/kontaktileht) | [Tallinna Tervishoiu Kõrgkool](https://www.ttk.ee/et/kontaktileht) |
+| 15.12.2026 14:46 | **Võru Linnavalitsus** | 👥 koosseis | 61 → 61 (koosseis vahetus) | [enne](https://web.archive.org/web/20261214063436/https://www.voru.ee/kontakt) → [pärast](https://web.archive.org/web/20261215124621/https://www.voru.ee/kontakt) | [Võru Linnavalitsus](https://www.voru.ee/kontakt) |
 | 14.12.2026 18:30 | **Keskkonnaamet** | 👥 koosseis | 477 → 477 (lisandus 2, lahkus 2) | [enne](https://web.archive.org/web/20261213100503/https://keskkonnaamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261214163029/https://keskkonnaamet.ee/kontakt) | [Keskkonnaamet](https://keskkonnaamet.ee/kontakt) |
 | 14.12.2026 06:19 | **Maaelu Teadmuskeskus** | 👥 koosseis | 308 → 310 (lisandus 2, lahkus 0) | [enne](https://web.archive.org/web/20261213121748/https://metk.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261214041906/https://metk.agri.ee/kontakt) | [Maaelu Teadmuskeskus](https://metk.agri.ee/kontakt) |
 | 13.12.2026 23:31 | **Justiits- ja Digiministeerium** | 👥 koosseis | 241 → 240 | [enne](https://web.archive.org/web/20261213083414/https://www.justdigi.ee/kontakt) → [pärast](https://web.archive.org/web/20261213213139/https://www.justdigi.ee/kontakt) | [Justiits- ja Digiministeerium](https://www.justdigi.ee/kontakt) |
@@ -93,6 +110,7 @@
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| 15.12.2026 11:02 | **Ettevõtluse ja Innovatsiooni Sihtasutus** | ⚠️ kahtlane | 2 → 353 | [enne](https://web.archive.org/web/20261214030522/https://eis.ee/meist/kontaktid/) → [pärast](https://web.archive.org/web/20261215090258/https://eis.ee/meist/kontaktid/) | [Ettevõtluse ja Innovatsiooni Sihtasutus](https://eis.ee/meist/kontaktid/) |
 | 09.12.2026 10:31 | **Eesti Filmi Instituut** | ⚠️ kahtlane | 0 → 8 | [enne](https://web.archive.org/web/20261208074713/https://filmi.ee/tegijale/instituut/noukogu/) → [pärast](https://web.archive.org/web/20261209083125/https://filmi.ee/tegijale/instituut/noukogu/) | [Eesti Filmi Instituut](https://filmi.ee/tegijale/instituut/noukogu/) |
 | 09.12.2026 10:03 | **Kadrina Vallavalitsus** | ⚠️ kahtlane | 0 → 21 | [enne](https://web.archive.org/web/20261208131646/https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) → [pärast](https://web.archive.org/web/20261209080312/https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) | [Kadrina Vallavalitsus](https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) |
 | 09.12.2026 10:30 | **Eesti Kunstimuuseum** | ⚠️ kahtlane | 3 → 113 | [enne](https://web.archive.org/web/20261208042210/https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) → [pärast](https://web.archive.org/web/20261209083050/https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) | [Eesti Kunstimuuseum](https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) |
