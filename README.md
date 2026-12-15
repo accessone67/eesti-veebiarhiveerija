@@ -217,7 +217,10 @@ eraldi otsima**:
 Ajastatud jooks algab kolm korda ööpäevas kell **01:41, 09:41 ja 17:41 UTC**
 (Eesti aja järgi talvel **03:41, 11:41, 19:41 EET**) ja kestab sõltuvalt
 ootel olevate lehtede arvust kuni ~5,5 tundi (paralleelne arhiveerimine; kuni
-10 lehte korraga lennus). Seega vahetult pärast ajastatud aega on töövoog
+10 lehte korraga lennus). Kuna GitHubi `schedule` võib tunde hilineda, käivitab
+sama ajakava ka väline ajastaja (cron-job.org) – vt täpsemalt jaotist
+[Kuidas süsteem töötab ja töökindlus](#kuidas-süsteem-töötab-ja-töökindlus).
+Seega vahetult pärast ajastatud aega on töövoog
 Actions'i lehel enamasti veel olekus *in progress* ning [`STATUS.md`](STATUS.md)
 uueneb alles jooksu **lõpus** – kui leht on mõne tunni vanune, ei tähenda see
 veel, et jooks ei tööta.
@@ -231,6 +234,15 @@ veel, et jooks ei tööta.
   Iga jooksu toimumist ja seisu näed
   [Actions'i lehelt](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml);
   tulemus kirjutatakse alati [`STATUS.md`](STATUS.md)-i.
+- **Väline ajastaja (cron-job.org)** – GitHubi `schedule`-trigger on 2026. aasta
+  seisuga teadaolevalt ebausaldusväärne: jooksud võivad tunde (kuni >12 h)
+  hilineda või sootuks vahele jääda, ilma et sellest jääks maha ebaõnnestunud
+  jooksu. Seetõttu käivitab töövoo täiendavalt **väline ajastaja**
+  ([cron-job.org](https://cron-job.org)) `workflow_dispatch` API kaudu – see ei
+  sõltu GitHubi ajastaja koormusest ja käivitub täpselt. GitHubi enda `schedule`
+  jääb **varuks**; duplikaatkäivitused on ööpäevase ankru tõttu kahjutud (iga
+  leht arhiveeritakse päevas siiski ühe korra). Seadistus on kirjeldatud
+  allpool jaotises „Tehniline seadistus".
 - **Sharding (suure nimekirja poolitamine)** – kui ühe jooksu 6 h limiit jääb
   väikeseks, saab nimekirja jagada `SHARD_TOTAL` osaks ja käivitada iga osa eraldi
   (`SHARD_INDEX` 0-põhine, töövoos `shard_total` / `shard_index` sisendid).
@@ -401,5 +413,35 @@ Loe lähemalt: `OIGUSLIK-ANALUUS.md` p 8.4.
 URL-id best-effort viisil archive.today-sse. Tegemist on **mitteametliku**
 sisestuspunktiga (puudub ametlik API, esineb CAPTCHA-t ja sageduspiiranguid) –
 käivita käsitsi, nt `MIRROR_LIMIT=20 MIRROR_DELAY=30 bash mirror_archive_today.sh`.
+
+**Väline käivitamine (cron-job.org):** kuna GitHubi `schedule`-trigger võib
+jooksud tunde hiljaks jätta või sootuks vahele jätta, käivitab tootmisajakava
+väline ajastaja `workflow_dispatch` API kaudu. Käsk käsitsi testimiseks
+(token keskkonnamuutujas `GH_PAT`):
+
+```bash
+curl -X POST \
+  -H "Authorization: Bearer ${GH_PAT}" \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  https://api.github.com/repos/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml/dispatches \
+  -d '{"ref":"main"}'
+```
+
+cron-job.org seadistus (töö „Wayback arhiveerimine"):
+
+| Väli | Väärtus |
+|---|---|
+| URL | `https://api.github.com/repos/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml/dispatches` |
+| Meetod | `POST` |
+| Ajakava | `41 1,9,17 * * *` (ajatsoon **UTC**) |
+| Päised | `Authorization: Bearer <GH_PAT>` · `Accept: application/vnd.github+json` · `X-GitHub-Api-Version: 2022-11-28` · `Content-Type: application/json` |
+| Body | `{"ref":"main"}` |
+
+Analoogne töö **watchdogile** (`23 * * * *`) saadab sama keha aadressile
+`…/actions/workflows/schedule-watchdog.yml/dispatches`, et `stale-run` hoiatus ja
+`STATUS.md` hoiatusriba endiselt töötaksid. Token on **fine-grained PAT**,
+õigus `Actions: Read and write` vaid sellele repositooriumile; seda hoitakse
+ainult cron-job.org-s (mitte gitis).
 
 </details>

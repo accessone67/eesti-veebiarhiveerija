@@ -12,13 +12,15 @@ projekti alus – seepärast on kõik siin kirjeldatud reeglid avalikud.
   kõik lehed on läbi proovitud.
 - **Ajakava on parima pingutusega** – GitHub Actionsi ajastatud jooksud võivad
   kõrge koormuse ajal hilineda või sootuks vahele jääda, ilma et sellest jääks
-  maha ebaõnnestunud jooksu. Seetõttu valvab eraldi töövoog (`schedule-watchdog.yml`)
-  iga tund, kas ajastatud jooks on tegelikult käivitunud, ja käivitab
-  arhiveerimise uuesti, kui see on jäänud vahele (pluss ~2 h varu). Andmete
-  vananemine on seega tavaliselt tunni, mitte ööpäeva küsimus – ja kui see peaks
-  juhtuma, on sellest `STATUS.md`-s nähtav hoiatus ning avatud Issue sildiga
-  `stale-run`. Järelevalve tagab, et arhiveerimine toimub kindlalt vähemalt kord
-  24 tunni jooksul, mitte ei jää vahelejäänud jooksu järel ootama järgmist päeva.
+  maha ebaõnnestunud jooksu. 2026. aasta seisuga on GitHubi `schedule`-trigger
+  teadaolevalt tundide (kuni >12 h) jagu hilinenud või jätnud jooksud vahele,
+  mistõttu käivitab tootmisajakava lisaks **väline ajastaja** (cron-job.org)
+  `workflow_dispatch` API kaudu – see ei sõltu GitHubi ajastaja koormusest.
+  Eraldi töövoog (`schedule-watchdog.yml`) valvab iga tund, kas arhiveerimine on
+  tegelikult käivitunud, ja käivitab selle vajadusel uuesti (pluss ~2 h varu).
+  Andmete vananemine on seega tavaliselt tunni, mitte ööpäeva küsimus – ja kui
+  see peaks juhtuma, on sellest `STATUS.md`-s nähtav hoiatus ning avatud Issue
+  sildiga `stale-run`.
 - **Vanim-enne järjekord** – lehti töödeldakse nii, et kõige kauem ilma uue
   koopiata olnud lehed saavad järje esimesena; meedia töödeldakse
   teadlikult viimastena, et avaliku sektori lehed saaksid esmajärjekorras

@@ -40,7 +40,10 @@ Vastan nii kiiresti kui võimalik ja kinnitan paranduse enne avalikustamist.
 ## Turvapõhimõtted
 
 - **Saladusi ei hoita repositooriumis** – IA võtmed on ainult GitHub Secrets'is
-  ja neid ei logita ega kirjutata ühtegi faili.
+  ja neid ei logita ega kirjutata ühtegi faili. Välise ajastaja (cron-job.org)
+  `workflow_dispatch` token on **fine-grained PAT** (ainult `Actions:
+  Read and write` sellele repositooriumile) ja seda hoitakse ainult
+  cron-job.org seadistuses – mitte gitis.
 - **Minimaalsed õigused** – arhiveerimistöövoog kasutab ainult
   `contents: write` (automaatne uuendus: `STATUS.md`, `state/`, `exports/` ja
   nimekirjad) ning `issues: write` (automaatsed teavitused: HTTP 401 ja

@@ -10,6 +10,14 @@ standardit.
 
 ### Muudetud
 
+- **Väline ajastaja (cron-job.org) käivitab tootmisajakava** – GitHubi
+  `schedule`-trigger on 2026. aastal teadaolevalt ebausaldusväärne (jooksud
+  hilinevad tunde või jäävad sootuks vahele). Seetõttu käivitab töövoo nüüd
+  täiendavalt väline ajastaja `workflow_dispatch` API kaudu (cron-job.org,
+  cron `41 1,9,17 * * *` UTC), mis ei sõltu GitHubi ajastaja koormusest.
+  GitHubi enda `schedule` jääb varuks; duplikaadid on ööpäevase ankru tõttu
+  kahjutud. Watchdogile on analoogne töö (`23 * * * *`). Seadistus on
+  dokumenteeritud README.md-s.
 - **Detect kasutab IPv4 ja ebaõnnestub timeout'iga kiiresti** –
   `detect_isikkooseis.py` suunab nüüd kõik `web.archive.org` päringud **IPv4-le**
   (nagu `curl -4`), sest GitHubi datacenter-IP-l on Waybacki IPv6-trakt tihti
