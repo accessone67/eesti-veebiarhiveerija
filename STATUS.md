@@ -2,7 +2,7 @@
 
 See leht näitab Eesti avaliku veebi automaatse arhiveerimise hetkeseisu. Iga lehekülje koopia salvestatakse Internet Archive'i Wayback Machine'i ja jääb kõigile tasuta, muutumatul kujul kättesaadavaks.
 
-![arhiivi seis](https://img.shields.io/badge/arhiivi%20seis-Osaline%20%E2%80%93%20ajapiirang-yellow) ![uuendatud EET/EEST](https://img.shields.io/badge/uuendatud%20EET%2FEEST-15.12.2026%2015%3A45%20EET-blue) ![arhiveeritud ok/kokku](https://img.shields.io/badge/arhiveeritud%20ok%20%2F%20kokku%20%28%25%29-752%2F762%20%2898%25%29-yellow) ![järgmine kontroll EET/EEST](https://img.shields.io/badge/j%C3%A4rgmine%20kontroll%20EET%2FEEST-15.12.2026%2019%3A41%20EET-lightgrey)
+![arhiivi seis](https://img.shields.io/badge/arhiivi%20seis-T%C3%A4ielik-green) ![uuendatud EET/EEST](https://img.shields.io/badge/uuendatud%20EET%2FEEST-15.12.2026%2020%3A17%20EET-blue) ![arhiveeritud ok/kokku](https://img.shields.io/badge/arhiveeritud%20ok%20%2F%20kokku%20%28%25%29-64%2F83%20%2877%25%29-yellow) ![järgmine kontroll EET/EEST](https://img.shields.io/badge/j%C3%A4rgmine%20kontroll%20EET%2FEEST-16.12.2026%2003%3A41%20EET-lightgrey)
 
 <!-- ALGUS: ajakava hoiatus (haldab schedule-watchdog) -->
 <!-- LÕPP: ajakava hoiatus -->
@@ -54,12 +54,13 @@ See leht näitab Eesti avaliku veebi automaatse arhiveerimise hetkeseisu. Iga le
 | **Keskkonnaministeeriumi Infotehnoloogiakeskus** (<a href="https://kemit.ee/kontakt" target="_blank" rel="noopener noreferrer">kemit.ee/kontakt</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | – |
 | **Eesti Rahvusraamatukogu** (<a href="https://rara.ee/kontakt/" target="_blank" rel="noopener noreferrer">rara.ee/kontakt/</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | [Ava eelmine koopia](https://web.archive.org/web/20261210092053/https://www.rara.ee/kontakt/) |
 | **Tallinna Linnavalitsus** (<a href="https://tallinn.ee/et/kontakt" target="_blank" rel="noopener noreferrer">tallinn.ee/et/kontakt</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | – |
+| **TV3** (<a href="https://tv3.ee/" target="_blank" rel="noopener noreferrer">tv3.ee/</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | [Ava eelmine koopia](https://web.archive.org/web/20261210091908/https://www.tv3.ee/) |
 
 ### 🕒 Üle 3 päeva ilma uue koopiata
 
 | Leht | Viimane koopia (Eesti) | Lingid |
 |---|---|---|
-| **TV3** (<a href="https://tv3.ee/" target="_blank" rel="noopener noreferrer">tv3.ee/</a>) | 10.12.2026 12:41 EET | [Ajalugu](https://web.archive.org/web/*/https://www.tv3.ee/) |
+| – | – | – |
 
 ### 🟠 Korduvalt ebaõnnestunud (enne automaatset pausi)
 
@@ -72,16 +73,16 @@ See leht näitab Eesti avaliku veebi automaatse arhiveerimise hetkeseisu. Iga le
 
 | Jälgitavad lehed | Värskelt salvestatud | Ajutiselt tõrkunud | Ootel/surnud | Koopiaid eluea jooksul | 30 päeva töökindlus |
 |---|---|---|---|---|---|
-| 825 | 752 | 8 | 0 | 4470 | 95% |
+| 825 | 64 | 18 | 0 | 4534 | 95% |
 
-_Juba värske (selle jooksu jaoks vahele jäetud): 0 · veel ootel järgmistesse jooksudesse: 63._
+_Juba värske (selle jooksu jaoks vahele jäetud): 752 · veel ootel järgmistesse jooksudesse: 0._
 
 ```mermaid
 xychart-beta
     title "Õnnestumise % viimased kontrollid"
-    x-axis [08.12 17h, 09.12 13h, 09.12 21h, 10.12 17h, 12.12 15h, 12.12 18h, 12.12 19h, 12.12 19h·2, 12.12 21h, 12.12 22h, 14.12 00h, 14.12 09h, 14.12 19h, 15.12 15h]
+    x-axis [09.12 13h, 09.12 21h, 10.12 17h, 12.12 15h, 12.12 18h, 12.12 19h, 12.12 19h·2, 12.12 21h, 12.12 22h, 14.12 00h, 14.12 09h, 14.12 19h, 15.12 15h, 15.12 20h]
     y-axis "Õnnestumine %" 0 --> 100
-    bar [97, 97, 98, 97, 98, 88, 0, 0, 0, 0, 94, 98, 88, 98]
+    bar [97, 98, 97, 98, 88, 0, 0, 0, 0, 94, 98, 88, 98, 77]
 ```
 
 ## Kogu arhiiv valdkondade kaupa
@@ -208,7 +209,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 |---|---|---|---|---|
 | 🟢 | [**Valmisoleku ja reageerimise büroo**](https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo) | 15.12.2026 11:08 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261215090803/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo) · [Ajalugu](https://web.archive.org/web/*/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo) |
 | 🟢 | [**Eriettevalmistuse ja taktikalise varustuse grupp**](https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/eriettevalmistuse_ja_taktikalise_varustuse_grupp) | 15.12.2026 10:40 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261215084011/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/eriettevalmistuse_ja_taktikalise_varustuse_grupp) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/eriettevalmistuse_ja_taktikalise_varustuse_grupp) · [Ajalugu](https://web.archive.org/web/*/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/eriettevalmistuse_ja_taktikalise_varustuse_grupp) |
-| 🟢 | [**Esmareageerimise grupp**](https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/esmareageerimise_grupp) | 14.12.2026 19:02 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214170030/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/esmareageerimise_grupp) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/esmareageerimise_grupp) · [Ajalugu](https://web.archive.org/web/*/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/esmareageerimise_grupp) |
+| 🟢 | [**Esmareageerimise grupp**](https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/esmareageerimise_grupp) | 15.12.2026 19:53 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215133522/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/esmareageerimise_grupp) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/esmareageerimise_grupp) · [Ajalugu](https://web.archive.org/web/*/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/esmareageerimise_grupp) |
 | 🟢 | [**Mereturvalisuse grupp**](https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/mereturvalisuse_grupp) | 15.12.2026 15:19 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215131708/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/mereturvalisuse_grupp) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/mereturvalisuse_grupp) · [Ajalugu](https://web.archive.org/web/*/https://www.politsei.ee/et/kontaktid/arendusosakond/valmisoleku_ja_reageerimise_byroo/mereturvalisuse_grupp) |
 
 #### Riik - Jõustruktuurid ja staabid - Politsei- ja Piirivalveamet (Staap) - Arendusosakond - Ennetuse ja süüteomenetluse büroo
@@ -248,7 +249,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
 | 🟢 | [**Rahvusvahelise koostöö büroo**](https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo) | 15.12.2026 11:05 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261215090318/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo) · [Ajalugu](https://web.archive.org/web/*/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo) |
-| 🟢 | [**EL koostöö grupp**](https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/el_koostoo_grupp) | 14.12.2026 18:58 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214165606/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/el_koostoo_grupp) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/el_koostoo_grupp) · [Ajalugu](https://web.archive.org/web/*/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/el_koostoo_grupp) |
+| 🟢 | [**EL koostöö grupp**](https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/el_koostoo_grupp) | 15.12.2026 19:50 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215174939/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/el_koostoo_grupp) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/el_koostoo_grupp) · [Ajalugu](https://web.archive.org/web/*/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/el_koostoo_grupp) |
 | 🟢 | [**Kahe- ja mitmepoolse koostöö grupp**](https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/kahe-_ja_mitmepoolse_koostoo_grupp) | 15.12.2026 13:57 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215115520/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/kahe-_ja_mitmepoolse_koostoo_grupp) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/kahe-_ja_mitmepoolse_koostoo_grupp) · [Ajalugu](https://web.archive.org/web/*/https://www.politsei.ee/et/kontaktid/arendusosakond/rahvusvahelise_koostoo_byroo/kahe-_ja_mitmepoolse_koostoo_grupp) |
 
 #### Riik - Jõustruktuurid ja staabid - Politsei- ja Piirivalveamet (Staap) - Arendusosakond - Eelarvebüroo
@@ -546,7 +547,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 | 🟢 | [**Registrite ja Infosüsteemide Keskus**](https://www.rik.ee/et/asutusest/kontaktid) | 15.12.2026 10:24 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215082211/https://www.rik.ee/et/asutusest/kontaktid) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.rik.ee/et/asutusest/kontaktid) · [Ajalugu](https://web.archive.org/web/*/https://www.rik.ee/et/asutusest/kontaktid) |
 | 🟢 | [**Rahandusministeeriumi Infotehnoloogiakeskus**](https://www.rmit.ee/kontakt) | 15.12.2026 13:42 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215113943/https://www.rmit.ee/kontakt) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.rmit.ee/kontakt) · [Ajalugu](https://web.archive.org/web/*/https://www.rmit.ee/kontakt) |
 | 🟢 | [**Tervise ja Heaolu Infosüsteemide Keskus**](https://www.tehik.ee/kontakt) 👥 | 15.12.2026 13:47 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215114251/https://www.tehik.ee/kontakt) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.tehik.ee/kontakt) · [Ajalugu](https://web.archive.org/web/*/https://www.tehik.ee/kontakt) |
-| 🔴 | [**Keskkonnaministeeriumi Infotehnoloogiakeskus**](https://www.kemit.ee/kontakt) | – | **0%** _(0/19)_ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.kemit.ee/kontakt) · [Ajalugu](https://web.archive.org/web/*/https://www.kemit.ee/kontakt) |
+| 🔴 | [**Keskkonnaministeeriumi Infotehnoloogiakeskus**](https://www.kemit.ee/kontakt) | – | **0%** _(0/21)_ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.kemit.ee/kontakt) · [Ajalugu](https://web.archive.org/web/*/https://www.kemit.ee/kontakt) |
 | 🟢 | [**Sihtasutus CR14**](https://www.cr14.ee/about-us/) | 15.12.2026 14:52 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215125104/https://www.cr14.ee/about-us/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.cr14.ee/about-us/) · [Ajalugu](https://web.archive.org/web/*/https://www.cr14.ee/about-us/) |
 | 🟢 | [**Eesti.ee riigiportaal**](https://www.eesti.ee/eraisik/et/kontaktid) | 15.12.2026 13:03 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215105951/https://www.eesti.ee/eraisik/et/kontaktid) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.eesti.ee/eraisik/et/kontaktid) · [Ajalugu](https://web.archive.org/web/*/https://www.eesti.ee/eraisik/et/kontaktid) |
 
@@ -567,8 +568,8 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 | 🟢 | [**Eesti Advokatuur**](https://advokatuur.ee/et/advokatuurist/kontakt) | 15.12.2026 10:34 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215083324/https://advokatuur.ee/et/advokatuurist/kontakt) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://advokatuur.ee/et/advokatuurist/kontakt) · [Ajalugu](https://web.archive.org/web/*/https://advokatuur.ee/et/advokatuurist/kontakt) |
 | 🟢 | [**Notarite Koda**](https://www.notar.ee/notarite-koda/meie-inimesed/) | 15.12.2026 14:07 EET | **100%** _(7/7)_ | [Ava koopia](https://web.archive.org/web/20261215120340/https://www.notar.ee/notarite-koda/meie-inimesed/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.notar.ee/notarite-koda/meie-inimesed/) · [Ajalugu](https://web.archive.org/web/*/https://www.notar.ee/notarite-koda/meie-inimesed/) |
 | 🟢 | [**Audiitorkogu**](https://www.audiitorkogu.ee/est/tootajad) | 15.12.2026 14:28 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215122659/https://www.audiitorkogu.ee/est/tootajad) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.audiitorkogu.ee/est/tootajad) · [Ajalugu](https://web.archive.org/web/*/https://www.audiitorkogu.ee/est/tootajad) |
-| 🟡 | [**Kaubandus-Tööstuskoda**](https://kpkoda.ee/koda/koik-kontaktid/) | 09.12.2026 19:06 EET _(eelmine)_ | **5%** _(1/19)_ | [Ava koopia](https://web.archive.org/web/20261209122212/https://kpkoda.ee/koda/koik-kontaktid/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://kpkoda.ee/koda/koik-kontaktid/) · [Ajalugu](https://web.archive.org/web/*/https://kpkoda.ee/koda/koik-kontaktid/) |
-| 🟡 | [**Eesti Rahvusraamatukogu**](https://www.rara.ee/kontakt/) | 10.12.2026 15:19 EET _(eelmine)_ | **5%** _(1/19)_ | [Ava koopia](https://web.archive.org/web/20261210092053/https://www.rara.ee/kontakt/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.rara.ee/kontakt/) · [Ajalugu](https://web.archive.org/web/*/https://www.rara.ee/kontakt/) |
+| 🟡 | [**Kaubandus-Tööstuskoda**](https://kpkoda.ee/koda/koik-kontaktid/) | 09.12.2026 19:06 EET _(eelmine)_ | **4%** _(1/21)_ | [Ava koopia](https://web.archive.org/web/20261209122212/https://kpkoda.ee/koda/koik-kontaktid/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://kpkoda.ee/koda/koik-kontaktid/) · [Ajalugu](https://web.archive.org/web/*/https://kpkoda.ee/koda/koik-kontaktid/) |
+| 🟡 | [**Eesti Rahvusraamatukogu**](https://www.rara.ee/kontakt/) | 10.12.2026 15:19 EET _(eelmine)_ | **4%** _(1/21)_ | [Ava koopia](https://web.archive.org/web/20261210092053/https://www.rara.ee/kontakt/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.rara.ee/kontakt/) · [Ajalugu](https://web.archive.org/web/*/https://www.rara.ee/kontakt/) |
 | 🟢 | [**Eesti Kunstiakadeemia**](https://www.artun.ee/et/kontakt/) | 15.12.2026 15:34 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215133112/https://www.artun.ee/et/kontakt/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.artun.ee/et/kontakt/) · [Ajalugu](https://web.archive.org/web/*/https://www.artun.ee/et/kontakt/) |
 | 🟢 | [**Eesti Muusika- ja Teatriakadeemia**](https://eamt.ee/uldinfo/kontaktid/) | 15.12.2026 11:40 EET | **100%** _(7/7)_ | [Ava koopia](https://web.archive.org/web/20261215093804/https://eamt.ee/uldinfo/kontaktid/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://eamt.ee/uldinfo/kontaktid/) · [Ajalugu](https://web.archive.org/web/*/https://eamt.ee/uldinfo/kontaktid/) |
 | 🟢 | [**Eesti Rahvusooper**](https://opera.ee/et/kontakt/) | 15.12.2026 12:32 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215103027/https://opera.ee/et/kontakt/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://opera.ee/et/kontakt/) · [Ajalugu](https://web.archive.org/web/*/https://opera.ee/et/kontakt/) |
@@ -601,7 +602,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 | 🟢 | [**Eesti Rahva Muuseum**](https://www.erm.ee/inimesed/) | 15.12.2026 11:02 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215085945/https://www.erm.ee/inimesed/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.erm.ee/inimesed/) · [Ajalugu](https://web.archive.org/web/*/https://www.erm.ee/inimesed/) |
 | 🟢 | [**Eesti Kunstimuuseum**](https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) | 15.12.2026 11:57 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215095449/https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) · [Ajalugu](https://web.archive.org/web/*/https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) |
 | 🟢 | [**Eesti Kirjandusmuuseum**](https://www.kirmus.ee/et/meist/tootajad) | 15.12.2026 13:37 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215113252/https://www.kirmus.ee/et/meist/tootajad) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.kirmus.ee/et/meist/tootajad) · [Ajalugu](https://web.archive.org/web/*/https://www.kirmus.ee/et/meist/tootajad) |
-| 🔴 | [**Eesti Loodusmuuseum**](https://loodusmuuseum.ee/et/team) | – | **0%** _(0/19)_ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://loodusmuuseum.ee/et/team) · [Ajalugu](https://web.archive.org/web/*/https://loodusmuuseum.ee/et/team) |
+| 🔴 | [**Eesti Loodusmuuseum**](https://loodusmuuseum.ee/et/team) | – | **0%** _(0/21)_ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://loodusmuuseum.ee/et/team) · [Ajalugu](https://web.archive.org/web/*/https://loodusmuuseum.ee/et/team) |
 | 🟢 | [**Eesti Vabaõhumuuseum**](https://evm.ee/kontakt) | 15.12.2026 13:42 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215113804/https://evm.ee/kontakt) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://evm.ee/kontakt) · [Ajalugu](https://web.archive.org/web/*/https://evm.ee/kontakt) |
 | 🟢 | [**Eesti Filmi Instituut**](https://filmi.ee/tegijale/instituut/noukogu/) | 15.12.2026 14:47 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215124550/https://filmi.ee/tegijale/instituut/noukogu/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://filmi.ee/tegijale/instituut/noukogu/) · [Ajalugu](https://web.archive.org/web/*/https://filmi.ee/tegijale/instituut/noukogu/) |
 | 🟢 | [**Eesti Spordi- ja Olümpiamuuseum**](https://esm.ee/muuseumist/kontakt/) | 15.12.2026 14:58 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215125311/https://esm.ee/muuseumist/kontakt/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://esm.ee/muuseumist/kontakt/) · [Ajalugu](https://web.archive.org/web/*/https://esm.ee/muuseumist/kontakt/) |
@@ -662,80 +663,80 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**ERR**](https://www.err.ee/) | 14.12.2026 19:21 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171948/https://www.err.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.err.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.err.ee/) |
-| 🟢 | [**BNS (Baltic News Service)**](https://www.bns.ee/) | 14.12.2026 19:29 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172812/https://www.bns.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.bns.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.bns.ee/) |
-| 🟢 | [**Postimees**](https://www.postimees.ee/) | 14.12.2026 19:21 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171824/https://www.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.postimees.ee/) |
-| 🟢 | [**Delfi**](https://www.delfi.ee/) | 14.12.2026 19:14 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214170404/https://www.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.delfi.ee/) |
-| 🟢 | [**Õhtuleht**](https://www.ohtuleht.ee/) | 14.12.2026 19:21 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171757/https://www.ohtuleht.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.ohtuleht.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.ohtuleht.ee/) |
-| 🟢 | [**Äripäev**](https://www.aripaev.ee/) | 14.12.2026 19:27 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172600/https://www.aripaev.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.aripaev.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.aripaev.ee/) |
-| 🟢 | [**Eesti Ekspress**](https://ekspress.delfi.ee/) | 14.12.2026 19:24 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172323/https://ekspress.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://ekspress.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://ekspress.delfi.ee/) |
-| 🟢 | [**Maaleht**](https://maaleht.delfi.ee/) | 14.12.2026 19:21 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214171940/https://maaleht.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://maaleht.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://maaleht.delfi.ee/) |
-| 🟢 | [**Geenius**](https://geenius.delfi.ee/) | 14.12.2026 19:29 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172704/https://geenius.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://geenius.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://geenius.delfi.ee/) |
-| 🟢 | [**Delfi Arvamus**](https://arvamus.delfi.ee/) 👥 | 14.12.2026 19:32 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214173206/https://arvamus.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://arvamus.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://arvamus.delfi.ee/) |
+| 🟢 | [**ERR**](https://www.err.ee/) | 15.12.2026 20:01 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180003/https://www.err.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.err.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.err.ee/) |
+| 🟢 | [**BNS (Baltic News Service)**](https://www.bns.ee/) | 15.12.2026 19:53 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175253/https://www.bns.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.bns.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.bns.ee/) |
+| 🟢 | [**Postimees**](https://www.postimees.ee/) | 15.12.2026 20:04 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180241/https://www.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.postimees.ee/) |
+| 🟢 | [**Delfi**](https://www.delfi.ee/) | 15.12.2026 20:00 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175759/https://www.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.delfi.ee/) |
+| 🟢 | [**Õhtuleht**](https://www.ohtuleht.ee/) | 15.12.2026 20:00 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175716/https://www.ohtuleht.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.ohtuleht.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.ohtuleht.ee/) |
+| 🟢 | [**Äripäev**](https://www.aripaev.ee/) | 15.12.2026 19:57 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175444/https://www.aripaev.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.aripaev.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.aripaev.ee/) |
+| 🟢 | [**Eesti Ekspress**](https://ekspress.delfi.ee/) | 15.12.2026 20:10 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180957/https://ekspress.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://ekspress.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://ekspress.delfi.ee/) |
+| 🟢 | [**Maaleht**](https://maaleht.delfi.ee/) | 15.12.2026 19:53 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215175107/https://maaleht.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://maaleht.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://maaleht.delfi.ee/) |
+| 🟢 | [**Geenius**](https://geenius.delfi.ee/) | 15.12.2026 20:13 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215181227/https://geenius.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://geenius.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://geenius.delfi.ee/) |
+| 🟢 | [**Delfi Arvamus**](https://arvamus.delfi.ee/) 👥 | 15.12.2026 20:13 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215181334/https://arvamus.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://arvamus.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://arvamus.delfi.ee/) |
 
 #### Riik - Meedia - Tele- ja raadiokanalid
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Vikerraadio**](https://eestiraadio.err.ee/vikerraadio) | 14.12.2026 19:29 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172833/https://eestiraadio.err.ee/vikerraadio) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://eestiraadio.err.ee/vikerraadio) · [Ajalugu](https://web.archive.org/web/*/https://eestiraadio.err.ee/vikerraadio) |
-| 🟢 | [**Kanal 2**](https://kanal2.ee/et) | 14.12.2026 19:32 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214173125/https://kanal2.ee/et) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://kanal2.ee/et) · [Ajalugu](https://web.archive.org/web/*/https://kanal2.ee/et) |
-| 🟡 | [**TV3**](https://www.tv3.ee/) | 10.12.2026 12:41 EET _(eelmine)_ | **6%** _(1/15)_ | [Ava koopia](https://web.archive.org/web/20261210091908/https://www.tv3.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.tv3.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.tv3.ee/) |
-| 🟢 | [**Kuku Raadio**](https://kuku.postimees.ee/) | 14.12.2026 19:02 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214170128/https://kuku.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://kuku.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://kuku.postimees.ee/) |
-| 🟢 | [**Äripäeva Raadio**](https://www.aripaev.ee/raadio) | 14.12.2026 19:14 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171418/https://www.aripaev.ee/raadio) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.aripaev.ee/raadio) · [Ajalugu](https://web.archive.org/web/*/https://www.aripaev.ee/raadio) |
+| 🟢 | [**Vikerraadio**](https://eestiraadio.err.ee/vikerraadio) | 15.12.2026 20:04 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180346/https://eestiraadio.err.ee/vikerraadio) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://eestiraadio.err.ee/vikerraadio) · [Ajalugu](https://web.archive.org/web/*/https://eestiraadio.err.ee/vikerraadio) |
+| 🟢 | [**Kanal 2**](https://kanal2.ee/et) | 15.12.2026 20:03 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175821/https://kanal2.ee/et) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://kanal2.ee/et) · [Ajalugu](https://web.archive.org/web/*/https://kanal2.ee/et) |
+| 🟡 | [**TV3**](https://www.tv3.ee/) | 10.12.2026 12:41 EET _(eelmine)_ | **5%** _(1/17)_ | [Ava koopia](https://web.archive.org/web/20261210091908/https://www.tv3.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.tv3.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.tv3.ee/) |
+| 🟢 | [**Kuku Raadio**](https://kuku.postimees.ee/) | 15.12.2026 20:10 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180836/https://kuku.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://kuku.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://kuku.postimees.ee/) |
+| 🟢 | [**Äripäeva Raadio**](https://www.aripaev.ee/raadio) | 15.12.2026 19:53 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175312/https://www.aripaev.ee/raadio) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.aripaev.ee/raadio) · [Ajalugu](https://web.archive.org/web/*/https://www.aripaev.ee/raadio) |
 
 #### Riik - Meedia - Vene- ja ingliskeelsed väljaanded
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**ERR (vene keeles)**](https://rus.err.ee/) | 14.12.2026 19:21 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214172023/https://rus.err.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://rus.err.ee/) · [Ajalugu](https://web.archive.org/web/*/https://rus.err.ee/) |
-| 🟢 | [**ERR News (inglise keeles)**](https://news.err.ee/) | 14.12.2026 19:18 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214055329/https://news.err.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://news.err.ee/) · [Ajalugu](https://web.archive.org/web/*/https://news.err.ee/) |
-| 🟢 | [**Postimees (vene keeles)**](https://rus.postimees.ee/) | 14.12.2026 19:32 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214135830/https://rus.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://rus.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://rus.postimees.ee/) |
-| 🟢 | [**Delfi (vene keeles)**](https://rus.delfi.ee/) | 14.12.2026 19:21 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172009/https://rus.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://rus.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://rus.delfi.ee/) |
-| 🟢 | [**Delovõje Vedomosti**](https://www.dv.ee/) | 14.12.2026 19:32 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214173104/https://www.dv.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.dv.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.dv.ee/) |
-| 🟢 | [**MK-Estonia**](https://www.mke.ee/) | 14.12.2026 19:32 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172936/https://www.mke.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.mke.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.mke.ee/) |
-| 🟢 | [**Estonian World**](https://estonianworld.com/) | 14.12.2026 19:14 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214170300/https://estonianworld.com/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://estonianworld.com/) · [Ajalugu](https://web.archive.org/web/*/https://estonianworld.com/) |
+| 🟢 | [**ERR (vene keeles)**](https://rus.err.ee/) | 15.12.2026 19:53 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215175231/https://rus.err.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://rus.err.ee/) · [Ajalugu](https://web.archive.org/web/*/https://rus.err.ee/) |
+| 🟢 | [**ERR News (inglise keeles)**](https://news.err.ee/) | 15.12.2026 20:00 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215063338/https://news.err.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://news.err.ee/) · [Ajalugu](https://web.archive.org/web/*/https://news.err.ee/) |
+| 🟢 | [**Postimees (vene keeles)**](https://rus.postimees.ee/) | 15.12.2026 19:57 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175453/https://rus.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://rus.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://rus.postimees.ee/) |
+| 🟢 | [**Delfi (vene keeles)**](https://rus.delfi.ee/) | 15.12.2026 20:10 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180813/https://rus.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://rus.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://rus.delfi.ee/) |
+| 🟢 | [**Delovõje Vedomosti**](https://www.dv.ee/) | 15.12.2026 20:10 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180726/https://www.dv.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.dv.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.dv.ee/) |
+| 🟢 | [**MK-Estonia**](https://www.mke.ee/) | 15.12.2026 20:07 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180705/https://www.mke.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.mke.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.mke.ee/) |
+| 🟢 | [**Estonian World**](https://estonianworld.com/) | 15.12.2026 20:04 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180126/https://estonianworld.com/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://estonianworld.com/) · [Ajalugu](https://web.archive.org/web/*/https://estonianworld.com/) |
 
 #### Riik - Meedia - Kultuuri-, haridus- ja erialaväljaanded
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Sirp**](https://www.sirp.ee/) | 14.12.2026 19:29 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172717/https://www.sirp.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.sirp.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.sirp.ee/) |
-| 🟢 | [**Õpetajate Leht**](https://www.opleht.ee/) | 14.12.2026 19:21 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214172053/https://www.opleht.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.opleht.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.opleht.ee/) |
-| 🟢 | [**Diplomaatia**](https://diplomaatia.ee/) | 14.12.2026 19:18 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171655/https://diplomaatia.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://diplomaatia.ee/) · [Ajalugu](https://web.archive.org/web/*/https://diplomaatia.ee/) |
-| 🟢 | [**Levila**](https://www.levila.ee/) | 14.12.2026 19:21 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172108/https://www.levila.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.levila.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.levila.ee/) |
-| 🟢 | [**Edasi.org**](https://edasi.org/) | 14.12.2026 19:18 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171507/https://edasi.org/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://edasi.org/) · [Ajalugu](https://web.archive.org/web/*/https://edasi.org/) |
-| 🟢 | [**Müürileht**](https://www.muurileht.ee/) | 14.12.2026 19:14 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214170218/https://www.muurileht.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.muurileht.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.muurileht.ee/) |
-| 🟢 | [**Meditsiiniuudised**](https://www.mu.ee/) | 14.12.2026 19:29 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172730/https://www.mu.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.mu.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.mu.ee/) |
-| 🟢 | [**Ehitusuudised**](https://www.ehitusuudised.ee/) | 14.12.2026 19:29 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172846/https://www.ehitusuudised.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.ehitusuudised.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.ehitusuudised.ee/) |
-| 🟢 | [**Eesti Kirik**](https://eestikirik.ee/) | 14.12.2026 19:27 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172428/https://eestikirik.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://eestikirik.ee/) · [Ajalugu](https://web.archive.org/web/*/https://eestikirik.ee/) |
+| 🟢 | [**Sirp**](https://www.sirp.ee/) | 15.12.2026 20:10 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180856/https://www.sirp.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.sirp.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.sirp.ee/) |
+| 🟢 | [**Õpetajate Leht**](https://www.opleht.ee/) | 15.12.2026 19:53 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215175130/https://www.opleht.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.opleht.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.opleht.ee/) |
+| 🟢 | [**Diplomaatia**](https://diplomaatia.ee/) | 15.12.2026 19:57 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175610/https://diplomaatia.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://diplomaatia.ee/) · [Ajalugu](https://web.archive.org/web/*/https://diplomaatia.ee/) |
+| 🟢 | [**Levila**](https://www.levila.ee/) | 15.12.2026 20:04 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180326/https://www.levila.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.levila.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.levila.ee/) |
+| 🟢 | [**Edasi.org**](https://edasi.org/) | 15.12.2026 20:10 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180739/https://edasi.org/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://edasi.org/) · [Ajalugu](https://web.archive.org/web/*/https://edasi.org/) |
+| 🟢 | [**Müürileht**](https://www.muurileht.ee/) | 15.12.2026 20:07 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180601/https://www.muurileht.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.muurileht.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.muurileht.ee/) |
+| 🟢 | [**Meditsiiniuudised**](https://www.mu.ee/) | 15.12.2026 20:13 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215181105/https://www.mu.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.mu.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.mu.ee/) |
+| 🟢 | [**Ehitusuudised**](https://www.ehitusuudised.ee/) | 15.12.2026 20:13 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215181044/https://www.ehitusuudised.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.ehitusuudised.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.ehitusuudised.ee/) |
+| 🟢 | [**Eesti Kirik**](https://eestikirik.ee/) | 15.12.2026 19:57 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175526/https://eestikirik.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://eestikirik.ee/) · [Ajalugu](https://web.archive.org/web/*/https://eestikirik.ee/) |
 
 #### Riik - Meedia - Ajakirjad
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Imeline Teadus**](https://www.imelineteadus.ee/) | 14.12.2026 19:29 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214172705/https://www.imelineteadus.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.imelineteadus.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.imelineteadus.ee/) |
-| 🟢 | [**Imeline Ajalugu**](https://www.imelineajalugu.ee/) | 14.12.2026 19:24 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172334/https://www.imelineajalugu.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.imelineajalugu.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.imelineajalugu.ee/) |
-| 🟢 | [**Maakodu**](https://maakodu.delfi.ee/) | 14.12.2026 19:27 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172459/https://maakodu.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://maakodu.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://maakodu.delfi.ee/) |
-| 🟢 | [**Pere ja Kodu**](https://perejakodu.delfi.ee/) | 14.12.2026 19:27 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172540/https://perejakodu.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://perejakodu.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://perejakodu.delfi.ee/) |
-| 🟢 | [**Eesti Naine**](https://eestinaine.delfi.ee/) | 14.12.2026 19:29 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172928/https://eestinaine.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://eestinaine.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://eestinaine.delfi.ee/) |
-| 🟢 | [**Anne & Stiil**](https://annestiil.delfi.ee/) 👥 | 14.12.2026 19:32 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214173044/https://annestiil.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://annestiil.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://annestiil.delfi.ee/) |
-| 🟢 | [**Oma Maitse**](https://omamaitse.delfi.ee/) | 14.12.2026 19:24 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172221/https://omamaitse.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://omamaitse.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://omamaitse.delfi.ee/) |
-| 🟢 | [**Kroonika**](https://kroonika.delfi.ee/) | 14.12.2026 19:18 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214171633/https://kroonika.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://kroonika.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://kroonika.delfi.ee/) |
+| 🟢 | [**Imeline Teadus**](https://www.imelineteadus.ee/) | 15.12.2026 19:57 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215175630/https://www.imelineteadus.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.imelineteadus.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.imelineteadus.ee/) |
+| 🟢 | [**Imeline Ajalugu**](https://www.imelineajalugu.ee/) | 15.12.2026 19:53 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175252/https://www.imelineajalugu.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.imelineajalugu.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.imelineajalugu.ee/) |
+| 🟢 | [**Maakodu**](https://maakodu.delfi.ee/) | 15.12.2026 20:00 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175842/https://maakodu.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://maakodu.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://maakodu.delfi.ee/) |
+| 🟢 | [**Pere ja Kodu**](https://perejakodu.delfi.ee/) | 15.12.2026 20:07 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180456/https://perejakodu.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://perejakodu.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://perejakodu.delfi.ee/) |
+| 🟢 | [**Eesti Naine**](https://eestinaine.delfi.ee/) | 15.12.2026 19:53 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175148/https://eestinaine.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://eestinaine.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://eestinaine.delfi.ee/) |
+| 🟢 | [**Anne & Stiil**](https://annestiil.delfi.ee/) 👥 | 15.12.2026 20:07 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180436/https://annestiil.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://annestiil.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://annestiil.delfi.ee/) |
+| 🟢 | [**Oma Maitse**](https://omamaitse.delfi.ee/) | 15.12.2026 20:17 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175651/https://omamaitse.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://omamaitse.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://omamaitse.delfi.ee/) |
+| 🟢 | [**Kroonika**](https://kroonika.delfi.ee/) | 15.12.2026 20:07 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215180538/https://kroonika.delfi.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://kroonika.delfi.ee/) · [Ajalugu](https://web.archive.org/web/*/https://kroonika.delfi.ee/) |
 
 #### Riik - Meedia - Alternatiiv- ja arvamusportaalid
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Objektiiv**](https://objektiiv.ee/) | 14.12.2026 19:18 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171737/https://objektiiv.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://objektiiv.ee/) · [Ajalugu](https://web.archive.org/web/*/https://objektiiv.ee/) |
-| 🟢 | [**Uued Uudised**](https://uueduudised.ee/) | 14.12.2026 19:24 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172140/https://uueduudised.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://uueduudised.ee/) · [Ajalugu](https://web.archive.org/web/*/https://uueduudised.ee/) |
-| 🟢 | [**Telegram**](https://www.telegram.ee/) | 14.12.2026 19:21 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171906/https://www.telegram.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.telegram.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.telegram.ee/) |
+| 🟢 | [**Objektiiv**](https://objektiiv.ee/) | 15.12.2026 20:10 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180917/https://objektiiv.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://objektiiv.ee/) · [Ajalugu](https://web.archive.org/web/*/https://objektiiv.ee/) |
+| 🟢 | [**Uued Uudised**](https://uueduudised.ee/) | 15.12.2026 19:57 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175335/https://uueduudised.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://uueduudised.ee/) · [Ajalugu](https://web.archive.org/web/*/https://uueduudised.ee/) |
+| 🟢 | [**Telegram**](https://www.telegram.ee/) | 15.12.2026 19:57 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175546/https://www.telegram.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.telegram.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.telegram.ee/) |
 
 #### Riik - Meedia - Registrid ja kataloogid
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Eesti Meediaettevõtete Liit**](https://meedialiit.ee/liikmed/) | 14.12.2026 19:24 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172333/https://meedialiit.ee/liikmed/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://meedialiit.ee/liikmed/) · [Ajalugu](https://web.archive.org/web/*/https://meedialiit.ee/liikmed/) |
-| 🟢 | [**Neti (ajalehtede kataloog)**](https://www.neti.ee/teema/INFO_JA_MEEDIA/Ajalehed/) | 14.12.2026 19:27 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172445/https://www.neti.ee/teema/INFO_JA_MEEDIA/Ajalehed/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.neti.ee/teema/INFO_JA_MEEDIA/Ajalehed/) · [Ajalugu](https://web.archive.org/web/*/https://www.neti.ee/teema/INFO_JA_MEEDIA/Ajalehed/) |
+| 🟢 | [**Eesti Meediaettevõtete Liit**](https://meedialiit.ee/liikmed/) | 15.12.2026 20:10 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180754/https://meedialiit.ee/liikmed/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://meedialiit.ee/liikmed/) · [Ajalugu](https://web.archive.org/web/*/https://meedialiit.ee/liikmed/) |
+| 🟢 | [**Neti (ajalehtede kataloog)**](https://www.neti.ee/teema/INFO_JA_MEEDIA/Ajalehed/) | 15.12.2026 20:13 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215181213/https://www.neti.ee/teema/INFO_JA_MEEDIA/Ajalehed/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.neti.ee/teema/INFO_JA_MEEDIA/Ajalehed/) · [Ajalugu](https://web.archive.org/web/*/https://www.neti.ee/teema/INFO_JA_MEEDIA/Ajalehed/) |
 
 </details>
 
@@ -898,7 +899,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🔴 | [**Tallinna Linnavalitsus**](https://www.tallinn.ee/et/kontakt) | – | **0%** _(0/19)_ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.tallinn.ee/et/kontakt) · [Ajalugu](https://web.archive.org/web/*/https://www.tallinn.ee/et/kontakt) |
+| 🔴 | [**Tallinna Linnavalitsus**](https://www.tallinn.ee/et/kontakt) | – | **0%** _(0/21)_ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.tallinn.ee/et/kontakt) · [Ajalugu](https://web.archive.org/web/*/https://www.tallinn.ee/et/kontakt) |
 
 #### Maakonnad - Harjumaa - Linnad - Tallinn - Politsei - Ida-Harju politseijaoskond
 
@@ -1071,7 +1072,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Sõnumitooja**](https://sonumitooja.ee/) | 14.12.2026 19:32 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214173002/https://sonumitooja.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://sonumitooja.ee/) · [Ajalugu](https://web.archive.org/web/*/https://sonumitooja.ee/) |
+| 🟢 | [**Sõnumitooja**](https://sonumitooja.ee/) | 15.12.2026 19:57 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175424/https://sonumitooja.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://sonumitooja.ee/) · [Ajalugu](https://web.archive.org/web/*/https://sonumitooja.ee/) |
 
 #### Maakonnad - Harjumaa - Vallad - Kiili vald - Vallavalitsus
 
@@ -1095,7 +1096,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Harju Elu**](https://harjuelu.ee/) | 14.12.2026 19:02 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214170106/https://harjuelu.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://harjuelu.ee/) · [Ajalugu](https://web.archive.org/web/*/https://harjuelu.ee/) |
+| 🟢 | [**Harju Elu**](https://harjuelu.ee/) | 15.12.2026 19:57 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175505/https://harjuelu.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://harjuelu.ee/) · [Ajalugu](https://web.archive.org/web/*/https://harjuelu.ee/) |
 
 #### Maakonnad - Tartumaa - Maakondlik - Politsei - Lõuna prefektuur
 
@@ -1257,7 +1258,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Tartu Linnavalitsus**](https://tartu.ee/kontaktid) 👥 | 14.12.2026 18:33 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214163045/https://tartu.ee/kontaktid) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://tartu.ee/kontaktid) · [Ajalugu](https://web.archive.org/web/*/https://tartu.ee/kontaktid) |
+| 🟢 | [**Tartu Linnavalitsus**](https://tartu.ee/kontaktid) 👥 | 15.12.2026 19:50 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215133422/https://tartu.ee/kontaktid) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://tartu.ee/kontaktid) · [Ajalugu](https://web.archive.org/web/*/https://tartu.ee/kontaktid) |
 
 #### Maakonnad - Tartumaa - Linnad - Tartu - Politsei - Tartu politseijaoskond
 
@@ -1328,7 +1329,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Tartu Teataja**](https://tartuteataja.ee/) | 14.12.2026 19:27 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172521/https://tartuteataja.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://tartuteataja.ee/) · [Ajalugu](https://web.archive.org/web/*/https://tartuteataja.ee/) |
+| 🟢 | [**Tartu Teataja**](https://tartuteataja.ee/) | 15.12.2026 20:00 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175739/https://tartuteataja.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://tartuteataja.ee/) · [Ajalugu](https://web.archive.org/web/*/https://tartuteataja.ee/) |
 
 #### Maakonnad - Tartumaa - Vallad - Elva vald - Vallavalitsus
 
@@ -1376,7 +1377,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Tartu Postimees**](https://tartu.postimees.ee/) | 14.12.2026 19:32 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214173227/https://tartu.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://tartu.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://tartu.postimees.ee/) |
+| 🟢 | [**Tartu Postimees**](https://tartu.postimees.ee/) | 15.12.2026 20:01 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175943/https://tartu.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://tartu.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://tartu.postimees.ee/) |
 
 #### Maakonnad - Ida-Virumaa - Maakondlik - Politsei - Ida prefektuur
 
@@ -1542,7 +1543,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🔴 | [**SA Ida-Viru Keskhaigla**](https://www.ivkh.ee/) | – | **0%** _(0/17)_ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.ivkh.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.ivkh.ee/) |
+| 🔴 | [**SA Ida-Viru Keskhaigla**](https://www.ivkh.ee/) | – | **0%** _(0/19)_ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.ivkh.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.ivkh.ee/) |
 
 #### Maakonnad - Ida-Virumaa - Linnad - Sillamäe - Linnavalitsus
 
@@ -1613,7 +1614,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Põhjarannik**](https://pohjarannik.postimees.ee/) | 14.12.2026 19:14 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214170240/https://pohjarannik.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://pohjarannik.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://pohjarannik.postimees.ee/) |
+| 🟢 | [**Põhjarannik**](https://pohjarannik.postimees.ee/) | 15.12.2026 20:04 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180138/https://pohjarannik.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://pohjarannik.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://pohjarannik.postimees.ee/) |
 
 #### Maakonnad - Pärnumaa - Maakondlik - Politsei - Lääne prefektuur
 
@@ -1859,7 +1860,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Pärnu Postimees**](https://parnu.postimees.ee/) | 14.12.2026 19:27 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172429/https://parnu.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://parnu.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://parnu.postimees.ee/) |
+| 🟢 | [**Pärnu Postimees**](https://parnu.postimees.ee/) | 15.12.2026 20:04 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180303/https://parnu.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://parnu.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://parnu.postimees.ee/) |
 
 #### Maakonnad - Lääne-Virumaa - Maakondlik - Omavalitsusliit
 
@@ -1945,14 +1946,14 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Virumaa Teataja**](https://virumaateataja.postimees.ee/) | 14.12.2026 19:14 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214170433/https://virumaateataja.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://virumaateataja.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://virumaateataja.postimees.ee/) |
-| 🟢 | [**Äripäev – Lääne-Virumaa**](https://www.aripaev.ee/t/laanevirumaa) | 14.12.2026 19:14 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214170321/https://www.aripaev.ee/t/laanevirumaa) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.aripaev.ee/t/laanevirumaa) · [Ajalugu](https://web.archive.org/web/*/https://www.aripaev.ee/t/laanevirumaa) |
+| 🟢 | [**Virumaa Teataja**](https://virumaateataja.postimees.ee/) | 15.12.2026 20:13 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215181308/https://virumaateataja.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://virumaateataja.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://virumaateataja.postimees.ee/) |
+| 🟢 | [**Äripäev – Lääne-Virumaa**](https://www.aripaev.ee/t/laanevirumaa) | 15.12.2026 20:13 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215181206/https://www.aripaev.ee/t/laanevirumaa) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.aripaev.ee/t/laanevirumaa) · [Ajalugu](https://web.archive.org/web/*/https://www.aripaev.ee/t/laanevirumaa) |
 
 #### Maakonnad - Viljandimaa - Maakondlik - Omavalitsusliit
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🔴 | [**Viljandimaa Omavalitsuste Liit**](https://vol.ee/kontakt/) | – | **0%** _(0/17)_ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://vol.ee/kontakt/) · [Ajalugu](https://web.archive.org/web/*/https://vol.ee/kontakt/) |
+| 🔴 | [**Viljandimaa Omavalitsuste Liit**](https://vol.ee/kontakt/) | – | **0%** _(0/19)_ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://vol.ee/kontakt/) · [Ajalugu](https://web.archive.org/web/*/https://vol.ee/kontakt/) |
 
 #### Maakonnad - Viljandimaa - Linnad - Viljandi - Linnavalitsus
 
@@ -2005,7 +2006,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Sakala**](https://sakala.postimees.ee/) | 14.12.2026 19:24 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172208/https://sakala.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://sakala.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://sakala.postimees.ee/) |
+| 🟢 | [**Sakala**](https://sakala.postimees.ee/) | 15.12.2026 20:07 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180416/https://sakala.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://sakala.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://sakala.postimees.ee/) |
 
 #### Maakonnad - Raplamaa - Maakondlik - Omavalitsusliit
 
@@ -2054,7 +2055,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Raplamaa Sõnumid**](https://sonumid.ee/) | 14.12.2026 19:29 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214172914/https://sonumid.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://sonumid.ee/) · [Ajalugu](https://web.archive.org/web/*/https://sonumid.ee/) |
+| 🟢 | [**Raplamaa Sõnumid**](https://sonumid.ee/) | 15.12.2026 20:13 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215181021/https://sonumid.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://sonumid.ee/) · [Ajalugu](https://web.archive.org/web/*/https://sonumid.ee/) |
 
 #### Maakonnad - Võrumaa - Maakondlik - Omavalitsusliit
 
@@ -2129,9 +2130,9 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Võrumaa Teataja**](https://www.vorumaateataja.ee/) | 14.12.2026 19:18 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171647/https://www.vorumaateataja.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.vorumaateataja.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.vorumaateataja.ee/) |
-| 🟢 | [**Lõuna-Eesti Postimees**](https://lounapostimees.postimees.ee/) | 14.12.2026 19:37 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214173645/https://lounapostimees.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://lounapostimees.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://lounapostimees.postimees.ee/) |
-| 🟢 | [**Lõunaleht**](https://www.lounaleht.ee/) | 14.12.2026 19:14 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214170344/https://www.lounaleht.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.lounaleht.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.lounaleht.ee/) |
+| 🟢 | [**Võrumaa Teataja**](https://www.vorumaateataja.ee/) | 15.12.2026 20:04 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180200/https://www.vorumaateataja.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.vorumaateataja.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.vorumaateataja.ee/) |
+| 🟢 | [**Lõuna-Eesti Postimees**](https://lounapostimees.postimees.ee/) | 15.12.2026 20:13 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215181018/https://lounapostimees.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://lounapostimees.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://lounapostimees.postimees.ee/) |
+| 🟢 | [**Lõunaleht**](https://www.lounaleht.ee/) | 15.12.2026 20:07 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180622/https://www.lounaleht.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.lounaleht.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.lounaleht.ee/) |
 
 #### Maakonnad - Saaremaa - Vallad - Saaremaa vald - Vallavalitsus
 
@@ -2171,7 +2172,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Saarte Hääl**](https://saartehaal.postimees.ee/) | 14.12.2026 19:24 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214172253/https://saartehaal.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://saartehaal.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://saartehaal.postimees.ee/) |
+| 🟢 | [**Saarte Hääl**](https://saartehaal.postimees.ee/) | 15.12.2026 20:13 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215181146/https://saartehaal.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://saartehaal.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://saartehaal.postimees.ee/) |
 
 #### Maakonnad - Järvamaa - Linnad - Paide - Linnavalitsus
 
@@ -2219,7 +2220,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Järva Teataja**](https://jarvateataja.postimees.ee/) | 14.12.2026 19:18 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171623/https://jarvateataja.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://jarvateataja.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://jarvateataja.postimees.ee/) |
+| 🟢 | [**Järva Teataja**](https://jarvateataja.postimees.ee/) | 15.12.2026 20:13 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215181247/https://jarvateataja.postimees.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://jarvateataja.postimees.ee/) · [Ajalugu](https://web.archive.org/web/*/https://jarvateataja.postimees.ee/) |
 
 #### Maakonnad - Jõgevamaa - Vallad - Jõgeva vald - Vallavalitsus
 
@@ -2249,7 +2250,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟡 | [**Mustvee Vallavalitsus**](https://mustvee.ee/kontaktid/) | 09.12.2026 19:06 EET _(eelmine)_ | **5%** _(1/19)_ | [Ava koopia](https://web.archive.org/web/20261209122348/https://mustvee.ee/kontaktid/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://mustvee.ee/kontaktid/) · [Ajalugu](https://web.archive.org/web/*/https://mustvee.ee/kontaktid/) |
+| 🟡 | [**Mustvee Vallavalitsus**](https://mustvee.ee/kontaktid/) | 09.12.2026 19:06 EET _(eelmine)_ | **4%** _(1/21)_ | [Ava koopia](https://web.archive.org/web/20261209122348/https://mustvee.ee/kontaktid/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://mustvee.ee/kontaktid/) · [Ajalugu](https://web.archive.org/web/*/https://mustvee.ee/kontaktid/) |
 
 #### Maakonnad - Jõgevamaa - Vallad - Mustvee vald - Politsei
 
@@ -2261,7 +2262,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Vooremaa**](https://www.vooremaa.ee/) | 14.12.2026 19:32 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261214173027/https://www.vooremaa.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.vooremaa.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.vooremaa.ee/) |
+| 🟢 | [**Vooremaa**](https://www.vooremaa.ee/) | 15.12.2026 20:07 EET | **100%** _(6/6)_ | [Ava koopia](https://web.archive.org/web/20261215180523/https://www.vooremaa.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://www.vooremaa.ee/) · [Ajalugu](https://web.archive.org/web/*/https://www.vooremaa.ee/) |
 
 #### Maakonnad - Valgamaa - Vallad - Valga vald - Vallavalitsus
 
@@ -2377,7 +2378,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Lääne Elu**](https://online.le.ee/) | 14.12.2026 19:18 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171529/https://online.le.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://online.le.ee/) · [Ajalugu](https://web.archive.org/web/*/https://online.le.ee/) |
+| 🟢 | [**Lääne Elu**](https://online.le.ee/) | 15.12.2026 20:03 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215175923/https://online.le.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://online.le.ee/) · [Ajalugu](https://web.archive.org/web/*/https://online.le.ee/) |
 
 #### Maakonnad - Hiiumaa - Vallad - Hiiumaa vald - Vallavalitsus
 
@@ -2404,7 +2405,7 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 | [**Hiiu Leht**](https://hiiuleht.ee/) 👥 | 14.12.2026 19:18 EET | **100%** _(4/4)_ | [Ava koopia](https://web.archive.org/web/20261214171715/https://hiiuleht.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://hiiuleht.ee/) · [Ajalugu](https://web.archive.org/web/*/https://hiiuleht.ee/) |
+| 🟢 | [**Hiiu Leht**](https://hiiuleht.ee/) 👥 | 15.12.2026 20:04 EET | **100%** _(5/5)_ | [Ava koopia](https://web.archive.org/web/20261215180324/https://hiiuleht.ee/) · [Võrdle muudatusi](https://web.archive.org/web/changes/https://hiiuleht.ee/) · [Ajalugu](https://web.archive.org/web/*/https://hiiuleht.ee/) |
 
 </details>
 
@@ -2457,18 +2458,18 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Olek | Väärtus |
 |---|---|
-| Jooksu olek | Osaline – ajapiirang |
-| Kestus | 20085s (20085 / 20000s ehk ~100% 5 h eelarvest) |
-| Keskmine kiirus | ~26s lehe kohta |
-| Hinnanguline mahutavus | ~571 URL-i jooksu kohta (DELAY 25s + ~10s/leht) |
+| Jooksu olek | Täielik |
+| Kestus | 2119s (2119 / 20000s ehk ~10% 5 h eelarvest) |
+| Keskmine kiirus | ~25s lehe kohta |
+| Hinnanguline mahutavus | ~800 URL-i jooksu kohta (DELAY 15s + ~10s/leht) |
 | Autentimine | JAH (autenditud) |
-| Jooksu logi | [Vaata GitHub Actions'i logi](https://github.com/accessone67/eesti-veebiarhiveerija/actions/runs/49494717045) |
-| Versioon | [`d616134`](https://github.com/accessone67/eesti-veebiarhiveerija/commit/d61613490e8515a0f0c6867d15e728df6c1a2ce8) |
+| Jooksu logi | [Vaata GitHub Actions'i logi](https://github.com/accessone67/eesti-veebiarhiveerija/actions/runs/49605494116) |
+| Versioon | [`48a2560`](https://github.com/accessone67/eesti-veebiarhiveerija/commit/48a256093f63395e56c962e250d15c6cca4225ba) |
 | Masinloetav seis | [exports/status.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/status.json) |
 | Linkide failid | master.txt community.txt |
 | Ajakava | 01:41 ja 09:41 ja 17:41 UTC, Eestis 03:41 ja 11:41 ja 19:41 EET |
 | Töötlemisjärjekord | vanim-enne + juhuslik nihe; viimased: Meedia |
-| Viivitus (DELAY) | 25s |
+| Viivitus (DELAY) | 15s |
 | Ajaeelarve (MAX_RUNTIME) | 20000s |
 | Kaitselüliti | 10 järjestikust taristuviga |
 | Väljakommenteerimise piir | 6 kordset ebaõnnestumist |
@@ -2478,11 +2479,11 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 
 | Kuu | Jookse | Snapshotte | Keskmine õnnestumine % | Kestus kokku (s) |
 |---|---|---|---|---|
-| 2026-12 | 16 | 4470 | 71% | 183904 |
+| 2026-12 | 17 | 4534 | 71% | 186023 |
 
 </details>
 
 <sub>🟢 värskelt salvestatud · 🟡 eelmine kehtiv koopia · ⏳ järjekorras · 🔴 ajutine tõrge · ↪️ leht on ümber suunatud · Õnnestumine = õnnestunud arhiveerimiskatsed / katsed (%). Kõik koopiad on tasuta ja avalikult kättesaadavad Internet Archive'i Wayback Machine'is.</sub>
 
 ---
-_Aruanne genereeritakse automaatselt iga jooksu järel (GitHub Actions, 01:41 ja 09:41 ja 17:41 UTC ehk 03:41 ja 11:41 ja 19:41 EET). Viimane jooks: 15.12.2026 15:45 EET (2026-12-15T13:45:11Z UTC)._
+_Aruanne genereeritakse automaatselt iga jooksu järel (GitHub Actions, 01:41 ja 09:41 ja 17:41 UTC ehk 03:41 ja 11:41 ja 19:41 EET). Viimane jooks: 15.12.2026 20:17 EET (2026-12-15T18:17:17Z UTC)._
