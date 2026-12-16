@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-16.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-71-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
+![uuendatud](https://img.shields.io/badge/uuendatud-16.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-72-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 16.12.2026 14:28 EET |
-| 📊 **Muudatusi kokku** | 71 |
+| 🕒 **Viimati uuendatud** | 16.12.2026 20:14 EET |
+| 📊 **Muudatusi kokku** | 72 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 📖 **Lugemisjuhend** | [Wiki: Isikkooseisu muudatuste jälgimine](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine) |
@@ -19,6 +19,8 @@
 
 ## 📌 Viimased muudatused
 
+- **16.12.2026 12:23** · 👥 **Harju Maakohus** — koosseis muutus (241 → 242 isikut)
+  - Arhiiv: [enne](https://web.archive.org/web/20261215120103/https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus) → [pärast](https://web.archive.org/web/20261216102307/https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus) · [Originaal](https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus)
 - **16.12.2026 08:30** · 👥 **Tarbijakaitse ja Tehnilise Järelevalve Amet** — koosseis muutus (171 → 171 isikut; koosseis vahetus)
   - Arhiiv: [enne](https://web.archive.org/web/20261215121041/https://ttja.ee/kontakt) → [pärast](https://web.archive.org/web/20261216063029/https://ttja.ee/kontakt) · [Originaal](https://ttja.ee/kontakt)
 - **16.12.2026 03:56** · 👥 **Kliimaministeerium** — koosseis muutus (312 → 313 isikut; lisandus 1, lahkus 0)
@@ -27,16 +29,15 @@
   - Arhiiv: [enne](https://web.archive.org/web/20261215112020/https://parnu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261216070707/https://parnu.ee/kontaktid) · [Originaal](https://parnu.ee/kontaktid)
 - **16.12.2026 06:18** · 👥 **Vinni Vallavalitsus** — koosseis muutus (34 → 35 isikut)
   - Arhiiv: [enne](https://web.archive.org/web/20261215102426/https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261216041847/https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) · [Originaal](https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/)
-- **15.12.2026 14:25** · 👥 **Haridus- ja Noorteamet** — koosseis muutus (396 → 397 isikut; lisandus 1, lahkus 0)
-  - Arhiiv: [enne](https://web.archive.org/web/20261213075242/https://harno.ee/kontakt) → [pärast](https://web.archive.org/web/20261215122557/https://harno.ee/kontakt) · [Originaal](https://harno.ee/kontakt)
 
 ## 📜 Kogu ajalugu
 
 <details>
-<summary>Näita kõiki 71 kirjet</summary>
+<summary>Näita kõiki 72 kirjet</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| 16.12.2026 12:23 | **Harju Maakohus** | 👥 koosseis | 241 → 242 | [enne](https://web.archive.org/web/20261215120103/https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus) → [pärast](https://web.archive.org/web/20261216102307/https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus) | [Harju Maakohus](https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus) |
 | 16.12.2026 08:30 | **Tarbijakaitse ja Tehnilise Järelevalve Amet** | 👥 koosseis | 171 → 171 (koosseis vahetus) | [enne](https://web.archive.org/web/20261215121041/https://ttja.ee/kontakt) → [pärast](https://web.archive.org/web/20261216063029/https://ttja.ee/kontakt) | [Tarbijakaitse ja Tehnilise Järelevalve Amet](https://ttja.ee/kontakt) |
 | 16.12.2026 03:56 | **Kliimaministeerium** | 👥 koosseis | 312 → 313 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261215083034/https://kliimaministeerium.ee/kontakt) → [pärast](https://web.archive.org/web/20261216015649/https://kliimaministeerium.ee/kontakt) | [Kliimaministeerium](https://kliimaministeerium.ee/kontakt) |
 | 16.12.2026 09:07 | **Pärnu Linnavalitsus** | 👥 koosseis | 187 → 189 (lisandus 2, lahkus 0) | [enne](https://web.archive.org/web/20261215112020/https://parnu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261216070707/https://parnu.ee/kontaktid) | [Pärnu Linnavalitsus](https://parnu.ee/kontaktid) |
