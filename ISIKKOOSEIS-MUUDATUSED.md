@@ -9,7 +9,7 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 16.12.2026 20:14 EET |
+| 🕒 **Viimati uuendatud** | 16.12.2026 22:01 EET |
 | 📊 **Muudatusi kokku** | 72 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
