@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-15.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-67-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
+![uuendatud](https://img.shields.io/badge/uuendatud-16.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-70-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 15.12.2026 20:49 EET |
-| 📊 **Muudatusi kokku** | 67 |
+| 🕒 **Viimati uuendatud** | 16.12.2026 12:09 EET |
+| 📊 **Muudatusi kokku** | 70 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 📖 **Lugemisjuhend** | [Wiki: Isikkooseisu muudatuste jälgimine](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine) |
@@ -19,24 +19,27 @@
 
 ## 📌 Viimased muudatused
 
+- **16.12.2026 03:56** · 👥 **Kliimaministeerium** — koosseis muutus (312 → 313 isikut; lisandus 1, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261215083034/https://kliimaministeerium.ee/kontakt) → [pärast](https://web.archive.org/web/20261216015649/https://kliimaministeerium.ee/kontakt) · [Originaal](https://kliimaministeerium.ee/kontakt)
+- **16.12.2026 09:07** · 👥 **Pärnu Linnavalitsus** — koosseis muutus (187 → 189 isikut; lisandus 2, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261215112020/https://parnu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261216070707/https://parnu.ee/kontaktid) · [Originaal](https://parnu.ee/kontaktid)
+- **16.12.2026 06:18** · 👥 **Vinni Vallavalitsus** — koosseis muutus (34 → 35 isikut)
+  - Arhiiv: [enne](https://web.archive.org/web/20261215102426/https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261216041847/https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) · [Originaal](https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/)
 - **15.12.2026 14:25** · 👥 **Haridus- ja Noorteamet** — koosseis muutus (396 → 397 isikut; lisandus 1, lahkus 0)
   - Arhiiv: [enne](https://web.archive.org/web/20261213075242/https://harno.ee/kontakt) → [pärast](https://web.archive.org/web/20261215122557/https://harno.ee/kontakt) · [Originaal](https://harno.ee/kontakt)
 - **15.12.2026 14:56** · 📋 **Kadrina Vallavalitsus** — ametikohad muutusid (21 → 21 isikut; ametikohamuutus 1)
   - Arhiiv: [enne](https://web.archive.org/web/20261214071341/https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) → [pärast](https://web.archive.org/web/20261215125646/https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) · [Originaal](https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/)
-- **15.12.2026 14:10** · 👥 **Paide Linnavalitsus** — koosseis muutus (55 → 56 isikut; lisandus 1, lahkus 0)
-  - Arhiiv: [enne](https://web.archive.org/web/20261214051638/https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/) → [pärast](https://web.archive.org/web/20261215121024/https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/) · [Originaal](https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/)
-- **15.12.2026 14:16** · 👥 **Rahandusministeerium** — koosseis muutus (241 → 241 isikut; lisandus 1, lahkus 1)
-  - Arhiiv: [enne](https://web.archive.org/web/20261213064154/https://www.fin.ee/kontakt) → [pärast](https://web.archive.org/web/20261215121635/https://www.fin.ee/kontakt) · [Originaal](https://www.fin.ee/kontakt)
-- **15.12.2026 12:36** · 👥 **Harku Vallavalitsus** — koosseis muutus (139 → 141 isikut; lisandus 3, lahkus 1)
-  - Arhiiv: [enne](https://web.archive.org/web/20261214061234/https://www.harku.ee/kontaktid) → [pärast](https://web.archive.org/web/20261215103628/https://www.harku.ee/kontaktid) · [Originaal](https://www.harku.ee/kontaktid)
 
 ## 📜 Kogu ajalugu
 
 <details>
-<summary>Näita kõiki 67 kirjet</summary>
+<summary>Näita kõiki 70 kirjet</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| 16.12.2026 03:56 | **Kliimaministeerium** | 👥 koosseis | 312 → 313 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261215083034/https://kliimaministeerium.ee/kontakt) → [pärast](https://web.archive.org/web/20261216015649/https://kliimaministeerium.ee/kontakt) | [Kliimaministeerium](https://kliimaministeerium.ee/kontakt) |
+| 16.12.2026 09:07 | **Pärnu Linnavalitsus** | 👥 koosseis | 187 → 189 (lisandus 2, lahkus 0) | [enne](https://web.archive.org/web/20261215112020/https://parnu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261216070707/https://parnu.ee/kontaktid) | [Pärnu Linnavalitsus](https://parnu.ee/kontaktid) |
+| 16.12.2026 06:18 | **Vinni Vallavalitsus** | 👥 koosseis | 34 → 35 | [enne](https://web.archive.org/web/20261215102426/https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261216041847/https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) | [Vinni Vallavalitsus](https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
 | 15.12.2026 14:25 | **Haridus- ja Noorteamet** | 👥 koosseis | 396 → 397 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261213075242/https://harno.ee/kontakt) → [pärast](https://web.archive.org/web/20261215122557/https://harno.ee/kontakt) | [Haridus- ja Noorteamet](https://harno.ee/kontakt) |
 | 15.12.2026 14:56 | **Kadrina Vallavalitsus** | 📋 ametikohad | 21 → 21 (ametikohamuutus 1) | [enne](https://web.archive.org/web/20261214071341/https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) → [pärast](https://web.archive.org/web/20261215125646/https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) | [Kadrina Vallavalitsus](https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) |
 | 15.12.2026 14:10 | **Paide Linnavalitsus** | 👥 koosseis | 55 → 56 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261214051638/https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/) → [pärast](https://web.archive.org/web/20261215121024/https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/) | [Paide Linnavalitsus](https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/) |
@@ -117,7 +120,7 @@
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
-| 15.12.2026 11:02 | **Ettevõtluse ja Innovatsiooni Sihtasutus** | ⚠️ kahtlane | 2 → 353 | [enne](https://web.archive.org/web/20261214030522/https://eis.ee/meist/kontaktid/) → [pärast](https://web.archive.org/web/20261215090258/https://eis.ee/meist/kontaktid/) | [Ettevõtluse ja Innovatsiooni Sihtasutus](https://eis.ee/meist/kontaktid/) |
+| 16.12.2026 05:26 | **Ettevõtluse ja Innovatsiooni Sihtasutus** | ⚠️ kahtlane | 2 → 353 | [enne](https://web.archive.org/web/20261214030522/https://eis.ee/meist/kontaktid/) → [pärast](https://web.archive.org/web/20261216032630/https://eis.ee/meist/kontaktid/) | [Ettevõtluse ja Innovatsiooni Sihtasutus](https://eis.ee/meist/kontaktid/) |
 | 09.12.2026 10:31 | **Eesti Filmi Instituut** | ⚠️ kahtlane | 0 → 8 | [enne](https://web.archive.org/web/20261208074713/https://filmi.ee/tegijale/instituut/noukogu/) → [pärast](https://web.archive.org/web/20261209083125/https://filmi.ee/tegijale/instituut/noukogu/) | [Eesti Filmi Instituut](https://filmi.ee/tegijale/instituut/noukogu/) |
 | 09.12.2026 10:03 | **Kadrina Vallavalitsus** | ⚠️ kahtlane | 0 → 21 | [enne](https://web.archive.org/web/20261208131646/https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) → [pärast](https://web.archive.org/web/20261209080312/https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) | [Kadrina Vallavalitsus](https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) |
 | 09.12.2026 10:30 | **Eesti Kunstimuuseum** | ⚠️ kahtlane | 3 → 113 | [enne](https://web.archive.org/web/20261208042210/https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) → [pärast](https://web.archive.org/web/20261209083050/https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) | [Eesti Kunstimuuseum](https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) |
