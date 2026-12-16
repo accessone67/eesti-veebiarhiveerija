@@ -1,6 +1,32 @@
 {
   "items": [
     {
+      "id": "ce37f1dcb0faccc7",
+      "avastatud_utc": "2026-12-16T11:48:14Z",
+      "staatus": "muutus",
+      "muutus": "koosseis",
+      "asutus": "Tarbijakaitse ja Tehnilise Järelevalve Amet",
+      "nimetus": "Tarbijakaitse ja Tehnilise Järelevalve Amet",
+      "url": "https://ttja.ee/kontakt",
+      "final_url": "https://ttja.ee/kontakt",
+      "isikuid_enne": 171,
+      "isikuid_parast": 171,
+      "lisandus": null,
+      "lahkus": null,
+      "ametikoht_muutus": null,
+      "meetod": "struktuur",
+      "snapshot_enne_ts": "20261215121041",
+      "snapshot_enne_iso": "2026-12-15T12:10:41Z",
+      "snapshot_enne_url": "https://web.archive.org/web/20261215121041/https://ttja.ee/kontakt",
+      "snapshot_parast_ts": "20261216063029",
+      "snapshot_parast_iso": "2026-12-16T06:30:29Z",
+      "snapshot_parast_url": "https://web.archive.org/web/20261216063029/https://ttja.ee/kontakt",
+      "koosseisu_sha_enne": "a355ed39036fcd7be4c65a435fa9fd9e4a804da23519593638e63329148cd8cb",
+      "koosseisu_sha_parast": "aeb756382b91adf4e755d476eb92238aece0d4f40c18b1761ef100c97ede0b88",
+      "ametite_sha_enne": "a098e8f8d6dad56887b8527b031cfb5bff29f6ad53100c45bffd69f9f220d753",
+      "ametite_sha_parast": "35afa8593418df4fbee02e22e376d1db488876150307fa982366cac58eeb7acb"
+    },
+    {
       "id": "f1f8d0180ab27cdc",
       "avastatud_utc": "2026-12-16T07:26:29Z",
       "staatus": "muutus",
@@ -2163,5 +2189,5 @@
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
   "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2026-12-16T10:09:29Z"
+  "generated_at_utc": "2026-12-16T12:28:25Z"
 }
