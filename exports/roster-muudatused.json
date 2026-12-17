@@ -1,6 +1,32 @@
 {
   "items": [
     {
+      "id": "d33f2c7aeedf699b",
+      "avastatud_utc": "2026-12-17T10:07:10Z",
+      "staatus": "muutus",
+      "muutus": "koosseis",
+      "asutus": "Keskkonnaagentuur",
+      "nimetus": "Keskkonnaagentuur",
+      "url": "https://keskkonnaagentuur.ee/kontakt",
+      "final_url": "https://keskkonnaagentuur.ee/kontakt",
+      "isikuid_enne": 203,
+      "isikuid_parast": 203,
+      "lisandus": 1,
+      "lahkus": 1,
+      "ametikoht_muutus": 1,
+      "meetod": "struktuur",
+      "snapshot_enne_ts": "20261216104511",
+      "snapshot_enne_iso": "2026-12-16T10:45:11Z",
+      "snapshot_enne_url": "https://web.archive.org/web/20261216104511/https://keskkonnaagentuur.ee/kontakt",
+      "snapshot_parast_ts": "20261217092038",
+      "snapshot_parast_iso": "2026-12-17T09:20:38Z",
+      "snapshot_parast_url": "https://web.archive.org/web/20261217092038/https://keskkonnaagentuur.ee/kontakt",
+      "koosseisu_sha_enne": "6049b3f32dbfb885bb6778b2db2ef92d4c125e85560a1d0f20f777eb7b307e5a",
+      "koosseisu_sha_parast": "5719edf268e3672fcd7c301e5220a6b0f0af5dac766e02d1883baf4e99964802",
+      "ametite_sha_enne": "0c107df69784357400066974c21eda4b20c93fe9a5441fa3d442a31ab7bf1616",
+      "ametite_sha_parast": "8f06fd4d82526b8b4a540bb36160a357c5b8b756d5b95fbcd6c470978a66071d"
+    },
+    {
       "id": "2d2222dabf7ff53a",
       "avastatud_utc": "2026-12-17T07:21:22Z",
       "staatus": "muutus",
@@ -2370,7 +2396,7 @@
     },
     "https://eis.ee/meist/kontaktid/": {
       "id": "9a110327ff9f4b4c",
-      "avastatud_utc": "2026-12-17T07:19:31Z",
+      "avastatud_utc": "2026-12-17T10:04:24Z",
       "staatus": "kahtlane",
       "muutus": "KAHTLANE",
       "asutus": "Ettevõtluse ja Innovatsiooni Sihtasutus",
@@ -2397,5 +2423,5 @@
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
   "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2026-12-17T08:29:02Z"
+  "generated_at_utc": "2026-12-17T10:33:22Z"
 }
