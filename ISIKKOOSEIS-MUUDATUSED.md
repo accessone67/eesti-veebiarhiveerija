@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-17.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-80-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
+![uuendatud](https://img.shields.io/badge/uuendatud-17.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-83-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 17.12.2026 12:33 EET |
-| 📊 **Muudatusi kokku** | 80 |
+| 🕒 **Viimati uuendatud** | 17.12.2026 14:24 EET |
+| 📊 **Muudatusi kokku** | 83 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 📖 **Lugemisjuhend** | [Wiki: Isikkooseisu muudatuste jälgimine](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine) |
@@ -19,24 +19,27 @@
 
 ## 📌 Viimased muudatused
 
+- **17.12.2026 11:07** · 👥 **Haridus- ja Noorteamet** — koosseis muutus (397 → 396 isikut; lisandus 0, lahkus 1)
+  - Arhiiv: [enne](https://web.archive.org/web/20261216103226/https://harno.ee/kontakt) → [pärast](https://web.archive.org/web/20261217090703/https://harno.ee/kontakt) · [Originaal](https://harno.ee/kontakt)
+- **17.12.2026 10:50** · 👥 **Märjamaa Vallavalitsus** — koosseis muutus (43 → 44 isikut; lisandus 1, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261216065859/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) → [pärast](https://web.archive.org/web/20261217085002/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) · [Originaal](https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad)
+- **17.12.2026 10:49** · 👥 **Välisministeerium** — koosseis muutus (68 → 69 isikut)
+  - Arhiiv: [enne](https://web.archive.org/web/20261216064800/https://vm.ee/kontakt) → [pärast](https://web.archive.org/web/20261217084900/https://vm.ee/kontakt) · [Originaal](https://vm.ee/kontakt)
 - **17.12.2026 11:20** · 👥 **Keskkonnaagentuur** — koosseis muutus (203 → 203 isikut; lisandus 1, lahkus 1)
   - Arhiiv: [enne](https://web.archive.org/web/20261216104511/https://keskkonnaagentuur.ee/kontakt) → [pärast](https://web.archive.org/web/20261217092038/https://keskkonnaagentuur.ee/kontakt) · [Originaal](https://keskkonnaagentuur.ee/kontakt)
 - **17.12.2026 05:37** · 👥 **Kaitseliit** — koosseis muutus (271 → 280 isikut; lisandus 9, lahkus 0)
   - Arhiiv: [enne](https://web.archive.org/web/20261216051058/https://kaitseliit.ee/et/kontakt/) → [pärast](https://web.archive.org/web/20261217033704/https://kaitseliit.ee/et/kontakt/) · [Originaal](https://kaitseliit.ee/et/kontakt/)
-- **17.12.2026 06:47** · 📋 **Vormsi Vallavalitsus** — ametikohad muutusid (13 → 13 isikut; ametikohamuutus 1)
-  - Arhiiv: [enne](https://web.archive.org/web/20261216060450/https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/) → [pärast](https://web.archive.org/web/20261217044751/https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/) · [Originaal](https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/)
-- **17.12.2026 07:55** · 👥 **Eesti Kunstiakadeemia** — koosseis muutus (6 → 4 isikut; lisandus 0, lahkus 2)
-  - Arhiiv: [enne](https://web.archive.org/web/20261216061801/https://www.artun.ee/et/kontakt/) → [pärast](https://web.archive.org/web/20261217055548/https://www.artun.ee/et/kontakt/) · [Originaal](https://www.artun.ee/et/kontakt/)
-- **17.12.2026 03:56** · 👥 **Eesti Maaülikool** — koosseis muutus (1097 → 1098 isikut; lisandus 1, lahkus 0)
-  - Arhiiv: [enne](https://web.archive.org/web/20261216020737/https://www.emu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261217015637/https://www.emu.ee/kontaktid) · [Originaal](https://www.emu.ee/kontaktid)
 
 ## 📜 Kogu ajalugu
 
 <details>
-<summary>Näita kõiki 80 kirjet</summary>
+<summary>Näita kõiki 83 kirjet</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| 17.12.2026 11:07 | **Haridus- ja Noorteamet** | 👥 koosseis | 397 → 396 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261216103226/https://harno.ee/kontakt) → [pärast](https://web.archive.org/web/20261217090703/https://harno.ee/kontakt) | [Haridus- ja Noorteamet](https://harno.ee/kontakt) |
+| 17.12.2026 10:50 | **Märjamaa Vallavalitsus** | 👥 koosseis | 43 → 44 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261216065859/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) → [pärast](https://web.archive.org/web/20261217085002/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) | [Märjamaa Vallavalitsus](https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) |
+| 17.12.2026 10:49 | **Välisministeerium** | 👥 koosseis | 68 → 69 | [enne](https://web.archive.org/web/20261216064800/https://vm.ee/kontakt) → [pärast](https://web.archive.org/web/20261217084900/https://vm.ee/kontakt) | [Välisministeerium](https://vm.ee/kontakt) |
 | 17.12.2026 11:20 | **Keskkonnaagentuur** | 👥 koosseis | 203 → 203 (lisandus 1, lahkus 1) | [enne](https://web.archive.org/web/20261216104511/https://keskkonnaagentuur.ee/kontakt) → [pärast](https://web.archive.org/web/20261217092038/https://keskkonnaagentuur.ee/kontakt) | [Keskkonnaagentuur](https://keskkonnaagentuur.ee/kontakt) |
 | 17.12.2026 05:37 | **Kaitseliit** | 👥 koosseis | 271 → 280 (lisandus 9, lahkus 0) | [enne](https://web.archive.org/web/20261216051058/https://kaitseliit.ee/et/kontakt/) → [pärast](https://web.archive.org/web/20261217033704/https://kaitseliit.ee/et/kontakt/) | [Kaitseliit](https://kaitseliit.ee/et/kontakt/) |
 | 17.12.2026 06:47 | **Vormsi Vallavalitsus** | 📋 ametikohad | 13 → 13 (ametikohamuutus 1) | [enne](https://web.archive.org/web/20261216060450/https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/) → [pärast](https://web.archive.org/web/20261217044751/https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/) | [Vormsi Vallavalitsus](https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/) |
