@@ -22,6 +22,6 @@ jobs:
         run: |
           set -euo pipefail
           pip install --quiet coverage
-          python3 -m coverage run --source=detect_isikkooseis,roster_extract,coverage_report \
+          python3 -m coverage run --source=detect_isikkooseis,roster_extract,coverage_report,verify_snapshots \
             -m unittest discover -s tests
           python3 -m coverage report -m

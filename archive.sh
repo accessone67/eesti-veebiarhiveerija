@@ -234,6 +234,11 @@ JSON_FILE="${JSON_FILE:-exports/status.json}"
 DEAD_RETRY_AFTER="${DEAD_RETRY_AFTER:-604800}"
 DEAD_RETRY_PROB="${DEAD_RETRY_PROB:-25}"
 STATUS_FILE="${STATUS_FILE:-STATUS.md}"
+# Snapshotide olemasolu kontroll (verify_snapshots.py). Best-effort: ei mõjuta
+# arhiveerimise tulemust ega lõpeta jooksu punaseks.
+VERIFY_SNAPSHOTS="${VERIFY_SNAPSHOTS:-1}"              # 1 = kontrolli snapshotide olemasolu
+VERIFY_FILE="${VERIFY_FILE:-state/snapshot-verify.tsv}"  # kontrolli tulemuste vahemälu
+VERIFY_TIMEOUT="${VERIFY_TIMEOUT:-1200}"               # max sekundit checkerile (0 = piiramatu)
 # Ajakava tõeallikas. Cron .github/workflows/archive-snapshot.yml PEAB kattuma:
 #   minute = SCHEDULE_MINUTE_UTC, hour = SCHEDULE_HOURS_UTC
 # Minut EI ole teadlikult 0: GitHub dokumenteerib täistunni alguse GitHub Actionsi
@@ -341,6 +346,7 @@ declare -A URL_COHORT=()    # url -> koondgrupi pealkiri ('# === X ===' sees)
 declare -A GROUP_PARENT=()  # alarühm -> ülemarühm (nt PPA allüksus -> "Ametid, ...")
 declare -A URL_LABEL=()     # url -> inimloetav nimetus (failis valikuline)
 declare -A ROSTER_CHANGED=()  # url -> "👥" (isikkooseisu muutus tuvastatud)
+declare -A SNAP_VERIFY_DELETED=()  # url -> "wayback_ts<TAB>checked_iso" (Waybackist kustutatud koopiad)
 declare -a ORDERED_URLS=()  # URL-id faili ilmumise järjekorras (deterministlik esitus)
 declare -A FAIL_SET=()      # url -> inimloetav põhjus (selle jooksu tõrked)
 declare -A QUEUE_SET=()     # url -> 1 (järjekorda jäänud)
@@ -1812,11 +1818,50 @@ load_roster_changes() {
 }
 
 # -----------------------------------------------------------------------------
+# Snapshotide olemasolu kontroll (verify_snapshots.py).
+# -----------------------------------------------------------------------------
+# Kontrollib, kas archive.sh tehtud Waybacki hetktõmmised on endiselt indeksis
+# (ei ole sealt kustutatud). Tulemus on best-effort: ebaõnnestumine ei peata
+# jooksu ega muuda arhiveerimise tulemust. Käivitatakse enne write_status'i,
+# et STATUS.md saaks kustutatud koopiad välja tuua.
+run_snapshot_verify() {
+  (( VERIFY_SNAPSHOTS == 1 )) || return 0
+  [[ -f verify_snapshots.py ]] || {
+    echo "  ! verify_snapshots.py puudub – jätan snapshotide olemasolu kontrolli vahele."
+    return 0
+  }
+  echo ""
+  echo "Kontrollin snapshotide olemasolu Waybackis (best-effort)…"
+  local tout="${VERIFY_TIMEOUT:-1200}"
+  if [[ "${tout}" =~ ^[0-9]+$ ]] && (( tout > 0 )); then
+    timeout "${tout}" python3 verify_snapshots.py \
+      || echo "  ! Snapshotide kontroll katkes või ebaõnnestus (best-effort)."
+  else
+    python3 verify_snapshots.py \
+      || echo "  ! Snapshotide kontroll ebaõnnestus (best-effort)."
+  fi
+}
+
+# Laeb verify_snapshots.py tulemuse; kustutatud koopiad jäävad kaardistusse
+# SNAP_VERIFY_DELETED[url]="wayback_ts<TAB>checked_iso".
+load_snapshot_verify() {
+  SNAP_VERIFY_DELETED=()
+  [[ -f "${VERIFY_FILE}" ]] || return 0
+  local line url wb iso status rest
+  while IFS= read -r line; do
+    [[ -n "${line}" && "${line:0:1}" != "#" ]] || continue
+    IFS=$'\t' read -r url wb iso status rest <<< "${line}"
+    [[ "${status}" == "DELETED" ]] || continue
+    SNAP_VERIFY_DELETED["${url}"]="${wb}"$'\t'"${iso}"
+  done < "${VERIFY_FILE}"
+}
+
+# -----------------------------------------------------------------------------
 # STATUS.md aruanne – kogukonna- ja ajakirjandussõbralik, 11-osaline struktuur
 # -----------------------------------------------------------------------------
 write_status() {
   local tmp auth_label next_eet last_eet
-  local badge1 badge2 badge3 badge4 color_status color_pct
+  local badge1 badge2 badge3 badge4 badge5 color_status color_pct
   local now_unix rel30 rel30_s rel30_t
   local alert_kind alert_text
   local u name short final wayback unix fresh icon time_disp redirect links rec rest
@@ -1836,6 +1881,9 @@ write_status() {
   # Laadi isikkooseisu muudatuste nimekiri (detect jobi eelmise jooksu väljund),
   # et „Kogu arhiiv" tabel saaks näidata 👥 indikaatorit muutunud lehtedel.
   load_roster_changes
+
+  # Laadi Waybackist kustutatud koopiad (verify_snapshots.py eelmine tulemus).
+  load_snapshot_verify
 
   auth_label="EI (anonüümne)"; (( AUTH == 1 )) && auth_label="JAH (autenditud)"
   next_eet=$(ee_time "$(next_check_epoch)")
@@ -1862,7 +1910,12 @@ write_status() {
     badge2="https://img.shields.io/badge/$(url_encode "uuendatud EET/EEST")-$(url_encode "${last_eet}")-blue"
     badge3="https://img.shields.io/badge/$(url_encode "arhiveeritud ok / kokku (%)")-$(url_encode "${SUCCESS}/${PROCESSED} (${PCT}%)")-${color_pct}"
     badge4="https://img.shields.io/badge/$(url_encode "järgmine kontroll EET/EEST")-$(url_encode "${next_eet}")-lightgrey"
-    echo "![arhiivi seis](${badge1}) ![uuendatud EET/EEST](${badge2}) ![arhiveeritud ok/kokku](${badge3}) ![järgmine kontroll EET/EEST](${badge4})"
+    if (( ${#SNAP_VERIFY_DELETED[@]} > 0 )); then
+      badge5="https://img.shields.io/badge/$(url_encode "Waybackist kustutatud koopiaid")-$(url_encode "${#SNAP_VERIFY_DELETED[@]}")-red"
+      echo "![arhiivi seis](${badge1}) ![uuendatud EET/EEST](${badge2}) ![arhiveeritud ok/kokku](${badge3}) ![järgmine kontroll EET/EEST](${badge4}) ![kustutatud koopiaid](${badge5})"
+    else
+      echo "![arhiivi seis](${badge1}) ![uuendatud EET/EEST](${badge2}) ![arhiveeritud ok/kokku](${badge3}) ![järgmine kontroll EET/EEST](${badge4})"
+    fi
     echo ""
 
     # ---------- 1b. Ajakava hoiatusriba ----------
@@ -2068,6 +2121,26 @@ write_status() {
       echo "_Trendigraafik ilmub pärast 2. kontrolli – seni koguneb arhiivi ajalugu._"
       echo ""
     fi
+
+    # ---------- 6b. Waybackist kustutatud koopiad ----------
+    echo "### 🚫 Waybackist kustutatud koopiad"
+    echo ""
+    echo "Kontrollitakse, kas iga lehe viimane arhiveeritud koopia on Internet Archive'i Wayback Machine'is endiselt olemas (ei ole sealt kustutatud ega eemaldatud). Allpool on koopiad, mida indeksist enam ei leitud."
+    echo ""
+    if (( ${#SNAP_VERIFY_DELETED[@]} > 0 )); then
+      echo "| Leht | Eeldatav koopia (Wayback) | Kontrollitud (UTC) |"
+      echo "|---|---|---|"
+      for u in $(printf '%s\n' "${!SNAP_VERIFY_DELETED[@]}" | LC_ALL=C sort); do
+        name="${URL_LABEL[$u]:-$(default_label "$u")}"
+        rec="${SNAP_VERIFY_DELETED[$u]}"
+        wb="${rec%%$'\t'*}"
+        iso="${rec#*$'\t'}"
+        echo "| **$(md_text "$name")** ($(ext_link "$(default_label "$u")")) | [${wb}](https://web.archive.org/web/${wb}/$(md_url "$u")) | $(md_text "$iso") |"
+      done
+    else
+      echo "_Kustutatud koopiaid ei tuvastatud – kõik kontrollitud snapshotid on Wayback Machine'is endiselt olemas._"
+    fi
+    echo ""
   } > "${tmp}"
 
   # ---------- 7. Kogu arhiiv valdkondade kaupa ----------
@@ -2900,6 +2973,7 @@ else
   write_csv
   write_xml
   write_json
+  run_snapshot_verify
   write_status
 fi
 

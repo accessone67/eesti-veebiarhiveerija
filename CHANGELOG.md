@@ -157,6 +157,13 @@ standardit.
 
 ### Lisatud
 
+- **Snapshotide olemasolu kontroll (kustutamise tuvastamine)** – uus
+  `verify_snapshots.py` kontrollib pärast iga jooksu, kas `archive.sh` tehtud
+  Waybacki hetktõmmised on endiselt indeksis (CDX API, ajaaken ümber
+  `wayback_ts`); tulemus kirjutatakse `state/snapshot-verify.tsv`-sse.
+  `STATUS.md` näitab nüüd hoiatusmärgist „Waybackist kustutatud koopiaid" ja
+  sektsiooni „🚫 Waybackist kustutatud koopiad" (best-effort, ei mõjuta
+  arhiveerimise tulemust).
 - **Jooksu ajaloo koristus (Ajakava järelevalve)** – töövoo `Ajakava järelevalve`
   (`schedule-watchdog.yml`) viimane samm kustutab selle töövoo enda **vanad
   lõpetatud jooksud** ja jätab alles ainult viimased `RETENTION_RUNS`

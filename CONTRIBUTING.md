@@ -105,7 +105,7 @@ CI töövoog [`lint.yml`](.github/workflows/lint.yml) kontrollib iga PR-i korral
 - duplikaate (`bash dedupe.sh --check`),
 - suitsutesti (`archive.sh` kuivkäivitus + ekspordifailide kontroll).
 
-CI töövoog [`test.yml`](.github/workflows/test.yml) jooksutab 208 ühiktesti ning
+CI töövoog [`test.yml`](.github/workflows/test.yml) jooksutab 220 ühiktesti ning
 mõõdab seejärel katvust (`coverage.py`).
 
 ## Käsiraamatu (Wiki) muutmine
