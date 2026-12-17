@@ -8,6 +8,18 @@ standardit.
 
 ## [Avaldamata]
 
+### Turvalisus
+
+- **k-anonüümsus ja julgeoleku-/jõustruktuuride väikeüksuste välistamine**
+  isikkooseisu tuvastuses (`detect_isikkooseis.py`). Lahter avaldatakse nüüd
+  ainult siis, kui nii „enne" kui „pärast" sisaldavad vähemalt
+  `K_ANONYMITY = 5` isikut; julgeoleku-/jõustruktuuride alarühmad
+  (`Jõustruktuurid ja staabid`, `Politsei`, `Pääste`) jäetakse vaikimisi
+  võrdlusest ja avaldamisest välja kõrgema lävega `SECURITY_MIN_ROSTER = 15`.
+  See välistab kaudse isikute tuvastamise väikestes üksustes ja vähendab
+  operatiivse personaliinfo avalikuks tuleku riski. Dokumentatsioon on
+  ajakohastatud (README, OIGUSLIK-ANALUUS.md, wiki).
+
 ### Muudetud
 
 - **Väline ajastaja (cron-job.org) käivitab tootmisajakava** – GitHubi
@@ -145,6 +157,11 @@ standardit.
 
 ### Lisatud
 
+- **Jooksu ajaloo koristus (Ajakava järelevalve)** – töövoo `Ajakava järelevalve`
+  (`schedule-watchdog.yml`) viimane samm kustutab selle töövoo enda **vanad
+  lõpetatud jooksud** ja jätab alles ainult viimased `RETENTION_RUNS`
+  (vaikimisi 12). Kustutatakse AINULT `Ajakava järelevalve` jookse;
+  käimasolevaid/järjekorras olevaid jookse ega ühtki teist töövoogu ei puudutata.
 - **Autorluse tõend** – uus `AUTORLUS.md` (GPG-allkirjastatav autorlusdeklaratsioon,
   mis seob autori repositooriumiga) ja `verify_autorsus.sh` (kontrollib dokumendi
   GPG-allkirja ning commit'ide allkirju). Dokument on seotud `TEAVITUSED.md`,

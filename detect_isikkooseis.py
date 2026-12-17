@@ -24,7 +24,12 @@ Tööpõhimõte
 Ohutusreeglid (võrreldes eelmisega):
    - originaal URL-e EI külastata – kogu diff toimub Waybackist;
    - gitti EI salvestata loetavat isikkooseisu (nimesid/ametikohti);
-   - `puudub` (0 isikut) ja < 3 isikut lehti ei diffta;
+   - `puudub` (0 isikut) lehti ei diffta;
+   - k-anonüümsus: alla `K_ANONYMITY` isiku lahtreid (enne või pärast) ei
+     võrrelda ega avaldata, et välistada kaudne isikute tuvastamine;
+   - julgeoleku-/jõustruktuuride VÄIKEÜKSUSI (politsei, piirivalve, kaitsevägi,
+     Kaitseliit, pääste, sisekontroll jne) ei võrrelda ega avaldata vaikimisi
+     üldse – nende lävi on `SECURITY_MIN_ROSTER` (kõrgem kui üldine k-anonüümsus);
    - > 50% hüpe isikute arvus loetakse KAHTLASEKS (parseri tõrge, mitte
      personalimuutus) ja seda ei avaldata .md/RSS-väljundis.
 
@@ -124,6 +129,23 @@ IGNORED_DOMAINS = ("eesti.ee",)
 # asutused – nende "isikkooseis" oleks toimetus, mida me ei jälgi.
 MEDIA_GROUP_MARKERS = ("Meedia",)
 
+# k-anonüümsus: üksuse isikkooseisu lahter avaldatakse ainult siis, kui mõlemad
+# pooled ("enne" JA "pärast") sisaldavad vähemalt nii palju isikuid. Väiksemad
+# lahtrid võimaldaksid koos avaliku kontaktlehega kaudset isikute tuvastamist.
+K_ANONYMITY = 5
+
+# Julgeoleku-/jõustruktuuride (politsei, piirivalve, kaitsevägi, Kaitseliit, pääste,
+# sisekontroll jne) üksused on tundlikumad. Nende VÄIKEÜKSUSI ei võrrelda ega
+# avaldata vaikimisi üldse – lävi on kõrgem kui üldine k-anonüümsus.
+SECURITY_MIN_ROSTER = 15
+
+# Alarühma teekomponendid, mille korral loetakse leht julgeoleku-/jõustruktuuri
+# üksuseks. Katab nii "Riik - Jõustruktuurid ja staabid" haru (kaitsevägi, Kapo,
+# Välisluureamet, Kaitseliit, PPA staap, pääste/kriisihaldus, õiguskaitse ja
+# justiits) kui ka maakondlikud "Politsei" ja "Pääste" harud (prefektuurid,
+# jaoskonnad, komandod, talitused ja grupid).
+SECURITY_GROUP_MARKERS = ("Jõustruktuurid ja staabid", "Politsei", "Pääste")
+
 
 def is_ignored_domain(url: str) -> bool:
     """Kas URL-i host on (või kuulub) ignoreeritud domeeni alla."""
@@ -135,6 +157,18 @@ def is_media_group(subgroup: str) -> bool:
     """Kas alarühm märgib meediaväljaannet (nt 'Riik - Meedia - ...')."""
     parts = [p.strip() for p in (subgroup or "").split("-")]
     return any(p in MEDIA_GROUP_MARKERS for p in parts)
+
+
+def is_security_group(subgroup: str) -> bool:
+    """Kas alarühm märgib julgeoleku-/jõustruktuuri üksust (politsei, pääste, ...).
+
+    Katab nii „Riik - Jõustruktuurid ja staabid" kui ka maakondlikud „Politsei"
+    ja „Pääste" harud. Väärtuse „Politsei-" algusega komponendid (nt
+    „Politsei- ja Piirivalveamet (Staap)") lagunevad sidekriipsu kohalt, mistõttu
+    „Politsei" tabab neid samuti.
+    """
+    parts = [p.strip() for p in (subgroup or "").split("-")]
+    return any(p in SECURITY_GROUP_MARKERS for p in parts)
 
 
 def _skip_if_checked_today(prev_row: dict | None, wayback_ts: str,
@@ -654,22 +688,34 @@ def diff_counts(prev: dict, cur: dict) -> tuple[int | None, int | None, int | No
     return lisandus, lahkus, amk
 
 
-def classify(prev: dict, cur: dict) -> str | None:
-    """Tagastab 'koosseis', 'ametikohad', 'KAHTLANE' või None."""
+def classify(prev: dict, cur: dict, min_roster: int = K_ANONYMITY) -> str | None:
+    """Tagastab 'koosseis', 'ametikohad', 'KAHTLANE' või None.
+
+    `min_roster` on k-anonüümsuse lävi: mõlemad pooled ("enne" JA "pärast")
+    peavad sisaldama vähemalt nii palju isikuid, muidu ei ole lahter võrreldav
+    ega avaldatav. Julgeoleku-/jõustruktuuride puhul antakse kõrgem lävi
+    (SECURITY_MIN_ROSTER), et nende väikeüksuseid üldse mitte võrrelda ega
+    avaldata.
+    """
     vana = int(prev.get("isikute_arv") or 0)
     uus = int(cur.get("isikute_arv") or 0)
 
-    # Quality gate: tühi/väga väike leht ei ole võrreldav.
-    if cur.get("meetod") == "puudub" or uus < 3:
+    # Quality gate: tühi leht ei ole võrreldav; k-anonüümsus: alla läve lahtrit
+    # ei võrrelda ega avaldata.
+    if cur.get("meetod") == "puudub" or uus < min_roster:
         return None
 
     # Eelmine hetktõmmis oli tühi/katkine, praegune on loetav – see on
     # peaaegu alati lehe/parseri paranemine, mitte massiline palkamine.
-    if vana == 0 and uus > 0:
+    if vana == 0:
         return "KAHTLANE"
 
+    # k-anonüümsus: ka "enne" lahter peab olema üle läve.
+    if vana < min_roster:
+        return None
+
     # Sanity: liiga suur hüpe on peaaegu alati parseri/lehe tõrge.
-    if vana and (abs(uus - vana) / float(vana)) > 0.5:
+    if (abs(uus - vana) / float(vana)) > 0.5:
         return "KAHTLANE"
 
     if prev.get("koosseisu_sha") != cur.get("koosseisu_sha"):
@@ -873,6 +919,7 @@ def read_snapshot_entries(csv_path: str, category: str, skip_ignored: bool = Tru
                 "final_url": final_url,
                 "ava_url": ava,
                 "wayback_ts": wayback_ts_from_url(ava),
+                "alarühm": (row.get("alarühm") or "").strip(),
             })
     entries.sort(key=lambda e: e["final_url"])
     return entries
@@ -1146,6 +1193,11 @@ def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = ""
         "- Võrdlus toimub **ainult Wayback Machine'i** koopiate põhjal; originaalservereid ei külastata.",
         "- Isikkooseisust arvutatakse **sõrmejäljed** (räsid) ja võrreldakse; sellesse faili ega",
         "  gitti ei salvestata nimesid, ametikohti ega kontaktandmeid.",
+        "- **k-anonüümsus:** alla %d isiku jäävaid lahtreid (enne või pärast) ei võrrelda ega" % K_ANONYMITY,
+        "  avaldata, et välistada kaudne isikute tuvastamine.",
+        "- **Julgeoleku-/jõustruktuuride väikeüksuseid** (politsei, piirivalve, kaitsevägi,",
+        "  Kaitseliit, pääste, sisekontroll jne; alla %d isiku) ei võrrelda ega avaldata" % SECURITY_MIN_ROSTER,
+        "  vaikimisi üldse.",
         "- Järsud, üle 50% hüpped ja tühjad lehed loetakse pigem lehe/parseri tõrkeks ning neid",
         "  logisse **ei** kanta.",
         "- Logi on **kumulatiivne**: uued kanded lisatakse ettepoole, vanu ei kustutata.",
@@ -1584,9 +1636,17 @@ def main() -> int:
                 baseline[key] = baseline_row(key, entry["wayback_ts"], cur)
             return False, False
 
-        muutus = classify(prev, cur)
+        # k-anonüümsus + julgeoleku-/jõustruktuuride väikeüksuste kaitse:
+        # tundlike rühmade puhul kehtib kõrgem lävi, nii et nende väikeüksuseid
+        # (nt 3–10-liikmelisi politseijaoskondi, komandosid, talitusi) üldse ei
+        # võrrelda ega avaldata.
+        min_roster = (SECURITY_MIN_ROSTER
+                      if is_security_group(entry.get("alarühm") or "")
+                      else K_ANONYMITY)
+        muutus = classify(prev, cur, min_roster=min_roster)
         if muutus is None:
-            # Nt väike leht, mida ei tohi diffta – uuenda baas, aga ära emiteeri.
+            # Nt alla k-anonüümsuse läve jääv leht või tundlik väikeüksus –
+            # uuenda baas, aga ära emiteeri.
             baseline[key] = baseline_row(key, entry["wayback_ts"], cur)
             return False, False
 

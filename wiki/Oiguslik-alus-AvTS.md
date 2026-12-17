@@ -53,8 +53,13 @@ Projekt teeb seda nii:
 - salvestab **ainult räsid ja arvud** – mitte ühtegi nime, e-posti ega telefoninumbrit;
   muutuse suunda näidatakse ainult **agregaatarvudena** (lisandus / lahkus /
   ametikohamuutus), mis ei võimalda isikuid tuvastada;
-- alla 3 isiku lehti ja järske, üle 50% hüppeid **ei avaldata** (kaitseb tundlikke
-  väikekollektiive ja väldib valehäireid).
+- rakendab **k-anonüümsust** (`K_ANONYMITY = 5`): alla 5 isiku jäävaid lahtreid
+  (enne või pärast) ei võrrelda ega avaldata, et välistada kaudne tuvastamine
+  väikestes üksustes;
+- jätab **julgeoleku-/jõustruktuuride väikeüksused** (politsei, piirivalve,
+  kaitsevägi, Kaitseliit, pääste, sisekontroll jne) vaikimisi võrdlusest ja
+  avaldamisest välja kõrgema lävega (`SECURITY_MIN_ROSTER = 15`);
+- järske, üle 50% hüppeid **ei avaldata** (väldib valehäireid).
 
 Seega on tulemus anonümiseeritud: muutuse **fakt** on avalikkusele nähtav,
 konkreetsed isikud aga mitte. Täpsemalt:
@@ -93,7 +98,10 @@ juurdepääs ja mille taaskasutamine on seadusega tagatud.
 Ei. Projekt salvestab ainult räsid ja arvud, mitte nimesid. Väljund ei võimalda
 isikuid tuvastada. Avaldatav isikute arv (näiteks „42 → 43 isikut") on
 statistiline agregaat, mis ei ole isikuandmed – see ei ole seostatav ühegi
-konkreetse inimesega.
+konkreetse inimesega. Väikeste üksuste kaitseks on rakendatud **k-anonüümsus**
+(`K_ANONYMITY = 5`) ning **julgeoleku-/jõustruktuuride väikeüksused** jäetakse
+vaikimisi võrdlusest ja avaldamisest välja (`SECURITY_MIN_ROSTER = 15`), sest
+seal võiks väike arv koos avaliku kontaktlehega võimaldada kaudset tuvastamist.
 
 **Kas projekt on illegaalne andmekogu?**
 Ei. See ei ole AvTS-i mõttes andmekogu, sest seda ei ole asutatud seadusega ega

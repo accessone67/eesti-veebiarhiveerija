@@ -89,8 +89,12 @@ kas mõne asutuse **isikkooseis** (kontaktide/personali nimekiri) on muutunud:
   PDF-arhiiv; üksikud manused (PDF-id, dokumendid) ei pruugi alati kaasa
   talletuda.
 - **Isikkooseisu tuvastamise piirangud** – lehed, kus kontaktandmed laetakse
-  alles brauseris (JavaScript/SPA) või kus nimekiri on väga väike (alla 3
-  isiku), jäetakse võrdlusest välja. Järsud, üle 50% kõikumised loetakse pigem
+  alles brauseris (JavaScript/SPA), jäetakse võrdlusest välja. Rakendatud on
+  **k-anonüümsus** (`K_ANONYMITY = 5`): lahtreid, mille „enne" või „pärast" pool
+  jääb alla 5 isiku, ei võrrelda ega avaldata. **Julgeoleku-/jõustruktuuride
+  väikeüksused** (politsei, piirivalve, kaitsevägi, Kaitseliit, pääste,
+  sisekontroll jne) jäetakse vaikimisi võrdlusest ja avaldamisest välja kõrgema
+  lävega (`SECURITY_MIN_ROSTER = 15`). Järsud, üle 50% kõikumised loetakse pigem
   lehe/parseri tõrkeks kui personalimuutuseks ja neid ei avaldata.
 
 ## Andmekaitse ja sõltumatus

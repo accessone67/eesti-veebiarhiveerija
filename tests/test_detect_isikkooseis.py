@@ -220,6 +220,28 @@ class ClassifyTest(unittest.TestCase):
         cur = {"meetod": "struktuur", "isikute_arv": 10, "koosseisu_sha": "a", "ametite_sha": "x"}
         self.assertIsNone(detect.classify(self._prev(10), cur))
 
+    def test_k_anonuumsus_parast_alla_lave(self):
+        # "pärast" lahter (4) jääb alla K_ANONYMITY=5 – ei võrrelda ega avaldata.
+        cur = {"meetod": "struktuur", "isikute_arv": 4, "koosseisu_sha": "b", "ametite_sha": "x"}
+        self.assertIsNone(detect.classify(self._prev(10), cur))
+
+    def test_k_anonuumsus_enne_alla_lave(self):
+        # "enne" lahter (4) jääb alla läve, kuigi "pärast" on üle (10) – ei avaldata.
+        cur = {"meetod": "struktuur", "isikute_arv": 10, "koosseisu_sha": "b", "ametite_sha": "x"}
+        self.assertIsNone(detect.classify(self._prev(4), cur))
+
+    def test_security_min_roster_korgem_lavi(self):
+        # Julgeolekuüksuste puhul kehtib SECURITY_MIN_ROSTER=15: 10 isikut on
+        # üldise k-anonüümsuse jaoks küll piisav, kuid tundliku üksuse jaoks
+        # väike – ei tohi võrrelda/avaldata.
+        cur = {"meetod": "struktuur", "isikute_arv": 10, "koosseisu_sha": "b", "ametite_sha": "x"}
+        self.assertIsNone(detect.classify(self._prev(10), cur, min_roster=detect.SECURITY_MIN_ROSTER))
+
+    def test_security_min_roster_suur_uksus_lubatud(self):
+        # Suur julgeolekuüksus (20 isikut) jääb üle läve ja seda võib võrrelda.
+        cur = {"meetod": "struktuur", "isikute_arv": 21, "koosseisu_sha": "b", "ametite_sha": "x"}
+        self.assertEqual(detect.classify(self._prev(20), cur, min_roster=detect.SECURITY_MIN_ROSTER), "koosseis")
+
 
 # ---------------------------------------------------------------------------
 # Baseline ja ajalugu (faili I/O)
@@ -313,6 +335,15 @@ class CsvReadTest(unittest.TestCase):
         self.assertTrue(detect.is_media_group("Maakonnad - Harjumaa - Meedia"))
         self.assertFalse(detect.is_media_group("Riik - Ministeeriumid"))
         self.assertFalse(detect.is_media_group(""))
+
+    def test_is_security_group(self):
+        self.assertTrue(detect.is_security_group("Riik - Jõustruktuurid ja staabid - Riigikaitse ja luure"))
+        self.assertTrue(detect.is_security_group("Riik - Jõustruktuurid ja staabid - Politsei- ja Piirivalveamet (Staap) - Sisekontrollibüroo"))
+        self.assertTrue(detect.is_security_group("Maakonnad - Harjumaa - Linnad - Tallinn - Politsei - Ida-Harju politseijaoskond"))
+        self.assertTrue(detect.is_security_group("Maakonnad - Harjumaa - Maakondlik - Pääste - Põhja päästekeskus"))
+        self.assertFalse(detect.is_security_group("Riik - Ministeeriumid"))
+        self.assertFalse(detect.is_security_group("Maakonnad - Harjumaa - Linnad - Tallinn - Kohtud"))
+        self.assertFalse(detect.is_security_group(""))
 
     def test_read_snapshot_entries_skips_media(self):
         csv = (
@@ -812,10 +843,15 @@ class MainLocalTest(unittest.TestCase):
             prev = os.path.join(d, "prev")
             os.makedirs(cur)
             os.makedirs(prev)
+            # NB! k-anonüümsuse lävi on K_ANONYMITY=5: alla selle jäävaid
+            # lahtreid ei võrrelda ega avaldata. Kasutame seetõttu 6 -> 5
+            # muutust, mis jääb üle läve.
             self._write(cur, "0001_Riigikohus_20260102120000_aaa.html",
-                        ["Jüri Tamm", "Mari Kask", "Peeter Pähkel"])
+                        ["Jüri Tamm", "Mari Kask", "Peeter Pähkel",
+                         "Liisa Leht", "Toomas Teder", "Kati Kask"])
             self._write(prev, "0001_Riigikohus_20260101120000_bbb.html",
-                        ["Jüri Tamm", "Mari Kask"])
+                        ["Jüri Tamm", "Mari Kask", "Peeter Pähkel",
+                         "Liisa Leht", "Toomas Teder"])
 
             baseline = os.path.join(d, "baseline.tsv")
             cdx_cache = os.path.join(d, "cdx-cache.tsv")
@@ -839,7 +875,7 @@ class MainLocalTest(unittest.TestCase):
             self.assertTrue(os.path.exists(jfile))
             with open(jfile, encoding="utf-8") as fh:
                 history = json.load(fh)
-            # 3 -> 2 muutus on tuvastatud ja emiteeritud.
+            # 6 -> 5 muutus on tuvastatud ja emiteeritud (üle k-anonüümsuse läve).
             self.assertTrue(any(it.get("staatus") == "muutus" for it in history["items"]))
 
 

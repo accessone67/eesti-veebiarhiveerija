@@ -28,6 +28,13 @@ Tuvastus **ei hõlma meediaväljaandeid** (uudised, tele/raadio, ajakirjad) –
 nende toimetus ei ole asutuse personalinimekiri, mida projekt jälgiks. Meedia
 jäetakse vaikimisi alarühma `Meedia` järgi välja.
 
+**Privaatsuskaitse:** rakendatud on **k-anonüümsus** (`K_ANONYMITY = 5`) – alla
+5 isiku jäävaid lahtreid (enne või pärast) ei võrrelda ega avaldata. Lisaks
+jäetakse **julgeoleku-/jõustruktuuride väikeüksused** (politsei, piirivalve,
+kaitsevägi, Kaitseliit, pääste, sisekontroll jne) vaikimisi võrdlusest ja
+avaldamisest välja kõrgema lävega (`SECURITY_MIN_ROSTER = 15`), sest seal võiks
+väike arv koos avaliku kontaktlehega võimaldada kaudset tuvastamist.
+
 **Iga leht teeb ühe eduka kontrolli ööpäevas** (UTC kalendripäeva ankur, sama
 loogika nagu arhiveerimistsüklis): lehed, mida on juba **täna** edukalt
 kontrollitud, jäetakse vahele ja neid ei laeta uuesti alla – nii ei korrata

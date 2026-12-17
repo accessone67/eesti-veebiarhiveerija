@@ -7,7 +7,7 @@
 | **Dokumendi liik** | Õiguslik analüüs (vastavushinnang) |
 | **Reguleerimisese** | käesoleva repositooriumi (`accessone67/eesti-veebiarhiveerija`) skriptid ja nende loodavad/talletatavad/viidatavad andmed |
 | **Õiguslik alus** | Avaliku teabe seadus (AvTS), RT I 2000, 92, 597 – kehtiv redaktsioon alates 01.12.2026 (kontrollitud Riigi Teataja ametliku tervikteksti vastu); täiendavalt viidatud Isikuandmete kaitse seadus (IKS) ja autoriõiguse seadus (AutÕS) |
-| **Koostamise kuupäev** | 09.12.2026 (viimati üle vaadatud ja täiendatud 10.12.2026 – lisatud koosseisu arvu käsitlus p 5.2 ja K10 ning teavituste logi viide p 8.9) |
+| **Koostamise kuupäev** | 09.12.2026 (viimati üle vaadatud ja täiendatud 16.12.2026 – rakendatud k-anonüümsus (K_ANONYMITY=5) ning julgeoleku-/jõustruktuuride väikeüksuste vaikimisi välistamine isikkooseisu võrdlusest ja avaldamisest (SECURITY_MIN_ROSTER=15); vt p 3.3, 5.2, 5.5, K10 ja 8.10) |
 | **Autor / haldaja** | Tambet Paide ([@accessone67](https://github.com/accessone67)), projekti autor ja haldaja |
 | **Staatus** | Informatiivne vastavushinnang; ei asenda üksikjuhtumi õigusnõustamist |
 
@@ -134,8 +134,10 @@ loo ega avalda.
    originaallehele. Nimesid ega ametikohti ei salvestata ka suunaarvude
    arvutamisel – need arvutatakse mälus kahe nimekirja vahena ja väljundisse
    kirjutatakse ainult arvud.
-6. Kvaliteediväravad: alla 3 isiku lehti ja üle 50% hüppeid ei avaldata
-   (loetakse lehe/parseri tõrkeks).
+6. Kvaliteediväravad: tühjad lehed, alla k-anonüümsuse läve (`K_ANONYMITY=5`)
+   jäävad lahtrid (nii „enne" kui „pärast"), julgeoleku-/jõustruktuuride
+   väikeüksused (alla `SECURITY_MIN_ROSTER=15`) ning üle 50% hüpped ei jõua
+   avaldatavasse logisse (viimased loetakse lehe/parseri tõrkeks).
 
 Näide: avaliku sektori kontaktlehed – sealhulgas Politsei- ja Piirivalveameti
 struktuuriüksuste lehed (`politsei.ee/et/kontaktid/...`) – võivad sisaldada
@@ -311,21 +313,28 @@ teave kasutamiseks vajadusel **viisil, mis ei kahjusta eraelu puutumatust**
 - repositooriumi ei kirjutata ühtegi nime, ametikohta, e-posti ega telefoninumbrit;
 - muutuse suund avaldatakse üksnes **agregaatarvudena** (lisandus / lahkus /
   ametikohamuutus), mis ei võimalda isikuid tuvastada;
-- alla 3 isiku lehti ja üle 50% hüppeid ei avaldata (valepositiivide ja
-  tundlike väikekollektiivide kaitse).
+- rakendatud on **k-anonüümsus**: lahter avaldatakse ainult siis, kui nii
+  „enne" kui ka „pärast" sisaldavad vähemalt `K_ANONYMITY = 5` isikut; alla selle
+  jäävaid lahtreid ei võrrelda ega avaldata;
+- **julgeoleku-/jõustruktuuride väikeüksuseid** (politsei, piirivalve, kaitsevägi,
+  Kaitseliit, pääste, sisekontroll jne; alla `SECURITY_MIN_ROSTER = 15` isiku)
+  ei võrrelda ega avaldata vaikimisi üldse – nende lävi on teadlikult kõrgem;
+- üle 50% hüppeid ei avaldata (valepositiivide kaitse).
 
-**Koosseisu arv (isikute arv) ei ole isikuandmed.** Avaldatav kuju
-„isikuid enne → pärast“ (näiteks „42 → 43“) ja muutuse suund („lisandus 1,
-lahkus 0“) on **statistiline agregaat**: see on asutuse töötajate koguarvu või
-selle muutuse kirjeldus, mis ei ole seostatav ühegi konkreetse füüsilise
-isikuga ega võimalda isikuid tuvastada. Isikuandmete kaitse üldmääruse
+**Koosseisu arv (isikute arv) ei ole isikuandmed** – suurte üksuste puhul.
+Avaldatav kuju „isikuid enne → pärast“ (näiteks „42 → 43“) ja muutuse suund
+(„lisandus 1, lahkus 0“) on **statistiline agregaat**: see on asutuse töötajate
+koguarvu või selle muutuse kirjeldus, mis ei ole seostatav ühegi konkreetse
+füüsilise isikuga ega võimalda isikuid tuvastada. Isikuandmete kaitse üldmääruse
 (EL 2016/679) artikli 4 lõike 1 ja Isikuandmete kaitse seaduse mõttes on
-isikuandmed teave *tuvastatud või tuvastatava* füüsilise isiku kohta; asutuse
-töötajate arv (või selle muutus) selliseks teabeks ei kvalifitseeru. Tegemist on
-sama liiki anonüümse statistika avaldamisega nagu see, mida asutused ise oma
-töötajate arvu, eelarve või koosseisu kohta avaldavad. Alla 3 isiku lehtede
-väljajätmine kõrvaldab omakorda hüpoteetilise olukorra, kus väga väikese
-üksuse arv võiks koos muu avaliku teabega kaudselt viidata konkreetsele isikule.
+isikuandmed teave *tuvastatud või tuvastatava* füüsilise isiku kohta; suure
+asutuse töötajate arv (või selle muutus) selliseks teabeks ei kvalifitseeru.
+**Väikestes üksustes see eeldus aga ei kehti:** kolme-nelja-liikmelise üksuse
+arv koos avaliku kontaktlehega võib võimaldada kaudset tuvastamist. Seepärast
+on k-anonüümsuse lävi kehtestatud: alla `K_ANONYMITY` isiku lahtreid ei avaldata
+üldse ning julgeoleku-/jõustruktuuride puhul on lävi kõrgem
+(`SECURITY_MIN_ROSTER`), sest seal on kaudse tuvastamise (ja operatiivse
+personaliinfo avalikuks tuleku) risk suurem.
 
 Tulemus on isikuandmete **minimaliseeritud** töötlemine: muutuse fakt on tuvastatav
 ja avalikkusele kasulik, kuid konkreetsed isikud ei ole väljundi kaudu
@@ -395,12 +404,17 @@ Projekt:
 Isikkooseisu osas: need lehed võivad sisaldada avalikke ametnike nimesid (nt
 struktuuriüksuse juht, teenistujad), mille asutus on ise avaldanud. Projekt
 tuletab neist **üksnes SHA-256 räsid ja isikute arvu**; nimesid ei salvestata ega
-avalkustata. Alla 3 isiku lehti ei võrrelda (täiendav kaitse väikekollektiividele).
-See vastab AvTS § 3¹ lg 7–8 ja § 35 lg 1 p 12 nõuetele.
+avalkustata. Täiendava kaitsena ei võrrelda ega avaldata projekt julgeoleku-/
+jõustruktuuride **väikeüksuseid** (alla `SECURITY_MIN_ROSTER = 15` isiku)
+vaikimisi üldse – nende isikkooseisu muutusi ei kanta logisse ega RSS-i. Suurte
+üksuste puhul kehtib üldine k-anonüümsuse lävi (`K_ANONYMITY = 5`). See vastab
+AvTS § 3¹ lg 7–8 ja § 35 lg 1 p 12 nõuetele ning vähendab oluliselt kaudse
+tuvastamise ja operatiivse personaliinfo avalikuks tuleku riski.
 
-**Järeldus:** jõustruktuuride juba avalikustatud kontaktlehtede arhiveerimine ja
-nende isikkooseisu muutuste jälgimine (räside ja arvude põhjal) on Avaliku teabe
-seadusega kooskõlas – ühtegi piiratud teavet ei hangita ega avalikustata.
+**Järeldus:** jõustruktuuride juba avalikustatud kontaktlehtede arhiveerimine on
+Avaliku teabe seadusega kooskõlas; nende isikkooseisu muutuste jälgimine piirdub
+suurte üksuste anonüümse agregaadiga, väikeüksuseid vaikimisi ei võrrelda ega
+avaldata – ühtegi piiratud teavet ei hangita ega avalikustata.
 
 ---
 
@@ -497,9 +511,13 @@ agregaat – mitte isikuandmed EL 2016/679 art 4 lg 1 ega IKS mõttes, sest see 
 ole seostatav ühegi tuvastatud ega tuvastatava füüsilise isikuga. Nimesid,
 ametikohti ega kontaktandmeid projekt ei avalda (räsid + arvud üksnes). Lähteandmed
 (nimekiri) on asutuse enda avalikustatud avalik teave (AvTS § 3, § 28–31), mille
-taaskasutamine on AvTS § 3¹ kohaselt lubatud. Väikeste üksuste kaitseks jäetakse
-alla 3 isiku lehed võrdlusest ja avaldamisest välja, mis välistab kaudse
-tuvastamise väga väikestes kollektiivides. (Vt täpsemalt p 5.2 ja 5.5.)
+taaskasutamine on AvTS § 3¹ kohaselt lubatud. Väikeste üksuste kaitseks on
+rakendatud **k-anonüümsus** (`K_ANONYMITY = 5`): alla selle jäävaid lahtreid
+(„enne" või „pärast") ei võrrelda ega avaldata. **Julgeoleku-/jõustruktuuride
+väikeüksused** (politsei, piirivalve, kaitsevägi, Kaitseliit, pääste,
+sisekontroll jne) on vaikimisi välistatud veelgi kõrgema lävega
+(`SECURITY_MIN_ROSTER = 15`), sest seal on kaudse tuvastamise ja operatiivse
+personaliinfo avalikuks tuleku risk suurem. (Vt täpsemalt p 5.2 ja 5.5.)
 
 ---
 
@@ -539,6 +557,13 @@ läbipaistvust:
    ametlikult teavitanud projekti olemasolust (vt `TEAVITUSED.md`). Sarnaste
    vabatahtlike teavituste jätkamine jõustruktuuride linkide puhul (vt p 5.5)
    suurendab läbipaistvust ja õiguskindlust.
+10. **k-anonüümsus ja julgeolekuüksuste väikeüksuste välistamine (rakendatud).**
+    `detect_isikkooseis.py` ei võrdle ega avalda lahtreid, mis jäävad alla
+    `K_ANONYMITY = 5` isiku (enne või pärast); julgeoleku-/jõustruktuuride
+    (alarühmad `Jõustruktuurid ja staabid`, `Politsei`, `Pääste`) väikeüksused
+    jäetakse vaikimisi võrdlusest ja avaldamisest välja kõrgema lävega
+    `SECURITY_MIN_ROSTER = 15`. See välistab kaudse tuvastamise väikestes
+    üksustes ja vähendab operatiivse personaliinfo avalikuks tuleku riski.
 
 ---
 
@@ -569,5 +594,6 @@ hinnangu vajadusel tuleb konsulteerida litsentseeritud õigusnõustajaga.
 
 ---
 
-_Fail: `OIGUSLIK-ANALUUS.md` · Koostatud 09.12.2026, täiendatud 10.12.2026 ·
+_Fail: `OIGUSLIK-ANALUUS.md` · Koostatud 09.12.2026, täiendatud 10.12.2026 ja
+16.12.2026 (k-anonüümsus ja julgeolekuüksuste väikeüksuste välistamine) ·
 Autor: Tambet Paide ([@accessone67](https://github.com/accessone67)) · Seotud käsiraamatu leht: `wiki/Oiguslik-alus-AvTS.md`_

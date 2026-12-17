@@ -490,3 +490,48 @@ jobs:
                 [[ -z "${n}" ]] && continue
                 gh issue close "${n}" --comment "Värske arhiveerimisjooks on edukalt lõpetatud (viimane: ${LAST_FINISHED}) – ajakava töötab jälle."
               done
+
+      - name: Kustuta vanad jooksud (jäta alles 12 viimast)
+        # Koristab SELLE töövoo (Ajakava järelevalve) enda jooksulogi: kustutab
+        # vanad lõpetatud jooksud ja jätab alles ainult RETENTION_RUNS uusimat
+        # (vaikimisi 12). Töövoog käib iga tund (24×/päevas), seega koguneb
+        # ~720 jooksu kuus; Actions-vaate puhtana hoidmine hõlbustab ülevaatamist.
+        #
+        # Ohutus: kustutatakse AINULT selle töövoo (schedule-watchdog.yml)
+        # `completed` jookse. Käimasolevat/järjekorras olevat jooksu ega ühtki
+        # TEIST töövoogu (nt Wayback arhiveerimine) ei puudutata.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_RUNS: '12'
+        run: |
+          set -euo pipefail
+
+          retention="${RETENTION_RUNS:-12}"
+          if ! [[ "${retention}" =~ ^[0-9]+$ ]] || (( retention < 1 )); then
+            echo "::error::RETENTION_RUNS peab olema positiivne täisarv (sain: '${retention}')."
+            exit 1
+          fi
+
+          # gh run list tagastab uusimad eespool. Võtame ainult LÕPETATUD jooksud,
+          # et mitte kunagi kustutada parasjagu käivat/järjekorras olevat jooksu.
+          mapfile -t run_ids < <(
+            gh run list --workflow schedule-watchdog.yml --limit 200 \
+              --json databaseId,status \
+              --jq '.[] | select(.status == "completed") | .databaseId'
+          )
+
+          if (( ${#run_ids[@]} <= retention )); then
+            echo "Lõpetatud jookse on ${#run_ids[@]} (<= ${retention}) – midagi ei kustutata."
+            exit 0
+          fi
+
+          # Esimesed N (uusimad) jäävad alles; ülejäänud kustutatakse.
+          to_delete=( "${run_ids[@]:${retention}}" )
+          echo "Jookse kokku: ${#run_ids[@]}, jääb alles: ${retention}, kustutan: ${#to_delete[@]}."
+          for id in "${to_delete[@]}"; do
+            [[ -z "${id}" ]] && continue
+            echo "  kustutan jooksu ${id} ..."
+            gh run delete "${id}" || echo "::warning::jooksu ${id} kustutamine ebaõnnestus"
+          done
+          echo "Koristus valmis."
