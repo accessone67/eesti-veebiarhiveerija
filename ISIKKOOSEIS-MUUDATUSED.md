@@ -9,7 +9,7 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 17.12.2026 19:55 EET |
+| 🕒 **Viimati uuendatud** | 17.12.2026 23:44 EET |
 | 📊 **Muudatusi kokku** | 83 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
@@ -165,6 +165,11 @@ näed täpselt, mis kahe arhiveeritud koopia vahel muutus.
 - Võrdlus toimub **ainult Wayback Machine'i** koopiate põhjal; originaalservereid ei külastata.
 - Isikkooseisust arvutatakse **sõrmejäljed** (räsid) ja võrreldakse; sellesse faili ega
   gitti ei salvestata nimesid, ametikohti ega kontaktandmeid.
+- **k-anonüümsus:** alla 5 isiku jäävaid lahtreid (enne või pärast) ei võrrelda ega
+  avaldata, et välistada kaudne isikute tuvastamine.
+- **Julgeoleku-/jõustruktuuride väikeüksuseid** (politsei, piirivalve, kaitsevägi,
+  Kaitseliit, pääste, sisekontroll jne; alla 15 isiku) ei võrrelda ega avaldata
+  vaikimisi üldse.
 - Järsud, üle 50% hüpped ja tühjad lehed loetakse pigem lehe/parseri tõrkeks ning neid
   logisse **ei** kanta.
 - Logi on **kumulatiivne**: uued kanded lisatakse ettepoole, vanu ei kustutata.
