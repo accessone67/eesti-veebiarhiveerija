@@ -2474,7 +2474,7 @@
     },
     "https://eis.ee/meist/kontaktid/": {
       "id": "9a110327ff9f4b4c",
-      "avastatud_utc": "2026-12-17T12:11:32Z",
+      "avastatud_utc": "2026-12-17T16:09:50Z",
       "staatus": "kahtlane",
       "muutus": "KAHTLANE",
       "asutus": "Ettevõtluse ja Innovatsiooni Sihtasutus",
@@ -2501,5 +2501,5 @@
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
   "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2026-12-17T12:24:56Z"
+  "generated_at_utc": "2026-12-17T16:14:06Z"
 }
