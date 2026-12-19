@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-19.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-92-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
+![uuendatud](https://img.shields.io/badge/uuendatud-19.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-97-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 19.12.2026 09:24 EET |
-| 📊 **Muudatusi kokku** | 92 |
+| 🕒 **Viimati uuendatud** | 19.12.2026 17:57 EET |
+| 📊 **Muudatusi kokku** | 97 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 📖 **Lugemisjuhend** | [Wiki: Isikkooseisu muudatuste jälgimine](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine) |
@@ -19,24 +19,29 @@
 
 ## 📌 Viimased muudatused
 
-- **19.12.2026 06:52** · 👥 **Anija Vallavalitsus** — koosseis muutus (42 → 43 isikut; lisandus 1, lahkus 0)
-  - Arhiiv: [enne](https://web.archive.org/web/20261217051023/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261219045246/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) · [Originaal](https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/)
-- **18.12.2026 20:14** · 👥 **Ettevõtluse ja Innovatsiooni Sihtasutus** — koosseis muutus (352 → 353 isikut; lisandus 1, lahkus 0)
-  - Arhiiv: [enne](https://web.archive.org/web/20261217044448/https://eis.ee/meist/kontaktid/) → [pärast](https://web.archive.org/web/20261218181459/https://eis.ee/meist/kontaktid/) · [Originaal](https://eis.ee/meist/kontaktid/)
-- **18.12.2026 17:09** · 👥 **Kaitseliit** — koosseis muutus (280 → 279 isikut; lisandus 1, lahkus 2)
-  - Arhiiv: [enne](https://web.archive.org/web/20261217033704/https://kaitseliit.ee/et/kontakt/) → [pärast](https://web.archive.org/web/20261218150916/https://kaitseliit.ee/et/kontakt/) · [Originaal](https://kaitseliit.ee/et/kontakt/)
-- **19.12.2026 08:35** · 👥 **Majandus- ja Kommunikatsiooniministeerium** — koosseis muutus (169 → 168 isikut; lisandus 0, lahkus 1)
-  - Arhiiv: [enne](https://web.archive.org/web/20261217034921/https://mkm.ee/kontakt) → [pärast](https://web.archive.org/web/20261219063507/https://mkm.ee/kontakt) · [Originaal](https://mkm.ee/kontakt)
-- **19.12.2026 08:04** · 👥 **Viimsi Vallavalitsus** — koosseis muutus (121 → 122 isikut; lisandus 1, lahkus 0)
-  - Arhiiv: [enne](https://web.archive.org/web/20261217022403/https://viimsi.ee/kontaktid) → [pärast](https://web.archive.org/web/20261219060418/https://viimsi.ee/kontaktid) · [Originaal](https://viimsi.ee/kontaktid)
+- **19.12.2026 12:39** · 👥 **Maa- ja Ruumiamet** — koosseis muutus (316 → 315 isikut)
+  - Arhiiv: [enne](https://web.archive.org/web/20261217091319/https://maaruum.ee/kontakt) → [pärast](https://web.archive.org/web/20261219103948/https://maaruum.ee/kontakt) · [Originaal](https://maaruum.ee/kontakt)
+- **19.12.2026 14:18** · 👥 **Märjamaa Vallavalitsus** — koosseis muutus (44 → 43 isikut; lisandus 0, lahkus 1)
+  - Arhiiv: [enne](https://web.archive.org/web/20261217085002/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) → [pärast](https://web.archive.org/web/20261219121801/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) · [Originaal](https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad)
+- **19.12.2026 10:51** · 👥 **Vabariigi Presidendi Kantselei** — koosseis muutus (71 → 67 isikut)
+  - Arhiiv: [enne](https://web.archive.org/web/20261217064132/https://president.ee/kontakt) → [pärast](https://web.archive.org/web/20261219085131/https://president.ee/kontakt) · [Originaal](https://president.ee/kontakt)
+- **19.12.2026 10:22** · 👥 **Rae Vallavalitsus** — koosseis muutus (99 → 100 isikut)
+  - Arhiiv: [enne](https://web.archive.org/web/20261217061940/https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid) → [pärast](https://web.archive.org/web/20261219082207/https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid) · [Originaal](https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid)
+- **19.12.2026 10:05** · 👥 **Jõgeva Vallavalitsus** — koosseis muutus (53 → 53 isikut; lisandus 1, lahkus 1)
+  - Arhiiv: [enne](https://web.archive.org/web/20261217043229/https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) → [pärast](https://web.archive.org/web/20261219080548/https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) · [Originaal](https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad)
 
 ## 📜 Kogu ajalugu
 
 <details>
-<summary>Näita kõiki 92 kirjet</summary>
+<summary>Näita kõiki 97 kirjet</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| 19.12.2026 12:39 | **Maa- ja Ruumiamet** | 👥 koosseis | 316 → 315 | [enne](https://web.archive.org/web/20261217091319/https://maaruum.ee/kontakt) → [pärast](https://web.archive.org/web/20261219103948/https://maaruum.ee/kontakt) | [Maa- ja Ruumiamet](https://maaruum.ee/kontakt) |
+| 19.12.2026 14:18 | **Märjamaa Vallavalitsus** | 👥 koosseis | 44 → 43 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261217085002/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) → [pärast](https://web.archive.org/web/20261219121801/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) | [Märjamaa Vallavalitsus](https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) |
+| 19.12.2026 10:51 | **Vabariigi Presidendi Kantselei** | 👥 koosseis | 71 → 67 | [enne](https://web.archive.org/web/20261217064132/https://president.ee/kontakt) → [pärast](https://web.archive.org/web/20261219085131/https://president.ee/kontakt) | [Vabariigi Presidendi Kantselei](https://president.ee/kontakt) |
+| 19.12.2026 10:22 | **Rae Vallavalitsus** | 👥 koosseis | 99 → 100 | [enne](https://web.archive.org/web/20261217061940/https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid) → [pärast](https://web.archive.org/web/20261219082207/https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid) | [Rae Vallavalitsus](https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid) |
+| 19.12.2026 10:05 | **Jõgeva Vallavalitsus** | 👥 koosseis | 53 → 53 (lisandus 1, lahkus 1) | [enne](https://web.archive.org/web/20261217043229/https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) → [pärast](https://web.archive.org/web/20261219080548/https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) | [Jõgeva Vallavalitsus](https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) |
 | 19.12.2026 06:52 | **Anija Vallavalitsus** | 👥 koosseis | 42 → 43 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261217051023/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261219045246/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) | [Anija Vallavalitsus](https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
 | 18.12.2026 20:14 | **Ettevõtluse ja Innovatsiooni Sihtasutus** | 👥 koosseis | 352 → 353 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261217044448/https://eis.ee/meist/kontaktid/) → [pärast](https://web.archive.org/web/20261218181459/https://eis.ee/meist/kontaktid/) | [Ettevõtluse ja Innovatsiooni Sihtasutus](https://eis.ee/meist/kontaktid/) |
 | 18.12.2026 17:09 | **Kaitseliit** | 👥 koosseis | 280 → 279 (lisandus 1, lahkus 2) | [enne](https://web.archive.org/web/20261217033704/https://kaitseliit.ee/et/kontakt/) → [pärast](https://web.archive.org/web/20261218150916/https://kaitseliit.ee/et/kontakt/) | [Kaitseliit](https://kaitseliit.ee/et/kontakt/) |
