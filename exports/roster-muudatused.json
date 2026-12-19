@@ -1,6 +1,32 @@
 {
   "items": [
     {
+      "id": "95975d515041566f",
+      "avastatud_utc": "2026-12-19T18:30:03Z",
+      "staatus": "muutus",
+      "muutus": "koosseis",
+      "asutus": "Tallinna Tervishoiu Kõrgkool",
+      "nimetus": "Tallinna Tervishoiu Kõrgkool",
+      "url": "https://www.ttk.ee/et/kontaktileht",
+      "final_url": "https://www.ttk.ee/et/kontaktileht",
+      "isikuid_enne": 314,
+      "isikuid_parast": 315,
+      "lisandus": 1,
+      "lahkus": 0,
+      "ametikoht_muutus": 0,
+      "meetod": "heuristika",
+      "snapshot_enne_ts": "20261217085832",
+      "snapshot_enne_iso": "2026-12-17T08:58:32Z",
+      "snapshot_enne_url": "https://web.archive.org/web/20261217085832/https://www.ttk.ee/et/kontaktileht",
+      "snapshot_parast_ts": "20261219112358",
+      "snapshot_parast_iso": "2026-12-19T11:23:58Z",
+      "snapshot_parast_url": "https://web.archive.org/web/20261219112358/https://www.ttk.ee/et/kontaktileht",
+      "koosseisu_sha_enne": "a25770990855c3008148d08492031fbc7f03fa09a013947a82acf1985d4b3bea",
+      "koosseisu_sha_parast": "45ce8688602059d80d1ad73ffa6c590d9aeeab3782493f1f60344f1e87e46d83",
+      "ametite_sha_enne": "3515b0d4ae5f3db8156b6628106f131b1d57bc996548a1b88f580f8b99b1a6d8",
+      "ametite_sha_parast": "96d0bba16c76c80fed97eca2f84eaeb67a439e00fc18e9a1998b8ed33253e13f"
+    },
+    {
       "id": "0427c383d70c7005",
       "avastatud_utc": "2026-12-19T17:07:07Z",
       "staatus": "muutus",
@@ -2969,5 +2995,5 @@
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
   "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2026-12-19T18:02:11Z"
+  "generated_at_utc": "2026-12-19T18:30:03Z"
 }

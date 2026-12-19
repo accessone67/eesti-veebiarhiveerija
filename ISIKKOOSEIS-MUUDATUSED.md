@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-19.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-101-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
+![uuendatud](https://img.shields.io/badge/uuendatud-19.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-102-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 19.12.2026 20:02 EET |
-| 📊 **Muudatusi kokku** | 101 |
+| 🕒 **Viimati uuendatud** | 19.12.2026 20:30 EET |
+| 📊 **Muudatusi kokku** | 102 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 📖 **Lugemisjuhend** | [Wiki: Isikkooseisu muudatuste jälgimine](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine) |
@@ -19,6 +19,8 @@
 
 ## 📌 Viimased muudatused
 
+- **19.12.2026 13:23** · 👥 **Tallinna Tervishoiu Kõrgkool** — koosseis muutus (314 → 315 isikut; lisandus 1, lahkus 0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261217085832/https://www.ttk.ee/et/kontaktileht) → [pärast](https://web.archive.org/web/20261219112358/https://www.ttk.ee/et/kontaktileht) · [Originaal](https://www.ttk.ee/et/kontaktileht)
 - **19.12.2026 12:02** · 👥 **Eesti Keele Instituut** — koosseis muutus (13 → 13 isikut; lisandus 1, lahkus 1)
   - Arhiiv: [enne](https://web.archive.org/web/20261217065421/https://eki.ee/kontakt/) → [pärast](https://web.archive.org/web/20261219100248/https://eki.ee/kontakt/) · [Originaal](https://eki.ee/kontakt/)
 - **19.12.2026 11:41** · 👥 **Saarde Vallavalitsus** — koosseis muutus (24 → 23 isikut; lisandus 2, lahkus 3)
@@ -27,16 +29,15 @@
   - Arhiiv: [enne](https://web.archive.org/web/20261217051401/https://www.kambja.ee/kontakt) → [pärast](https://web.archive.org/web/20261219082032/https://www.kambja.ee/kontakt) · [Originaal](https://www.kambja.ee/kontakt)
 - **19.12.2026 10:57** · 👥 **Tori Vallavalitsus** — koosseis muutus (68 → 67 isikut)
   - Arhiiv: [enne](https://web.archive.org/web/20261217070311/https://www.torivald.ee/kontakt) → [pärast](https://web.archive.org/web/20261219085745/https://www.torivald.ee/kontakt) · [Originaal](https://www.torivald.ee/kontakt)
-- **19.12.2026 12:39** · 👥 **Maa- ja Ruumiamet** — koosseis muutus (316 → 315 isikut)
-  - Arhiiv: [enne](https://web.archive.org/web/20261217091319/https://maaruum.ee/kontakt) → [pärast](https://web.archive.org/web/20261219103948/https://maaruum.ee/kontakt) · [Originaal](https://maaruum.ee/kontakt)
 
 ## 📜 Kogu ajalugu
 
 <details>
-<summary>Näita kõiki 101 kirjet</summary>
+<summary>Näita kõiki 102 kirjet</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| 19.12.2026 13:23 | **Tallinna Tervishoiu Kõrgkool** | 👥 koosseis | 314 → 315 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261217085832/https://www.ttk.ee/et/kontaktileht) → [pärast](https://web.archive.org/web/20261219112358/https://www.ttk.ee/et/kontaktileht) | [Tallinna Tervishoiu Kõrgkool](https://www.ttk.ee/et/kontaktileht) |
 | 19.12.2026 12:02 | **Eesti Keele Instituut** | 👥 koosseis | 13 → 13 (lisandus 1, lahkus 1) | [enne](https://web.archive.org/web/20261217065421/https://eki.ee/kontakt/) → [pärast](https://web.archive.org/web/20261219100248/https://eki.ee/kontakt/) | [Eesti Keele Instituut](https://eki.ee/kontakt/) |
 | 19.12.2026 11:41 | **Saarde Vallavalitsus** | 👥 koosseis | 24 → 23 (lisandus 2, lahkus 3) | [enne](https://web.archive.org/web/20261217070229/https://saarde.ee/kontakt) → [pärast](https://web.archive.org/web/20261219094119/https://saarde.ee/kontakt) | [Saarde Vallavalitsus](https://saarde.ee/kontakt) |
 | 19.12.2026 10:20 | **Kambja Vallavalitsus** | 👥 koosseis | 52 → 51 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261217051401/https://www.kambja.ee/kontakt) → [pärast](https://web.archive.org/web/20261219082032/https://www.kambja.ee/kontakt) | [Kambja Vallavalitsus](https://www.kambja.ee/kontakt) |
