@@ -1,6 +1,32 @@
 {
   "items": [
     {
+      "id": "d87d97a4fe99376c",
+      "avastatud_utc": "2026-12-20T21:37:06Z",
+      "staatus": "muutus",
+      "muutus": "koosseis",
+      "asutus": "Konkurentsiamet",
+      "nimetus": "Konkurentsiamet",
+      "url": "https://www.konkurentsiamet.ee/kontakt",
+      "final_url": "https://www.konkurentsiamet.ee/kontakt",
+      "isikuid_enne": 55,
+      "isikuid_parast": 54,
+      "lisandus": 0,
+      "lahkus": 1,
+      "ametikoht_muutus": 0,
+      "meetod": "struktuur",
+      "snapshot_enne_ts": "20261218184809",
+      "snapshot_enne_iso": "2026-12-18T18:48:09Z",
+      "snapshot_enne_url": "https://web.archive.org/web/20261218184809/https://www.konkurentsiamet.ee/kontakt",
+      "snapshot_parast_ts": "20261220061522",
+      "snapshot_parast_iso": "2026-12-20T06:15:22Z",
+      "snapshot_parast_url": "https://web.archive.org/web/20261220061522/https://www.konkurentsiamet.ee/kontakt",
+      "koosseisu_sha_enne": "cbdaed5337c2ac5438990725223926ab4399771a3e2d8a32935b79a5b8a5e05f",
+      "koosseisu_sha_parast": "430740ba9f60733aa0eecc1d2c7a5f68d468f9cf385014f8111d965fbb7527b1",
+      "ametite_sha_enne": "810eb07b7930445b58d83679b13a3ff6123644a0d4920096bca3c7176fed4ce8",
+      "ametite_sha_parast": "af9fdf2b5e5eab8e1f62bb31d4b5b5e445863de17a5ea8bd5e5ff15a5edaa089"
+    },
+    {
       "id": "2af529b73f608e85",
       "avastatud_utc": "2026-12-20T07:47:44Z",
       "staatus": "muutus",
@@ -3021,5 +3047,5 @@
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
   "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2026-12-20T09:30:16Z"
+  "generated_at_utc": "2026-12-20T23:05:12Z"
 }
