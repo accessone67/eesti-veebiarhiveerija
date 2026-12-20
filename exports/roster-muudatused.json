@@ -1,6 +1,32 @@
 {
   "items": [
     {
+      "id": "2af529b73f608e85",
+      "avastatud_utc": "2026-12-20T07:47:44Z",
+      "staatus": "muutus",
+      "muutus": "koosseis",
+      "asutus": "Viljandi Linnavalitsus",
+      "nimetus": "Viljandi Linnavalitsus",
+      "url": "https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/",
+      "final_url": "https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/",
+      "isikuid_enne": 77,
+      "isikuid_parast": 76,
+      "lisandus": 0,
+      "lahkus": 1,
+      "ametikoht_muutus": 0,
+      "meetod": "heuristika",
+      "snapshot_enne_ts": "20261217085149",
+      "snapshot_enne_iso": "2026-12-17T08:51:49Z",
+      "snapshot_enne_url": "https://web.archive.org/web/20261217085149/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/",
+      "snapshot_parast_ts": "20261219102547",
+      "snapshot_parast_iso": "2026-12-19T10:25:47Z",
+      "snapshot_parast_url": "https://web.archive.org/web/20261219102547/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/",
+      "koosseisu_sha_enne": "45c1c15d90c1095a82ce45c4f92708d41eb799cb9f724ff6df0d92489ad68061",
+      "koosseisu_sha_parast": "77f4b55ccd8d1dbd2cc1478e3d947fccf681587a0d0a9f47b232c2061d1aa528",
+      "ametite_sha_enne": "653757cf0e369988f617913afe7b1af5f6a7bd90009743b8ed552ba0a40c5914",
+      "ametite_sha_parast": "2e03d00e115af58844806ff99ef3a672b9557efc9ca039c498c33b261f8e0032"
+    },
+    {
       "id": "95975d515041566f",
       "avastatud_utc": "2026-12-19T18:30:03Z",
       "staatus": "muutus",
@@ -2995,5 +3021,5 @@
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
   "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2026-12-19T21:20:02Z"
+  "generated_at_utc": "2026-12-20T09:30:16Z"
 }
