@@ -8,6 +8,19 @@ standardit.
 
 ## [Avaldamata]
 
+### Turvalisus
+
+- **`pr_url_check.py`: argument injection kaitse** (SonarCloud
+  `pythonsecurity:S8705`, High). Varem läks PR-i baasharu nimi (`--base`) ja
+  failinimed otse `git diff` käsule; nüüd:
+  1. ref-nimi valideeritakse kitsa regulaaravaldisega (ei saa alata `-` ega
+     sisaldada shelli metasümboleid) ja teisendatakse `git rev-parse` +
+     `git merge-base` kaudu **40-kohaliseks hex-SHA-ks**;
+  2. `git diff` saab ainult literaale, hex-SHA-d ja **valideeritud
+     failinimesid** pärast `--` eraldajat (allowlist + faili olemasolu kontroll).
+  Vigase ref-i või failinime korral tagastatakse tühi tulemus, mitte ei
+  käivitata käsku. Lisatud 7 testi (sh päris git-hoidlaga).
+
 ### Muudetud
 
 - **Kõik 105 ajaloolist isikkooseisu muudatust said lehe struktuurse vahe**

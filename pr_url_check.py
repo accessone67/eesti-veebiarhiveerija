@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import urllib.error
@@ -29,12 +30,72 @@ import coverage_report
 URL_RE = re.compile(r"^https?://[^\s#]+$")
 
 
+# ---------------------------------------------------------------------------
+# Ohutu git-kutse: kõik dünaamilised väärtused valideeritakse enne subprocess'i
+# ---------------------------------------------------------------------------
+# SonarCloud reegel pythonsecurity:S8705 („argument injection”) hoiatab, kui
+# subprocess'i argumendid tulevad väljastpoolt (CI-s nt PR-i baasharu nimi).
+# Kaitse on kahekordne:
+#   1. ref-nimi peab vastama kitsale regulaaravaldisele (algab tähe/numbri või
+#      punktiga – ei saa alata `-`, seega ei saa olla git-i võti);
+#   2. ref teisendatakse enne kasutamist `git rev-parse` + `git merge-base`
+#      kaudu 40-kohaliseks SHA-ks (ainult hex) ja edaspidi ei lähe käsule enam
+#      mitte mingit kasutaja sisestatud teksti – ainult hex-SHA-sid ja
+#      valideeritud failinimesid (pärast `--` eraldajat).
+REF_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/~^@{}-]{0,200}$")
+SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
+FILE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,64}$")
+
+
+def _git(args: list[str], cwd: str, timeout: int = 30) -> subprocess.CompletedProcess:
+    """Kutsub git-i literaalsete argumentidega (vt ohutusmärkust ülal)."""
+    return subprocess.run(
+        ["git"] + args, cwd=cwd, capture_output=True, text=True,
+        timeout=timeout, check=False)
+
+
+def safe_files(files: list[str], cwd: str = ".") -> list[str]:
+    """Jätab alles ainult turvalised nimekirjafailide nimed (ilma `-` alguseta)."""
+    out: list[str] = []
+    for name in files:
+        name = (name or "").strip()
+        if not FILE_RE.match(name):
+            continue
+        if os.path.exists(os.path.join(cwd, name)) or os.path.exists(name):
+            out.append(name)
+    return out
+
+
+def resolve_base(base: str, cwd: str = ".") -> str | None:
+    """Valideerib ref-nime ja tagastab ühisbaasi (merge-base) SHA 40-kohalisena.
+
+    Tagastab None, kui ref on vigane või ei lahendu – siis jääb diff tegemata.
+    """
+    if not REF_RE.match(base or ""):
+        return None
+    try:
+        rev = _git(["rev-parse", "--verify", "--quiet", "--end-of-options",
+                    base + "^{commit}"], cwd)
+        sha = (rev.stdout or "").strip()
+        if not SHA_RE.match(sha):
+            return None
+        mb = _git(["merge-base", sha, "HEAD"], cwd)
+        base_sha = (mb.stdout or "").strip()
+        return base_sha if SHA_RE.match(base_sha) else sha
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def added_urls(base: str, files: list[str], cwd: str = ".") -> list[str]:
     """Leiab git-diffist lisatud URL-id (ainult nimekirjafailidest)."""
+    safe = safe_files(files, cwd)
+    base_sha = resolve_base(base, cwd)
+    if not safe or base_sha is None:
+        return []
     try:
-        diff = subprocess.run(
-            ["git", "diff", "--unified=0", "%s...HEAD" % base, "--"] + files,
-            cwd=cwd, capture_output=True, text=True, timeout=30, check=False)
+        # Kõik argumendid on kas literaalid, valideeritud hex-SHA või
+        # valideeritud failinimed pärast `--` eraldajat.
+        diff = _git(["diff", "--unified=0", base_sha, "HEAD", "--"] + safe, cwd)
     except (OSError, subprocess.SubprocessError):
         return []
     out: list[str] = []

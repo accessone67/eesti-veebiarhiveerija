@@ -3,6 +3,7 @@
 import json
 import os
 import socket
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -157,6 +158,75 @@ class BackfillTest(unittest.TestCase):
         self.assertEqual(backfill_timeline.min_roster_for("Riik - Jõustruktuurid ja staabid"),
                          detect.SECURITY_MIN_ROSTER)
         self.assertEqual(backfill_timeline.min_roster_for("Riik - Ametid"), detect.K_ANONYMITY)
+
+
+class PrUrlCheckSafetyTest(unittest.TestCase):
+    """Argument injection (SonarCloud pythonsecurity:S8705) kaitse testid."""
+
+    def test_ref_regex_rejects_option_like(self):
+        self.assertTrue(pr_url_check.REF_RE.match("origin/main"))
+        self.assertTrue(pr_url_check.REF_RE.match("HEAD~1"))
+        for bad in ("--output=/tmp/x", "-c", "main; rm -rf /", "", " main", "a b"):
+            self.assertFalse(pr_url_check.REF_RE.match(bad), bad)
+
+    def test_safe_files_filters_dangerous_names(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("master.txt", "community.txt"):
+                open(os.path.join(d, name), "w").close()
+            got = pr_url_check.safe_files(
+                ["master.txt", "community.txt", "--exec=sh", "../etc/passwd", "olematu.txt"], d)
+            self.assertEqual(got, ["master.txt", "community.txt"])
+
+    def test_resolve_base_rejects_injection(self):
+        self.assertIsNone(pr_url_check.resolve_base("--output=/tmp/x"))
+        self.assertIsNone(pr_url_check.resolve_base("main; rm -rf /"))
+
+    def test_added_urls_with_malicious_base_returns_empty(self):
+        self.assertEqual(pr_url_check.added_urls("--output=/tmp/hack", ["master.txt"]), [])
+
+    def test_added_urls_with_malicious_file_returns_empty(self):
+        self.assertEqual(pr_url_check.added_urls("HEAD", ["--exec=sh"]), [])
+
+
+class PrUrlCheckGitTest(unittest.TestCase):
+    """Päris git-hoidla: kas turbekaitse järel funktsionaalsus ikka töötab."""
+
+    @staticmethod
+    def _git(cwd, *args):
+        return subprocess.run(["git"] + list(args), cwd=cwd, check=True,
+                              capture_output=True, text=True)
+
+    def test_added_urls_finds_new_line(self):
+        with tempfile.TemporaryDirectory() as d:
+            self._git(d, "init", "-q", "-b", "main")
+            self._git(d, "config", "user.email", "t@example.com")
+            self._git(d, "config", "user.name", "Test")
+            with open(os.path.join(d, "master.txt"), "w", encoding="utf-8") as fh:
+                fh.write("https://a.ee/\n")
+            self._git(d, "add", "master.txt")
+            self._git(d, "commit", "-qm", "init")
+            base = self._git(d, "rev-parse", "HEAD").stdout.strip()
+
+            self._git(d, "checkout", "-qb", "feature")
+            with open(os.path.join(d, "master.txt"), "a", encoding="utf-8") as fh:
+                fh.write("https://uus.ee/kontakt # Uus leht\n")
+            self._git(d, "add", "master.txt")
+            self._git(d, "commit", "-qm", "lisa")
+
+            got = pr_url_check.added_urls(base, ["master.txt"], cwd=d)
+            self.assertEqual(got, ["https://uus.ee/kontakt"])
+
+    def test_resolve_base_returns_hex_sha(self):
+        with tempfile.TemporaryDirectory() as d:
+            self._git(d, "init", "-q", "-b", "main")
+            self._git(d, "config", "user.email", "t@example.com")
+            self._git(d, "config", "user.name", "Test")
+            open(os.path.join(d, "master.txt"), "w").close()
+            self._git(d, "add", "master.txt")
+            self._git(d, "commit", "-qm", "init")
+            sha = pr_url_check.resolve_base("HEAD", cwd=d)
+            self.assertIsNotNone(sha)
+            self.assertRegex(sha, r"^[0-9a-f]{7,40}$")
 
 
 # ---------------------------------------------------------------------------
