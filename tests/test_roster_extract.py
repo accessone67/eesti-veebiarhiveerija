@@ -115,6 +115,49 @@ class ExtractTiersTest(unittest.TestCase):
         self.assertEqual(out[0]["nimi"], "Jüri Tamm")
         self.assertEqual(out[0]["amet"], "Spetsialist")
 
+    def test_ametnik_tier(self):
+        # politsei.ee / rescue.ee kontaktilehed: /ametnik/<nimi.slug> lingid.
+        raw = ('<strong>teenistujad: </strong>'
+               '<div><a href="https://www.politsei.ee/et/kontaktid/.../ametnik/alla.sokolova">Alla Sokolova</a></div>'
+               '<div><a href="https://www.politsei.ee/et/kontaktid/.../ametnik/ando.aasma">Ando Aasma</a></div>'
+               '<strong>Juht: </strong>'
+               '<a href="https://www.rescue.ee/et/kontaktid/.../ametnik/marko.ryy">Marko Rüü</a>')
+        out = roster_extract.tier_ametnik(raw)
+        self.assertEqual(len(out), 3)
+        self.assertEqual(out[0]["nimi"], "Alla Sokolova")
+        self.assertEqual(out[0]["amet"], "teenistujad")
+        self.assertEqual(out[2]["nimi"], "Marko Rüü")
+        self.assertEqual(out[2]["amet"], "Juht")
+
+    def test_ametnik_tier_slug_fallback(self):
+        # Ankrutekst puudub – nimi tuletatakse slugist.
+        raw = '<a href="https://www.politsei.ee/.../ametnik/alla.sokolova"></a>'
+        out = roster_extract.tier_ametnik(raw)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["nimi"], "Alla Sokolova")
+
+    def test_ametnik_tier_multitoken_name(self):
+        # Masinloetav /ametnik/ link lubab ka 4–5-osalisi nimesid.
+        raw = ('<a href="https://www.politsei.ee/.../ametnik/'
+               'manar-marwan-gamil-mohamed.haider">'
+               'Manar Marwan Gamil Mohamed Haider</a>')
+        out = roster_extract.tier_ametnik(raw)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["nimi"], "Manar Marwan Gamil Mohamed Haider")
+
+    def test_email_anchor_rejects_department_leak(self):
+        # Emaili kõrval olev kolmas sõna (osakond) ei tohi nime sisse tulla.
+        lines = ["Ave Perve Finants", "ave.perve@naide.ee"]
+        out = roster_extract.tier_email_anchor(lines)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["nimi"], "Ave Perve")
+
+    def test_email_anchor_keeps_hyphen_name(self):
+        lines = ["Mari-Liis Kask", "mari.liis.kask@naide.ee"]
+        out = roster_extract.tier_email_anchor(lines)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["nimi"], "Mari-Liis Kask")
+
     def test_heuristic_split_name(self):
         lines = ["Katrin", "Koronen", "konsultant"]
         out = roster_extract.tier_heuristic(lines)

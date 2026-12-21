@@ -3,8 +3,10 @@
 """
 roster_extract.py — isikkooseisu ekstraktor Wayback-snapshotide HTML-ist.
 
-Kolm tasandit (kõik korraga, liit = union):
-    A  struktuur  — lehe oma masinloetav plokk: data-employee-name (+ data-position-name)
+Neli tasandit (kõik korraga, liit = union):
+    A  struktuur  — lehe oma masinloetav plokk: data-employee-name (+ data-position-name),
+                    JSON-props, kontaktiread/-kaardid ja /ametnik/ lingid
+                    (politsei.ee, rescue.ee)
     B  tabel      — <tr> read, kus on nimi + (e-post | telefon | amet)
     C  heuristika — tekstiread ±3 kontekstiga, tükeldatud nimede kokkuliitmine
 
@@ -141,11 +143,16 @@ def _is_title_token(tok: str) -> bool:
     return any(low.endswith(sfx) or low.startswith(sfx) for sfx in _SUFFIX_TITLE)
 
 
-def clean_name(name: str) -> str | None:
-    """Eemaldab ette liimunud ametinimetused ja lükkab tagasi mittemined."""
+def clean_name(name: str, max_tokens: int = 3) -> str | None:
+    """Eemaldab ette liimunud ametinimetused ja lükkab tagasi mittemined.
+
+    `max_tokens` lubab usaldusväärsetes (masinloetavates) allikates pikemaid
+    mitmeosalisi nimesid (nt araabia nimed, topelt-eesnimed). Heuristikas jääb
+    vaikeväärtus 3, et mitte kaasa haarata pikki suurtähealgulisi fraase.
+    """
     toks = [t for t in nfc(name).split() if t]
     toks = [t for t in toks if not _is_title_token(t)]
-    if not 2 <= len(toks) <= 3:
+    if not 2 <= len(toks) <= max_tokens:
         return None
     if any(_is_title_token(t) for t in toks):
         return None
@@ -347,7 +354,59 @@ def tier_cards(raw: str) -> list[dict]:
 
 
 
+# ------------------------------------------------------------------ tasand A4: ametniku lingid (politsei.ee / rescue.ee)
+AMETNIK_RE = re.compile(
+    r'href="[^"]*?/ametnik/([a-zA-Z0-9.\-]+)"[^>]*>\s*([^<]{0,80})\s*</a>',
+    re.IGNORECASE,
+)
+
+
+def _deslug_ametnik(slug: str) -> str:
+    """'alla.sokolova' -> 'Alla Sokolova' (punkt/alakriips/sidekriips eraldajad)."""
+    parts = [p for p in re.split(r'[.\-_+]', slug) if p]
+    return ' '.join(p[:1].upper() + p[1:] for p in parts)
+
+
+def tier_ametnik(raw: str) -> list[dict]:
+    """politsei.ee/rescue.ee kontaktilehed: <a href=".../ametnik/<nimi.slug>">Nimi</a>.
+
+    Need nimed on paljad <div><a>Nimi</a> read ilma e-posti/telefoni/ametireata
+    kõrval – ükski teine tasand neid ei püüa (heuristika eeldab, et nime lähedal
+    on kontakt/tittel). Link ise on aga masinloetav (slug sisaldab nime), seega
+    loetakse see struktuurtasandiks. Katab ka „Juht: <a .../ametnik/...>" rea.
+    """
+    out, seen = [], set()
+    for m in AMETNIK_RE.finditer(raw):
+        name = nfc(m.group(2)).strip()
+        if len(name) < 3:
+            name = _deslug_ametnik(m.group(1))
+        # /ametnik/<slug> on masinloetav ja ühemõtteline – lubame ka 4–5-osalisi
+        # nimesid (nt araabia nimed, topelt-eesnimed), mida heuristika ei lubaks.
+        cleaned = clean_name(name, max_tokens=5) if name else None
+        if not cleaned:
+            continue
+        key = norm_name(cleaned)
+        if not key or key in seen:
+            continue
+        # amet: lähim eelnev <strong>…</strong> silt (nt "Juht", "teenistujad")
+        label = ''
+        lo = raw.rfind('<strong', 0, m.start())
+        if lo >= 0:
+            hi = raw.find('</strong>', lo)
+            if 0 <= hi < m.start():
+                label = nfc(re.sub(r'<[^>]+>', ' ', raw[lo:hi])).strip(' :\t')
+        seen.add(key)
+        out.append({'nimi': cleaned, 'amet': label})
+    return out
+
+
 # ------------------------------------------------------------------ tasand D: e-posti ankrud
+def _email_token_matches(tok: str, parts: list[str]) -> bool:
+    """Kas nimeosa (nt 'Mari-Liis') koosneb emaili kasutajaosa sõnadest."""
+    pieces = [p for p in re.split(r'[-]', tok.lower()) if p]
+    return bool(pieces) and all(p in parts for p in pieces)
+
+
 def tier_email_anchor(lines: list[str]) -> list[dict]:
     """Nimi tuletatakse e-posti lähedusest: eesnimi.perekonnanimi@domeen."""
     out, seen = [], set()
@@ -362,9 +421,19 @@ def tier_email_anchor(lines: list[str]) -> list[dict]:
                 c = clean_name(m.group(0))
                 if not c:
                     continue
-                toks = [t.lower() for t in c.split()]
-                if sum(1 for t in toks if t in parts) < 2:
+                # Jäta alles ainult need nimeosad, mis on emaili kasutajaosas
+                # (pikim prefiks). Väldib lekkeid, kus nime kõrvale jääb
+                # osakonna/programmi nimi, nt "Ave Perve Finants"
+                # (email ave.perve@…) -> "Ave Perve".
+                matched: list[str] = []
+                for t in c.split():
+                    if _email_token_matches(t, parts):
+                        matched.append(t)
+                    else:
+                        break
+                if len(matched) < 2:
                     continue
+                c = ' '.join(matched)
                 key = norm_name(c)
                 if key not in seen:
                     seen.add(key)
@@ -528,7 +597,8 @@ def extract_html(raw: str, fname: str, allikas: str = '') -> dict:
         return out
 
     # kõik tasandid korraga, liit (union) — max recall, sama toru igal päeval
-    a = merge(tier_struct(raw), tier_json(raw), tier_rows(raw), tier_cards(raw))
+    a = merge(tier_struct(raw), tier_json(raw), tier_rows(raw), tier_cards(raw),
+              tier_ametnik(raw))
     b = tier_table(raw)
     lines_all = text_lines(raw)
     c = merge(tier_heuristic(lines_all), tier_email_anchor(lines_all))

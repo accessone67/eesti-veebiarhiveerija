@@ -534,8 +534,8 @@ https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus #
 https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus # Tallinna Halduskohus
 https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus # Harju Maakohus
 # Maakonnad - Harjumaa - Linnad - Tallinn - Haiglad
-https://www.regionaalhaigla.ee/kontaktid-ja-asukoht/uldkontakt-ja-rekvisiidid # Põhja-Eesti Regionaalhaigla
-https://www.itk.ee/kontakt # AS Ida-Tallinna Keskhaigla
+https://www.regionaalhaigla.ee/kontaktid-ja-asukoht/teenistused # Põhja-Eesti Regionaalhaigla
+https://www.itk.ee/kontakt/teenistused # AS Ida-Tallinna Keskhaigla
 https://www.keskhaigla.ee/haiglast/uldkontaktid # AS Lääne-Tallinna Keskhaigla
 https://www.lastehaigla.ee/patsient-ja-pere/infoabi/olulised-telefonid # SA Tallinna Lastehaigla
 # Maakonnad - Harjumaa - Linnad - Tallinn - Kõrgkoolid

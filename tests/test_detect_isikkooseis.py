@@ -1094,6 +1094,8 @@ class MainLocalTest(unittest.TestCase):
             md = os.path.join(d, "CHANGELOG.md")
             jfeed = os.path.join(d, "feed.json")
             csvfile = os.path.join(d, "muudatused.csv")
+            timeline = os.path.join(d, "timeline.tsv")
+            timeline_json = os.path.join(d, "timeline.json")
             argv = [
                 "detect_isikkooseis.py",
                 "--local-current", cur,
@@ -1105,6 +1107,8 @@ class MainLocalTest(unittest.TestCase):
                 "--changelog", md,
                 "--json-feed", jfeed,
                 "--csv", csvfile,
+                "--timeline", timeline,
+                "--timeline-json", timeline_json,
                 "--workers", "1",
             ]
             with mock.patch("sys.argv", argv):
