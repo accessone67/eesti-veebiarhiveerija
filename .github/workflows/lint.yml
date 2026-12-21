@@ -243,7 +243,7 @@ jobs:
           set -euo pipefail
           tmpd="$(mktemp -d)"
           trap 'rm -rf "${tmpd}"' EXIT
-          cp dedupe.sh archive.sh "${tmpd}/"
+          cp dedupe.sh archive.sh check_md.py "${tmpd}/"
           cd "${tmpd}"
 
           # ---- dedupe.sh testid (sh. ' # Nimetus' kommentaarid) ----
@@ -309,7 +309,35 @@ jobs:
           test -f state/archive-totals.json
           test -f state/archive-url-stats.tsv
           grep -q 'Täielik' STATUS.md
-          grep -q 'Riigikohus' STATUS.md
+
+          # --- STATUS.md on juhtpaneel; lehtede nimekiri on arhiiv/<valdkond>.md ---
+          test -d arhiiv
+          ls arhiiv/*.md >/dev/null
+          grep -q 'Riigikohus' arhiiv/*.md
+          # juhtpaneeli uued plokid: KPI read, viimase jooksu vahe, jooksude tabel, sõnastik
+          grep -q 'Jälgitavaid lehti' STATUS.md
+          grep -q 'Viimase jooksu vahe' STATUS.md
+          grep -q 'Viimased jooksud' STATUS.md
+          grep -q 'Sõnastik' STATUS.md
+          # valdkonna fail viitab tagasi ülevaatesse ja sisaldab olekute legendi
+          grep -q '\.\./STATUS.md' arhiiv/*.md
+          grep -q 'Olekute legend' arhiiv/*.md
+          # juhtpaneel peab jääma väikeseks (varem oli 499 KB ühe tabeli tõttu)
+          status_kb=$(( $(wc -c < STATUS.md) / 1024 ))
+          echo "STATUS.md suurus: ${status_kb} KB"
+          if (( status_kb > 200 )); then
+            echo "Viga: STATUS.md on ${status_kb} KB – lehtede nimekiri peaks olema arhiiv/ all." >&2
+            exit 1
+          fi
+
+          # --- genereeritud Markdowni tervisekontroll (ankrud, suhtelised lingid) ---
+          # Puuduvad sihtfailid loome tühjadena: suitsutestis ei genereeri me
+          # isikkooseisu ega API-faile, aga lingid peavad siiski kehtima jääma.
+          touch ISIKKOOSEIS-MUUDATUSED.md
+          for f in roster-muudatused.xml roster-muudatused.json roster-muudatused.csv link-rot.json; do
+            touch "exports/${f}"
+          done
+          python3 check_md.py STATUS.md arhiiv/*.md
 
           # exports/snapshots.csv peab olema UTF-8 koos BOM-iga.
           test -f exports/snapshots.csv
