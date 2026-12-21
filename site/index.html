@@ -282,6 +282,16 @@
 
   /* ---------- võrdlusaken ---------- */
   .modal .card.wide { max-width: 1100px; }
+  .compare-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 4px; }
+  .compare-tools button {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 8px; padding: 6px 12px; font-size: .84rem; cursor: pointer;
+  }
+  .compare-tools button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  /* Sünkroonitud režiim: iframe'id on kogu lehe kõrgused ja ühine väliskonteiner
+     kerib mõlemat korraga (ristorigin'i iframe'i sisu ei saa JS-iga kerida). */
+  .compare-scroll.sync { max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; }
+  .compare-scroll.sync .compare-grid iframe { height: 10000px; }
   .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
   .compare-grid figure { margin: 0; }
   .compare-grid figcaption { font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
@@ -551,15 +561,21 @@
     <button class="iconbtn close" id="compareClose" type="button" aria-label="Sulge">✕</button>
     <h2 id="compareTitle" data-i18n="compare_title">Enne ja pärast kõrvuti</h2>
     <div class="kv" id="compareMeta"></div>
-    <div class="compare-grid">
-      <figure>
-        <figcaption id="compareEnneLabel">enne</figcaption>
-        <iframe id="compareEnne" title="Enne" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      </figure>
-      <figure>
-        <figcaption id="compareParastLabel">pärast</figcaption>
-        <iframe id="compareParast" title="Pärast" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      </figure>
+    <div class="compare-tools">
+      <button id="compareSync" type="button" aria-pressed="true" title="Kerib mõlemat lehte korraga">🔗 Sünkroonitud kerimine</button>
+      <span class="meta" id="compareSyncHint"></span>
+    </div>
+    <div class="compare-scroll" id="compareScroll">
+      <div class="compare-grid">
+        <figure>
+          <figcaption id="compareEnneLabel">enne</figcaption>
+          <iframe id="compareEnne" title="Enne" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </figure>
+        <figure>
+          <figcaption id="compareParastLabel">pärast</figcaption>
+          <iframe id="compareParast" title="Pärast" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </figure>
+      </div>
     </div>
     <p class="meta" id="compareNote" data-i18n="compare_note">Koopiad tulevad Internet Archive'i Wayback Machine'ist. Kui aken jääb tühjaks, ava koopiad uues vahelehes (lingid ülal).</p>
     <p id="compareLinks"></p>
@@ -651,6 +667,10 @@
       compare_before: "Enne (vanem koopia)", compare_after: "Pärast (uus koopia)",
       compare_note: "Koopiad tulevad Internet Archive'i Wayback Machine'ist. Kui aken jääb tühjaks, ava koopiad uues vahelehes (lingid allpool).",
       compare_open_before: "Ava „enne” uues vahelehes", compare_open_after: "Ava „pärast” uues vahelehes",
+      struct_label: "Lehe struktuur (arvud):", struct_lines: "rida",
+      compare_sync: "Sünkroonitud kerimine",
+      sync_on_hint: "Mõlemad lehed liiguvad koos (ühine kerimisriba). Klõpsa nupul, kui tahad lehti eraldi kerida.",
+      sync_off_hint: "Lehed kerivad eraldi (igal paneelil oma kerimisriba).",
       suggest_label: "Soovita uut lehte arhiveerimiseks", suggest_name: "Asutuse nimi",
       suggest_button: "➕ Ava soovitusvorm",
       loading: "Laadin andmeid…", fresh_ok: "Andmed on värsked",
@@ -706,6 +726,10 @@
       compare_before: "Before (older copy)", compare_after: "After (newer copy)",
       compare_note: "Copies come from the Internet Archive Wayback Machine. If a frame stays empty, open the copies in a new tab (links below).",
       compare_open_before: "Open “before” in new tab", compare_open_after: "Open “after” in new tab",
+      struct_label: "Page structure (counts):", struct_lines: "lines",
+      compare_sync: "Synced scrolling",
+      sync_on_hint: "Both pages scroll together (one shared scrollbar). Click the button to scroll them separately.",
+      sync_off_hint: "Pages scroll separately (each pane has its own scrollbar).",
       suggest_label: "Suggest a new page for archiving", suggest_name: "Organisation name",
       suggest_button: "➕ Open suggestion form",
       loading: "Loading data…", fresh_ok: "Data is fresh",
@@ -1592,6 +1616,29 @@
   }
 
   // ---------- enne/pärast võrdlusaken ----------
+  // Sünkroonitud kerimine. Ristorigin'i iframe'i sisu ei saa JavaScriptiga
+  // kerida (web.archive.org on teine origin), seega kasutame teist teed:
+  // sünkroonitud režiimis on iframe'id kogu lehe kõrgused (10000 px) ja
+  // ühine väliskonteiner kerib mõlemat paneeli korraga. Välja lülitatuna on
+  // igal paneelil oma kerimisriba nagu varem. Vaikimisi ON.
+  var compareSync = true;
+  function setCompareSync(on, persist) {
+    compareSync = !!on;
+    var box = document.getElementById("compareScroll");
+    var btn = document.getElementById("compareSync");
+    if (box) box.classList.toggle("sync", compareSync);
+    if (btn) {
+      btn.setAttribute("aria-pressed", compareSync ? "true" : "false");
+      btn.textContent = (compareSync ? "🔗 " : "⛓ ") + t("compare_sync");
+      btn.title = compareSync ? t("sync_on_hint") : t("sync_off_hint");
+    }
+    var hint = document.getElementById("compareSyncHint");
+    if (hint) hint.textContent = compareSync ? t("sync_on_hint") : t("sync_off_hint");
+    if (persist) {
+      try { localStorage.setItem("compareSync", compareSync ? "1" : "0"); } catch (e) {}
+    }
+  }
+
   function openCompare(enne, parast, title) {
     var modal = document.getElementById("compareModal");
     if (!modal) return;
@@ -1606,6 +1653,9 @@
     if (enne) links.push('<a href="' + esc(enne) + '" target="_blank" rel="noopener">' + esc(t("compare_open_before")) + '</a>');
     if (parast) links.push('<a href="' + esc(parast) + '" target="_blank" rel="noopener">' + esc(t("compare_open_after")) + '</a>');
     document.getElementById("compareLinks").innerHTML = links.join(" · ");
+    setCompareSync(compareSync);
+    var box = document.getElementById("compareScroll");
+    if (box) box.scrollTop = 0;
     modal.hidden = false;
     document.getElementById("compareClose").focus();
   }
@@ -1616,10 +1666,31 @@
     document.getElementById("compareEnne").src = "about:blank";
     document.getElementById("compareParast").src = "about:blank";
   }
+  // Lehe struktuurne vahe (AINULT arvud – read, e-postid, telefonid, lingid,
+  // pildid). Sisu ega nimesid ei kuvata: autoriõiguslikult ja privaatselt ohutu.
+  function structureText(it) {
+    var d = it && it.muudatused;
+    if (!d || typeof d !== "object") return "";
+    function sign(v) {
+      v = +v || 0;
+      if (v > 0) return "+" + v;
+      if (v < 0) return "−" + Math.abs(v);
+      return "0";
+    }
+    var parts = ["📄 " + sign(d.read) + " " + t("struct_lines")];
+    [["epost", "✉️"], ["telefon", "☎️"], ["link", "🔗"], ["pilt", "🖼"]].forEach(function (pair) {
+      var v = +d[pair[0]] || 0;
+      if (v) parts.push(pair[1] + " " + sign(v));
+    });
+    return parts.join(" · ");
+  }
+
   function changeBodyHtml(it) {
     // RSS/Atom-i kirjel on sisu juba HTML-ina olemas; JSON-i kirjel ehitame
     // lingid ja võrdlusnupu väljade põhjal.
     if (it.desc) return it.desc;
+    var sText = structureText(it);
+    var structHtml = sText ? '<p class="meta"><b>' + esc(t("struct_label")) + "</b> " + esc(sText) + "</p>" : "";
     var enne = it.snapshot_enne_url || "";
     var parast = it.snapshot_parast_url || "";
     var orig = it.final_url || it.url || "";
@@ -1637,7 +1708,7 @@
         '" data-parast="' + esc(parast) + '" data-title="' + esc(it.asutus || it.nimetus || "") + '">🖼 ' +
         esc(t("compare_button")) + '</button></p>');
     }
-    return parts.join("");
+    return structHtml + parts.join("");
   }
 
   // ---------- soovitusvorm (eeltäidetud GitHubi issue) ----------
@@ -2346,6 +2417,9 @@
       if (e.target.id === "orgModal") closeOrg();
     });
     // Võrdlusaken (enne/pärast kõrvuti) – avatakse muudatuste kirje nupust.
+    document.getElementById("compareSync").addEventListener("click", function () {
+      setCompareSync(!compareSync, true);
+    });
     document.getElementById("compareClose").addEventListener("click", closeCompare);
     document.getElementById("compareModal").addEventListener("click", function (e) {
       if (e.target.id === "compareModal") closeCompare();
@@ -2374,6 +2448,10 @@
 
   // ---------- start ----------
   applyLang();
+  try {
+    var savedSync = localStorage.getItem("compareSync");
+    if (savedSync === "0") compareSync = false;
+  } catch (e) {}
   initTheme();
   renderFooter();
   wire();

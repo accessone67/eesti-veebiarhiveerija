@@ -109,6 +109,67 @@
           },
           "avastatud_utc": {
             "type": "string"
+          },
+          "muudatused": {
+            "type": "object",
+            "description": "Lehe struktuurne vahe – AINULT arvud (read, e-postid, telefonid, lingid, pildid). Ei sisalda teksti ega isikuandmeid.",
+            "properties": {
+              "read_enne": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "read_parast": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "read": {
+                "type": "integer"
+              },
+              "epost_enne": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "epost_parast": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "epost": {
+                "type": "integer"
+              },
+              "telefon_enne": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "telefon_parast": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "telefon": {
+                "type": "integer"
+              },
+              "link_enne": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "link_parast": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "link": {
+                "type": "integer"
+              },
+              "pilt_enne": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pilt_parast": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pilt": {
+                "type": "integer"
+              }
+            }
           }
         }
       }

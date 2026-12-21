@@ -471,6 +471,43 @@ def slugify(fname: str) -> tuple[str, str, str]:
     return slug, org.replace('_', ' '), iso
 
 
+EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+PHONE_RE = re.compile(r"\+?\d[\d\s\-()]{5,}\d")
+HREF_RE = re.compile(r"href\s*=\s*[\"']([^\"']+)", re.I)
+IMG_RE = re.compile(r"<img\b", re.I)
+
+
+def _digits(value: str) -> str:
+    return re.sub(r"\D+", "", value or "")
+
+
+def page_structure(raw: str) -> dict:
+    """Lehe struktuursed arvnäitajad – AINULT ARVUD, mitte sisu.
+
+    Privaatsus: siia ei jõua ühtegi nime, aadressi ega tekstilõiku – ainult
+    loendurid. Neist saab hiljem näidata „mis lehel muutus” ilma lehe sisu
+    reprodutseerimata (autoriõiguslikult ohutu: faktid ja andmed).
+
+    Tagastab:
+      read     – nähtava tekstiridade arv (normaliseeritud, tühjad välja)
+      epost    – unikaalsete e-posti aadresside arv
+      telefon  – unikaalsete telefoninumbrite arv (vähemalt 7 numbrit)
+      link     – href-linkide arv
+      pilt     – <img> piltide arv
+    """
+    lines = [ln for ln in (x.strip() for x in text_lines(raw)) if ln]
+    emails = {e.lower() for e in EMAIL_RE.findall(raw)}
+    phones = {_digits(p) for p in PHONE_RE.findall(raw)}
+    phones = {p for p in phones if len(p) >= 7}
+    return {
+        "read": len(lines),
+        "epost": len(emails),
+        "telefon": len(phones),
+        "link": len(HREF_RE.findall(raw)),
+        "pilt": len(IMG_RE.findall(raw)),
+    }
+
+
 def extract_html(raw: str, fname: str, allikas: str = '') -> dict:
     """Ekstraktib isikkooseisu sõrmejälje toorest HTML-stringist.
 
@@ -509,6 +546,7 @@ def extract_html(raw: str, fname: str, allikas: str = '') -> dict:
         'isikute_arv': len(persons),
         'koosseisu_sha': sha([norm_name(x) for x in names]) if names else '',
         'ametite_sha': sha([norm_name(p['nimi']) + '|' + norm_name(p['amet']) for p in persons]) if persons else '',
+        'struktuur': page_structure(raw),
         'isikud': persons,
     }
 

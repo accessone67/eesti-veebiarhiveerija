@@ -114,3 +114,17 @@ Projekti tegevuse õiguslik alus Avaliku teabe seaduse (AvTS) järgi on selgitat
 lehel [Õiguslik alus (AvTS)](Oiguslik-alus-AvTS); täpne paragrahvidele viitav
 analüüs on repositooriumi failis
 [OIGUSLIK-ANALUUS.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/OIGUSLIK-ANALUUS.md).
+
+
+## Lehe struktuurne vahe (ainult arvud)
+
+Iga tuvastatud isikkooseisu muudatuse juures näidatakse ka **lehe struktuurset
+vahet** – mitu tekstirida, e-posti aadressi, telefoninumbrit, linki ja pilti
+lisandus või kadus (nt „📄 +3 rida · ✉️ +1 · ☎️ −1 · 🔗 +2”).
+
+- Näidatakse **ainult loendureid** – lehe teksti, nimesid ega aadresse ei
+  salvestata ega kuvata.
+- Õiguslikult on loendurid faktid ja andmed (autoriõiguse seaduse § 5 p 7), mis
+  ei ole autoriõigusega kaitstud; isikuandmeid ei töödelda.
+- Täielik tekstiline diff (muutunud lõikude kuvamine) **ei ole** rakendatud –
+  vt `OIGUSLIK-ANALUUS.md` ptk 5.7.

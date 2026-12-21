@@ -30,6 +30,6 @@ jobs:
         run: |
           set -euo pipefail
           pip install --quiet coverage
-          python3 -m coverage run --source=detect_isikkooseis,roster_extract,coverage_report,verify_snapshots,build_api,weekly_digest,dns_check,watchlist_log,check_md,backfill_timeline,pr_url_check \
+          python3 -m coverage run --source=detect_isikkooseis,roster_extract,coverage_report,verify_snapshots,build_api,weekly_digest,dns_check,watchlist_log,check_md,backfill_timeline,backfill_structure,pr_url_check \
             -m unittest discover -s tests
           python3 -m coverage report -m

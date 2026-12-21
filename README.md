@@ -54,6 +54,11 @@ käsitsi haldamist pole vaja.
 >   on olemas, laetakse see 570 KB `snapshots.csv` asemel (~170 KB).
 > - **Enne/pärast kõrvuti** – muudatuste kirjel nupp „🖼 Võrdle kõrvuti”, mis avab
 >   kaks Wayback Machine'i koopiat kõrvuti (iframe'id) ja otselingid uude vahelehte.
+> - **Lehe struktuurne vahe** – iga muudatuse juures näidatakse **ainult arve**
+>   („📄 +3 rida · ✉️ +1 · ☎️ −1 · 🔗 +2 · 🖼 0”): lehe teksti, nimesid ega
+>   aadresse ei kuvata. Vt ka `OIGUSLIK-ANALUUS.md` ptk 5.7.
+>   Nupp „🔗 Sünkroonitud kerimine” (vaikimisi **sees**, valik jääb meelde) paneb
+>   mõlemad lehed koos kerima; välja lülitatuna on kummalgi paneelil oma kerimisriba.
 > - **Koosseisu ajajoon** – asutuse aknas ja statistikas väike trendigraafik (vt
 >   `exports/koosseis-ajajoon.json`); aegrida koguneb iga arhiveerimisjooksuga.
 > - **Muudatuste kuumakaart** – viimase 12 nädala aktiivsus päevade kaupa.
@@ -228,6 +233,10 @@ Lisaks lehtede arhiveerimisele tuvastab projekt automaatselt, kui mõne asutuse
   külastata;
 - isikkooseisust arvutatakse sõrmejälg (räsi) ja gitti salvestatakse **ainult
   räsid, arvud ja viited** – nimesid ega ametikohti ei salvestata;
+- iga muudatuse juurde lisandub **lehe struktuurne vahe** – ainult loendurid
+  (mitu tekstirida, e-posti aadressi, telefoninumbrit, linki ja pilti lisandus või
+  kadus). Lehe sisu, nimesid ega aadresse ei salvestata ega kuvata
+  (`OIGUSLIK-ANALUUS.md` ptk 5.7);
 - muutus jääb kirja kumulatiivsesse
   [`ISIKKOOSEIS-MUUDATUSED.md`](ISIKKOOSEIS-MUUDATUSED.md)-sse ja
   [RSS-voo](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml)
@@ -424,6 +433,7 @@ veel, et jooks ei tööta.
 | [`dns_check.py`](dns_check.py) | Kontrollib domeenide DNS-i → `exports/dns-status.json` (eristab „ajutine tõrge” ja „domeen kadus”). |
 | [`watchlist_log.py`](watchlist_log.py) | Jälgib `master.txt`/`community.txt` muudatusi → `state/watchlist-log.tsv`. |
 | [`backfill_timeline.py`](backfill_timeline.py) | Täidab koosseisu ajajoont ajalooliste Waybacki hetktõmmistega (`backfill-timeline.yml`). |
+| [`backfill_structure.py`](backfill_structure.py) | Täidab vanemate muudatuste **lehe struktuurse vahe** (read, e-postid, telefonid, lingid, pildid – ainult arvud). |
 | [`pr_url_check.py`](pr_url_check.py) | Kontrollib PR-is lisatud URL-e (vastab? duplikaat? Wayback?) – `pr-url-check.yml` kommenteerib tulemuse PR-i. |
 | [`schemas/`](schemas) | JSON-skeemid ekspordifailidele (draft 2020-12). |
 | [`tests/`](tests) | Ühiktestid (287+ testi: `archive.sh`, `detect_isikkooseis.py`, `roster_extract.py`, `verify_snapshots.py`, `coverage_report.py`, `build_api.py`, `weekly_digest.py`, `dns_check.py`, `watchlist_log.py`, `backfill_timeline.py`, `pr_url_check.py`, skeemid, `site/index.html`, `dedupe.sh`) – CI töövoog `test.yml`. |

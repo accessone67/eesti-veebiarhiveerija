@@ -650,6 +650,55 @@ class RenderTest(unittest.TestCase):
         self.assertIn("⚠️ kahtlane", md)
 
 
+class StructureDiffTest(unittest.TestCase):
+    def test_structure_diff_counts_only(self):
+        prev = {"struktuur": {"read": 10, "epost": 2, "telefon": 1, "link": 5, "pilt": 3}}
+        cur = {"struktuur": {"read": 13, "epost": 3, "telefon": 0, "link": 7, "pilt": 3}}
+        got = detect.structure_diff(prev, cur)
+        self.assertEqual(got["read"], 3)
+        self.assertEqual(got["epost"], 1)
+        self.assertEqual(got["telefon"], -1)
+        self.assertEqual(got["link"], 2)
+        self.assertEqual(got["pilt"], 0)
+        self.assertEqual(got["read_enne"], 10)
+        self.assertEqual(got["read_parast"], 13)
+
+    def test_structure_diff_none_when_missing(self):
+        self.assertIsNone(detect.structure_diff({}, {"struktuur": {"read": 1}}))
+        self.assertIsNone(detect.structure_diff({"struktuur": {}}, {"struktuur": {"read": 1}}))
+
+    def test_structure_text_rendering(self):
+        it = _item(muudatused={"read": 3, "epost": 1, "telefon": -1, "link": 2, "pilt": 0})
+        text = detect._structure_text(it)
+        self.assertIn("📄 +3 rida", text)
+        self.assertIn("✉️ +1", text)
+        self.assertIn("☎️ −1", text)
+        plain = detect._structure_text(it, plain=True)
+        self.assertIn("read +3", plain)
+        self.assertIn("telefon −1", plain)
+        # ilma struktuurita kirje -> tühi tekst
+        self.assertEqual(detect._structure_text(_item()), "")
+
+    def test_render_md_shows_structure(self):
+        it = _item(muudatused={"read": 3, "epost": 1, "telefon": 0, "link": 2, "pilt": 0})
+        md = detect.render_md({"items": [it], "hoiatused": {}}, "https://naide.ee/feed")
+        self.assertIn("📄 +3 rida", md)
+
+    def test_render_csv_has_structure_column(self):
+        it = _item(muudatused={"read": 3, "epost": 1, "telefon": 0, "link": 2, "pilt": 0})
+        rows = list(csv.reader(io.StringIO(detect.render_csv({"items": [it]}))))
+        self.assertEqual(rows[0][-1], "lehe_struktuur")
+        self.assertIn("read +3", rows[1][-1])
+
+    def test_json_feed_body_has_structure_row(self):
+        it = _item(muudatused={"read": 3, "epost": 1, "telefon": 0, "link": 2, "pilt": 0})
+        feed = json.loads(detect.render_json_feed(
+            {"items": [it], "hoiatused": {}}, "https://naide.ee/feed.json", "https://github.com/x/y"))
+        self.assertIn("Lehe struktuur", feed["items"][0]["content_html"])
+        # sisus ei tohi olla nimesid ega aadresse
+        self.assertNotIn("@", feed["items"][0]["content_html"].split("Lehe struktuur")[1][:200])
+
+
 class TimelineTest(unittest.TestCase):
     def setUp(self):
         detect._TIMELINE.clear()

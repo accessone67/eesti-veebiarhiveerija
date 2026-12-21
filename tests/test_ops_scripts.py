@@ -6,11 +6,11 @@ import socket
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+import backfill_structure  # noqa: E402
 import backfill_timeline  # noqa: E402
 import detect_isikkooseis as detect  # noqa: E402
 import dns_check  # noqa: E402
@@ -157,6 +157,60 @@ class BackfillTest(unittest.TestCase):
         self.assertEqual(backfill_timeline.min_roster_for("Riik - Jõustruktuurid ja staabid"),
                          detect.SECURITY_MIN_ROSTER)
         self.assertEqual(backfill_timeline.min_roster_for("Riik - Ametid"), detect.K_ANONYMITY)
+
+
+# ---------------------------------------------------------------------------
+# backfill_structure
+# ---------------------------------------------------------------------------
+class BackfillStructureTest(unittest.TestCase):
+    def _item(self, **kw):
+        it = {
+            "staatus": "muutus",
+            "asutus": "Näidis",
+            "snapshot_enne_url": "https://web.archive.org/web/1/a",
+            "snapshot_parast_url": "https://web.archive.org/web/2/a",
+        }
+        it.update(kw)
+        return it
+
+    def test_fill_item_computes_counts(self):
+        it = self._item()
+        a = {"read": 10, "epost": 2, "telefon": 1, "link": 5, "pilt": 3}
+        b = {"read": 12, "epost": 3, "telefon": 0, "link": 6, "pilt": 3}
+        seq = {"https://web.archive.org/web/1/a": a, "https://web.archive.org/web/2/a": b}
+        ok = backfill_structure.fill_item(
+            it, 1, 0.0, None, structure_fn=lambda u: seq.get(u))
+        self.assertTrue(ok)
+        self.assertEqual(it["muudatused"]["read"], 2)
+        self.assertEqual(it["muudatused"]["epost"], 1)
+        self.assertEqual(it["muudatused"]["telefon"], -1)
+
+    def test_fill_item_skips_when_present(self):
+        it = self._item(muudatused={"read": 1})
+        self.assertFalse(backfill_structure.fill_item(it, 1, 0.0, None,
+                                                      structure_fn=lambda u: {"read": 1}))
+
+    def test_fill_item_skips_non_change(self):
+        it = self._item(staatus="kahtlane")
+        self.assertFalse(backfill_structure.fill_item(it, 1, 0.0, None,
+                                                      structure_fn=lambda u: {"read": 1}))
+
+    def test_fill_item_handles_missing_snapshot(self):
+        it = self._item()
+        self.assertFalse(backfill_structure.fill_item(
+            it, 1, 0.0, None, structure_fn=lambda u: None))
+        self.assertNotIn("muudatused", it)
+
+    def test_structure_from_url_decodes_html(self):
+        raw = b"<p>Mari Kask, mari@naide.ee</p><a href='/x'>x</a>"
+        got = backfill_structure.structure_from_url(
+            "https://web.archive.org/web/1/a", 1, 0.0, None, fetch=lambda u: raw)
+        self.assertEqual(got["epost"], 1)
+        self.assertEqual(got["link"], 1)
+
+    def test_structure_from_url_empty_url(self):
+        self.assertIsNone(backfill_structure.structure_from_url(
+            "", 1, 0.0, None, fetch=lambda u: b""))
 
 
 # ---------------------------------------------------------------------------

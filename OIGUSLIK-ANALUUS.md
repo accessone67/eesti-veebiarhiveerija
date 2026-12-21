@@ -39,7 +39,10 @@
    põhimõtet: loetavast isikkooseisust arvutatakse üksnes räsid ja isikute arv,
    mida võrreldakse; nimesid ega ametikohti ei salvestata. See vastab AvTS § 3¹
    lõigete 7–8 ning § 35 lg 1 p 12 põhimõttele anda isikuandmeid sisaldav teave
-   kasutamiseks **viisil, mis ei kahjusta eraelu puutumatust**.
+   kasutamiseks **viisil, mis ei kahjusta eraelu puutumatust**. Sama põhimõte
+   kehtib ka **lehe struktuurse vahe** kohta (vt ptk 5.7 ja ptk 8 p 11): kirje
+   juures näidatakse üksnes loendureid (ridu, e-posti aadresse, telefoninumbreid,
+   linke, pilte), mitte lehe teksti ega isikuandmeid.
 5. Projekt **ei ole andmekogu** AvTS § 43¹ tähenduses ja selle autor **ei ole
    teabevaldaja** AvTS § 5 tähenduses, sest projekt ei täida seaduse, haldusakti
    ega lepingu alusel avalikke ülesandeid. Seetõttu ei laiene projektile
@@ -416,6 +419,36 @@ Avaliku teabe seadusega kooskõlas; nende isikkooseisu muutuste jälgimine piird
 suurte üksuste anonüümse agregaadiga, väikeüksuseid vaikimisi ei võrrelda ega
 avaldata – ühtegi piiratud teavet ei hangita ega avalikustata.
 
+
+### 5.7 Lehe struktuurne vahe (kõrvuti-võrdlus) – LUBATUD (ainult arvud)
+
+Veebivaate kõrvuti-võrdluses ja muudatuste kirjetes näidatakse lehe kohta
+**loendureid**: mitu tekstirida, e-posti aadressi, telefoninumbrit, linki ja
+pilti lisandus või kadus (`roster_extract.page_structure`,
+`detect_isikkooseis.structure_diff`). Lehe teksti, nimesid ega aadresse ei
+salvestata, ei edastata ega kuvata.
+
+- **Autoriõigus:** loendurid on **faktid ja andmed**, millele autoriõigus
+  AutÕS § 5 p 7 kohaselt ei laiene. Projekt ei reprodutseeri teost ega suuna
+  seda üldsusele, seega ei ole vaja tugineda ka AutÕS § 19 lg 1 p 1
+  tsiteerimiserandile. Meediaväljaannete puhul (AutÕS § 4 lg 3 reservatsioon)
+  kehtib sama: näidatakse arve, mitte sisu.
+- **Isikuandmed:** loenduritest ei ole võimalik ühtegi isikut tuvastada; projekt
+  ei töötle selleks eraldi isikuandmeid (AvTS § 3¹ lg 7–8, § 35 lg 1 p 12;
+  GDPR art 5(1)(c) minimaalsus).
+- **Isikkooseisu muudatuse tuvastus** jääb endiselt räside ja k-anonüümsuse
+  tasemele (ptk 5.2): struktuurne vahe on selle kõrval lisainfo *lehe* kohta,
+  mitte *isikute* kohta.
+
+**Täielik tekstiline diff** (muutunud lõikude või piltide kuvamine) **ei ole
+rakendatud.** See vajaks eraldi õiguslikku hinnangut: meediaväljaannete puhul
+oleks tegu reprodutseerimisega, mis ei mahu AutÕS § 19 tsiteerimiserandisse, ja
+kontaktlehtede puhul ka isikuandmete (nime, e-posti, telefoni) avaldamisega, mis
+oleks vastuolus projekti senise minimaalsuse põhimõttega (ptk 5.2).
+
+**Järeldus:** arvuline struktuurne vahe on kooskõlas AvTS-i, AutÕS-i ja GDPR-i
+nõuetega; tekstiline diff jäetakse teadlikult rakendamata.
+
 ---
 
 ## 6. Järeldus
@@ -564,6 +597,20 @@ läbipaistvust:
     jäetakse vaikimisi võrdlusest ja avaldamisest välja kõrgema lävega
     `SECURITY_MIN_ROSTER = 15`. See välistab kaudse tuvastamise väikestes
     üksustes ja vähendab operatiivse personaliinfo avalikuks tuleku riski.
+11. **Struktuurne vahe ilma tekstita (rakendatud).** Veebivaate kõrvuti-võrdluses
+    ja muudatuste kirjetes näidatakse lehe kohta **ainult loendureid** – mitu
+    tekstirida, e-posti aadressi, telefoninumbrit, linki ja pilti lisandus või
+    kadus (`detect_isikkooseis.structure_diff`, `roster_extract.page_structure`).
+    Teksti, nimesid ega aadresse ei salvestata ega kuvata. Õiguslik hinnang:
+    - **autoriõigus** – loendurid on faktid ja andmed, mis on AutÕS § 5 p 7
+      kohaselt autoriõigusega kaitsmata; teose reprodutseerimist ega üldsusele
+      suunamist ei toimu, seega ei ole vaja tugineda ka § 19 tsiteerimiserandile;
+    - **isikuandmed** – loenduritest ei saa ühtegi isikut tuvastada (k-anonüümsuse
+      põhimõte säilib); eraldi isikuandmete töötlust ei toimu;
+    - **meediaväljaanded** – ka meediakajastuse puhul näidatakse ainult arve, mis
+      on kooskõlas AvTS § 3¹ taaskasutuse ja § 4 lg 3 autoriõiguse kaitse nõudega.
+    Täielik tekstiline diff (muutunud lõikude kuvamine) **ei ole** rakendatud ja
+    seda ei soovitata ilma täiendava õigusliku hinnanguta (vt ptk 5.7).
 
 ---
 

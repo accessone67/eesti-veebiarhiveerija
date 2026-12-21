@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-21.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-105-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-20.12.2026-informational)
+![uuendatud](https://img.shields.io/badge/uuendatud-21.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-105-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-825-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-20.12.2026-informational)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,7 +9,7 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 21.12.2026 06:31 EET |
+| 🕒 **Viimati uuendatud** | 21.12.2026 11:48 EET |
 | 📊 **Muudatusi kokku** | 105 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [JSON Feed](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (50) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (54) |
@@ -79,8 +79,8 @@ _Kirjed on kronoloogilises järjekorras (sündmuse aeg Eesti aja järgi). Klõps
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
-| <a name="a1b6372ff5239319"></a>20.12.2026 18:50 | [**Viljandi Linnavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/viljandi-linnavalitsus) | 👥 koosseis | 📉 76 → 75 (−1) (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261219102547/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) → [pärast](https://web.archive.org/web/20261220165000/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) | [Viljandi Linnavalitsus](https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) |
-| <a name="d87d97a4fe99376c"></a>20.12.2026 08:15 | [**Konkurentsiamet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/konkurentsiamet) | 👥 koosseis | 📉 55 → 54 (−1) (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261218184809/https://www.konkurentsiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261220061522/https://www.konkurentsiamet.ee/kontakt) | [Konkurentsiamet](https://www.konkurentsiamet.ee/kontakt) |
+| <a name="a1b6372ff5239319"></a>20.12.2026 18:50 | [**Viljandi Linnavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/viljandi-linnavalitsus) | 👥 koosseis | 📉 76 → 75 (−1) (lisandus 0, lahkus 1)<br><small>📄 0 rida · ☎️ +4 · 🔗 −1</small> | [enne](https://web.archive.org/web/20261219102547/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) → [pärast](https://web.archive.org/web/20261220165000/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) | [Viljandi Linnavalitsus](https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) |
+| <a name="d87d97a4fe99376c"></a>20.12.2026 08:15 | [**Konkurentsiamet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/konkurentsiamet) | 👥 koosseis | 📉 55 → 54 (−1) (lisandus 0, lahkus 1)<br><small>📄 −15 rida · ☎️ −7 · 🔗 −7</small> | [enne](https://web.archive.org/web/20261218184809/https://www.konkurentsiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261220061522/https://www.konkurentsiamet.ee/kontakt) | [Konkurentsiamet](https://www.konkurentsiamet.ee/kontakt) |
 | <a name="4a074816fc2b921f"></a>19.12.2026 14:18 | [**Märjamaa Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/marjamaa-vallavalitsus) | 👥 koosseis | 📉 44 → 43 (−1) (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261217085002/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) → [pärast](https://web.archive.org/web/20261219121801/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) | [Märjamaa Vallavalitsus](https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) |
 | <a name="95975d515041566f"></a>19.12.2026 13:23 | [**Tallinna Tervishoiu Kõrgkool**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/tallinna-tervishoiu-korgkool) | 👥 koosseis | 📈 314 → 315 (+1) (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261217085832/https://www.ttk.ee/et/kontaktileht) → [pärast](https://web.archive.org/web/20261219112358/https://www.ttk.ee/et/kontaktileht) | [Tallinna Tervishoiu Kõrgkool](https://www.ttk.ee/et/kontaktileht) |
 | <a name="1ec99f53f32ba729"></a>19.12.2026 12:39 | [**Maa- ja Ruumiamet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/maa-ja-ruumiamet) | 👥 koosseis | 📉 316 → 315 (−1) | [enne](https://web.archive.org/web/20261217091319/https://maaruum.ee/kontakt) → [pärast](https://web.archive.org/web/20261219103948/https://maaruum.ee/kontakt) | [Maa- ja Ruumiamet](https://maaruum.ee/kontakt) |
@@ -259,4 +259,4 @@ lisarea isikuks või jääb mõni muutus tuvastamata). Kui märkad viga:
 
 ---
 
-_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-21T04:31:51Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
+_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-21T09:48:48Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_

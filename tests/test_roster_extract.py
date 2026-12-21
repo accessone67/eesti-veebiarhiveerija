@@ -172,5 +172,39 @@ class MainTest(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(out, "roster_all.jsonl")))
 
 
+class PageStructureTest(unittest.TestCase):
+    def test_counts_only_numbers(self):
+        html = ('<html><body><h1>Kontakt</h1>'
+                '<p>Mari Kask, mari@naide.ee, +372 5555 1234</p>'
+                '<p>Jaan Tamm, jaan@naide.ee</p>'
+                '<a href="/x">x</a><a href="/y">y</a>'
+                '<img src="a.png"><img src="b.png"><img src="c.png">'
+                '</body></html>')
+        got = roster_extract.page_structure(html)
+        self.assertEqual(got["epost"], 2)
+        self.assertEqual(got["telefon"], 1)
+        self.assertEqual(got["link"], 2)
+        self.assertEqual(got["pilt"], 3)
+        self.assertGreaterEqual(got["read"], 3)
+        # ainult arvud – mitte ühtegi nime ega aadressi
+        for value in got.values():
+            self.assertIsInstance(value, int)
+
+    def test_duplicate_emails_and_phones_counted_once(self):
+        html = ('<p>a@b.ee</p><p>A@B.EE</p>'
+                '<p>+372 5555 1234</p><p>+37255551234</p><p>372 5555 1234</p>')
+        got = roster_extract.page_structure(html)
+        self.assertEqual(got["epost"], 1)
+        self.assertEqual(got["telefon"], 1)
+
+    def test_short_numbers_are_not_phones(self):
+        html = "<p>nr 12345</p><p>aasta 2026</p>"
+        self.assertEqual(roster_extract.page_structure(html)["telefon"], 0)
+
+    def test_empty_page(self):
+        got = roster_extract.page_structure("")
+        self.assertEqual(got, {"read": 0, "epost": 0, "telefon": 0, "link": 0, "pilt": 0})
+
+
 if __name__ == "__main__":
     unittest.main()

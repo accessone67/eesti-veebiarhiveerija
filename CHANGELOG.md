@@ -43,6 +43,19 @@ standardit.
 
 ### Lisatud
 
+- **Lehe struktuurne vahe (ainult arvud)** – iga isikkooseisu muudatuse juures
+  näidatakse, mis lehel muutus: mitu tekstirida, e-posti aadressi, telefoninumbrit,
+  linki ja pilti lisandus või kadus („📄 +3 rida · ✉️ +1 · ☎️ −1 · 🔗 +2”).
+  Sisu, nimesid ega aadresse ei salvestata ega kuvata – loendurid on faktid ja
+  andmed (AutÕS § 5 p 7), isikuandmeid ei töödelda (vt `OIGUSLIK-ANALUUS.md`
+  ptk 5.7 ja ptk 8 p 11). Nähtav veebivaates, `ISIKKOOSEIS-MUUDATUSED.md`-s,
+  RSS-is, JSON Feedis ja CSV-s (veerg `lehe_struktuur`); vanemad kirjed täidab
+  `backfill_structure.py`.
+- **Sünkroonitud kerimine kõrvuti-võrdluses** – nupp „🔗 Sünkroonitud kerimine”
+  (vaikimisi sees, valik salvestub `localStorage`-i): sünkroonitud režiimis on
+  iframe'id kogu lehe kõrgused ja ühine väliskonteiner kerib mõlemat paneeli
+  korraga; välja lülitatuna kerib kumbki paneel eraldi. (Ristorigin'i iframe'i
+  sisu ei saa JavaScriptiga kerida, seega kasutatakse ühist kerimiskonteinerit.)
 - **„Asutused” vahekaart** veebivaates – sorteeritav register kõigist asutustest
   (muudatused, õnnestumine, viimane muudatus, ajajoone sparkline) koos CSV-ekspordiga.
 - **„Sündmused” vahekaart** – `events.xml` sündmused, nimekirja muudatused

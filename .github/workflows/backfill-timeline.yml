@@ -58,13 +58,27 @@ jobs:
           timeout 1200 python3 backfill_timeline.py \
             --limit "${limit}" --days "${days}" --max-runtime "${budget}"
 
+      - name: Täida vanemate muudatuste struktuurne vahe (arvud)
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          set -euo pipefail
+          # Väike samm: kuni 10 vanemat kirjet korraga (iga kirje = 2 Waybacki
+          # päringut). Loendab read/e-postid/telefonid/lingid/pildid – ainult arvud.
+          limit="${LIMIT:-10}"; [[ "${limit}" =~ ^[0-9]+$ ]] || limit=10
+          timeout 900 python3 backfill_structure.py --limit "${limit}" --max-runtime 600
+
       - name: Committi ajajoon
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           existing=()
-          for f in state/roster-timeline.tsv exports/koosseis-ajajoon.json; do
+          for f in state/roster-timeline.tsv exports/koosseis-ajajoon.json \
+                   exports/roster-muudatused.json exports/roster-muudatused.xml \
+                   exports/roster-muudatused.csv exports/feed.json \
+                   exports/roster-riik.xml exports/roster-maakonnad.xml \
+                   ISIKKOOSEIS-MUUDATUSED.md; do
             [[ -f "${f}" ]] && existing+=("${f}")
           done
           (( ${#existing[@]} )) || { echo "Faile pole."; exit 0; }

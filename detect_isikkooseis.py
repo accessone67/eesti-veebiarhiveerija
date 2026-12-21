@@ -756,9 +756,43 @@ def fingerprint(raw: bytes, fname: str, allikas: str) -> dict:
         "isikute_arv": r["isikute_arv"],
         "koosseisu_sha": r["koosseisu_sha"],
         "ametite_sha": r["ametite_sha"],
+        # Lehe struktuursed loendurid (ainult arvud) – nende vahest saab
+        # kirjele „mis lehel muutus” välja ilma sisu reprodutseerimata.
+        "struktuur": r.get("struktuur") or {},
         "names": names,
         "pairs": pairs,
     }
+
+
+STRUCT_KEYS = (("read", "read"), ("epost", "epost"), ("telefon", "telefon"),
+               ("link", "link"), ("pilt", "pilt"))
+
+
+def structure_diff(prev: dict | None, cur: dict) -> dict | None:
+    """Kahe hetktõmmise struktuurne vahe – AINULT ARVUD.
+
+    Näitab, mis lehel muutus (read, e-postid, telefonid, lingid, pildid),
+    ilma ühtegi tekstilõiku, nime ega aadressi avaldamata. Autoriõiguslikult
+    ohutu (faktid ja andmed) ja privaatselt minimaalne.
+    Tagastab None, kui mõlemal hetkel puudub struktuur (vanemad kirjed).
+    """
+    a = (prev or {}).get("struktuur")
+    b = (cur or {}).get("struktuur")
+    if not isinstance(a, dict) or not isinstance(b, dict) or not a or not b:
+        return None
+    out: dict = {}
+    for key, _ in STRUCT_KEYS:
+        try:
+            before = int(a.get(key) or 0)
+            after = int(b.get(key) or 0)
+        except (TypeError, ValueError):
+            continue
+        out[key + "_enne"] = before
+        out[key + "_parast"] = after
+        out[key] = after - before
+    out["read_enne"] = out.get("read_enne", 0)
+    out["read_parast"] = out.get("read_parast", 0)
+    return out
 
 
 def diff_counts(prev: dict, cur: dict) -> tuple[int | None, int | None, int | None]:
@@ -1342,6 +1376,46 @@ def _month_anchor(key: str) -> str:
     return "kuu-%s" % (safe or "tundmatu")
 
 
+def _structure_text(it: dict, plain: bool = False) -> str:
+    """Struktuurse vahe lühitekst, nt '📄 +3 rida · ✉️ +1 · ☎️ −1 · 🔗 +2'.
+
+    `plain=True` annab masinloetavama kuju (ilma emojideta, CSV jaoks).
+    """
+    d = it.get("muudatused")
+    if not isinstance(d, dict):
+        return ""
+    parts: list[str] = []
+
+    def num(key: str) -> int:
+        try:
+            return int(d.get(key) or 0)
+        except (TypeError, ValueError):
+            return 0
+
+    def fmt(value: int) -> str:
+        if value > 0:
+            return "+%d" % value
+        if value < 0:
+            return "−%d" % abs(value)
+        return "0"
+
+    read = num("read")
+    if plain:
+        parts.append("read %s" % fmt(read))
+        for key, word in (("epost", "epost"), ("telefon", "telefon"),
+                          ("link", "link"), ("pilt", "pilt")):
+            v = num(key)
+            if v:
+                parts.append("%s %s" % (word, fmt(v)))
+    else:
+        parts.append("📄 %s rida" % fmt(read))
+        for key, icon in (("epost", "✉️"), ("telefon", "☎️"), ("link", "🔗"), ("pilt", "🖼")):
+            v = num(key)
+            if v:
+                parts.append("%s %s" % (icon, fmt(v)))
+    return " · ".join(parts)
+
+
 def _delta_symbol(it: dict) -> str:
     """Muutuse suund: 📈 kasv, 📉 kahanemine, 🔁 vahetus, 📋 ametikohad."""
     if it.get("muutus") != "koosseis":
@@ -1486,6 +1560,9 @@ def _render_md_table(items: list[dict]) -> list[str]:
         detail = _direction_detail(it)
         if detail:
             cnt += " (%s)" % detail
+        struct = _structure_text(it)
+        if struct:
+            cnt += "<br><small>%s</small>" % struct
         anchor = ""
         if it.get("id"):
             anchor = '<a name="%s"></a>' % xml_escape(str(it["id"]))
@@ -1867,6 +1944,11 @@ def _item_body(it: dict, status: dict | None) -> tuple[str, str]:
         "Originaal: %s" % (it.get("final_url") or ""),
     ]
 
+    struct = _structure_text(it, plain=True)
+    if struct:
+        rows.append("<li><strong>Lehe struktuur (arvud):</strong> %s</li>" % xml_escape(struct))
+        text_rows.append("Lehe struktuur (arvud): %s" % struct)
+
     # Kui tuvastus toimus teisel päeval kui hetktõmmis ise, ütle see välja –
     # muidu näib kirje kuupäev feed-lugejas eksitav.
     pub = _item_pub_dt(it, datetime.now(timezone.utc))
@@ -2057,7 +2139,7 @@ def render_csv(history: dict, status_lookup: dict | None = None) -> str:
     header = ["id", "kuupaev_eesti", "kuupaev_utc", "asutus", "valdkond", "muutus",
               "isikuid_enne", "isikuid_parast", "muutus_arv", "lisandus", "lahkus",
               "ametikohamuutus", "meetod", "arhiiv_enne", "arhiiv_parast", "originaal",
-              "olek", "onnestumine"]
+              "olek", "onnestumine", "lehe_struktuur"]
     buf.append(",".join(header))
     for it in items:
         status = status_lookup.get(it.get("final_url") or "")
@@ -2081,6 +2163,7 @@ def render_csv(history: dict, status_lookup: dict | None = None) -> str:
             it.get("final_url") or "",
             (status.get("olek") or "") if status else "",
             (status.get("onnestumine") or "") if status else "",
+            _structure_text(it, plain=True),
         ]
         buf.append(",".join(cell(v) for v in row))
     return "\n".join(buf) + "\n"
@@ -2419,6 +2502,12 @@ def main() -> int:
             "ametite_sha_enne": prev_eff.get("ametite_sha", ""),
             "ametite_sha_parast": cur["ametite_sha"],
         }
+        # Lehe struktuurne vahe (AINULT arvud: read, e-postid, telefonid, lingid,
+        # pildid). Ei sisalda teksti, nimesid ega aadresse – autoriõiguslikult ja
+        # privaatselt ohutu viis näidata, „mis lehel muutus”.
+        sd = structure_diff(prev_eff, cur)
+        if sd:
+            record["muudatused"] = sd
 
         if muutus == "KAHTLANE":
             # Parseritõrge kahtlus – baasi EI uuendata, et järgmine jooks võrdleks
