@@ -61,7 +61,10 @@ class CollectTest(unittest.TestCase):
         self.assertEqual(agg["runs"], 2)
         self.assertEqual(agg["runs_zero"], 1)
         self.assertEqual(agg["runs_ok"], 1)
-        self.assertEqual(agg["avg_pct"], 45)          # (90 + 0) / 2
+        # Keskmine arvutatakse AINULT õnnestunud jooksudest: 0% jooks (Waybacki
+        # blokeering) ei tohi keskmist alla tirida.
+        self.assertEqual(agg["avg_pct"], 90)
+        self.assertEqual(agg["runs_zero"], 1)
 
     def test_zero_run_is_flagged(self):
         runs = [{"iso": (NOW - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -96,6 +99,58 @@ class RenderTest(unittest.TestCase):
             {}, [], [], NOW, 7)
         md = weekly_digest.render(agg, [])
         self.assertIn("76 → 75 (−1)", md)
+
+
+class TimezoneTest(unittest.TestCase):
+    def test_summer_time_is_eest(self):
+        # Suvel (EEST, UTC+3) peab kellaaeg olema õige – varem oli kõva +02:00.
+        summer = datetime(2026, 7, 15, 12, 0, tzinfo=timezone.utc)
+        self.assertEqual(weekly_digest._ee(summer), "15.07.2026 15:00")
+
+    def test_winter_time_is_eet(self):
+        winter = datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc)
+        self.assertEqual(weekly_digest._ee(winter), "21.12.2026 14:00")
+
+    def test_date_helper(self):
+        winter = datetime(2026, 12, 21, 23, 30, tzinfo=timezone.utc)
+        self.assertEqual(weekly_digest._ee_date(winter), "22.12.2026")   # üle kesköö Eestis
+
+
+class CompareTest(unittest.TestCase):
+    def test_delta_line_rendered(self):
+        agg = weekly_digest.collect({"items": [_item(1)]}, {}, [], [], NOW, 7)
+        text = weekly_digest.render(agg, [], prev={"muudatusi": 5})
+        self.assertIn("(eelmisel korral 5, −4)", text)
+
+    def test_delta_unchanged(self):
+        agg = weekly_digest.collect({"items": [_item(1)]}, {}, [], [], NOW, 7)
+        text = weekly_digest.render(agg, [], prev={"muudatusi": 1})
+        self.assertIn("(eelmisel korral 1)", text)
+
+    def test_no_prev_no_parentheses(self):
+        agg = weekly_digest.collect({"items": [_item(1)]}, {}, [], [], NOW, 7)
+        text = weekly_digest.render(agg, [], prev={})
+        self.assertNotIn("eelmisel korral", text)
+
+
+class PeriodArchiveTest(unittest.TestCase):
+    def test_period_key_week_and_month(self):
+        self.assertEqual(weekly_digest.period_key(NOW, 7), "2026-W52")
+        self.assertEqual(weekly_digest.period_key(NOW, 30), "2026-12")
+
+    def test_write_archive_creates_index(self):
+        agg = weekly_digest.collect({"items": [_item(1)]}, {}, [], [], NOW, 7)
+        text = weekly_digest.render(agg, [])
+        with tempfile.TemporaryDirectory() as d:
+            weekly_digest.write_archive(d, "2026-W52", "# Nädal", text, agg)
+            weekly_digest.write_archive(d, "2026-W50", "# Eelmine", text, agg)
+            self.assertTrue(os.path.exists(os.path.join(d, "2026-W52.md")))
+            with open(os.path.join(d, "README.md"), encoding="utf-8") as fh:
+                readme = fh.read()
+            self.assertIn("2026-W52", readme)
+            self.assertIn("2026-W50", readme)
+            # uuem periood on tabelis eespool
+            self.assertLess(readme.index("2026-W52"), readme.index("2026-W50"))
 
 
 class MainTest(unittest.TestCase):

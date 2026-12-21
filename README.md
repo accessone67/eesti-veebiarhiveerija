@@ -132,14 +132,14 @@ käsitsi haldamist pole vaja.
 | 📜 **Ametlikud teavitused asutustele** | [**TEAVITUSED.md**](TEAVITUSED.md) |
 | 🔏 **Autorluse tõend** | [**AUTORLUS.md**](AUTORLUS.md) |
 | 📖 Käsiraamat ajakirjanikele ja kogukonnale | [Ava Wiki](https://github.com/accessone67/eesti-veebiarhiveerija/wiki) |
-| 🟢 **Reaalajas arhiivi seis ja muudatused** | 👉 [**Ava STATUS.md →**](STATUS.md) |
+| 🟢 **Reaalajas arhiivi seis ja muudatused** | 👉 [**Ava STATUS.md →**](STATUS.md) · [kogu nimekiri valdkondade kaupa](arhiiv/) |
 | ⏱️ **Kas töövoog jookseb praegu? Millal viimati käivitus?** | [GitHub Actions'i jooksud](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml) |
 | 📊 Exceli-valmis tabel kõigist lehtedest | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 🔔 Muudatuste RSS/Atom voog | [events.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/events.xml) |
 | 👥 Isikkooseisu muudatused | [ISIKKOOSEIS-MUUDATUSED.md](ISIKKOOSEIS-MUUDATUSED.md) · [RSS](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [JSON Feed](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json) · [CSV](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.csv) |
 | 🧾 **Avalik andme-API** (JSON) | [index.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/index.json) · [asutused.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/asutused.json) · [skeemid](schemas/) |
 | 🗂️ Valdkondlikud RSS-voogud | [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) · [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) |
-| 🗓️ **Nädala kokkuvõte** | [weekly-digest.md](exports/weekly-digest.md) · [kõik kokkuvõtted](https://github.com/accessone67/eesti-veebiarhiveerija/issues?q=label%3Aweekly-digest) |
+| 🗓️ **Nädala kokkuvõte** | [weekly-digest.md](exports/weekly-digest.md) · [arhiiv](digests/) · [kõik kokkuvõtted (Issue'd)](https://github.com/accessone67/eesti-veebiarhiveerija/issues?q=label%3Aweekly-digest) |
 | ⏸️ Peatatud lingid (link rot) | [link-rot.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/link-rot.json) |
 | 🗓️ **Kuukokkuvõte ja väljaanne** | [Väljaanded (Release'id)](https://github.com/accessone67/eesti-veebiarhiveerija/releases) · [monthly-digest.md](exports/monthly-digest.md) |
 | 🔍 **Kuidas ise kontrollida** | [kontrolli.html](https://accessone67.github.io/eesti-veebiarhiveerija/kontrolli.html) · [verify_autorsus.sh](verify_autorsus.sh) |
@@ -400,7 +400,8 @@ veel, et jooks ei tööta.
 
 | Fail / kataloog | Kirjeldus |
 |---|---|
-| [**`STATUS.md`**](STATUS.md) | **Peamine tulemusleht:** reaalajas arhiivi seis, iga lehe viimane koopia, õnnestumise % ja muudatused – genereeritakse automaatselt iga jooksu järel. |
+| [**`STATUS.md`**](STATUS.md) | **Peamine tulemusleht (juhtpaneel, ~15 KB):** KPI read, „Tähelepanu”, viimase jooksu vahe, rikked, arhiivi ülevaade, jooksude tabel, metoodika ja sõnastik – genereeritakse automaatselt iga jooksu järel. |
+| [`arhiiv/`](arhiiv) | Valdkondade **täielikud lehtede nimekirjad** (üks fail valdkonna kohta, nt `arhiiv/eesti-avalik-veeb.md`) – hoiavad `STATUS.md`-i väikese ja GitHubis loetavana. |
 | [**`ISIKKOOSEIS-MUUDATUSED.md`**](ISIKKOOSEIS-MUUDATUSED.md) | Kumulatiivne isikkooseisu muudatuste logi (ainult viited Waybacki koopiatele ja originaallehtedele). |
 | [`master.txt`](master.txt) | Peamine nimekiri – avaliku sektori asutused, Päästeameti struktuur ja meedia (hierarhiline `Riik` / `Maakonnad` puu alammenüüdega). |
 | [`community.txt`](community.txt) | Kogukonna nimekiri – siia saab igaüks lisada oma URL-e. |
@@ -418,7 +419,8 @@ veel, et jooks ei tööta.
 | [`mirror_archive_today.sh`](mirror_archive_today.sh) | Valikuline best-effort peegeldus archive.today-sse (mitteametlik sisestuspunkt; käivitatav käsitsi või töövooga `mirror-archive-today.yml`). |
 | [`coverage_report.py`](coverage_report.py) | Katvuse aruanne: URL-id valdkondade/koondgruppide kaupa (`exports/coverage.json`) – käivitub automaatselt arhiveerimisjooksus. |
 | [`build_api.py`](build_api.py) | Ehitab avaliku andme-API: `exports/index.json`, `exports/asutused.json`, `exports/link-rot.json` – käivitub automaatselt arhiveerimisjooksus. |
-| [`weekly_digest.py`](weekly_digest.py) | Nädala/kuu kokkuvõte (`exports/weekly-digest.md`, `monthly-digest.md`) – `weekly-digest.yml` (Issue) ja `monthly-release.yml` (Release). |
+| [`weekly_digest.py`](weekly_digest.py) | Nädala/kuu kokkuvõte (`exports/weekly-digest.md`, `monthly-digest.md`), võrdlus eelmise perioodiga ja arhiiv `digests/<periood>.md` – `weekly-digest.yml` (Issue) ja `monthly-release.yml` (Release). |
+| [`check_md.py`](check_md.py) | Genereeritud Markdowni tervisekontroll: failisuurus (< 500 KB), ankrud, suhtelised lingid, ajatempel – jookseb `lint.yml`-is. |
 | [`dns_check.py`](dns_check.py) | Kontrollib domeenide DNS-i → `exports/dns-status.json` (eristab „ajutine tõrge” ja „domeen kadus”). |
 | [`watchlist_log.py`](watchlist_log.py) | Jälgib `master.txt`/`community.txt` muudatusi → `state/watchlist-log.tsv`. |
 | [`backfill_timeline.py`](backfill_timeline.py) | Täidab koosseisu ajajoont ajalooliste Waybacki hetktõmmistega (`backfill-timeline.yml`). |
@@ -430,6 +432,7 @@ veel, et jooks ei tööta.
 | [`verify_autorsus.sh`](verify_autorsus.sh) | Autorluse tõendi kontrollskript (GPG-allkiri + commit'ide allkirjad). |
 | [`CITATION.cff`](CITATION.cff) | Viitamisinfo (GitHubi „Cite this repository” nupp, BibTeX/APA). |
 | [`schemas/`](schemas) | JSON-skeemid kõigile ekspordifailidele (draft 2020-12). |
+| [`digests/`](digests) | Nädala- ja kuukokkuvõtete arhiiv (`2026-W52.md`, `2026-12.md`) + indeks. |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versiooniajalugu (Keep a Changelog, SemVer). |
 | [`OIGUSLIK-ANALUUS.md`](OIGUSLIK-ANALUUS.md) | Õiguslik vastavushinnang (Avaliku teabe seadus). |
 | [`SECURITY.md`](SECURITY.md) | Turvaprobleemidest teavitamine ja turvapõhimõtted. |

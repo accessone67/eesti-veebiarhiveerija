@@ -33,6 +33,8 @@ __pycache__/
 .xml.*
 .json.*
 .status.*
+.sprev.*
+.arhiiv.*
 
 # Testide katvus (coverage.py)
 .coverage

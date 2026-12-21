@@ -8,6 +8,39 @@ standardit.
 
 ## [Avaldamata]
 
+### Muudetud
+
+- **`STATUS.md` poolitatud** – fail oli 499 KB (98% sellest oli üks 825-leheline
+  tabel) ja GitHubi 512 KB renderduspiiri lähedal. Nüüd on `STATUS.md` ~15 KB
+  juhtpaneel ja iga valdkonna täielik nimekiri eraldi failis
+  `arhiiv/<valdkond>.md`; tabeliveerust kärbiti „Võrdle muudatusi” ja „Ajalugu”
+  lingid (tuletatavad koopia-URL-ist, olemas veebivaates ja `snapshots.csv`-s).
+- **Nädalakokkuvõtte ajavöönd** – varem oli kõva `+02:00`, mis tegi suvel (EEST)
+  kõik kellaajad tunni võrra valeks; nüüd `zoneinfo("Europe/Tallinn")`.
+- **„Keskmine õnnestumine”** arvutatakse ainult õnnestunud jooksudest (0% jooksud
+  ehk Waybacki blokeeringud ei tiri enam keskmist 94% → 57%) ja tõrkejooksud
+  tuuakse eraldi hoiatusena välja.
+- **Nädala-/kuukokkuvõte** – võrdlus eelmise perioodiga („eelmisel korral 54,
+  +12”), top-muudatuste juures püsilingid veebivaatesse (`#muudatus/<id>`),
+  perioodi arhiiv `digests/<periood>.md` + indeks ja selgitav „Kuidas lugeda”.
+
+### Lisatud
+
+- **`STATUS.md` „🔄 Viimase jooksu vahe”** – mis taastus, mis katkes, mis lisandus
+  (võrdlus eelmise aruande seisuga, `state/archive-status-prev.tsv`).
+- **`STATUS.md` KPI read, jooksude tabel (10 viimast, ⚠️ 0% jooksud), sõnastik ja
+  valmis viitelause** ajakirjanikule (numbrid skriptiga täidetud).
+- **Olekutele lühitekst** (`🟢 värske`, `🟡 vana`, `⏳ ootel`, `🔴 tõrge`) –
+  loetav ka ekraanilugejaga ja otsitav.
+- **`ISIKKOOSEIS-MUUDATUSED.md`** – kuude koondtabel + ankur iga kuu juures,
+  asutuse nimi viib veebivaate asutuse aknasse (`#asutus/<slug>`), jaotis
+  „📮 Teata veast või vaidlustage kanne”.
+- **`check_md.py`** – genereeritud Markdowni kontroll (failisuurus, ankrute
+  kehtivus, suhteliste linkide sihid, ISO-UTC ajatempel), jookseb `lint.yml`-is.
+- **Ajatemplid** – `ISIKKOOSEIS-MUUDATUSED.md`, nädala-/kuukokkuvõtted ja
+  `digests/README.md` sisaldavad nüüd ISO-UTC genereerimisaega.
+
+
 ### Lisatud
 
 - **„Asutused” vahekaart** veebivaates – sorteeritav register kõigist asutustest

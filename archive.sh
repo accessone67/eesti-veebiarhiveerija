@@ -224,6 +224,8 @@ DEAD_FILE="${DEAD_FILE:-state/archive-dead.tsv}"
 LAST_FILE="${LAST_FILE:-state/archive-last.tsv}"
 URL_STATS_FILE="${URL_STATS_FILE:-state/archive-url-stats.tsv}"
 HISTORY_FILE="${HISTORY_FILE:-state/archive-history.tsv}"
+# Eelmise aruande lehe-olekud („Viimase jooksu vahe” jaoks).
+STATUS_PREV_FILE="${STATUS_PREV_FILE:-state/archive-status-prev.tsv}"
 MONTHLY_FILE="${MONTHLY_FILE:-state/archive-monthly.tsv}"
 EVENTS_FILE="${EVENTS_FILE:-state/archive-events.tsv}"
 TOTALS_FILE="${TOTALS_FILE:-state/archive-totals.json}"
@@ -234,6 +236,8 @@ JSON_FILE="${JSON_FILE:-exports/status.json}"
 DEAD_RETRY_AFTER="${DEAD_RETRY_AFTER:-604800}"
 DEAD_RETRY_PROB="${DEAD_RETRY_PROB:-25}"
 STATUS_FILE="${STATUS_FILE:-STATUS.md}"
+# Valdkondade täielikud nimekirjad eraldi failidena (STATUS.md jääb juhtpaneeliks).
+ARHIIV_DIR="${ARHIIV_DIR:-arhiiv}"
 # Snapshotide olemasolu kontroll (verify_snapshots.py). Best-effort: ei mõjuta
 # arhiveerimise tulemust ega lõpeta jooksu punaseks.
 VERIFY_SNAPSHOTS="${VERIFY_SNAPSHOTS:-1}"              # 1 = kontrolli snapshotide olemasolu
@@ -356,6 +360,7 @@ declare -a R_RETRIES=()     # "url<TAB>tulemus"
 declare -a COMMENT_OUT=()
 declare -a EVENTS=()        # "iso_utc<TAB>event<TAB>file<TAB>url<TAB>detail" (uusimad ees)
 declare -a HISTORY_ROWS=()  # jooksu ajalugu kronoloogilises järjekorras
+declare -A STATUS_PREV=()   # url -> ok|warn|fail|todo (eelmise aruande seis)
 declare -A URL_STATS=()     # url -> "attempts<TAB>successes" (eluea õnnestumise arvestus lehe kaupa)
 declare -A MONTHLY=()       # YYYY-MM -> "runs<TAB>snapshots<TAB>sum_pct<TAB>sum_dur_sec"
 
@@ -441,6 +446,16 @@ clean_label() {
   s="${s//|/ }"
   s="${s//  / }"
   printf '%s' "${s}"
+}
+
+# Valdkonna nimest ASCII-failinimi (nt "Eesti avalik veeb" -> "eesti-avalik-veeb").
+# Täpitähed asendatakse käsitsi, sest `tr` ei oska UTF-8 mitmebaidiseid märke.
+slugify() {
+  local s="${1:-}"
+  s="${s//õ/o}"; s="${s//ä/a}"; s="${s//ö/o}"; s="${s//ü/u}"; s="${s//š/s}"; s="${s//ž/z}"
+  s="${s//Õ/o}"; s="${s//Ä/a}"; s="${s//Ö/o}"; s="${s//Ü/u}"; s="${s//Š/s}"; s="${s//Ž/z}"
+  s="$(printf '%s' "${s}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')"
+  printf '%s' "${s:-muu}"
 }
 
 default_label() {
@@ -1763,14 +1778,14 @@ render_link_row() {
   if [[ -n "${LAST_OK[$u]:-}" ]]; then
     rec="${LAST_OK[$u]}"; unix="${rec%%$'\t'*}"; rest="${rec#*$'\t'}"; wayback="${rest%%$'\t'*}"; final="${rest#*$'\t'}"; [[ -z "$final" ]] && final="$u"
     if is_fresh "${u}"; then
-      fresh=1; icon="🟢"
+      fresh=1; icon="🟢 värske"
     else
-      icon="🟡"
+      icon="🟡 vana"
     fi
   elif [[ -n "${QUEUE_SET[$u]:-}" ]]; then
-    icon="⏳"
+    icon="⏳ ootel"
   elif [[ -n "${FAIL_SET[$u]:-}" ]]; then
-    icon="🔴"
+    icon="🔴 tõrge"
   fi
   redirect=""
   [[ "${final}" != "${u}" ]] && redirect=" ↪️"
@@ -1791,12 +1806,14 @@ render_link_row() {
       pct_disp="**${pct}%** _(${successes}/${attempts})_"
     fi
   fi
-  links=""
+  # NB! Siin on ainult koopia-link. „Võrdle muudatusi” ja „Ajalugu” lingid
+  # (web.archive.org/web/changes/… ja /web/*/…) on tuletatavad koopia-URL-ist
+  # ning olemas veebivaates ja snapshots.csv-s – nende kordamine iga rea juures
+  # paisutas faili üle 200 KB.
+  links="–"
   if [[ -n "${wayback}" ]]; then
     links="[Ava koopia](https://web.archive.org/web/${wayback}/$(md_url "${final}"))"
   fi
-  [[ -n "$links" ]] && links+=" · "
-  links+="[Võrdle muudatusi](https://web.archive.org/web/changes/$(md_url "${u}")) · [Ajalugu](https://web.archive.org/web/*/$(md_url "${u}"))"
   echo "| ${icon} | ${name_cell}${redirect} | ${time_disp:-–} | ${pct_disp} | ${links} |"
 }
 
@@ -1806,6 +1823,65 @@ render_link_row() {
 # Loeb exports/roster-muudatused.json-ist lehed, millel on tuvastatud
 # isikkooseisu muutus, ja märgib need ROSTER_CHANGED-sse, et STATUS.md
 # "Kogu arhiiv" tabelis näidata 👥 indikaatorit.
+# Prindib loetelu „Viimase jooksu vahe” plokki (max 15 rida, ülejäänud loendur).
+emit_vahe_list() {
+  local title="$1"; shift
+  (( $# > 0 )) || return 0
+  local shown=0 extra=0 u name
+  echo "**${title}**"
+  echo ""
+  while IFS= read -r u; do
+    [[ -n "$u" ]] || continue
+    if (( shown < 15 )); then
+      name="${URL_LABEL[$u]:-$(default_label "$u")}"
+      echo "- **$(md_text "${name}")** — $(ext_link "$(default_label "$u")")"
+      shown=$((shown+1))
+    else
+      extra=$((extra+1))
+    fi
+  done < <(printf '%s\n' "$@" | LC_ALL=C sort)
+  (( extra > 0 )) && { echo ""; echo "_…ja veel ${extra} lehte._"; }
+  echo ""
+}
+
+# Lehe olekukood lühidalt (kasutatakse „Viimase jooksu vahe” võrdluses).
+url_status_code() {
+  local u="$1"
+  if [[ -n "${LAST_OK[$u]:-}" ]]; then
+    if is_fresh "${u}"; then printf 'ok'; else printf 'warn'; fi
+  elif [[ -n "${QUEUE_SET[$u]:-}" ]]; then
+    printf 'todo'
+  elif [[ -n "${FAIL_SET[$u]:-}" ]]; then
+    printf 'fail'
+  else
+    printf 'none'
+  fi
+}
+
+# Eelmise aruande lehe-olekud (võrdluse alus).
+load_status_prev() {
+  local url code
+  STATUS_PREV=()
+  [[ -f "${STATUS_PREV_FILE}" ]] || return 0
+  while IFS=$'\t' read -r url code; do
+    [[ -n "${url}" && "${url}" != \#* && -n "${code}" ]] || continue
+    STATUS_PREV["${url}"]="${code}"
+  done < "${STATUS_PREV_FILE}"
+}
+
+# Salvesta praegused olekud järgmise jooksu võrdluseks.
+write_status_prev() {
+  local tmp u
+  tmp="$(mktemp "$(dirname "${STATUS_PREV_FILE}")/.sprev.XXXXXX")"
+  {
+    echo "# url<TAB>olek (ok|warn|fail|todo)"
+    for u in "${!ACTIVE_URLS[@]}"; do
+      printf '%s\t%s\n' "${u}" "$(url_status_code "${u}")"
+    done
+  } > "${tmp}"
+  mv "${tmp}" "${STATUS_PREV_FILE}"
+}
+
 load_roster_changes() {
   local f="${EXPORT_DIR:-exports}/roster-muudatused.json"
   ROSTER_CHANGED=()
@@ -1869,8 +1945,11 @@ write_status() {
   local empty_group_seen
   local g grp grp_total grp_fresh ug child coh
   local -a CAT_LIST url_list render_urls xlabels bars
-  local zero_runs hist_days attn p low_pct low_a low_ok u2 cat_i legend
+  local zero_runs hist_days attn p low_pct low_a low_ok u2 cat_i legend slug part_file part_tmp fail_cnt
+  local -a ARHIIV_FILES=()
   local -a low=()
+  local -a vahe_taastus=() vahe_katkes=() vahe_uued=()
+  local h_iso h_status h_dur h_ok h_tot h_pct prev_code cur_code n i h_ts h_eet h_mark
   local -a _cat_order _present_cat_list _present_group_list GROUP_ORDER grp_subcats children_sorted
   declare -A SEEN_LABEL CAT_SEEN SEEN_ORDER PRESENT_CAT PRESENT_GROUP
   declare -A SUBCAT_COHORT _cohort_seen
@@ -1886,6 +1965,9 @@ write_status() {
 
   # Laadi Waybackist kustutatud koopiad (verify_snapshots.py eelmine tulemus).
   load_snapshot_verify
+
+  # Eelmise aruande lehe-olekud („Viimase jooksu vahe” võrdluseks).
+  load_status_prev
 
   auth_label="EI (anonüümne)"; (( AUTH == 1 )) && auth_label="JAH (autenditud)"
   next_eet=$(ee_time "$(next_check_epoch)")
@@ -1927,6 +2009,26 @@ write_status() {
     echo "${STALE_BANNER_END}"
     echo ""
 
+    # ---------- 1c. KPI read ----------
+    # Numbrid tekstina (mitte ainult märgistel): otsitavad, kopeeritavad ja
+    # ekraanilugejale loetavad.
+    # NB! Ei tohi olla eraldi `{ ... } >> tmp` plokk: see oleks pesastatud
+    # välise >> "${tmp}" ploki sees ja kirjutaks teist failikirjeldust
+    # kasutades üle (puhverduse tõttu kaob tekst).
+    echo "| | |"
+    echo "|---|---|"
+    echo "| 📄 Jälgitavaid lehti | **${TOTAL_ACTIVE}** |"
+    echo "| 🟢 Värskelt salvestatud | **${SUCCESS}** |"
+    if (( FAILED > 0 )); then
+      echo "| 🔴 Viimasel kontrollil ei vastanud | **${FAILED}** |"
+    fi
+    if (( ${#DEAD[@]} > 0 )); then
+      echo "| ⏸️ Peatatud linke | **${#DEAD[@]}** |"
+    fi
+    echo "| ✅ Viimase jooksu õnnestumine | **${PCT}%** (${SUCCESS}/${PROCESSED}) |"
+    echo "| 🕒 Seis | ${last_eet} · jooks: ${RUN_STATUS} |"
+    echo ""
+
     # ---------- 2. Kiirtööriistade tabel ----------
     echo "## Kiirtööriistad"
     echo ""
@@ -1951,12 +2053,13 @@ write_status() {
     echo ""
     echo "1. [Tähelepanu – mida tasub kohe vaadata](#tahelepanu)"
     echo "2. [Viimased olulised muudatused](#viimased-olulised-muudatused)"
-    echo "3. [Hetkel kättesaamatud või aegunud lehed](#hetkel-kättesaamatud-või-aegunud-lehed)"
-    echo "4. [Arhiivi ülevaade](#arhiivi-ülevaade)"
-    echo "5. [Kogu arhiiv valdkondade kaupa](#kogu-arhiiv-valdkondade-kaupa)"
-    echo "6. [Lisavaated uurimistööks](#lisavaated-uurimistööks)"
-    echo "7. [Kuidas arhiivi kasutada ja artiklis viidata](#kuidas-arhiivi-kasutada-ja-artiklis-viidata)"
-    echo "8. [⚙️ Tehniline info ja arendajatele](#tehniline-info)"
+    echo "3. [Viimase jooksu vahe](#vahe)"
+    echo "4. [Hetkel kättesaamatud või aegunud lehed](#hetkel-kättesaamatud-või-aegunud-lehed)"
+    echo "5. [Arhiivi ülevaade](#arhiivi-ülevaade)"
+    echo "6. [Kogu arhiiv valdkondade kaupa](#kogu-arhiiv-valdkondade-kaupa)"
+    echo "7. [Lisavaated uurimistööks](#lisavaated-uurimistööks)"
+    echo "8. [Kuidas arhiivi kasutada ja artiklis viidata](#kuidas-arhiivi-kasutada-ja-artiklis-viidata)"
+    echo "9. [⚙️ Tehniline info ja arendajatele](#tehniline-info)"
     echo ""
     echo "_Veebivaade: [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) — otsitav ja filtreeritav. See fail on sama info masinloetaval kujul: [exports/status.json](${RAW_EXPORTS}/status.json). Genereritud: \`$(utc_iso)\`_"
     echo ""
@@ -2043,6 +2146,47 @@ write_status() {
       echo "_Sündmusi veel pole – need ilmuvad siia, kui mõni link muutub, peatub või taastub._"
     fi
     echo ""
+
+    # ---------- 4b. Viimase jooksu vahe ----------
+    # Mida see jooks muutis võrreldes eelmise aruandega: mis taastus, mis katkes,
+    # mis lisandus. Võrdlusbaas on state/archive-status-prev.tsv (eelmise
+    # aruande lehe-olekud), mille see jooks lõpus uue seisuga üle kirjutab.
+    echo '<a id="vahe"></a>'
+    echo ""
+    echo "## 🔄 Viimase jooksu vahe"
+    echo ""
+    vahe_taastus=(); vahe_katkes=(); vahe_uued=()
+    if (( ${#STATUS_PREV[@]} == 0 )); then
+      echo "_Võrdlusbaas puudub (esimene aruanne selles olekus) – vahe ilmub järgmisel jooksul._"
+      echo ""
+    else
+      for u in "${!ACTIVE_URLS[@]}"; do
+        cur_code=$(url_status_code "${u}")
+        prev_code="${STATUS_PREV[$u]:-}"
+        if [[ -z "${prev_code}" ]]; then
+          [[ "${cur_code}" == "ok" || "${cur_code}" == "warn" ]] && vahe_uued+=("${u}")
+          continue
+        fi
+        case "${prev_code}:${cur_code}" in
+          fail:ok|fail:warn|todo:ok|todo:warn) vahe_taastus+=("${u}") ;;
+          ok:fail|warn:fail) vahe_katkes+=("${u}") ;;
+        esac
+      done
+      if (( ${#vahe_taastus[@]} + ${#vahe_katkes[@]} + ${#vahe_uued[@]} == 0 )); then
+        echo "_Eelmise aruandega võrreldes lehtede olek ei muutunud._"
+        echo ""
+      else
+        echo "| Muutus | Lehti | Selgitus |"
+        echo "|---|---:|---|"
+        echo "| ✅ Taastus | ${#vahe_taastus[@]} | eelmisel korral ei vastanud või oli ootel, nüüd on koopia olemas |"
+        echo "| ⚠️ Katkes | ${#vahe_katkes[@]} | varem korras, viimasel katsel ei vastanud |"
+        echo "| 🆕 Uus | ${#vahe_uued[@]} | esimest korda selles aruandes (uus leht nimekirjas) |"
+        echo ""
+        emit_vahe_list "✅ Taastus" ${vahe_taastus[@]+"${vahe_taastus[@]}"}
+        emit_vahe_list "⚠️ Katkes" ${vahe_katkes[@]+"${vahe_katkes[@]}"}
+        emit_vahe_list "🆕 Uus" ${vahe_uued[@]+"${vahe_uued[@]}"}
+      fi
+    fi
 
     # ---------- 5. Hetkel kättesaamatud või aegunud lehed ----------
     echo "## Hetkel kättesaamatud või aegunud lehed"
@@ -2180,6 +2324,30 @@ write_status() {
       echo ""
     fi
 
+    # Jooksude tabel (viimased 10) – mermaid graafik ei renderdu igas keskkonnas
+    # (nt RSS-lugejas, vanemas brauseris, ekraanilugejaga) ja tabel on otsitav.
+    if (( ${#HISTORY_ROWS[@]} > 0 )); then
+      echo "#### Viimased jooksud"
+      echo ""
+      echo "| Aeg (Eesti) | Olek | Õnnestumine | Õnnestunud / kokku | Kestus |"
+      echo "|---|---|---:|---:|---:|"
+      n=${#HISTORY_ROWS[@]}; i=${n}
+      while (( i > 0 && n - i < 10 )); do
+        i=$((i-1))
+        IFS=$'\t' read -r h_iso h_status h_dur h_ok h_tot h_pct _ <<< "${HISTORY_ROWS[$i]}"
+        h_ts=$(date -u -d "${h_iso}" +%s 2>/dev/null || echo 0)
+        h_eet=$(ee_time "${h_ts}")
+        h_mark=""
+        if [[ "${h_tot}" =~ ^[0-9]+$ && "${h_ok}" =~ ^[0-9]+$ ]] && (( h_tot > 0 && h_ok == 0 )); then
+          h_mark=" ⚠️"
+        fi
+        echo "| ${h_eet} | ${h_status}${h_mark} | ${h_pct}% | ${h_ok} / ${h_tot} | $(( ${h_dur:-0} / 60 )) min |"
+      done
+      echo ""
+      echo "_⚠️ = jooks ebaõnnestus täielikult (0% õnnestumine) – tavaliselt Internet Archive'i ajutine blokeering._"
+      echo ""
+    fi
+
     # ---------- 6a. Kõige ebatöökindlamad lehed ----------
     # Ülevaate tabel annab kogupildi, aga ei ütle, MILLISED lehed vaevavad.
     # Siia kogunevad lehed, mille eluea õnnestumine on alla 80%.
@@ -2233,10 +2401,17 @@ write_status() {
   } > "${tmp}"
 
   # ---------- 7. Kogu arhiiv valdkondade kaupa ----------
+  # NB! Varem oli kogu 825-leheline tabel STATUS.md sees (~488 KB ehk 98% failist)
+  # ja viis faili GitHubi 512 KB renderduspiiri lähedale. Nüüd jääb STATUS.md
+  # juhtpaneeliks ja iga valdkonna täielik nimekiri kirjutatakse eraldi faili
+  # `arhiiv/<valdkond>.md`.
+  ARHIIV_FILES=()
+  mkdir -p "${ARHIIV_DIR}"
+  rm -f "${ARHIIV_DIR}"/*.md 2>/dev/null || true
   {
     echo "## Kogu arhiiv valdkondade kaupa"
     echo ""
-    echo "Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **Võrdle muudatusi** (näitab, kuidas leht ajas muutus) ja **Ajalugu** (kõik salvestatud hetked). Veerg **Õnnestumine** näitab lehe ajaloolist õnnestumise määra: mitu protsenti selle lehe arhiveerimiskatsetest on õnnestunud (sulgudes õnnestunud/katsed)."
+    echo "Täielik lehtede nimekiri on **eraldi failides** (üks fail valdkonna kohta), et see leht jääks kiiresti loetavaks ja alla GitHubi renderduspiiri. Igas failis on olek, viimane koopia, õnnestumise % ja otselink arhiveeritud koopiale."
     echo ""
     legend="**Olekute legend:** 🟢 värskelt salvestatud · 🟡 varasem koopia (selles jooksus ei uuendatud) · ⏳ ootel järgmist jooksu · 🔴 viimasel katsel ei vastanud · ↪️ aadress on ümbersuunatud"
     if (( ${#ROSTER_CHANGED[@]} > 0 )); then
@@ -2244,6 +2419,8 @@ write_status() {
     fi
     echo "${legend}"
     echo ""
+    echo "| Valdkond | Lehti | 🟢 Värske | 🔴 Tõrge | Täielik nimekiri |"
+    echo "|---|---:|---:|---:|---|"
   } >> "${tmp}"
 
   # Deterministlik esitus: URL-id faili ilmumise järjekorras; lisaks taastatud
@@ -2279,27 +2456,13 @@ write_status() {
     CAT_LIST+=("$cat")
   done
 
-  # Valdkondade kiirviited: 2000+ realises tabelis ei leia lugeja muidu üles
-  # seda, mida otsib. Iga valdkonna juures on vastav ankur (<a id="valdkond-N">).
-  if (( ${#CAT_LIST[@]} > 1 )); then
-    cat_i=0
-    {
-      printf '**Hüppa valdkonda:** '
-      for cat in "${CAT_LIST[@]}"; do
-        cat_i=$((cat_i+1))
-        [[ "${cat_i}" -gt 1 ]] && printf ' · '
-        printf '[%s](#valdkond-%d)' "$(md_text "${cat}")" "${cat_i}"
-      done
-      echo ""
-      echo ""
-    } >> "${tmp}"
-  fi
-
   cat_i=0
   for cat in "${CAT_LIST[@]}"; do
     cat_i=$((cat_i+1))
-    echo "<a id=\"valdkond-${cat_i}\"></a>" >> "${tmp}"
-    url_list=(); total=0; fresh_cnt=0
+    slug="$(slugify "${cat}")"
+    part_file="${ARHIIV_DIR}/${slug}.md"
+    part_tmp="$(mktemp "${ARHIIV_DIR}/.arhiiv.XXXXXX")"
+    url_list=(); total=0; fresh_cnt=0; fail_cnt=0
     PRESENT_GROUP=()
     SUBCAT_COHORT=()
     _present_group_list=()
@@ -2309,6 +2472,7 @@ write_status() {
       url_list+=("$u")
       total=$((total+1))
       is_fresh "${u}" && fresh_cnt=$((fresh_cnt+1))
+      [[ -n "${FAIL_SET[$u]:-}" ]] && fail_cnt=$((fail_cnt+1))
       g="${URL_GROUP[$u]:-}"
       if [[ -z "$g" ]]; then
         # URL-il puudub alarühm – see kuulub otse kategooriasse.
@@ -2342,13 +2506,22 @@ write_status() {
       GROUP_ORDER+=("Muud allikad")
     fi
 
+    # Osafaili päis (iga valdkond eraldi failis – STATUS.md jääb juhtpaneeliks).
+    {
+      echo "# $(md_text "${cat}") — täielik nimekiri"
+      echo ""
+      echo "> Osa arhiivi ülevaatest: [STATUS.md](../STATUS.md) · genereeritud \`$(utc_iso)\`"
+      echo ""
+      echo "**Olekute legend:** 🟢 värskelt salvestatud · 🟡 varasem koopia (selles jooksus ei uuendatud) · ⏳ ootel järgmist jooksu · 🔴 viimasel katsel ei vastanud · ↪️ aadress on ümbersuunatud"
+      echo ""
+      echo "Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/katsed). Võrdle muudatusi ja Ajalugu lingid on veebivaates ja [snapshots.csv](../exports/snapshots.csv)-s."
+      echo ""
+    } >> "${part_tmp}"
+
     {
       echo "<details><summary><b>$(md_text "${cat}")</b> — 🟢 ${fresh_cnt} / ${total} värskendatud</summary>"
       echo ""
-      echo "<dl>"
-      echo "<dd>"
-      echo ""
-    } >> "${tmp}"
+    } >> "${part_tmp}"
 
     for grp in "${GROUP_ORDER[@]}"; do
       # Kogu grupi alakategooriad (faili ilmumisjärjekorras).
@@ -2383,20 +2556,20 @@ write_status() {
       {
         echo "<details><summary><b>$(md_text "${grp}")</b> — 🟢 ${grp_fresh} / ${grp_total} värskendatud</summary>"
         echo ""
-      } >> "${tmp}"
+      } >> "${part_tmp}"
 
       for g in "${grp_subcats[@]}"; do
         if [[ -n "$g" ]]; then
-          echo "#### $(md_text "$g")" >> "${tmp}"
-          echo "" >> "${tmp}"
+          echo "#### $(md_text "$g")" >> "${part_tmp}"
+          echo "" >> "${part_tmp}"
         fi
-        echo "| Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |" >> "${tmp}"
-        echo "|---|---|---|---|---|" >> "${tmp}"
+        echo "| Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |" >> "${part_tmp}"
+        echo "|---|---|---|---|---|" >> "${part_tmp}"
         for u in "${url_list[@]}"; do
           [[ "${URL_GROUP[$u]:-}" == "$g" ]] || continue
-          render_link_row "$u" >> "${tmp}"
+          render_link_row "$u" >> "${part_tmp}"
         done
-        echo "" >> "${tmp}"
+        echo "" >> "${part_tmp}"
 
         # PPA allüksused pesastatult selle alakategooria alla (##### tasemel).
         # Järjekord tähestikuline (LC_ALL=C), et kordunud nimedega allüksused
@@ -2413,15 +2586,15 @@ write_status() {
             mapfile -t children_sorted < <(printf '%s\n' "${children_sorted[@]}" | LC_ALL=C sort)
           fi
           for child in "${children_sorted[@]}"; do
-            echo "##### $(md_text "$child")" >> "${tmp}"
-            echo "" >> "${tmp}"
-            echo "| Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |" >> "${tmp}"
-            echo "|---|---|---|---|---|" >> "${tmp}"
+            echo "##### $(md_text "$child")" >> "${part_tmp}"
+            echo "" >> "${part_tmp}"
+            echo "| Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |" >> "${part_tmp}"
+            echo "|---|---|---|---|---|" >> "${part_tmp}"
             for u in "${url_list[@]}"; do
               [[ "${URL_GROUP[$u]:-}" == "$child" ]] || continue
-              render_link_row "$u" >> "${tmp}"
+              render_link_row "$u" >> "${part_tmp}"
             done
-            echo "" >> "${tmp}"
+            echo "" >> "${part_tmp}"
           done
         fi
       done
@@ -2429,17 +2602,26 @@ write_status() {
       {
         echo "</details>"
         echo ""
-      } >> "${tmp}"
+      } >> "${part_tmp}"
     done
 
     {
-      echo "</dd>"
-      echo "</dl>"
-      echo ""
       echo "</details>"
       echo ""
-    } >> "${tmp}"
+    } >> "${part_tmp}"
+
+    # Osafaili lõpp + kokkuvõtte rida STATUS.md-i.
+    {
+      echo "---"
+      echo ""
+      echo "\`genereeritud $(utc_iso)\` · [Tagasi ülevaatesse](../STATUS.md)"
+      echo ""
+    } >> "${part_tmp}"
+    mv "${part_tmp}" "${part_file}"
+    ARHIIV_FILES+=("${part_file}")
+    echo "| $(md_text "${cat}") | ${total} | ${fresh_cnt} | ${fail_cnt} | [${slug}.md](${ARHIIV_DIR}/${slug}.md) |" >> "${tmp}"
   done
+  echo "" >> "${tmp}"
 
   # ---------- 8. Lisavaated uurimistööks ----------
   {
@@ -2511,6 +2693,23 @@ write_status() {
     echo "- **Põhjalik käsiraamat:** ava [Wiki käsiraamat](https://github.com/${REPO}/wiki) samm-sammuliste töövoogude, valmis viitemallide ja metoodika kirjelduse jaoks."
     echo "- **Tõendusmaterjal:** Wayback Machine'i ajatembeldatud koopia on muutumatu ja sobib teabenõuetele, artiklitele ja uurimustööle lisamiseks."
     echo ""
+    echo "**Valmis viitelause (koosta kohe praeguste numbritega):**"
+    echo ""
+    # shellcheck disable=SC1111
+    echo "  > „Eesti veebiarhiveerija seisuga ${last_eet}: jälgitavaid lehti ${TOTAL_ACTIVE}, viimase jooksu õnnestumine ${PCT}% (${SUCCESS}/${PROCESSED}). Koopiad: Internet Archive'i Wayback Machine.“"
+    echo ""
+    echo "**Sõnastik:**"
+    echo ""
+    echo "| Mõiste | Tähendus |"
+    echo "|---|---|"
+    echo "| **Koopia** | Wayback Machine'i salvestatud hetkesisu koos 14-kohalise ajatempliga (\`YYYYMMDDhhmmss\`). |"
+    echo "| **Värskelt salvestatud** (🟢) | Selle jooksu käigus tehtud uus koopia. |"
+    echo "| **Varasem koopia** (🟡) | Varasemast jooksust pärinev koopia; sellel korral ei uuendatud. |"
+    echo "| **Ootel** (⏳) | Järgmistesse jooksudesse järjekorda pandud. |"
+    echo "| **Ei vastanud** (🔴) | Viimasel katsel ei saadud koopiat (viga, tõrge, ajapiirang). |"
+    echo "| **Õnnestumine %** | Lehe või jooksu arhiveerimiskatsete õnnestumise osakaal. |"
+    echo "| **Peatatud link** | Korduvalt ebaõnnestunud link; kontrollitakse harvemini (link rot'i arhiiv). |"
+    echo ""
     echo "</details>"
     echo ""
   } >> "${tmp}"
@@ -2580,6 +2779,12 @@ write_status() {
   } >> "${tmp}"
 
   mv "${tmp}" "${STATUS_FILE}"
+  chmod 644 "${STATUS_FILE}" 2>/dev/null || true
+  for u in ${ARHIIV_FILES[@]+"${ARHIIV_FILES[@]}"}; do chmod 644 "${u}" 2>/dev/null || true; done
+  # Järgmise jooksu võrdlusbaas (REPORT_ONLY režiimis olekut ei muudeta).
+  if (( REPORT_ONLY == 0 )); then
+    write_status_prev
+  fi
 }
 
 # -----------------------------------------------------------------------------

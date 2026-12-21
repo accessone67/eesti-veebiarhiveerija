@@ -120,6 +120,8 @@ socket.getaddrinfo = _getaddrinfo_ipv4
 # -----------------------------------------------------------------------------
 USER_AGENT = "eesti-veebiarhiveerija/1.0 (+https://github.com/accessone67/eesti-veebiarhiveerija)"
 DEFAULT_CATEGORY = "Eesti avalik veeb"
+# Avalik veebivaade (asutuse vaate sügavlinkide jaoks).
+SITE_URL = "https://accessone67.github.io/eesti-veebiarhiveerija"
 
 # Domeenid, mida vaikimisi ignoreeritakse (sama poliitika nagu allalaadimisskriptil).
 # Eesti.ee riigiportaal on SPA, mille kontaktandmed laetakse alles brauseris –
@@ -1247,6 +1249,14 @@ def _valdkond_of(it: dict, status_lookup: dict) -> str:
     return ala.split(" - ", 1)[0].strip() if ala else ""
 
 
+def _org_slug(name: str) -> str:
+    """Asutuse nimest URL-i slug (sama loogika nagu veebivaates)."""
+    table = str.maketrans({"õ": "o", "ä": "a", "ö": "o", "ü": "u", "š": "s", "ž": "z",
+                           "Õ": "o", "Ä": "a", "Ö": "o", "Ü": "u", "Š": "s", "Ž": "z"})
+    s = (name or "").translate(table).lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
 def _valdkond_slug(name: str) -> str:
     """Valdkonna nimest ASCII-failinimi (nt „Maakonnad” -> „maakonnad”)."""
     table = str.maketrans({"õ": "o", "ä": "a", "ö": "o", "ü": "u",
@@ -1324,6 +1334,12 @@ def _month_label(key: str) -> str:
     if 0 <= idx < 12:
         return "%s %s" % (_EE_MONTHS[idx], year)
     return key
+
+
+def _month_anchor(key: str) -> str:
+    """Kuu ankru id (nt '2026-12' -> 'kuu-2026-12'); turvaline ka tundmatu võtmega."""
+    safe = re.sub(r"[^0-9A-Za-z-]+", "-", key or "tundmatu").strip("-")
+    return "kuu-%s" % (safe or "tundmatu")
 
 
 def _delta_symbol(it: dict) -> str:
@@ -1473,10 +1489,14 @@ def _render_md_table(items: list[dict]) -> list[str]:
         anchor = ""
         if it.get("id"):
             anchor = '<a name="%s"></a>' % xml_escape(str(it["id"]))
-        out.append("| %s%s | **%s** | %s | %s | [enne](%s) → [pärast](%s) | [%s](%s) |" % (
+        slug = _org_slug(str(it.get("asutus") or ""))
+        asutus_cell = "**%s**" % md_escape(str(it["asutus"]))
+        if slug:
+            asutus_cell = "[%s](%s/#asutus/%s)" % (asutus_cell, SITE_URL, slug)
+        out.append("| %s%s | %s | %s | %s | [enne](%s) → [pärast](%s) | [%s](%s) |" % (
             anchor,
             dt.strftime("%d.%m.%Y %H:%M"),
-            md_escape(str(it["asutus"])),
+            asutus_cell,
             typ,
             cnt,
             it.get("snapshot_enne_url") or "", it.get("snapshot_parast_url") or "",
@@ -1599,18 +1619,31 @@ def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = ""
             for it in items:
                 key = (_chrono_key(it) or "")[:7] or "Tundmatu"
                 months.setdefault(key, []).append(it)
+            # Kuude koondtabel + sisukord: lugeja näeb kohe, millal mis toimus,
+            # ilma et peaks kõiki <details> plokke läbi kerima.
             lines += [
                 "## 📜 Kogu ajalugu",
                 "",
                 "_Kirjed on kronoloogilises järjekorras (sündmuse aeg Eesti aja järgi). "
                 "Klõpsa kuul, et avada._",
                 "",
+                "| Kuu | Kirjeid | Lisandus | Lahkus | Avatav plokk |",
+                "|---|---:|---:|---:|---|",
             ]
+            for key in sorted(months, reverse=True):
+                group = months[key]
+                m_plus = sum(int(i.get("lisandus") or 0) for i in group)
+                m_minus = sum(int(i.get("lahkus") or 0) for i in group)
+                lines.append("| **%s** | %d | +%d | −%d | [ava](#%s) |" % (
+                    _month_label(key), len(group), m_plus, m_minus, _month_anchor(key)))
+            lines.append("")
             for key in sorted(months, reverse=True):
                 group = months[key]
                 plus = sum(int(i.get("lisandus") or 0) for i in group)
                 minus = sum(int(i.get("lahkus") or 0) for i in group)
                 lines += [
+                    '<a id="%s"></a>' % _month_anchor(key),
+                    "",
                     "<details>",
                     "<summary><b>%s</b> — %d muutust · +%d / −%d isikut</summary>"
                     % (_month_label(key), len(group), plus, minus),
@@ -1673,8 +1706,25 @@ def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = ""
         "",
         "---",
         "",
+        "## 📮 Teata veast või vaidlustage kanne",
+        "",
+        "Register on automaatne ja võib eksida (nt loeb parser mõne asutuse juures",
+        "lisarea isikuks või jääb mõni muutus tuvastamata). Kui märkad viga:",
+        "",
+        "1. **Kontrolli ise:** ava kirje juures lingid `enne` ja `pärast` ning võrdle",
+        "   isikkooseisu arvu. Metoodika on kirjeldatud allpool ja",
+        "   [veebivaate kontrollilehel](%s/kontrolli.html)." % SITE_URL,
+        "2. **Teata:** ava [eemaldamistaotlus](%s/issues/new?template=eemaldamistaotlus.yml)" % repo_url if repo_url else
+        "2. **Teata:** ava repositooriumis issue (mall „eemaldamistaotlus”).",
+        "   Vajadusel eemaldame kande või asutuse registrist.",
+        "3. **Kiire vastus:** kui leht on juba kadunud või muutunud, võib kanne olla",
+        "   aegunud – märgi see ära, me lisame paranduse metoodikasse.",
+        "",
+        "---",
+        "",
         "_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · "
-        "RSS: [roster-muudatused.xml](%s) · Alusandmed: [snapshots.csv](%s)_" % (feed_url, snapshots_url),
+        "Genereeritud: `%s` · RSS: [roster-muudatused.xml](%s) · Alusandmed: [snapshots.csv](%s)_"
+        % (generated_iso, feed_url, snapshots_url),
         "",
     ]
     return "\n".join(lines)

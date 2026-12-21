@@ -40,7 +40,8 @@ jobs:
         run: |
           set -euo pipefail
           days="${DAYS:-30}"; [[ "${days}" =~ ^[0-9]+$ ]] || days=30
-          python3 weekly_digest.py --days "${days}" --out exports/monthly-digest.md
+          python3 weekly_digest.py --days "${days}" --out exports/monthly-digest.md \
+            --state state/monthly-digest-state.json --archive-dir digests
 
       - name: Committi kuukokkuvõte
         run: |
@@ -48,6 +49,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -- exports/monthly-digest.md
+          [[ -d digests ]] && git add -- digests
+          [[ -f state/monthly-digest-state.json ]] && git add -- state/monthly-digest-state.json
           if git diff --cached --quiet; then
             echo "Kokkuvõte ei muutunud."
             exit 0

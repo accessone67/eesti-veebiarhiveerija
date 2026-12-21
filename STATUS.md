@@ -29,7 +29,7 @@ See leht näitab Eesti avaliku veebi automaatse arhiveerimise hetkeseisu. Iga le
 4. [Kogu arhiiv valdkondade kaupa](#kogu-arhiiv-valdkondade-kaupa)
 5. [Lisavaated uurimistööks](#lisavaated-uurimistööks)
 6. [Kuidas arhiivi kasutada ja artiklis viidata](#kuidas-arhiivi-kasutada-ja-artiklis-viidata)
-7. [⚙️ Tehniline info ja arendajatele](#tehniline-info-ja-arendajatele)
+7. [⚙️ Tehniline info ja arendajatele](#tehniline-info)
 
 > [!WARNING]
 > Mõni leht ei vastanud või jooks katkes enne lõppu. Kehtivad varasemad koopiad on endiselt allpool näha.
@@ -2460,6 +2460,8 @@ Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **V�
 - **Tõendusmaterjal:** Wayback Machine'i ajatembeldatud koopia on muutumatu ja sobib teabenõuetele, artiklitele ja uurimustööle lisamiseks.
 
 </details>
+
+<a id="tehniline-info"></a>
 
 ## ⚙️ Tehniline info ja arendajatele
 

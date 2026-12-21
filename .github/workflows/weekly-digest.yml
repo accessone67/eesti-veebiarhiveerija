@@ -41,7 +41,9 @@ jobs:
           set -euo pipefail
           days="${DAYS:-7}"
           [[ "${days}" =~ ^[0-9]+$ ]] || days=7
-          python3 weekly_digest.py --days "${days}"
+          python3 weekly_digest.py --days "${days}" \
+            --state state/weekly-digest-state.json \
+            --archive-dir digests
 
       - name: Committi kokkuvõte
         id: commit
@@ -51,6 +53,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           [[ -f exports/weekly-digest.md ]] || { echo "Kokkuvõtet ei tekkinud."; exit 1; }
           git add -- exports/weekly-digest.md
+          [[ -d digests ]] && git add -- digests
+          [[ -f state/weekly-digest-state.json ]] && git add -- state/weekly-digest-state.json
           if git diff --cached --quiet; then
             echo "Kokkuvõte ei muutunud – commit'i ei tehta."
             echo "changed=0" >> "${GITHUB_OUTPUT}"

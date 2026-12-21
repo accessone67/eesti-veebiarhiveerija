@@ -126,6 +126,7 @@ jobs:
           done
           [[ -d state ]] && existing+=(state)
           [[ -d exports ]] && existing+=(exports)
+          [[ -d arhiiv ]] && existing+=(arhiiv)
 
           if (( ${#existing[@]} == 0 )); then
             echo "Muudatusi pole – pushi ei tehta."
