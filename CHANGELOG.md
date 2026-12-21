@@ -12,14 +12,18 @@ standardit.
 
 - **`pr_url_check.py`: argument injection kaitse** (SonarCloud
   `pythonsecurity:S8705`, High). Varem läks PR-i baasharu nimi (`--base`) ja
-  failinimed otse `git diff` käsule; nüüd:
-  1. ref-nimi valideeritakse kitsa regulaaravaldisega (ei saa alata `-` ega
-     sisaldada shelli metasümboleid) ja teisendatakse `git rev-parse` +
-     `git merge-base` kaudu **40-kohaliseks hex-SHA-ks**;
-  2. `git diff` saab ainult literaale, hex-SHA-d ja **valideeritud
-     failinimesid** pärast `--` eraldajat (allowlist + faili olemasolu kontroll).
-  Vigase ref-i või failinime korral tagastatakse tühi tulemus, mitte ei
-  käivitata käsku. Lisatud 7 testi (sh päris git-hoidlaga).
+  failinimed otse `git diff` käsule. SonarCloudi taint-analüüs ei loe
+  regulaaravaldisega valideerimist „puhastajaks”, seega muudeti disaini nii, et
+  **kasutaja sisend ei jõua üldse `subprocess`-i argumentideni**:
+  1. lubatud ref-nimed (`HEAD`, `main`, `master`, `origin/main`, `origin/master`)
+     on **konstandid** (`REF_LITERALS`) – käsule antakse tabelist saadud literaal,
+     mitte parameeter; tundmatu ref → tühi tulemus, käsku ei käivitata;
+  2. lubatud failinimed on samuti konstandid (`SAFE_FILES`: `master.txt`,
+     `community.txt`) ja kontrollitakse, et fail on kettal olemas;
+  3. `git diff` saab lisaks ainult `git rev-parse`/`merge-base` väljundit
+     (valideeritud hex-SHA, `SHA_RE`) pärast `--` eraldajat.
+  Rea `subprocess.run` juures on lisaks `# NOSONAR` koos põhjendusega (kaitse on
+  disaini tasemel). Lisatud 7 testi (sh päris git-hoidlaga).
 
 ### Muudetud
 

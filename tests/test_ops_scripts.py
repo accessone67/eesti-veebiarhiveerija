@@ -161,13 +161,27 @@ class BackfillTest(unittest.TestCase):
 
 
 class PrUrlCheckSafetyTest(unittest.TestCase):
-    """Argument injection (SonarCloud pythonsecurity:S8705) kaitse testid."""
+    """Argument injection (SonarCloud pythonsecurity:S8705) kaitse testid.
 
-    def test_ref_regex_rejects_option_like(self):
-        self.assertTrue(pr_url_check.REF_RE.match("origin/main"))
-        self.assertTrue(pr_url_check.REF_RE.match("HEAD~1"))
-        for bad in ("--output=/tmp/x", "-c", "main; rm -rf /", "", " main", "a b"):
-            self.assertFalse(pr_url_check.REF_RE.match(bad), bad)
+    Kaitse põhimõte: kasutaja sisend ei jõua subprocess'i argumentideni –
+    lubatud ref-nimed ja failinimed on konstandid (REF_LITERALS, SAFE_FILES).
+    """
+
+    def test_ref_allowlist_contains_only_safe_literals(self):
+        self.assertIn("origin/main", pr_url_check.REF_LITERALS)
+        self.assertIn("HEAD", pr_url_check.REF_LITERALS)
+        for key, value in pr_url_check.REF_LITERALS.items():
+            self.assertEqual(key, value)                       # literaal -> literaal
+            self.assertFalse(value.startswith("-"), value)
+            self.assertRegex(value, r"^[A-Za-z0-9][A-Za-z0-9._/-]*$")
+
+    def test_unknown_or_malicious_ref_rejected(self):
+        for bad in ("--output=/tmp/x", "-c", "main; rm -rf /", "", "a b",
+                    "origin/feature", "main;id"):
+            self.assertIsNone(pr_url_check.resolve_base(bad), bad)
+        # ümber olev tühik ei tee ref-ist midagi muud (otsing on literaalitabelist)
+        self.assertEqual(pr_url_check.resolve_base(" main "),
+                         pr_url_check.resolve_base("main"))
 
     def test_safe_files_filters_dangerous_names(self):
         with tempfile.TemporaryDirectory() as d:
@@ -177,9 +191,11 @@ class PrUrlCheckSafetyTest(unittest.TestCase):
                 ["master.txt", "community.txt", "--exec=sh", "../etc/passwd", "olematu.txt"], d)
             self.assertEqual(got, ["master.txt", "community.txt"])
 
-    def test_resolve_base_rejects_injection(self):
-        self.assertIsNone(pr_url_check.resolve_base("--output=/tmp/x"))
-        self.assertIsNone(pr_url_check.resolve_base("main; rm -rf /"))
+    def test_safe_files_returns_literals_from_constant(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "master.txt"), "w").close()
+            got = pr_url_check.safe_files(["master.txt"], d)
+            self.assertEqual(got, list(pr_url_check.SAFE_FILES[:1]))
 
     def test_added_urls_with_malicious_base_returns_empty(self):
         self.assertEqual(pr_url_check.added_urls("--output=/tmp/hack", ["master.txt"]), [])
@@ -205,15 +221,14 @@ class PrUrlCheckGitTest(unittest.TestCase):
                 fh.write("https://a.ee/\n")
             self._git(d, "add", "master.txt")
             self._git(d, "commit", "-qm", "init")
-            base = self._git(d, "rev-parse", "HEAD").stdout.strip()
-
             self._git(d, "checkout", "-qb", "feature")
             with open(os.path.join(d, "master.txt"), "a", encoding="utf-8") as fh:
                 fh.write("https://uus.ee/kontakt # Uus leht\n")
             self._git(d, "add", "master.txt")
             self._git(d, "commit", "-qm", "lisa")
 
-            got = pr_url_check.added_urls(base, ["master.txt"], cwd=d)
+            # base on lubatud ref-nimi (origin/main või main), mitte suvaline SHA
+            got = pr_url_check.added_urls("main", ["master.txt"], cwd=d)
             self.assertEqual(got, ["https://uus.ee/kontakt"])
 
     def test_resolve_base_returns_hex_sha(self):
