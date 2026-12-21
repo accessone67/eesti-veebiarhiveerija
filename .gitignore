@@ -37,3 +37,6 @@ __pycache__/
 # Testide katvus (coverage.py)
 .coverage
 coverage.xml
+
+# Saidile deploy'itavad andmed (kopeeritakse pages.yml töövoo käigus)
+site/data/

@@ -19,7 +19,9 @@ Tööpõhimõte
 5. Muutuse korral:
    - lisab kande kumulatiivsesse `ISIKKOOSEIS-MUUDATUSED.md`-sse (ainult viited),
    - lisab kande `exports/roster-muudatused.json`-i (masinloetav ajalugu),
-   - genereerib RSS-voo `exports/roster-muudatused.xml` (feed-lugejatele).
+   - genereerib RSS-voo `exports/roster-muudatused.xml` (feed-lugejatele),
+   - genereerib JSON Feedi `exports/feed.json` (kaasaegsemad lugejad/API-d),
+   - genereerib CSV-registri `exports/roster-muudatused.csv` (tabelarvutus).
 
 Ohutusreeglid (võrreldes eelmisega):
    - originaal URL-e EI külastata – kogu diff toimub Waybackist;
@@ -1027,10 +1029,339 @@ def read_local_entries(current_dir: str, previous_dir: str | None, csv_path: str
 # -----------------------------------------------------------------------------
 # Väljundid
 # -----------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
+# Koosseisu ajajoon (aegread)
+# -----------------------------------------------------------------------------
+# Iga eduka hetktõmmise kohta, mis ületab k-anonüümsuse läve (tundlike rühmade
+# puhul kõrgema), salvestatakse AINULT URL + ajatempel + isikute ARV. Nimesid
+# ega ametikohti ei salvestata. Nii tekib aegrida, millest saab hiljem näidata
+# trendi (nt „koosseis on kolme kuuga kasvanud +7”) ja joonistada graafikuid.
+TIMELINE_HEADER = "# final_url\twayback_ts\tisikute_arv"
+TIMELINE_MAX_POINTS = 200          # vanimad punktid lõigatakse – fail ei kasva lõputult
+_TIMELINE: dict[str, list[tuple[str, int]]] = {}
+
+
+def load_timeline(path: str) -> dict[str, list[tuple[str, int]]]:
+    """Loeb ajajoone TSV-ist: final_url -> [(wayback_ts, isikute_arv), ...]."""
+    out: dict[str, list[tuple[str, int]]] = {}
+    if not path or not os.path.exists(path):
+        return out
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for raw in fh:
+                line = raw.rstrip("\n")
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) < 3:
+                    continue
+                url, ts, cnt = parts[0].strip(), parts[1].strip(), parts[2].strip()
+                if not url or not ts or not ts.isdigit():
+                    continue
+                try:
+                    n = int(cnt)
+                except ValueError:
+                    continue
+                out.setdefault(url, []).append((ts, n))
+    except OSError:
+        return {}
+    for url, pts in out.items():
+        pts.sort()
+        out[url] = pts[-TIMELINE_MAX_POINTS:]
+    return out
+
+
+def timeline_add(url: str, ts: str, count: int) -> None:
+    """Lisab ajajoonele punkti (sama ajatempel kirjutab üle, muidu lisab)."""
+    if not url or not ts or count < 0:
+        return
+    pts = _TIMELINE.setdefault(url, [])
+    for i, (old_ts, _old_n) in enumerate(pts):
+        if old_ts == ts:
+            pts[i] = (ts, count)
+            return
+    pts.append((ts, count))
+    pts.sort()
+    if len(pts) > TIMELINE_MAX_POINTS:
+        del pts[: len(pts) - TIMELINE_MAX_POINTS]
+
+
+def save_timeline(path: str, timeline: dict[str, list[tuple[str, int]]] | None = None) -> None:
+    """Kirjutab ajajoone aatomiliselt TSV-ina (deterministlik järjekord)."""
+    data = _TIMELINE if timeline is None else timeline
+    _ensure_parent(path)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(TIMELINE_HEADER + "\n")
+        for url in sorted(data):
+            for ts, n in sorted(data[url]):
+                fh.write("%s\t%s\t%d\n" % (url, ts, n))
+    os.replace(tmp, path)
+
+
+def render_timeline_json(timeline: dict[str, list[tuple[str, int]]],
+                         now_iso: str) -> str:
+    """Ajajoon avaliku JSON-ina (exports/koosseis-ajajoon.json).
+
+    Privaatsus: siia jõuavad ainult need read, mis läbisid `timeline_add`
+    kutsumisel k-anonüümsuse värava (vt `apply_result`). Sisaldab ainult
+    URL-i ja arve – isikute nimesid mitte.
+    """
+    asutused = []
+    for url in sorted(timeline):
+        pts = timeline[url]
+        if not pts:
+            continue
+        asutused.append({
+            "url": url,
+            "punktid": [[ts_to_iso(ts), n] for ts, n in sorted(pts)],
+        })
+    return json.dumps({
+        "generated_at_utc": now_iso,
+        "kirjeldus": ("Isikkooseisu suurus ajas (isikute arv arhiveeritud hetktõmmise "
+                      "hetkel). Avaldatakse ainult k-anonüümsuse läve ületavad arvud, "
+                      "ilma nimede ja ametikohtadeta."),
+        "asutused": asutused,
+    }, ensure_ascii=False, indent=1) + "\n"
+
+
+def seed_timeline_from_baseline(baseline: dict, status_lookup: dict) -> int:
+    """Külvab ajajoone baasist, kui ajajoon on veel tühi (esimene käivitus).
+
+    Nii ei alustata tühjalt: iga asutuse viimane teadaolev isikute arv saab
+    ajajoone esimeseks punktiks. Lävi on sama mis mujal (k-anonüümsus /
+    julgeolekurühmade kõrgem lävi), seega väikeüksuste arve ei külvata.
+    """
+    seeded = 0
+    for url, row in baseline.items():
+        if _TIMELINE.get(url):
+            continue
+        ts = str(row.get("wayback_ts") or "")
+        try:
+            n = int(row.get("isikute_arv") or 0)
+        except (TypeError, ValueError):
+            continue
+        if not ts or not ts.isdigit() or n <= 0:
+            continue
+        ala = ((status_lookup.get(url) or {}).get("alarühm") or "")
+        min_roster = SECURITY_MIN_ROSTER if is_security_group(ala) else K_ANONYMITY
+        if n < min_roster:
+            continue
+        timeline_add(url, ts, n)
+        seeded += 1
+    return seeded
+
+
+def _valdkond_of(it: dict, status_lookup: dict) -> str:
+    """Asutuse valdkond (master.txt hierarhia esimene aste), nt „Riik”."""
+    st = status_lookup.get(it.get("final_url") or "") or {}
+    ala = (st.get("alarühm") or "").strip()
+    return ala.split(" - ", 1)[0].strip() if ala else ""
+
+
+def _valdkond_slug(name: str) -> str:
+    """Valdkonna nimest ASCII-failinimi (nt „Maakonnad” -> „maakonnad”)."""
+    table = str.maketrans({"õ": "o", "ä": "a", "ö": "o", "ü": "u",
+                           "š": "s", "ž": "z", "Õ": "o", "Ä": "a",
+                           "Ö": "o", "Ü": "u", "Š": "s", "Ž": "z"})
+    s = name.translate(table).lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s or "muu"
+
+
+def render_valdkond_feeds(history: dict, feed_url: str, repo_url: str,
+                          status_lookup: dict | None = None
+                          ) -> dict[str, dict]:
+    """Valdkondlikud RSS-voogud.
+
+    Tagastab `failinimi -> {nimi, url, kirjed}`, kus `kirjed` on selle
+    valdkonna muutused (uusimad ees). Uudisvoog ainult ühe valdkonna
+    (nt ministeeriumid või omavalitsused) muudatustest – ajakirjanik saab
+    tellida täpselt selle, mis teda huvitab.
+    """
+    status_lookup = status_lookup or {}
+    items = _sorted_muutused(history)
+    groups: dict[str, list[dict]] = {}
+    for it in items:
+        g = _valdkond_of(it, status_lookup)
+        if not g:
+            continue
+        groups.setdefault(g, []).append(it)
+    base = feed_url.rsplit("/", 1)[0] if "/" in feed_url else feed_url
+    out: dict[str, dict] = {}
+    for g in sorted(groups):
+        fname = "roster-%s.xml" % _valdkond_slug(g)
+        out[fname] = {
+            "nimi": g,
+            "url": (base + "/" + fname) if base else fname,
+            "kirjed": groups[g],
+        }
+    return out
+
+
 def _shield(label: str, value: str, color: str) -> str:
     """shields.io märk (badge) – väärtused URL-kodeeritakse."""
     q = urllib.parse.quote
     return "![%s](https://img.shields.io/badge/%s-%s-%s)" % (label, q(label), q(value), color)
+
+
+def _chrono_key(it: dict) -> str:
+    """Kirje kronoloogiline võti – sündmuse (hetktõmmise) aeg, mitte tuvastusaeg.
+
+    NB! Varem järjestati kirjeid lisamise (tuvastuse) järgi, mis paigutas
+    hilinenud tuvastuse korral kirje valesse kohta ja tegi kuupäevatabeli
+    järjekorra segane.
+    """
+    return str(it.get("snapshot_parast_iso") or it.get("avastatud_utc") or "")
+
+
+def _sorted_muutused(history: dict) -> list[dict]:
+    """Kõik avaldatud muutused, uusimad ees (kronoloogiline järjekord)."""
+    items = [i for i in history.get("items", []) if i.get("staatus") == "muutus"]
+    items.sort(key=_chrono_key, reverse=True)
+    return items
+
+
+_EE_MONTHS = ("jaanuar", "veebruar", "märts", "aprill", "mai", "juuni",
+              "juuli", "august", "september", "oktoober", "november", "detsember")
+
+
+def _month_label(key: str) -> str:
+    """'2026-12' -> 'detsember 2026' (tundmatu korral algne võti)."""
+    year, _, month = key.partition("-")
+    try:
+        idx = int(month) - 1
+    except ValueError:
+        return key
+    if 0 <= idx < 12:
+        return "%s %s" % (_EE_MONTHS[idx], year)
+    return key
+
+
+def _delta_symbol(it: dict) -> str:
+    """Muutuse suund: 📈 kasv, 📉 kahanemine, 🔁 vahetus, 📋 ametikohad."""
+    if it.get("muutus") != "koosseis":
+        return "📋"
+    net = int(it.get("isikuid_parast") or 0) - int(it.get("isikuid_enne") or 0)
+    if net > 0:
+        return "📈"
+    if net < 0:
+        return "📉"
+    return "🔁"
+
+
+def _delta_short(it: dict) -> str:
+    """'76 → 75 (−1)' – lühike arvuline muutus pealkirja ja tabeli jaoks."""
+    enne = int(it.get("isikuid_enne") or 0)
+    parast = int(it.get("isikuid_parast") or 0)
+    net = parast - enne
+    out = "%d → %d" % (enne, parast)
+    if net > 0:
+        out += " (+%d)" % net
+    elif net < 0:
+        out += " (−%d)" % abs(net)
+    return out
+
+
+def _iso_dt(iso: str) -> datetime | None:
+    """ISO-8646 UTC ajatempel -> datetime (None, kui puudub/rikutud)."""
+    if not iso:
+        return None
+    try:
+        return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+_SPARK = "▁▂▃▄▅▆▇█"
+
+
+def _sparkline(values: list[int]) -> str:
+    """Väike tekstiline tulpdiagramm (iga märk = üks väärtus)."""
+    if not values:
+        return ""
+    mx = max(values)
+    if mx <= 0:
+        return _SPARK[0] * len(values)
+    out = []
+    for v in values:
+        idx = int(round(v / mx * (len(_SPARK) - 1)))
+        out.append(_SPARK[max(0, min(len(_SPARK) - 1, idx))])
+    return "".join(out)
+
+
+def _render_md_summary(items: list[dict]) -> list[str]:
+    """Koondvaade: koguarvud, aktiivseimad asutused ja nädalaaktiva sus."""
+    lines: list[str] = ["## 📊 Kokkuvõte", ""]
+
+    asutused: dict[str, dict] = {}
+    koosseis = 0
+    for it in items:
+        name = str(it.get("asutus") or it.get("nimetus") or "?")
+        rec = asutused.setdefault(name, {"n": 0, "plus": 0, "minus": 0, "viimane": ""})
+        rec["n"] += 1
+        if it.get("muutus") == "koosseis":
+            koosseis += 1
+            rec["plus"] += int(it.get("lisandus") or 0)
+            rec["minus"] += int(it.get("lahkus") or 0)
+        key = _chrono_key(it)
+        if key > rec["viimane"]:
+            rec["viimane"] = key
+
+    plus = sum(int(r["plus"]) for r in asutused.values())
+    minus = sum(int(r["minus"]) for r in asutused.values())
+    newest = _iso_dt(_chrono_key(items[0])) if items else None
+    lines += [
+        "| Näitaja | Väärtus |",
+        "|---|---|",
+        "| Muudatusi kokku | **%d** |" % len(items),
+        "| Asutusi, mille isikkooseis muutus | %d |" % len(asutused),
+        "| Koosseisumuutused / ametikohamuutused | %d / %d |" % (koosseis, len(items) - koosseis),
+        "| Teadaolev lisandus / lahkumine | +%d / −%d isikut |" % (plus, minus),
+        "| Viimane muutus | %s |" % (
+            estonian_time(newest).strftime("%d.%m.%Y %H:%M %Z") if newest else "–"),
+        "",
+    ]
+
+    top = sorted(asutused.items(), key=lambda kv: (-int(kv[1]["n"]), kv[0]))[:10]
+    if top:
+        lines += [
+            "### 🏆 Kõige aktiivsemad asutused",
+            "",
+            "| Asutus | Muutusi | Lisandus | Lahkus | Viimane muutus |",
+            "|---|---:|---:|---:|---|",
+        ]
+        for name, rec in top:
+            dt = _iso_dt(str(rec["viimane"]))
+            when = estonian_time(dt).strftime("%d.%m.%Y %H:%M") if dt else "–"
+            plus_cell = "+%d" % int(rec["plus"]) if int(rec["plus"]) else "–"
+            minus_cell = "−%d" % int(rec["minus"]) if int(rec["minus"]) else "–"
+            lines.append("| **%s** | %d | %s | %s | %s |" % (
+                md_escape(name), int(rec["n"]), plus_cell, minus_cell, when))
+        lines.append("")
+
+    # Nädalaaktiva sus: viimased kuni 12 nädalat (ISO nädalad).
+    weeks: dict[str, int] = {}
+    for it in items:
+        dt = _iso_dt(_chrono_key(it))
+        if not dt:
+            continue
+        key = "%s-W%s" % (dt.isocalendar()[0], dt.isocalendar()[1])
+        weeks[key] = weeks.get(key, 0) + 1
+    if weeks:
+        keys = sorted(weeks)
+        recent = keys[-12:]
+        counts = [weeks[k] for k in recent]
+        lines += [
+            "### 📈 Aktiivsus nädalate kaupa",
+            "",
+            "`%s`" % _sparkline(counts),
+            "",
+            "_%d muutust %d nädala jooksul (%s … %s). Iga märk = üks nädal, uusim paremal._"
+            % (sum(counts), len(recent), recent[0], recent[-1]),
+            "",
+        ]
+    return lines
 
 
 def _render_md_table(items: list[dict]) -> list[str]:
@@ -1047,17 +1378,21 @@ def _render_md_table(items: list[dict]) -> list[str]:
             typ = "⚠️ kahtlane"
         else:
             typ = "📋 ametikohad"
-        cnt = "%d → %d" % (it["isikuid_enne"], it["isikuid_parast"])
+        cnt = "%s %s" % (_delta_symbol(it), _delta_short(it))
         detail = _direction_detail(it)
         if detail:
             cnt += " (%s)" % detail
-        out.append("| %s | **%s** | %s | %s | [enne](%s) → [pärast](%s) | [%s](%s) |" % (
+        anchor = ""
+        if it.get("id"):
+            anchor = '<a name="%s"></a>' % xml_escape(str(it["id"]))
+        out.append("| %s%s | **%s** | %s | %s | [enne](%s) → [pärast](%s) | [%s](%s) |" % (
+            anchor,
             dt.strftime("%d.%m.%Y %H:%M"),
-            md_escape(it["asutus"]),
+            md_escape(str(it["asutus"])),
             typ,
             cnt,
-            it["snapshot_enne_url"], it["snapshot_parast_url"],
-            md_escape(it["nimetus"]), it["final_url"]))
+            it.get("snapshot_enne_url") or "", it.get("snapshot_parast_url") or "",
+            md_escape(str(it["nimetus"])), it.get("final_url") or ""))
     return out
 
 
@@ -1067,19 +1402,33 @@ def _render_md_recent(it: dict) -> list[str]:
     emoji = "👥" if it["muutus"] == "koosseis" else "📋"
     typ = "koosseis muutus" if it["muutus"] == "koosseis" else "ametikohad muutusid"
     detail = _direction_detail(it)
-    suffix = ("; %s" % detail) if detail else ""
+    suffix = (" — %s" % detail) if detail else ""
+    anchor = " · [#%s](#%s)" % (it["id"], it["id"]) if it.get("id") else ""
     return [
-        "- **%s** · %s **%s** — %s (%d → %d isikut%s)" % (
-            dt.strftime("%d.%m.%Y %H:%M"), emoji, md_escape(it["asutus"]), typ,
-            it["isikuid_enne"], it["isikuid_parast"], suffix),
+        "- **%s** · %s **%s** — %s: %s %s%s%s" % (
+            dt.strftime("%d.%m.%Y %H:%M"), emoji, md_escape(str(it["asutus"])), typ,
+            _delta_symbol(it), _delta_short(it), suffix, anchor),
         "  - Arhiiv: [enne](%s) → [pärast](%s) · [Originaal](%s)" % (
-            it["snapshot_enne_url"], it["snapshot_parast_url"], it["final_url"]),
+            it.get("snapshot_enne_url") or "", it.get("snapshot_parast_url") or "",
+            it.get("final_url") or ""),
     ]
 
 
-def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = "") -> str:
+def _valdkond_feed_cell(valdkond_feeds: list[dict] | None) -> str:
+    """Markdown-lahter valdkondlike RSS-voogude loeteluga (või „–”, kui neid pole)."""
+    if not valdkond_feeds:
+        return "–"
+    parts = []
+    for f in valdkond_feeds:
+        parts.append("[%s](%s) (%d)" % (md_escape(str(f.get("nimi") or "?")),
+                                        f.get("url") or "", int(f.get("arv") or 0)))
+    return " · ".join(parts)
+
+
+def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = "",
+              valdkond_feeds: list[dict] | None = None) -> str:
     """Renderdab professionaalse, kumulatiivse isikkooseisu muudatuste logi."""
-    items = [i for i in history.get("items", []) if i.get("staatus") == "muutus"]
+    items = _sorted_muutused(history)
     generated_iso = history.get("generated_at_utc") or utc_now()
     gen_local = estonian_time(safe_parse_utc(generated_iso))
     total = len(items)
@@ -1088,6 +1437,9 @@ def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = ""
     if repo_url:
         raw_base = repo_url.replace("github.com", "raw.githubusercontent.com").rstrip("/") + "/main"
     snapshots_url = (raw_base + "/exports/snapshots.csv") if raw_base else "./exports/snapshots.csv"
+    json_url = (raw_base + "/exports/roster-muudatused.json") if raw_base else "./exports/roster-muudatused.json"
+    csv_url = (raw_base + "/exports/roster-muudatused.csv") if raw_base else "./exports/roster-muudatused.csv"
+    site_url = "https://accessone67.github.io/eesti-veebiarhiveerija/"
     # NB! Wiki lehe failinimi on ASCII-kujul ("jalgimine", ilma täpitähtedeta) –
     # sellega peab ka URL täpselt kattuma.
     wiki_url = ("https://github.com/accessone67/eesti-veebiarhiveerija/wiki/"
@@ -1100,6 +1452,9 @@ def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = ""
     ]
     if tracked > 0:
         badges.append(_shield("jälgitavaid lehti", str(tracked), "lightgrey"))
+    newest = _iso_dt(_chrono_key(items[0])) if items else None
+    if newest:
+        badges.append(_shield("viimane muutus", estonian_time(newest).strftime("%d.%m.%Y"), "informational"))
 
     lines = [
         "# Isikkooseisu muudatuste logi",
@@ -1115,8 +1470,12 @@ def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = ""
         "|---|---|",
         "| 🕒 **Viimati uuendatud** | %s |" % gen_local.strftime("%d.%m.%Y %H:%M %Z"),
         "| 📊 **Muudatusi kokku** | %d |" % total,
-        "| 🔔 **RSS-voog** | [roster-muudatused.xml](%s) · [tellimise juhend](%s) |" % (feed_url, wiki_rss_url),
-        "| 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](%s) |" % snapshots_url,
+        "| 🔔 **RSS-voog** | [roster-muudatused.xml](%s) · [JSON Feed](%s) · [tellimise juhend](%s) |"
+        % (feed_url, (raw_base + "/exports/feed.json") if raw_base else "./exports/feed.json", wiki_rss_url),
+        "| 🗂️ **Valdkondlikud RSS-voogud** | %s |" % _valdkond_feed_cell(valdkond_feeds),
+        "| 📋 **Masinloetav register** | [JSON](%s) · [CSV](%s) |" % (json_url, csv_url),
+        "| 🗂️ **Kõik arhiveeritud lehed** | [snapshots.csv](%s) |" % snapshots_url,
+        "| 🖥️ **Veebivaade** | [Otsitav vaade GitHub Pages'is](%s) |" % site_url,
         "| 📖 **Lugemisjuhend** | [Wiki: Isikkooseisu muudatuste jälgimine](%s) |" % wiki_url,
         "",
         "---",
@@ -1131,11 +1490,6 @@ def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = ""
             "> siia automaatselt, kui mõne asutuse isikkooseis arhiveeritud koopiate vahel muutub.",
             "",
         ]
-    elif len(items) <= 5:
-        lines.append("## 📜 Muudatuste ajalugu")
-        lines.append("")
-        lines += _render_md_table(items)
-        lines.append("")
     else:
         lines += [
             "## 📌 Viimased muudatused",
@@ -1143,24 +1497,47 @@ def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = ""
         ]
         for it in items[:5]:
             lines += _render_md_recent(it)
-        lines += [
-            "",
-            "## 📜 Kogu ajalugu",
-            "",
-            "<details>",
-            "<summary>Näita kõiki %d kirjet</summary>" % total,
-            "",
-        ]
-        lines += _render_md_table(items)
-        lines += [
-            "",
-            "</details>",
-            "",
-        ]
+        lines.append("")
+        lines += _render_md_summary(items)
+
+        if len(items) <= 5:
+            lines += ["## 📜 Muudatuste ajalugu", ""]
+            lines += _render_md_table(items)
+            lines.append("")
+        else:
+            # Kuude kaupa kokkuvolditavad plokid – 100+ reaga tabel on ühes
+            # tükis raskesti loetav, kuu kaupa saab lugeja kohe õige leida.
+            months: dict[str, list[dict]] = {}
+            for it in items:
+                key = (_chrono_key(it) or "")[:7] or "Tundmatu"
+                months.setdefault(key, []).append(it)
+            lines += [
+                "## 📜 Kogu ajalugu",
+                "",
+                "_Kirjed on kronoloogilises järjekorras (sündmuse aeg Eesti aja järgi). "
+                "Klõpsa kuul, et avada._",
+                "",
+            ]
+            for key in sorted(months, reverse=True):
+                group = months[key]
+                plus = sum(int(i.get("lisandus") or 0) for i in group)
+                minus = sum(int(i.get("lahkus") or 0) for i in group)
+                lines += [
+                    "<details>",
+                    "<summary><b>%s</b> — %d muutust · +%d / −%d isikut</summary>"
+                    % (_month_label(key), len(group), plus, minus),
+                    "",
+                ]
+                lines += _render_md_table(group)
+                lines += [
+                    "",
+                    "</details>",
+                    "",
+                ]
 
     hoiatused = [v for v in history.get("hoiatused", {}).values() if v.get("staatus") == "kahtlane"]
     if hoiatused:
-        hoiatused.sort(key=lambda x: x.get("avastatud_utc") or "", reverse=True)
+        hoiatused.sort(key=_chrono_key, reverse=True)
         lines += [
             "---",
             "",
@@ -1181,12 +1558,16 @@ def render_md(history: dict, feed_url: str, tracked: int = 0, repo_url: str = ""
         "",
         "- **Kuupäev** – hetktõmmise aeg (Eesti aeg), millal muutus arhiveeritud koopias ilmnes.",
         "- **Isikuid (enne → pärast)** – tuvastatud isikkooseisu suurus; arv ei avalda, kes täpselt.",
+        "- **Sümbolid** – 📈 koosseis kasvas · 📉 koosseis kahanes · 🔁 koosseis vahetus sama",
+        "  suurusega (arv jäi samaks) · 📋 muutusid ainult ametikohad.",
         "- **Arhiveeritud koopiad (Wayback)** – kaks püsivat linki Internet Archive'i: `enne`",
         "  (eelmine seis) ja `pärast` (uus seis).",
         "- **Originaal** – link asutuse praegusele lehele.",
+        "- **#id** – kirje püsiv identifikaator; seda saab kasutada ankru- või API-viites.",
         "",
         "Muutuse sisu kontrollimiseks ava link **pärast** ja võrdle seda lingiga **enne** –",
-        "näed täpselt, mis kahe arhiveeritud koopia vahel muutus.",
+        "näed täpselt, mis kahe arhiveeritud koopia vahel muutus. Kiirem viis: klõpsa\n"
+        "veebivaates asutuse nimel ja vaata kõiki selle asutuse muutusi ühest kohast.",
         "",
         "## 🛡️ Metoodika ja privaatsus",
         "",
@@ -1274,110 +1655,189 @@ def _status_icon(olek: str) -> str:
     return ""
 
 
+def _item_pub_dt(it: dict, fallback: datetime) -> datetime:
+    """Kirje avaldamishetk: sündmuse (hetktõmmise) aeg, mitte tuvastusaeg."""
+    return (_iso_dt(str(it.get("snapshot_parast_iso") or ""))
+            or _iso_dt(str(it.get("avastatud_utc") or ""))
+            or fallback)
+
+
+def _item_title(it: dict) -> str:
+    """Lugejas kuvatav pealkiri: kuupäev · asutus: muutus koos suunaga."""
+    dt = _item_pub_dt(it, datetime.now(timezone.utc))
+    date_str = estonian_time(dt).strftime("%d.%m.%Y")
+    if it.get("muutus") == "koosseis":
+        what = "koosseis %s" % _delta_short(it)
+    else:
+        what = "ametikohad muutusid (%d isikut)" % int(it.get("isikuid_parast") or 0)
+    return "%s · %s: %s" % (date_str, it.get("asutus") or it.get("nimetus") or "?", what)
+
+
+def _item_tags(it: dict, valdkond: str) -> list[str]:
+    tags = []
+    if valdkond:
+        tags.append(valdkond)
+    if it.get("muutus") == "koosseis":
+        tags.append("muutus:koosseis")
+    else:
+        tags.append("muutus:ametikohad")
+    return tags
+
+
+def _item_body(it: dict, status: dict | None) -> tuple[str, str]:
+    """RSS/JSON-i kirje sisu: (HTML, lihttekstiline kokkuvõte)."""
+    detail = _direction_detail(it)
+    if it.get("muutus") == "koosseis":
+        lead = "Isikkooseis muutus: <strong>%d → %d</strong> isikut" % (
+            int(it["isikuid_enne"]), int(it["isikuid_parast"]))
+        lead_text = "Isikkooseis muutus: %d → %d isikut" % (
+            int(it["isikuid_enne"]), int(it["isikuid_parast"]))
+    else:
+        lead = "Ametikohad muutusid (isikuid: <strong>%d</strong>" % int(it["isikuid_parast"])
+        lead_text = "Ametikohad muutusid (isikuid: %d" % int(it["isikuid_parast"])
+    if detail:
+        lead += ", %s" % detail
+        lead_text += ", %s" % detail
+    if it["muutus"] != "koosseis":
+        lead += ")"
+        lead_text += ")"
+    lead += "."
+    lead_text += "."
+
+    # NB! HTML-sildid jäetakse siin tahtlikult alles (RSS-i description on HTML),
+    # aga dünaamilised väärtused (nimed, URL-id) tuleb eraldi eskeipida.
+    enne = xml_escape(it.get("snapshot_enne_url") or "")
+    parast = xml_escape(it.get("snapshot_parast_url") or "")
+    orig = xml_escape(it.get("final_url") or "")
+    name = xml_escape(it.get("nimetus") or it.get("asutus") or "")
+    # Lingi tekstile lisatakse viidatava hetktõmmise kuupäev (Eesti aeg),
+    # et oleks kohe selge, millisele kuupäevale kumbki link viitab.
+    enne_iso = it.get("snapshot_enne_iso") or ts_to_iso(it.get("snapshot_enne_ts") or "")
+    parast_iso = it.get("snapshot_parast_iso") or ts_to_iso(it.get("snapshot_parast_ts") or "")
+    enne_date = _eet_date(enne_iso)
+    parast_date = _eet_date(parast_iso)
+    enne_label = xml_escape("enne" + (" (%s)" % enne_date if enne_date else ""))
+    parast_label = xml_escape("pärast" + (" (%s)" % parast_date if parast_date else ""))
+    # Faktide read esitatakse loeteluna – skaneeritavam kui üks pikk lõik.
+    rows = [
+        "<li><strong>Arhiveeritud (Wayback):</strong> <a href=\"%s\">%s</a> → <a href=\"%s\">%s</a></li>"
+        % (enne, enne_label, parast, parast_label),
+        "<li><strong>Originaal:</strong> <a href=\"%s\">%s</a></li>" % (orig, name),
+    ]
+    text_rows = [
+        "Arhiveeritud (Wayback): %s → %s" % (it.get("snapshot_enne_url") or "", it.get("snapshot_parast_url") or ""),
+        "Originaal: %s" % (it.get("final_url") or ""),
+    ]
+
+    # Kui tuvastus toimus teisel päeval kui hetktõmmis ise, ütle see välja –
+    # muidu näib kirje kuupäev feed-lugejas eksitav.
+    pub = _item_pub_dt(it, datetime.now(timezone.utc))
+    av = _iso_dt(str(it.get("avastatud_utc") or ""))
+    if av and av.date() != pub.date():
+        rows.append("<li><strong>Tuvastatud:</strong> %s</li>" % estonian_time(av).strftime("%d.%m.%Y %H:%M"))
+        text_rows.append("Tuvastatud: %s" % estonian_time(av).strftime("%d.%m.%Y %H:%M"))
+
+    # Praegune arhiiviseis STATUS.md-st (sama info, mis snapshots.csv) +
+    # asutuse valdkondlik liigitus (master.txt ' - ' struktuur).
+    valdkond = (status.get("alarühm") or "").strip() if status else ""
+    if valdkond:
+        rows.append("<li><strong>Valdkond:</strong> %s</li>" % xml_escape(valdkond))
+        text_rows.append("Valdkond: %s" % valdkond)
+    links_row = ""
+    if status and (status.get("olek") or status.get("aeg_eesti") or status.get("onnestumine")):
+        parts = []
+        text_parts = []
+        if status.get("olek"):
+            icon = _status_icon(status["olek"])
+            parts.append("%s %s" % (icon, xml_escape(status["olek"])) if icon
+                         else xml_escape(status["olek"]))
+            text_parts.append(status["olek"])
+        if status.get("aeg_eesti"):
+            parts.append("viimane koopia %s" % xml_escape(status["aeg_eesti"]))
+            text_parts.append("viimane koopia %s" % status["aeg_eesti"])
+        if status.get("onnestumine"):
+            parts.append("õnnestumine %s" % xml_escape(status["onnestumine"]))
+            text_parts.append("õnnestumine %s" % status["onnestumine"])
+        rows.append("<li><strong>Praegune arhiiviseis:</strong> %s</li>" % " · ".join(parts))
+        text_rows.append("Praegune arhiiviseis: %s" % " · ".join(text_parts))
+        slinks = []
+        tlinks = []
+        if status.get("ava_url"):
+            slinks.append("<a href=\"%s\">Ava koopia</a>" % xml_escape(status["ava_url"]))
+            tlinks.append("Ava koopia: %s" % status["ava_url"])
+        if status.get("vordle_url"):
+            slinks.append("<a href=\"%s\">Võrdle muudatusi</a>" % xml_escape(status["vordle_url"]))
+            tlinks.append("Võrdle muudatusi: %s" % status["vordle_url"])
+        if status.get("ajalugu_url"):
+            slinks.append("<a href=\"%s\">Ajalugu</a>" % xml_escape(status["ajalugu_url"]))
+            tlinks.append("Ajalugu: %s" % status["ajalugu_url"])
+        if slinks:
+            links_row = "<p><strong>Lingid:</strong> %s</p>" % " · ".join(slinks)
+            text_rows.append("Lingid: %s" % " · ".join(tlinks))
+
+    body = "<p>%s</p><ul>%s</ul>" % (lead, "".join(rows))
+    if links_row:
+        body += "<hr>%s" % links_row
+    return body, "\n".join([lead_text] + ["- " + r for r in text_rows])
+
+
 def render_rss(history: dict, feed_url: str, repo_url: str,
-               status_lookup: dict | None = None) -> str:
-    items = [i for i in history.get("items", []) if i.get("staatus") == "muutus"]
+               status_lookup: dict | None = None,
+               channel_title: str = "", channel_desc: str = "") -> str:
+    items = _sorted_muutused(history)
     status_lookup = status_lookup or {}
     now = datetime.now(timezone.utc)
     # Kuupäev pealkirja alguses, et hiljem oleks kohe näha, mis kuupäeva seis
     # voog on (Eesti kohalik aeg).
     feed_title = "%s – %s" % (
         estonian_time(now).strftime("%d.%m.%Y"),
-        "Eesti avaliku veebi arhiiv – isikkooseisu muudatused")
+        channel_title or "Eesti avaliku veebi arhiiv – isikkooseisu muudatused")
+    site_url = "https://accessone67.github.io/eesti-veebiarhiveerija/"
+    last_pub = _item_pub_dt(items[0], now) if items else now
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" '
         'xmlns:content="http://purl.org/rss/1.0/modules/content/">',
         "  <channel>",
         "    <title>%s</title>" % xml_escape(feed_title),
-        "    <link>%s</link>" % xml_escape(repo_url),
+        "    <link>%s</link>" % xml_escape(site_url if not repo_url else repo_url),
         "    <description>%s</description>" % xml_escape(
+            channel_desc or
             "Automaatsed teavitused avaliku sektori asutuste isikkooseisu (personali) muutustest. "
             "Kirje sisaldab linki Wayback Machine'i arhiveeritud koopiale ja originaallehele."),
         "    <language>et</language>",
+        "    <copyright>%s</copyright>" % xml_escape(
+            "Eesti avaliku veebi arhiiv (MIT-litsents) – andmed on vabalt kasutatavad, viita allikale."),
+        "    <managingEditor>%s</managingEditor>" % xml_escape(
+            "accessone67@users.noreply.github.com (Tambet Paide)"),
+        "    <generator>detect_isikkooseis.py (Eesti veebiarhiveerija)</generator>",
+        "    <docs>https://www.rssboard.org/rss-specification</docs>",
+        "    <ttl>60</ttl>",
+        "    <category>isikkooseis</category>",
+        "    <category>avalik sektor</category>",
         "    <lastBuildDate>%s</lastBuildDate>" % rfc822_local(now),
+        "    <pubDate>%s</pubDate>" % rfc822_local(last_pub),
         "    <atom:link href=\"%s\" rel=\"self\" type=\"application/rss+xml\"/>" % xml_escape(feed_url),
     ]
     for it in items:
-        dt = safe_parse_utc(it.get("avastatud_utc") or utc_now())
-        title = "%s – %s" % (it["asutus"], "koosseis muutus" if it["muutus"] == "koosseis" else "ametikohad muutusid")
-        detail = _direction_detail(it)
-        if it["muutus"] == "koosseis":
-            lead = "Isikkooseis muutus: <strong>%d → %d</strong> isikut" % (
-                it["isikuid_enne"], it["isikuid_parast"])
-        else:
-            lead = "Ametikohad muutusid (isikuid: <strong>%d</strong>" % it["isikuid_parast"]
-        if detail:
-            lead += ", %s" % detail
-        if it["muutus"] != "koosseis":
-            lead += ")"
-        lead += "."
-        # NB! HTML-sildid jäetakse siin tahtlikult alles (RSS-i description on HTML),
-        # aga dünaamilised väärtused (nimed, URL-id) tuleb eraldi eskeipida.
-        enne = xml_escape(it.get("snapshot_enne_url") or "")
-        parast = xml_escape(it.get("snapshot_parast_url") or "")
-        orig = xml_escape(it.get("final_url") or "")
-        name = xml_escape(it.get("nimetus") or it.get("asutus") or "")
-        # Lingi tekstile lisatakse viidatava hetktõmmise kuupäev (Eesti aeg),
-        # et oleks kohe selge, millisele kuupäevale kumbki link viitab.
-        enne_iso = it.get("snapshot_enne_iso") or ts_to_iso(it.get("snapshot_enne_ts") or "")
-        parast_iso = it.get("snapshot_parast_iso") or ts_to_iso(it.get("snapshot_parast_ts") or "")
-        enne_date = _eet_date(enne_iso)
-        parast_date = _eet_date(parast_iso)
-        enne_label = xml_escape("enne" + (" (%s)" % enne_date if enne_date else ""))
-        parast_label = xml_escape("pärast" + (" (%s)" % parast_date if parast_date else ""))
-        # Faktide read esitatakse loeteluna – skaneeritavam kui üks pikk lõik.
-        rows = [
-            "<li><strong>Arhiveeritud (Wayback):</strong> <a href=\"%s\">%s</a> → <a href=\"%s\">%s</a></li>"
-            % (enne, enne_label, parast, parast_label),
-            "<li><strong>Originaal:</strong> <a href=\"%s\">%s</a></li>" % (orig, name),
-        ]
-
-        # Praegune arhiiviseis STATUS.md-st (sama info, mis snapshots.csv-s) +
-        # asutuse valdkondlik liigitus (master.txt ' - ' struktuur).
+        dt = _item_pub_dt(it, now)
         status = status_lookup.get(it.get("final_url") or "")
         valdkond = (status.get("alarühm") or "").strip() if status else ""
-        if valdkond:
-            rows.append("<li><strong>Valdkond:</strong> %s</li>" % xml_escape(valdkond))
-        links_row = ""
-        if status and (status.get("olek") or status.get("aeg_eesti") or status.get("onnestumine")):
-            parts = []
-            if status.get("olek"):
-                icon = _status_icon(status["olek"])
-                parts.append("%s %s" % (icon, xml_escape(status["olek"])) if icon
-                             else xml_escape(status["olek"]))
-            if status.get("aeg_eesti"):
-                parts.append("viimane koopia %s" % xml_escape(status["aeg_eesti"]))
-            if status.get("onnestumine"):
-                parts.append("õnnestumine %s" % xml_escape(status["onnestumine"]))
-            rows.append("<li><strong>Praegune arhiiviseis:</strong> %s</li>" % " · ".join(parts))
-            slinks = []
-            if status.get("ava_url"):
-                slinks.append("<a href=\"%s\">Ava koopia</a>" % xml_escape(status["ava_url"]))
-            if status.get("vordle_url"):
-                slinks.append("<a href=\"%s\">Võrdle muudatusi</a>" % xml_escape(status["vordle_url"]))
-            if status.get("ajalugu_url"):
-                slinks.append("<a href=\"%s\">Ajalugu</a>" % xml_escape(status["ajalugu_url"]))
-            if slinks:
-                links_row = "<p><strong>Lingid:</strong> %s</p>" % " · ".join(slinks)
-
-        body = "<p>%s</p><ul>%s</ul>" % (lead, "".join(rows))
-        if links_row:
-            body += "<hr>%s" % links_row
+        body, _text = _item_body(it, status)
 
         lines += [
             "    <item>",
-            "      <title>%s</title>" % xml_escape(title),
+            "      <title>%s</title>" % xml_escape(_item_title(it)),
             # Kirje põhilink viib ORIGINAALLEHELE (asutuse leht), mitte Waybacki
             # ümbrisele – nii avaneb RSS-lugejas asjakohane sisu, mitte
             # web.archive.org leht. Waybacki koopiad on kirjelduses eraldi.
             "      <link>%s</link>" % xml_escape(it.get("final_url") or ""),
             "      <guid isPermaLink=\"false\">%s</guid>" % xml_escape(it.get("id") or ""),
         ]
-        # Valdkondlik liigitus (nt 'Riik - Ministeeriumid') RSS-i kategooriana,
-        # et lugeja saaks voogu valdkonna järgi filtreerida.
-        if valdkond:
-            lines.append("      <category>%s</category>" % xml_escape(valdkond))
+        # Valdkondlik liigitus (nt 'Riik - Ministeeriumid') + muutuse liik RSS-i
+        # kategooriatena, et lugeja saaks voogu filtreerida.
+        for tag in _item_tags(it, valdkond):
+            lines.append("      <category>%s</category>" % xml_escape(tag))
         lines += [
             "      <pubDate>%s</pubDate>" % rfc822_local(dt),
             # NB! HTML tuleb mähkida CDATA-sse: toored <p>/<a>-sildid oleksid
@@ -1397,6 +1857,95 @@ def render_rss(history: dict, feed_url: str, repo_url: str,
     return "\n".join(lines)
 
 
+def render_json_feed(history: dict, feed_url: str, repo_url: str,
+                     status_lookup: dict | None = None) -> str:
+    """JSON Feed 1.1 (https://www.jsonfeed.org/version/1.1/) RSS-i kõrval.
+
+    Kaasaegsem ja rangem formaat kui RSS: struktuur on JSON, seega ei ole
+    XML-eskeipimise ja CDATA probleeme ning tarbija saab kirjeid otse töödelda.
+    """
+    items = _sorted_muutused(history)
+    status_lookup = status_lookup or {}
+    now = datetime.now(timezone.utc)
+    out_items: list[dict] = []
+    for it in items:
+        status = status_lookup.get(it.get("final_url") or "")
+        valdkond = (status.get("alarühm") or "").strip() if status else ""
+        body_html, body_text = _item_body(it, status)
+        pub = _item_pub_dt(it, now)
+        out_items.append({
+            "id": it.get("id") or "",
+            "url": it.get("final_url") or "",
+            "title": _item_title(it),
+            "content_html": body_html,
+            # Lühikokkuvõte (üherealine) hoiab feedi kompaktse; täis-HTML on
+            # content_html väljas.
+            "summary": body_text.split("\n")[0],
+            "date_published": pub.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "date_modified": (
+                _iso_dt(str(it.get("avastatud_utc") or "")) or pub).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "tags": _item_tags(it, valdkond),
+            "language": "et",
+        })
+    feed = {
+        "version": "https://jsonfeed.org/version/1.1",
+        "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
+        "home_page_url": repo_url or "https://accessone67.github.io/eesti-veebiarhiveerija/",
+        "feed_url": feed_url,
+        "description": ("Automaatsed teavitused avaliku sektori asutuste isikkooseisu "
+                        "(personali) muutustest, tuvastatud Wayback Machine'i koopiate võrdlemisel. "
+                        "Avaldatakse ainult viited ja arvud, mitte nimesid."),
+        "language": "et",
+        "authors": [{"name": "Tambet Paide", "url": "https://github.com/accessone67"}],
+        "icon": "https://accessone67.github.io/eesti-veebiarhiveerija/icon.svg",
+        "items": out_items,
+    }
+    return json.dumps(feed, ensure_ascii=False, indent=2) + "\n"
+
+
+def render_csv(history: dict, status_lookup: dict | None = None) -> str:
+    """Muudatuste register CSV-na (tabelarvutus, andmeanalüüs, ajakirjandus)."""
+    items = _sorted_muutused(history)
+    status_lookup = status_lookup or {}
+    now = datetime.now(timezone.utc)
+    buf: list[str] = []
+
+    def cell(value) -> str:
+        s = "" if value is None else str(value)
+        if any(c in s for c in [",", '"', "\n", "\r"]):
+            return '"' + s.replace('"', '""') + '"'
+        return s
+
+    header = ["id", "kuupaev_eesti", "kuupaev_utc", "asutus", "valdkond", "muutus",
+              "isikuid_enne", "isikuid_parast", "muutus_arv", "lisandus", "lahkus",
+              "ametikohamuutus", "meetod", "arhiiv_enne", "arhiiv_parast", "originaal",
+              "olek", "onnestumine"]
+    buf.append(",".join(header))
+    for it in items:
+        status = status_lookup.get(it.get("final_url") or "")
+        pub = _item_pub_dt(it, now)
+        enne = int(it.get("isikuid_enne") or 0)
+        parast = int(it.get("isikuid_parast") or 0)
+        row = [
+            it.get("id") or "",
+            estonian_time(pub).strftime("%d.%m.%Y %H:%M"),
+            pub.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            it.get("asutus") or it.get("nimetus") or "",
+            (status.get("alarühm") or "") if status else "",
+            it.get("muutus") or "",
+            enne, parast, parast - enne,
+            "" if it.get("lisandus") is None else it.get("lisandus"),
+            "" if it.get("lahkus") is None else it.get("lahkus"),
+            "" if it.get("ametikoht_muutus") is None else it.get("ametikoht_muutus"),
+            it.get("meetod") or "",
+            it.get("snapshot_enne_url") or "",
+            it.get("snapshot_parast_url") or "",
+            it.get("final_url") or "",
+            (status.get("olek") or "") if status else "",
+            (status.get("onnestumine") or "") if status else "",
+        ]
+        buf.append(",".join(cell(v) for v in row))
+    return "\n".join(buf) + "\n"
 # -----------------------------------------------------------------------------
 # Ühe lehe analüüs (allalaadimine + sõrmejäljestamine)
 # -----------------------------------------------------------------------------
@@ -1480,6 +2029,16 @@ def main() -> int:
     ap.add_argument("--changelog", default="ISIKKOOSEIS-MUUDATUSED.md")
     ap.add_argument("--json", default="exports/roster-muudatused.json")
     ap.add_argument("--rss", default="exports/roster-muudatused.xml")
+    ap.add_argument("--json-feed", default="exports/feed.json",
+                    help="JSON Feed 1.1 väljund (RSS-i kõrval)")
+    ap.add_argument("--csv", default="exports/roster-muudatused.csv",
+                    help="muudatuste register CSV-na")
+    ap.add_argument("--timeline", default="state/roster-timeline.tsv",
+                    help="koosseisu ajajoone olek (URL, ajatempel, isikute arv)")
+    ap.add_argument("--timeline-json", default="exports/koosseis-ajajoon.json",
+                    help="ajajoone avalik JSON")
+    ap.add_argument("--valdkond-feeds", action="store_true", default=True,
+                    help="genereeri ka valdkondlikud RSS-voogud (exports/roster-<valdkond>.xml)")
     ap.add_argument("--category", default=DEFAULT_CATEGORY)
     ap.add_argument("--workers", type=int, default=1,
                     help="paralleelsete allalaadimiste arv (1 = järjestikune; vaikimisi 1). "
@@ -1517,6 +2076,15 @@ def main() -> int:
 
     baseline = load_baseline(args.baseline)
     history = load_history(args.json)
+    # Koosseisu ajajoon (aegread) – loe olemasolev olek; kui see on tühi
+    # (esimene käivitus), külva baasist, et aegrida algaks kohe andmetega.
+    global _TIMELINE
+    _TIMELINE = load_timeline(args.timeline)
+    status_lookup = read_status_lookup(args.snapshots_csv)
+    if not _TIMELINE:
+        seeded = seed_timeline_from_baseline(baseline, status_lookup)
+        if seeded:
+            print("Ajajoon: külvatud baasist %d asutuse viimase seisuga." % seeded)
     existing_ids = {it.get("id") for it in history.get("items", []) if it.get("id")}
     new_items: list[dict] = []
 
@@ -1643,6 +2211,12 @@ def main() -> int:
         min_roster = (SECURITY_MIN_ROSTER
                       if is_security_group(entry.get("alarühm") or "")
                       else K_ANONYMITY)
+        # Koosseisu ajajoon: salvesta arv ainult siis, kui see ületab
+        # k-anonüümsuse läve (tundlike rühmade puhul kõrgema). Nii ei satu
+        # väikeüksuste arve ka aegridasse.
+        tl_count = int(cur.get("isikute_arv") or 0)
+        if tl_count >= min_roster:
+            timeline_add(key, str(entry.get("wayback_ts") or ""), tl_count)
         muutus = classify(prev, cur, min_roster=min_roster)
         if muutus is None:
             # Nt alla k-anonüümsuse läve jääv leht või tundlik väikeüksus –
@@ -1836,12 +2410,42 @@ def main() -> int:
         save_history(args.json, history)
         save_cdx_cache(args.cdx_cache, _CDX_CACHE)
         _atomic_write_text(
-            args.changelog,
-            render_md(history, feed_url, tracked=total_watched, repo_url=repo_url))
-        status_lookup = read_status_lookup(args.snapshots_csv)
-        _atomic_write_text(
             args.rss,
             render_rss(history, feed_url, repo_url, status_lookup=status_lookup))
+        _atomic_write_text(
+            args.json_feed,
+            render_json_feed(history, feed_url, repo_url, status_lookup=status_lookup))
+        _atomic_write_text(
+            args.csv,
+            render_csv(history, status_lookup=status_lookup))
+        # Koosseisu ajajoon: olek (TSV) + avalik JSON.
+        save_timeline(args.timeline)
+        _atomic_write_text(
+            args.timeline_json,
+            render_timeline_json(_TIMELINE, history["generated_at_utc"]))
+        # Valdkondlikud RSS-voogud (nt ainult ministeeriumid või omavalitsused).
+        valdkond_feeds = render_valdkond_feeds(history, feed_url, repo_url,
+                                               status_lookup=status_lookup)
+        valdkond_feed_list = []
+        for fname, feed in sorted(valdkond_feeds.items()):
+            gname = feed["nimi"]
+            gurl = feed["url"]
+            _atomic_write_text(
+                os.path.join(os.path.dirname(args.rss) or ".", fname),
+                render_rss(
+                    {"items": feed["kirjed"], "hoiatused": {},
+                     "generated_at_utc": history["generated_at_utc"]},
+                    gurl, repo_url, status_lookup=status_lookup,
+                    channel_title="Eesti avaliku veebi arhiiv – isikkooseisu muudatused – %s" % gname,
+                    channel_desc=("Isikkooseisu muutuste voog valdkonnale „%s”. "
+                                  "Kirjed sisaldavad linke Wayback Machine'i koopiatele." % gname)))
+            valdkond_feed_list.append({"nimi": gname, "url": gurl,
+                                       "arv": len(feed["kirjed"])})
+        # Logi juurde kuuluvad valdkondlikud voogud.
+        _atomic_write_text(
+            args.changelog,
+            render_md(history, feed_url, tracked=total_watched, repo_url=repo_url,
+                      valdkond_feeds=valdkond_feed_list))
 
     print("Töödeldud lehti: %d | juba kontrollitud: %d | muutusi: %d | kahtlaseid/vahele jäetud: %d" % (
         processed, already_done, changed, skipped))

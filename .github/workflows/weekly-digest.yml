@@ -1,0 +1,89 @@
+name: Nädala kokkuvõte
+
+# Igal esmaspäeval kell 06:07 UTC (08:07 Eesti aeg) koostab viimase nädala
+# kokkuvõtte (exports/weekly-digest.md), commib selle ja avab GitHub Issues
+# kirje sildiga `weekly-digest`, et kogukond ja ajakirjandus näeksid kiiresti,
+# mis nädalal muutus. Aeg on taas „mitte täistund” – vt archive-snapshot.yml
+# kommentaari GitHubi schedule'i hilinemise kohta.
+
+on:
+  schedule:
+    - cron: '7 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Mitu päeva kokkuvõttesse kaasata (tühi = 7)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: weekly-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lae repositoorium alla
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Koosta nädalakokkuvõte
+        env:
+          DAYS: ${{ inputs.days }}
+        run: |
+          set -euo pipefail
+          days="${DAYS:-7}"
+          [[ "${days}" =~ ^[0-9]+$ ]] || days=7
+          python3 weekly_digest.py --days "${days}"
+
+      - name: Committi kokkuvõte
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [[ -f exports/weekly-digest.md ]] || { echo "Kokkuvõtet ei tekkinud."; exit 1; }
+          git add -- exports/weekly-digest.md
+          if git diff --cached --quiet; then
+            echo "Kokkuvõte ei muutunud – commit'i ei tehta."
+            echo "changed=0" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          git commit -m "docs: nädala kokkuvõte [$(date -u +%Y-%m-%dT%H:%M:%SZ)]"
+          for i in 1 2 3; do
+            git fetch origin "${{ github.ref_name }}" --depth=20 || true
+            git rebase -X theirs "origin/${{ github.ref_name }}" || { git rebase --abort; exit 1; }
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              echo "changed=1" >> "${GITHUB_OUTPUT}"
+              exit 0
+            fi
+          done
+          echo "::error::git push ebaõnnestus pärast 3 katset."
+          exit 1
+
+      - name: Ava või uuenda nädala Issue
+        if: steps.commit.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh label create weekly-digest \
+            --description "Automaatne nädala kokkuvõte" \
+            --color 0E8A16 >/dev/null 2>&1 || true
+          title="Nädala kokkuvõte — $(date -u +%d.%m.%Y)"
+          {
+            cat exports/weekly-digest.md
+            echo ""
+            echo "---"
+            echo "Automaatne kokkuvõte (töövoog: ${RUN_URL})."
+          } > /tmp/issue.md
+          gh issue create --title "${title}" --label weekly-digest --body-file /tmp/issue.md

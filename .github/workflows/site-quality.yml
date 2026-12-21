@@ -1,0 +1,96 @@
+name: Saidi kvaliteet (ligipääsetavus + Lighthouse)
+
+# Staatilise saidi (site/index.html) automaatne kvaliteedikontroll:
+#   - axe-core: WCAG rikkumised (kontrast, nimed, rollid, klaviatuur);
+#   - Lighthouse: toimivus, ligipääsetavus, parimad tavad, SEO.
+#
+# Kontroll ei blokeeri main-i (sammud on continue-on-error): eesmärk on nähtavus
+# ja regressioonide püüdmine, mitte punane X andmecommiti tõttu. Tulemused
+# laaditakse artefaktidena üles (lighthouse-report.html jt).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/site-quality.yml'
+  pull_request:
+    paths:
+      - 'site/**'
+      - '.github/workflows/site-quality.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lae repositoorium alla
+        uses: actions/checkout@v7
+
+      - name: Seadista Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+
+      - name: Valmista saidi artefakt (andmed + index.json)
+        run: |
+          set -euo pipefail
+          mkdir -p site/data
+          for f in exports/status.json exports/coverage.json exports/snapshots.csv \
+                   exports/index.json exports/asutused.json exports/link-rot.json \
+                   exports/koosseis-ajajoon.json exports/roster-muudatused.json \
+                   exports/roster-muudatused.xml exports/roster-muudatused.csv \
+                   exports/feed.json exports/events.xml master.txt community.txt; do
+            [[ -f "${f}" ]] && cp "${f}" "site/data/$(basename "${f}")"
+          done
+          [[ -f state/archive-history.tsv ]] && cp state/archive-history.tsv site/data/
+          true
+
+      - name: Käivita kohalik server
+        run: |
+          set -euo pipefail
+          (cd site && python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/http.log 2>&1 &)
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/ >/dev/null 2>&1; then break; fi
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:8080/ >/dev/null
+
+      - name: axe-core ligipääsetavuskontroll
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          npx --yes @axe-core/cli@4 http://127.0.0.1:8080/ \
+            --tags wcag2a,wcag2aa \
+            --exit 2>&1 | tee /tmp/axe.txt
+
+      - name: Lighthouse audit
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          npx --yes @lhci/cli@0.14 autorun \
+            --collect.url=http://127.0.0.1:8080/ \
+            --collect.numberOfRuns=1 \
+            --upload.target=filesystem \
+            --upload.outputDir=/tmp/lhci \
+            --assert.assertions.categories:accessibility=warn \
+            --assert.assertions.categories:best-practices=warn \
+            --assert.assertions.categories:seo=warn
+
+      - name: Laadi kvaliteediraportid üles
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-quality-reports
+          path: |
+            /tmp/axe.txt
+            /tmp/lhci
+          if-no-files-found: ignore
+          retention-days: 14

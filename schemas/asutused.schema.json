@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/asutused.schema.json",
+  "title": "Eesti veebiarhiiv – asutuste koond (exports/asutused.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "kokku",
+    "asutused"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": [
+        "eesti-veebiarhiiv/asutused"
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kokku": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "asutused": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "nimi",
+          "url",
+          "valdkond",
+          "olek",
+          "muutusi"
+        ],
+        "properties": {
+          "nimi": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "valdkond": {
+            "type": "string"
+          },
+          "koondgrupp": {
+            "type": "string"
+          },
+          "olek": {
+            "type": "string"
+          },
+          "viimane_koopia": {
+            "type": "string"
+          },
+          "onnestumine_protsent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "muutusi": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "koosseisumuutusi": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lisandus": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lahkus": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "viimane_muutus": {
+            "type": "string"
+          },
+          "koosseis_viimane": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "koosseis_muutus": {
+            "type": "integer"
+          },
+          "ajajoon": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -3,6 +3,16 @@ name: SonarCloud
 on:
   push:
     branches: [main]
+    # Automaatsed andmecommitid (STATUS.md, state/, exports/, isikkooseisu
+    # väljundid) ei muuda lähtekoodi – nende peale SonarCloud'i käivitamine
+    # kulutaks iga arhiveerimisjooksu järel (kaks commiti × kolm jooksu
+    # ööpäevas) asjatult minuteid ja kataks koodi, mis on juba hinnatud.
+    paths-ignore:
+      - 'STATUS.md'
+      - 'ISIKKOOSEIS-MUUDATUSED.md'
+      - 'exports/**'
+      - 'state/**'
+      - 'site/data/**'
   pull_request:
     types: [opened, synchronize, reopened]
   workflow_dispatch:

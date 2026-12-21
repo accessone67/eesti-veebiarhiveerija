@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://accessone67.github.io/eesti-veebiarhiveerija/sitemap.xml

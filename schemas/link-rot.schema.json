@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/link-rot.schema.json",
+  "title": "Eesti veebiarhiiv – link rot (exports/link-rot.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "kokku",
+    "lingid"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": [
+        "eesti-veebiarhiiv/link-rot"
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kokku": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lingid": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "peatatud_utc"
+        ],
+        "properties": {
+          "nimi": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "peatatud_utc": {
+            "type": "string"
+          },
+          "viimane_koopia": {
+            "type": "string"
+          },
+          "viimane_koopia_ts": {
+            "type": "string"
+          },
+          "onnestumine_protsent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    }
+  }
+}

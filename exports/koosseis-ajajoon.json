@@ -1,0 +1,1905 @@
+{
+ "generated_at_utc": "2026-12-21T08:33:52Z",
+ "kirjeldus": "Isikkooseisu suurus ajas (isikute arv arhiveeritud hetktõmmise hetkel). Avaldatakse ainult k-anonüümsuse läve ületavad arvud, ilma nimede ja ametikohtadeta.",
+ "asutused": [
+  {
+   "url": "https://advokatuur.ee/et/advokatuurist/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T03:19:53Z",
+     11
+    ]
+   ]
+  },
+  {
+   "url": "https://agri.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T16:37:24Z",
+     237
+    ]
+   ]
+  },
+  {
+   "url": "https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T04:47:14Z",
+     43
+    ]
+   ]
+  },
+  {
+   "url": "https://antsla.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T16:49:26Z",
+     25
+    ]
+   ]
+  },
+  {
+   "url": "https://eadse.ee/organisatsioon/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T02:17:26Z",
+     16
+    ]
+   ]
+  },
+  {
+   "url": "https://eamt.ee/uldinfo/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T02:30:01Z",
+     107
+    ]
+   ]
+  },
+  {
+   "url": "https://eis.ee/meist/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T03:41:54Z",
+     353
+    ]
+   ]
+  },
+  {
+   "url": "https://eki.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T19:26:23Z",
+     13
+    ]
+   ]
+  },
+  {
+   "url": "https://elron.ee/uldinfo/uldkontaktid",
+   "punktid": [
+    [
+     "2026-12-20T01:57:10Z",
+     19
+    ]
+   ]
+  },
+  {
+   "url": "https://elvl.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T03:58:21Z",
+     26
+    ]
+   ]
+  },
+  {
+   "url": "https://erso.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T17:40:58Z",
+     16
+    ]
+   ]
+  },
+  {
+   "url": "https://etag.ee/eesti-teadusagentuur/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T02:44:31Z",
+     105
+    ]
+   ]
+  },
+  {
+   "url": "https://filmi.ee/tegijale/instituut/noukogu/",
+   "punktid": [
+    [
+     "2026-12-20T15:50:52Z",
+     7
+    ]
+   ]
+  },
+  {
+   "url": "https://haademeeste.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T15:54:32Z",
+     31
+    ]
+   ]
+  },
+  {
+   "url": "https://haapsalu.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T17:02:12Z",
+     47
+    ]
+   ]
+  },
+  {
+   "url": "https://harno.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T20:01:05Z",
+     396
+    ]
+   ]
+  },
+  {
+   "url": "https://hiiumaahaigla.ee/haigla.html",
+   "punktid": [
+    [
+     "2026-12-20T15:36:43Z",
+     23
+    ]
+   ]
+  },
+  {
+   "url": "https://ivol.ee/organisatsioon/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T18:00:35Z",
+     18
+    ]
+   ]
+  },
+  {
+   "url": "https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T17:59:00Z",
+     39
+    ]
+   ]
+  },
+  {
+   "url": "https://joelahtme.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T19:46:30Z",
+     54
+    ]
+   ]
+  },
+  {
+   "url": "https://jogevahaigla.ee/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T03:22:49Z",
+     16
+    ]
+   ]
+  },
+  {
+   "url": "https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T19:33:58Z",
+     21
+    ]
+   ]
+  },
+  {
+   "url": "https://kaitseliit.ee/et/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T02:46:06Z",
+     279
+    ]
+   ]
+  },
+  {
+   "url": "https://kaitseministeerium.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:46:34Z",
+     34
+    ]
+   ]
+  },
+  {
+   "url": "https://kanepi.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:33:57Z",
+     28
+    ]
+   ]
+  },
+  {
+   "url": "https://kbfi.ee/keaf/tootajad/",
+   "punktid": [
+    [
+     "2026-12-20T05:44:16Z",
+     36
+    ]
+   ]
+  },
+  {
+   "url": "https://kehtna.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T02:28:21Z",
+     29
+    ]
+   ]
+  },
+  {
+   "url": "https://keila.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T07:18:41Z",
+     37
+    ]
+   ]
+  },
+  {
+   "url": "https://keskkonnaagentuur.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T17:31:14Z",
+     203
+    ]
+   ]
+  },
+  {
+   "url": "https://keskkonnaamet.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T19:15:56Z",
+     477
+    ]
+   ]
+  },
+  {
+   "url": "https://kihnu.ee/juhtimine/vallavalitsus/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T17:16:29Z",
+     15
+    ]
+   ]
+  },
+  {
+   "url": "https://kik.ee/et/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T16:19:41Z",
+     98
+    ]
+   ]
+  },
+  {
+   "url": "https://kliimaministeerium.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T03:07:24Z",
+     313
+    ]
+   ]
+  },
+  {
+   "url": "https://kogu.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T03:32:10Z",
+     10
+    ]
+   ]
+  },
+  {
+   "url": "https://kohila.ee/vald-uudised-ja-kontakt/valla-info/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T04:10:13Z",
+     38
+    ]
+   ]
+  },
+  {
+   "url": "https://kohtla-jarve.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T05:09:27Z",
+     109
+    ]
+   ]
+  },
+  {
+   "url": "https://kov.torva.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T06:38:27Z",
+     33
+    ]
+   ]
+  },
+  {
+   "url": "https://kra.ee/ametist/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T19:20:57Z",
+     85
+    ]
+   ]
+  },
+  {
+   "url": "https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad",
+   "punktid": [
+    [
+     "2026-12-20T04:49:40Z",
+     113
+    ]
+   ]
+  },
+  {
+   "url": "https://kutsekoda.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T03:54:03Z",
+     50
+    ]
+   ]
+  },
+  {
+   "url": "https://kvak.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T17:29:48Z",
+     24
+    ]
+   ]
+  },
+  {
+   "url": "https://laaneharju.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T19:30:23Z",
+     66
+    ]
+   ]
+  },
+  {
+   "url": "https://labris.agri.ee/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T03:03:18Z",
+     19
+    ]
+   ]
+  },
+  {
+   "url": "https://lennuakadeemia.ee/kontakt/tootajad/juhtkond",
+   "punktid": [
+    [
+     "2026-12-20T17:52:38Z",
+     9
+    ]
+   ]
+  },
+  {
+   "url": "https://levira.com/et-ee/contact-us",
+   "punktid": [
+    [
+     "2026-12-20T05:53:28Z",
+     5
+    ]
+   ]
+  },
+  {
+   "url": "https://loksalinn.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T15:47:57Z",
+     15
+    ]
+   ]
+  },
+  {
+   "url": "https://lyganuse.ee/vald-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T19:51:03Z",
+     33
+    ]
+   ]
+  },
+  {
+   "url": "https://maardu.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:55:04Z",
+     51
+    ]
+   ]
+  },
+  {
+   "url": "https://maaruum.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T19:04:02Z",
+     315
+    ]
+   ]
+  },
+  {
+   "url": "https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad",
+   "punktid": [
+    [
+     "2026-12-20T20:03:10Z",
+     43
+    ]
+   ]
+  },
+  {
+   "url": "https://meremuuseum.ee/organisatsioonist/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T17:35:26Z",
+     66
+    ]
+   ]
+  },
+  {
+   "url": "https://mes.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T17:46:02Z",
+     18
+    ]
+   ]
+  },
+  {
+   "url": "https://metk.agri.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T17:10:23Z",
+     310
+    ]
+   ]
+  },
+  {
+   "url": "https://metrosert.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T19:17:23Z",
+     30
+    ]
+   ]
+  },
+  {
+   "url": "https://mil.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T17:28:26Z",
+     194
+    ]
+   ]
+  },
+  {
+   "url": "https://mkm.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T07:00:54Z",
+     168
+    ]
+   ]
+  },
+  {
+   "url": "https://muhu.ee/vald-uudised-ja-kontakt/kontakt/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T02:01:33Z",
+     26
+    ]
+   ]
+  },
+  {
+   "url": "https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T13:29:00Z",
+     32
+    ]
+   ]
+  },
+  {
+   "url": "https://mustvee.ee/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-09T12:23:48Z",
+     29
+    ]
+   ]
+  },
+  {
+   "url": "https://narva-joesuu.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T02:32:29Z",
+     37
+    ]
+   ]
+  },
+  {
+   "url": "https://narvahaigla.ee/et/kontaktid.html",
+   "punktid": [
+    [
+     "2026-12-20T01:54:13Z",
+     7
+    ]
+   ]
+  },
+  {
+   "url": "https://nvv.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T06:15:36Z",
+     25
+    ]
+   ]
+  },
+  {
+   "url": "https://ojk.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:50:47Z",
+     80
+    ]
+   ]
+  },
+  {
+   "url": "https://opera.ee/et/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T16:18:41Z",
+     12
+    ]
+   ]
+  },
+  {
+   "url": "https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T16:22:56Z",
+     56
+    ]
+   ]
+  },
+  {
+   "url": "https://pallasart.ee/main-page/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T16:44:04Z",
+     42
+    ]
+   ]
+  },
+  {
+   "url": "https://parnu.ee/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T18:03:57Z",
+     189
+    ]
+   ]
+  },
+  {
+   "url": "https://polva.ee/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T06:07:32Z",
+     55
+    ]
+   ]
+  },
+  {
+   "url": "https://president.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-19T08:51:31Z",
+     67
+    ]
+   ]
+  },
+  {
+   "url": "https://pria.ee/teenistujad",
+   "punktid": [
+    [
+     "2026-12-20T13:14:52Z",
+     298
+    ]
+   ]
+  },
+  {
+   "url": "https://pta.agri.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:22:39Z",
+     359
+    ]
+   ]
+  },
+  {
+   "url": "https://raasiku.ee/vald-uudised-kontaktandmed/kontaktid-info/uldkontaktid-teenistujad",
+   "punktid": [
+    [
+     "2026-12-20T18:29:16Z",
+     28
+    ]
+   ]
+  },
+  {
+   "url": "https://rakvere.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:20:36Z",
+     69
+    ]
+   ]
+  },
+  {
+   "url": "https://rakverevald.ee/vald-kontakt-ja-uudised/kontakt-ja-info/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T16:47:54Z",
+     32
+    ]
+   ]
+  },
+  {
+   "url": "https://rapla.ee/vald-uudised-ja-kontakt/valla-info/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T04:56:04Z",
+     51
+    ]
+   ]
+  },
+  {
+   "url": "https://riigikantselei.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T04:19:36Z",
+     134
+    ]
+   ]
+  },
+  {
+   "url": "https://riigilaevastik.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T12:30:38Z",
+     242
+    ]
+   ]
+  },
+  {
+   "url": "https://rkas.ee/et/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T06:49:52Z",
+     225
+    ]
+   ]
+  },
+  {
+   "url": "https://rmk.ee/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T18:40:19Z",
+     121
+    ]
+   ]
+  },
+  {
+   "url": "https://rol.raplamaa.ee/rol/rol-buroo/",
+   "punktid": [
+    [
+     "2026-12-20T18:00:18Z",
+     7
+    ]
+   ]
+  },
+  {
+   "url": "https://rougevald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T20:04:40Z",
+     40
+    ]
+   ]
+  },
+  {
+   "url": "https://ruhnu.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T03:02:05Z",
+     6
+    ]
+   ]
+  },
+  {
+   "url": "https://saarde.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T17:36:07Z",
+     23
+    ]
+   ]
+  },
+  {
+   "url": "https://saarehaigla.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T05:32:02Z",
+     89
+    ]
+   ]
+  },
+  {
+   "url": "https://saarteliinid.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T18:40:45Z",
+     32
+    ]
+   ]
+  },
+  {
+   "url": "https://sakuvald.ee/vald-uudised-ja-kontakt/kontakt-uudised-ja-teated/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T20:03:12Z",
+     56
+    ]
+   ]
+  },
+  {
+   "url": "https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad",
+   "punktid": [
+    [
+     "2026-12-20T16:43:12Z",
+     118
+    ]
+   ]
+  },
+  {
+   "url": "https://setomaa.ee/vald-uudised-ja-kontakt/valla-info/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T07:07:32Z",
+     29
+    ]
+   ]
+  },
+  {
+   "url": "https://taltech.ee/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T18:07:26Z",
+     15
+    ]
+   ]
+  },
+  {
+   "url": "https://tartu.ee/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T17:15:47Z",
+     278
+    ]
+   ]
+  },
+  {
+   "url": "https://tartuvald.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-19T11:45:51Z",
+     58
+    ]
+   ]
+  },
+  {
+   "url": "https://tervisekassa.ee/tervisekassa/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T03:01:12Z",
+     8
+    ]
+   ]
+  },
+  {
+   "url": "https://transpordiamet.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T16:28:26Z",
+     682
+    ]
+   ]
+  },
+  {
+   "url": "https://ttja.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:41:47Z",
+     171
+    ]
+   ]
+  },
+  {
+   "url": "https://ut.ee/et/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T16:35:20Z",
+     17
+    ]
+   ]
+  },
+  {
+   "url": "https://v-maarja.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T07:10:48Z",
+     41
+    ]
+   ]
+  },
+  {
+   "url": "https://vald.hiiumaa.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T06:22:46Z",
+     66
+    ]
+   ]
+  },
+  {
+   "url": "https://valga.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T06:06:21Z",
+     89
+    ]
+   ]
+  },
+  {
+   "url": "https://valgahaigla.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T17:47:29Z",
+     33
+    ]
+   ]
+  },
+  {
+   "url": "https://valitsus.ee/peaminister-ministrid/peaminister/peaministri-buroo",
+   "punktid": [
+    [
+     "2026-12-20T04:40:17Z",
+     7
+    ]
+   ]
+  },
+  {
+   "url": "https://vanglateenistus.ee/asutus-uudised-ja-kontaktid/kontakt/vanglate-osakond",
+   "punktid": [
+    [
+     "2026-12-20T05:21:45Z",
+     23
+    ]
+   ]
+  },
+  {
+   "url": "https://viimsi.ee/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T04:36:46Z",
+     122
+    ]
+   ]
+  },
+  {
+   "url": "https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T16:50:00Z",
+     75
+    ]
+   ]
+  },
+  {
+   "url": "https://viljandihaigla.ee/kontaktid-ja-arveinfo/",
+   "punktid": [
+    [
+     "2026-12-19T08:24:39Z",
+     175
+    ]
+   ]
+  },
+  {
+   "url": "https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/",
+   "punktid": [
+    [
+     "2026-12-19T07:35:16Z",
+     35
+    ]
+   ]
+  },
+  {
+   "url": "https://viru-nigula.ee/uldkontaktid",
+   "punktid": [
+    [
+     "2026-12-20T05:02:36Z",
+     27
+    ]
+   ]
+  },
+  {
+   "url": "https://vm.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T19:55:35Z",
+     69
+    ]
+   ]
+  },
+  {
+   "url": "https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T16:34:14Z",
+     13
+    ]
+   ]
+  },
+  {
+   "url": "https://vorumaa.ee/meist/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T19:12:22Z",
+     56
+    ]
+   ]
+  },
+  {
+   "url": "https://voruvald.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:32:40Z",
+     63
+    ]
+   ]
+  },
+  {
+   "url": "https://wi.ee/instituudist/tuutaja/",
+   "punktid": [
+    [
+     "2026-12-20T05:12:03Z",
+     41
+    ]
+   ]
+  },
+  {
+   "url": "https://www.112.ee/et/haeirekeskus",
+   "punktid": [
+    [
+     "2026-12-20T03:52:21Z",
+     38
+    ]
+   ]
+  },
+  {
+   "url": "https://www.akadeemia.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T17:42:28Z",
+     21
+    ]
+   ]
+  },
+  {
+   "url": "https://www.aki.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:11:14Z",
+     34
+    ]
+   ]
+  },
+  {
+   "url": "https://www.alutagusevald.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T18:44:50Z",
+     29
+    ]
+   ]
+  },
+  {
+   "url": "https://www.astangu.ee/et/koik-kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T18:03:16Z",
+     89
+    ]
+   ]
+  },
+  {
+   "url": "https://www.audiitorkogu.ee/est/tootajad",
+   "punktid": [
+    [
+     "2026-12-20T19:21:39Z",
+     5
+    ]
+   ]
+  },
+  {
+   "url": "https://www.eans.ee/vota-meiega-uhendust",
+   "punktid": [
+    [
+     "2026-12-20T19:31:56Z",
+     10
+    ]
+   ]
+  },
+  {
+   "url": "https://www.eestipank.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T06:52:05Z",
+     7
+    ]
+   ]
+  },
+  {
+   "url": "https://www.egt.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T04:31:49Z",
+     76
+    ]
+   ]
+  },
+  {
+   "url": "https://www.elering.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-17T08:47:09Z",
+     37
+    ]
+   ]
+  },
+  {
+   "url": "https://www.elva.ee/kontaktid",
+   "punktid": [
+    [
+     "2026-12-19T08:12:33Z",
+     68
+    ]
+   ]
+  },
+  {
+   "url": "https://www.emta.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T07:20:53Z",
+     873
+    ]
+   ]
+  },
+  {
+   "url": "https://www.emu.ee/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T02:05:44Z",
+     1098
+    ]
+   ]
+  },
+  {
+   "url": "https://www.endla.ee/inimesed/administratsioon",
+   "punktid": [
+    [
+     "2026-12-20T02:08:18Z",
+     10
+    ]
+   ]
+  },
+  {
+   "url": "https://www.enefit.com/et/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T16:09:17Z",
+     34
+    ]
+   ]
+  },
+  {
+   "url": "https://www.epa.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:31:07Z",
+     56
+    ]
+   ]
+  },
+  {
+   "url": "https://www.erjk.ee/et/kontaktinfo",
+   "punktid": [
+    [
+     "2026-12-20T02:43:10Z",
+     22
+    ]
+   ]
+  },
+  {
+   "url": "https://www.erm.ee/inimesed/",
+   "punktid": [
+    [
+     "2026-12-20T05:23:47Z",
+     143
+    ]
+   ]
+  },
+  {
+   "url": "https://www.fi.ee/et/finantsinspektsioon/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T18:22:02Z",
+     8
+    ]
+   ]
+  },
+  {
+   "url": "https://www.fin.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T04:08:38Z",
+     241
+    ]
+   ]
+  },
+  {
+   "url": "https://www.haljala.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T13:24:01Z",
+     30
+    ]
+   ]
+  },
+  {
+   "url": "https://www.harku.ee/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T05:51:08Z",
+     141
+    ]
+   ]
+  },
+  {
+   "url": "https://www.hm.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:11:45Z",
+     285
+    ]
+   ]
+  },
+  {
+   "url": "https://www.hoolekandeteenused.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T02:39:36Z",
+     45
+    ]
+   ]
+  },
+  {
+   "url": "https://www.integratsioon.ee/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T03:19:49Z",
+     70
+    ]
+   ]
+  },
+  {
+   "url": "https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T16:42:31Z",
+     82
+    ]
+   ]
+  },
+  {
+   "url": "https://www.justdigi.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T05:57:17Z",
+     241
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kaitseinvesteeringud.ee/organisatsioon/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T18:19:23Z",
+     36
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kambja.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T17:43:54Z",
+     51
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T07:17:37Z",
+     41
+    ]
+   ]
+  },
+  {
+   "url": "https://www.keeleamet.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:27:13Z",
+     17
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kiilivald.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-19T08:51:45Z",
+     28
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kirmus.ee/et/meist/tootajad",
+   "punktid": [
+    [
+     "2026-12-20T17:23:35Z",
+     124
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus",
+   "punktid": [
+    [
+     "2026-12-20T01:56:53Z",
+     46
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tartu-halduskohus",
+   "punktid": [
+    [
+     "2026-12-20T02:12:17Z",
+     34
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus",
+   "punktid": [
+    [
+     "2026-12-19T11:46:55Z",
+     242
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kohus.ee/kohtute-kontaktid/maakohtud/parnu-maakohus",
+   "punktid": [
+    [
+     "2026-12-20T17:53:19Z",
+     152
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kohus.ee/kohtute-kontaktid/maakohtud/tartu-maakohus",
+   "punktid": [
+    [
+     "2026-12-20T19:34:39Z",
+     216
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kohus.ee/kohtute-kontaktid/maakohtud/viru-maakohus",
+   "punktid": [
+    [
+     "2026-12-20T16:38:41Z",
+     118
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus",
+   "punktid": [
+    [
+     "2026-12-20T18:20:38Z",
+     74
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tartu-ringkonnakohus",
+   "punktid": [
+    [
+     "2026-12-20T19:03:50Z",
+     48
+    ]
+   ]
+  },
+  {
+   "url": "https://www.konkurentsiamet.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T06:15:22Z",
+     54
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kosevald.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T17:24:18Z",
+     31
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kul.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T01:57:39Z",
+     108
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kulka.ee/meist/tootajad",
+   "punktid": [
+    [
+     "2026-12-20T18:02:09Z",
+     34
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kultuurileht.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T05:51:28Z",
+     19
+    ]
+   ]
+  },
+  {
+   "url": "https://www.kuusalu.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T19:41:51Z",
+     61
+    ]
+   ]
+  },
+  {
+   "url": "https://www.laanenigula.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T18:05:21Z",
+     56
+    ]
+   ]
+  },
+  {
+   "url": "https://www.laanerannavald.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T03:06:03Z",
+     36
+    ]
+   ]
+  },
+  {
+   "url": "https://www.leh.ee/kontakt/tootajad",
+   "punktid": [
+    [
+     "2026-12-19T09:06:02Z",
+     10
+    ]
+   ]
+  },
+  {
+   "url": "https://www.muinsuskaitseamet.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T03:43:11Z",
+     85
+    ]
+   ]
+  },
+  {
+   "url": "https://www.narva.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T17:08:52Z",
+     211
+    ]
+   ]
+  },
+  {
+   "url": "https://www.notar.ee/notarite-koda/meie-inimesed/",
+   "punktid": [
+    [
+     "2026-12-20T17:52:36Z",
+     15
+    ]
+   ]
+  },
+  {
+   "url": "https://www.oiguskantsler.ee/meist/ametkond",
+   "punktid": [
+    [
+     "2026-12-20T02:36:30Z",
+     59
+    ]
+   ]
+  },
+  {
+   "url": "https://www.otepaa.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T18:55:11Z",
+     51
+    ]
+   ]
+  },
+  {
+   "url": "https://www.peipsivald.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-19T11:16:41Z",
+     44
+    ]
+   ]
+  },
+  {
+   "url": "https://www.ph.ee/et/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T02:08:45Z",
+     6
+    ]
+   ]
+  },
+  {
+   "url": "https://www.pohja-sakala.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T19:05:25Z",
+     35
+    ]
+   ]
+  },
+  {
+   "url": "https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad",
+   "punktid": [
+    [
+     "2026-12-20T03:10:57Z",
+     41
+    ]
+   ]
+  },
+  {
+   "url": "https://www.polvamaa.ee/polvamaa-omavalitsuste-liit/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T07:13:00Z",
+     11
+    ]
+   ]
+  },
+  {
+   "url": "https://www.pparnumaa.ee/vald-uudised-ja-kontakt/kontakt/uldkontaktid-ja-teenistujad",
+   "punktid": [
+    [
+     "2026-12-20T03:17:09Z",
+     36
+    ]
+   ]
+  },
+  {
+   "url": "https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed",
+   "punktid": [
+    [
+     "2026-12-20T06:08:33Z",
+     317
+    ]
+   ]
+  },
+  {
+   "url": "https://www.ra.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T06:35:14Z",
+     299
+    ]
+   ]
+  },
+  {
+   "url": "https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid",
+   "punktid": [
+    [
+     "2026-12-20T16:39:15Z",
+     100
+    ]
+   ]
+  },
+  {
+   "url": "https://www.rapina.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T04:06:51Z",
+     40
+    ]
+   ]
+  },
+  {
+   "url": "https://www.ravimiamet.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T16:04:32Z",
+     130
+    ]
+   ]
+  },
+  {
+   "url": "https://www.rbestonia.ee/kontaktid/",
+   "punktid": [
+    [
+     "2026-12-20T01:49:46Z",
+     7
+    ]
+   ]
+  },
+  {
+   "url": "https://www.ria.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T18:43:13Z",
+     189
+    ]
+   ]
+  },
+  {
+   "url": "https://www.riigikohus.ee/et/kontakt/kontaktid",
+   "punktid": [
+    [
+     "2026-01-02T12:00:00Z",
+     6
+    ]
+   ]
+  },
+  {
+   "url": "https://www.riigikontroll.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T06:45:15Z",
+     73
+    ]
+   ]
+  },
+  {
+   "url": "https://www.rik.ee/et/asutusest/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T04:13:45Z",
+     35
+    ]
+   ]
+  },
+  {
+   "url": "https://www.riks.ee/meist/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T16:20:24Z",
+     10
+    ]
+   ]
+  },
+  {
+   "url": "https://www.rit.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:59:46Z",
+     70
+    ]
+   ]
+  },
+  {
+   "url": "https://www.rmit.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T18:08:07Z",
+     18
+    ]
+   ]
+  },
+  {
+   "url": "https://www.rtk.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:38:58Z",
+     429
+    ]
+   ]
+  },
+  {
+   "url": "https://www.saaremaavald.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T05:42:15Z",
+     200
+    ]
+   ]
+  },
+  {
+   "url": "https://www.salmh.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T05:07:40Z",
+     40
+    ]
+   ]
+  },
+  {
+   "url": "https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad",
+   "punktid": [
+    [
+     "2026-12-20T18:06:02Z",
+     37
+    ]
+   ]
+  },
+  {
+   "url": "https://www.siseministeerium.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T02:24:16Z",
+     99
+    ]
+   ]
+  },
+  {
+   "url": "https://www.sm.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T07:23:17Z",
+     198
+    ]
+   ]
+  },
+  {
+   "url": "https://www.smit.ee/et/kontaktid",
+   "punktid": [
+    [
+     "2026-12-20T17:27:46Z",
+     13
+    ]
+   ]
+  },
+  {
+   "url": "https://www.stat.ee/et/statistikaamet/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T07:08:36Z",
+     15
+    ]
+   ]
+  },
+  {
+   "url": "https://www.tai.ee/et/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T05:22:45Z",
+     166
+    ]
+   ]
+  },
+  {
+   "url": "https://www.tapa.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T15:36:16Z",
+     101
+    ]
+   ]
+  },
+  {
+   "url": "https://www.tartuh.ee/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T02:03:27Z",
+     8
+    ]
+   ]
+  },
+  {
+   "url": "https://www.tartumaa.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T05:47:28Z",
+     22
+    ]
+   ]
+  },
+  {
+   "url": "https://www.tehik.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T06:39:57Z",
+     14
+    ]
+   ]
+  },
+  {
+   "url": "https://www.terviseamet.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T04:53:59Z",
+     258
+    ]
+   ]
+  },
+  {
+   "url": "https://www.tf.ee/et/organisatsiooni-struktuur",
+   "punktid": [
+    [
+     "2026-12-20T15:51:25Z",
+     12
+    ]
+   ]
+  },
+  {
+   "url": "https://www.ti.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T03:14:35Z",
+     110
+    ]
+   ]
+  },
+  {
+   "url": "https://www.tlu.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T05:00:48Z",
+     15
+    ]
+   ]
+  },
+  {
+   "url": "https://www.torivald.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T17:17:11Z",
+     67
+    ]
+   ]
+  },
+  {
+   "url": "https://www.ttk.ee/et/kontaktileht",
+   "punktid": [
+    [
+     "2026-12-20T18:22:46Z",
+     315
+    ]
+   ]
+  },
+  {
+   "url": "https://www.tyri.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T05:27:53Z",
+     45
+    ]
+   ]
+  },
+  {
+   "url": "https://www.ugala.ee/teatrist/kontakt/",
+   "punktid": [
+    [
+     "2026-12-20T17:09:42Z",
+     5
+    ]
+   ]
+  },
+  {
+   "url": "https://www.valimised.ee/et/kontaktandmed",
+   "punktid": [
+    [
+     "2026-12-20T03:14:22Z",
+     5
+    ]
+   ]
+  },
+  {
+   "url": "https://www.viljandivald.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T05:41:18Z",
+     73
+    ]
+   ]
+  },
+  {
+   "url": "https://www.volinik.ee/vota-meiega-uhendust.html",
+   "punktid": [
+    [
+     "2026-12-20T06:46:33Z",
+     5
+    ]
+   ]
+  },
+  {
+   "url": "https://www.voru.ee/kontakt",
+   "punktid": [
+    [
+     "2026-12-20T06:44:14Z",
+     61
+    ]
+   ]
+  },
+  {
+   "url": "https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad",
+   "punktid": [
+    [
+     "2026-12-20T05:16:14Z",
+     53
+    ]
+   ]
+  }
+ ]
+}

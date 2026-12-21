@@ -1,4 +1,4 @@
-name: Surnud linkide hoiatus
+name: Surnud linkide ja tõrkejooksude hoiatus
 
 on:
   schedule:
@@ -48,5 +48,49 @@ jobs:
           else
             for n in $(gh issue list --label dead-links --state open --json number --jq '.[].number'); do
               gh issue close "${n}" --comment "Surnud linkide arv on langenud (${dead})."
+            done
+          fi
+
+      # ---------------------------------------------------------------------
+      # Täielikult ebaõnnestunud jooksud (0% õnnestumine).
+      # Kui kõik katsed ühes jooksus ebaõnnestuvad, on tavaliselt põhjuseks see,
+      # et Internet Archive blokeeris runneri (rate-limit / "Connection
+      # refused"), mitte lehtede kadumine. Selline jooks näeb aga STATE.md-s
+      # „Täielik" välja ja jääb seetõttu märkamatuks – see samm teeb ta nähtavaks.
+      - name: Kontrolli tõrkejooksusid (0% õnnestumine)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THRESHOLD: 3
+        run: |
+          set -euo pipefail
+
+          zero="$(awk -F'\t' '!/^#/ && NF>=6 { if ($5+0 > 0 && $4+0 == 0) n++ } END { print n+0 }' state/archive-history.tsv 2>/dev/null || echo 0)"
+          [[ "${zero}" =~ ^[0-9]+$ ]] || zero=0
+          echo "0% õnnestumisega jookse: ${zero} (künnis: ${THRESHOLD})"
+
+          gh label create wayback-blocked \
+            --description "Arhiveerimisjooksud ebaõnnestusid täielikult (tõenäoliselt Wayback blokeeris)" \
+            --color D93F0B >/dev/null 2>&1 || true
+
+          if (( zero >= THRESHOLD )); then
+            open_count="$(gh issue list --label wayback-blocked --state open --json number --jq 'length')"
+            if [[ "${open_count}" == "0" ]]; then
+              gh issue create \
+                --title "${zero} arhiveerimisjooksu ebaõnnestus täielikult (0% õnnestumine)" \
+                --label wayback-blocked \
+                --body "Automaatne hoiatus: failis \`state/archive-history.tsv\` on **${zero}** jooksu, kus kõik katsed ebaõnnestusid (success = 0).
+
+          See tähendab tavaliselt, et Internet Archive blokeeris GitHubi runneri IP (rate-limit / Connection refused) – lehed ise ei ole kadunud ja varasemad koopiad on olemas.
+
+          Mida teha:
+          - vaata viimaste jooksude logisid: https://github.com/${GITHUB_REPOSITORY}/actions/workflows/archive-snapshot.yml
+          - kontrolli, kas \`IA_ACCESS_KEY\` / \`IA_SECRET_KEY\` on kehtivad (autenditud päringutel on kõrgem limiit)
+          - vajadusel tõsta \`--delay\` väärtust või kasuta \`HTTPS_PROXY\` seadet
+
+          Kui tõrkejooksusid jääb alla ${THRESHOLD}, suletakse see Issue automaatselt."
+            fi
+          else
+            for n in $(gh issue list --label wayback-blocked --state open --json number --jq '.[].number'); do
+              gh issue close "${n}" --comment "Tõrkejooksusid on nüüd ${zero} – arhiveerimine toimib."
             done
           fi

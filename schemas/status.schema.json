@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/status.schema.json",
+  "title": "Eesti veebiarhiiv – arhiivi olek (exports/status.json)",
+  "type": "object",
+  "required": [
+    "repository",
+    "generated_at_utc",
+    "run_status",
+    "last_run",
+    "totals",
+    "watched_urls"
+  ],
+  "properties": {
+    "repository": {
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "generated_at_eest": {
+      "type": "string"
+    },
+    "next_check_eest": {
+      "type": "string"
+    },
+    "run_status": {
+      "type": "string"
+    },
+    "last_run": {
+      "type": "object",
+      "required": [
+        "duration_seconds",
+        "success",
+        "failed",
+        "processed",
+        "success_percent"
+      ],
+      "properties": {
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "success": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "queued": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "processed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "success_percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "authenticated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": [
+        "total_runs",
+        "total_snapshots"
+      ],
+      "properties": {
+        "first_run_utc": {
+          "type": "string"
+        },
+        "total_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_snapshots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "healthy_streak": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "watched_urls": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

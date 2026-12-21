@@ -68,7 +68,12 @@ läheks.
 |---|---|---|
 | 👥 **Muudatuste logi** | [ISIKKOOSEIS-MUUDATUSED.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/ISIKKOOSEIS-MUUDATUSED.md) | Kumulatiivne, inimloetav nimekiri kõigist tuvastatud muutustest. |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) | Telli oma RSS-lugejasse ja saad muudatustest automaatselt teada. |
-| 🌐 **Veebivaade** | [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) | Puu vaates on 👥 märk lehtedel, mille isikkooseis on muutunud viimase **7 päeva** jooksul. |
+| 🧾 **JSON Feed** | [feed.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json) | Sama sisu masinloetavalt (JSON Feed 1.1) – skriptidele ja rakendustele. |
+| 🗂️ **Valdkondlikud RSS-voogud** | [roster-riik.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) · [roster-maakonnad.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) | Telli ainult sind huvitav valdkond (riigiasutused või kohalikud omavalitsused). |
+| 🗓️ **Nädala kokkuvõte** | [weekly-digest.md](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/weekly-digest.md) | Ühe lehe kokkuvõte viimasest nädalast (muudatused, saldo, jooksude seis). |
+| 🧮 **Asutuste koond + ajajoon** | [asutused.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/asutused.json) · [koosseis-ajajoon.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/koosseis-ajajoon.json) | Asutuse olek, muutuste arv ja isikute arv ajas (ainult k-anonüümsuse läve ületavad arvud). |
+| 📑 **Muudatuste register (CSV)** | [roster-muudatused.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.csv) | Ava Excelis või Google Sheetsis ja tee oma analüüs. |
+| 🌐 **Veebivaade** | [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) | Puu vaates on 👥 märk lehtedel, mille isikkooseis on muutunud viimase **7 päeva** jooksul. **Muutused** vahekaardil saad valida ajavahemikku (24 h / 7 p / 30 p), muutuse liiki (👥 koosseis / 📋 ametikohad), otsida asutuse nime järgi ja klõpsata asutusel, et näha kõiki selle asutuse muutusi ühes aknas. |
 | 📊 **Alusandmed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) | Kõikide lehtede hetkeseis ja viited koopiatele. |
 
 ## Kuidas RSS-voogu tellida?

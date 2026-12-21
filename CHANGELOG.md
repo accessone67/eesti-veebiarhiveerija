@@ -8,6 +8,83 @@ standardit.
 
 ## [Avaldamata]
 
+### Lisatud
+
+- **Avalik andme-API** (`build_api.py` → `exports/index.json`, `exports/asutused.json`,
+  `exports/link-rot.json`) koos JSON-skeemidega (`schemas/`, draft 2020-12) ja
+  CI-s kontrollitava vastavusega (`tests/test_schemas.py`). `index.json` on
+  kompaktne otsinguindeks (~170 KB vs 570 KB `snapshots.csv`), mida veebivaade
+  eelistab laadida.
+- **Valdkondlikud RSS-voogud** – `exports/roster-<valdkond>.xml` (nt
+  `roster-riik.xml`, `roster-maakonnad.xml`), et tellida ainult ühte valdkonda.
+- **Koosseisu ajajoon** – `state/roster-timeline.tsv` (olek) ja
+  `exports/koosseis-ajajoon.json` (avalik), külvatakse esimesel käivitusel
+  baasist. Veebivaates näitab asutuse aken ja statistikavahekaart trendigraafikut.
+- **Nädala kokkuvõte** – `weekly_digest.py` + töövoog `weekly-digest.yml`
+  (iga esmaspäev): `exports/weekly-digest.md` ja automaatne Issue sildiga
+  `weekly-digest`.
+- **Veebivaate uued võimalused** – enne/pärast võrdlusvaade (Wayback iframe'id
+  kõrvuti), muudatuste kuumakaart (12 nädalat), peatatud linkide paneel,
+  EN/ET keelelüliti (`?lang=en`), PWA (`manifest.webmanifest` + `sw.js`, offline
+  vahemälu), soovitusvorm jaluses (eeltäidetud GitHubi issue).
+- **Saidi kvaliteedikontroll** – töövoog `site-quality.yml` (axe-core WCAG
+  kontroll + Lighthouse audit, raportid artefaktidena).
+- **Link rot'i arhiiv** – `STATUS.md` peatatud linkide tabelis on nüüd veerg
+  „Peatatud (Eesti)” ja masinloetav `exports/link-rot.json`.
+
+### Muudetud
+
+- `STATUS.md` „📌 Tähelepanu” plokk viitab eksplitsiitsetele ankrutele
+  (`#tahelepanu`, `#ei-vastanud`, `#kustutatud-koopiad`, `#peatatud`,
+  `#tehniline-info`), sisukord on täielikult töökindel.
+- `pages.yml` kopeerib saidi artefakti ka uued ekspordid (API-failid, ajajoon,
+  valdkondlikud RSS-voogud, nädalakokkuvõte) ja käivitub `state/roster-timeline.tsv`
+  muutumisel.
+- `lint.yml` / `test.yml` katvad nüüd ka `build_api.py` ja `weekly_digest.py`.
+
+
+### Lisatud
+
+- **Veebivaate (GitHub Pages) suurendus** – otsing (nimi/domeen/aadress) ja filtrid
+  (olek, valdkond, „👥 muutunud 7 p”), URL-i salvestuv filtriseis (jagatavad lingid),
+  asutuse vaate aken (`#asutus/<nimi>`), muutuste ajaline ja liigifilter, CSV-eksport
+  filtreeritud tulemustest, tume/hele režiim, andmete värskuse indikaator,
+  trükkimiseks kohandatud stiil ning klaviatuuri ja ekraanilugeja tugi (ARIA rollid,
+  fookusringid, `prefers-reduced-motion`). Sait loeb andmeid nüüd oma enda artefaktist
+  (`site/data/`), raw.githubusercontent.com jääb varuvariandiks.
+- **`exports/feed.json`** – JSON Feed 1.1 isikkooseisu muudatustest (RSS-i kõrval).
+- **`exports/roster-muudatused.csv`** – muudatuste register tabelarvutusele.
+- **`site/sitemap.xml`, `site/robots.txt`, `site/icon.svg`** ja schema.org `Dataset`
+  JSON-LD lehe päises (otsitavus, masinloetavus).
+- **STATUS.md „📌 Tähelepanu” plokk** – koondvaade selle kohta, mis on katki (tõrkes
+  olevad lehed, peatatud lingid, kadunud koopiad, 0% jooksud, isikkooseisu muutused).
+- **STATUS.md „🎯 Kõige ebatöökindlamad lehed”** – lehed, mille eluea õnnestumine on
+  alla 80%.
+- **Tõrkejooksude hoiatus** – 0% õnnestumisega jooksud tuuakse STATUS.md-s ja saidil
+  eraldi esile ning nende kohta avatakse automaatselt Issue sildiga
+  `wayback-blocked` (seni näisid need „Täielik” jooksudena).
+
+### Parandatud
+
+- **Isikkooseisu muudatuste järjekord** – `ISIKKOOSEIS-MUUDATUSED.md` ja
+  `roster-muudatused.xml` järjestatakse nüüd sündmuse aja (`snapshot_parast_iso`)
+  järgi, mitte tuvastusaja järgi: varem olid osa kirjeid kuupäevatabelis vales kohas.
+- **RSS-i `pubDate`** on sündmuse aeg, mitte tuvastusaeg (tuvastus lisatakse
+  kirjeldusse ainult siis, kui see erineb päevast).
+- **RSS-i kanali metaandmed** – lisatud `pubDate`, `ttl`, `managingEditor`,
+  `copyright`, `generator`, `docs` ja kanalitasandi kategooriad; kirje pealkiri
+  sisaldab nüüd kuupäeva ja muutuse suurust (`20.12.2026 · Viljandi Linnavalitsus:
+  koosseis 76 → 75 (−1)`), kirjetel on teine kategooria (`muutus:koosseis` /
+  `muutus:ametikohad`) filtreerimiseks.
+- **STATUS.md** – olekute legend, valdkondade kiirviited ja ankrud, ISO-UTC
+  genereerimisaeg ning masinloetavate eksportide lingid kiirtööriistade tabelis.
+- **GitHub Actionsi minutid** – `sonarcloud.yml` ja `test.yml` ei käivitu enam
+  automaatsete andmecommitide peale (`paths-ignore`), mis säästab kuni 6
+  SonarCloudi analüüsi päevas.
+- **GitHub Pages deploy** käivitub nüüd ka ekspordifailide muutumisel (varem ainult
+  `site/**` muutumisel).
+
+
 ### Turvalisus
 
 - **k-anonüümsus ja julgeoleku-/jõustruktuuride väikeüksuste välistamine**

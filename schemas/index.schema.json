@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/index.schema.json",
+  "title": "Eesti veebiarhiiv – otsinguindeks (exports/index.json)",
+  "description": "Kompaktne indeks kõigist jälgitavatest lehtedest. Kirje võtmed: n = nimetus, f = lõplik URL, u = nimekirja URL (ainult kui erineb), h = viide hierarhiate loendisse, o = viide olekud loendisse, t = ajatempel (Eesti aeg), pct = eluea õnnestumine %, ts = Waybacki hetktõmmise ajatempel (14 kohta). Arhiveerimisviited: https://web.archive.org/web/<ts>/<f> (koopia), /web/changes/<f> (võrdlus), /web/*/<f> (ajalugu).",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "olekud",
+    "hierarhiad",
+    "kirjed"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": [
+        "eesti-veebiarhiiv/index"
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "valdkonnad": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "olekud": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hierarhiad": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "v",
+          "g",
+          "p"
+        ],
+        "properties": {
+          "v": {
+            "type": "string"
+          },
+          "g": {
+            "type": "string"
+          },
+          "p": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "kirjed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "n",
+          "f",
+          "h",
+          "o",
+          "t",
+          "pct"
+        ],
+        "properties": {
+          "n": {
+            "type": "string"
+          },
+          "f": {
+            "type": "string"
+          },
+          "u": {
+            "type": "string"
+          },
+          "h": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "o": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "t": {
+            "type": "string"
+          },
+          "pct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "ts": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

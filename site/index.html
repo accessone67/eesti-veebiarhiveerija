@@ -3,14 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eesti veebiarhiveerija — arhiiv</title>
-<meta name="description" content="Eesti avaliku veebi automaatne arhiiv – avaliku sektori ja meedia lehtede arhiveeritud koopiad Internet Archive'is.">
+<title>Eesti veebiarhiveerija — arhiiv, muutused, statistika</title>
+<meta name="description" content="Eesti avaliku veebi automaatne arhiiv – avaliku sektori ja meedia lehtede arhiveeritud koopiad Internet Archive'is. Otsitav ja filtreeritav ülevaade.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2563eb">
 <meta property="og:title" content="Eesti veebiarhiveerija">
 <meta property="og:description" content="Eesti avaliku veebi automaatne arhiiv – arhiveeritud koopiad ja muudatuste jälgimine.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://accessone67.github.io/eesti-veebiarhiveerija/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://accessone67.github.io/eesti-veebiarhiveerija/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Veebiarhiiv">
+<link rel="alternate" type="application/rss+xml" title="Isikkooseisu muudatused (RSS)" href="data/roster-muudatused.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Eesti avaliku veebi arhiiv",
+  "description": "Eesti avaliku sektori ja meedia veebilehtede automaatselt arhiveeritud koopiad Internet Archive'i Wayback Machine'is, koos isikkooseisu muutuste registriga. Avaldatakse ainult viited ja arvud, mitte isikute nimesid.",
+  "url": "https://accessone67.github.io/eesti-veebiarhiveerija/",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "inLanguage": "et",
+  "creator": {"@type": "Person", "name": "Tambet Paide", "url": "https://github.com/accessone67"},
+  "publisher": {"@type": "Organization", "name": "Eesti veebiarhiveerija", "url": "https://github.com/accessone67/eesti-veebiarhiveerija"},
+  "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv"},
+    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.json"}
+  ]
+}
+</script>
 <style>
+  /* ---------- värvid (hele) ---------- */
   :root {
     --bg: #f8f9fa;
     --surface: #ffffff;
@@ -22,8 +48,48 @@
     --ok: #16a34a;
     --warn: #ca8a04;
     --bad: #dc2626;
+    --mark: #fde68a;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 8px 24px rgba(16, 24, 40, .08);
   }
+  /* ---------- värvid (tume, süsteemi eelistus) ---------- */
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+      --bg: #0b1220;
+      --surface: #131c2e;
+      --ink: #e5eaf3;
+      --muted: #94a3b8;
+      --line: #26334a;
+      --accent: #60a5fa;
+      --accent-ink: #93c5fd;
+      --ok: #4ade80;
+      --warn: #facc15;
+      --bad: #f87171;
+      --mark: #7c5e15;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+    }
+  }
+  /* ---------- värvid (tume, käsitsi valitud) ---------- */
+  html[data-theme="dark"] {
+    --bg: #0b1220;
+    --surface: #131c2e;
+    --ink: #e5eaf3;
+    --muted: #94a3b8;
+    --line: #26334a;
+    --accent: #60a5fa;
+    --accent-ink: #93c5fd;
+    --ok: #4ade80;
+    --warn: #facc15;
+    --bad: #f87171;
+    --mark: #7c5e15;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+  }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -33,79 +99,122 @@
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
+  /* fookusring kõigile interaktiivsetele elementidele (ligipääsetavus) */
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
-  header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; padding-bottom: 12px; }
-  .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
-  .brand p { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; background: var(--accent); color: #fff;
+    padding: 8px 14px; border-radius: 0 0 8px 0; z-index: 100;
+  }
+  .skip:focus { left: 0; }
+
+  header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  header .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding-top: 12px; padding-bottom: 10px;
+  }
+  .brand h1 { margin: 0; font-size: 1.22rem; font-weight: 700; letter-spacing: -0.01em; }
+  .brand p { margin: 2px 0 0; color: var(--muted); font-size: .84rem; }
   .brand p a { color: var(--muted); }
 
-  .tabs { display: flex; gap: 4px; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
   .tab {
-    border: 1px solid transparent;
-    background: none;
-    color: var(--muted);
-    padding: 7px 14px;
-    border-radius: 8px;
-    font-size: .92rem;
-    cursor: pointer;
+    border: 1px solid transparent; background: none; color: var(--muted);
+    padding: 7px 14px; border-radius: 8px; font-size: .92rem; cursor: pointer;
   }
   .tab:hover { color: var(--ink); background: var(--bg); }
-  .tab.active { color: var(--ink); background: var(--bg); border-color: var(--line); font-weight: 600; }
+  .tab[aria-selected="true"] { color: var(--ink); background: var(--bg); border-color: var(--line); font-weight: 600; }
+  .iconbtn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 8px; padding: 6px 10px; font-size: .9rem; cursor: pointer; line-height: 1;
+  }
+  .iconbtn:hover { background: var(--bg); }
 
-  main { padding: 18px 0 32px; }
+  main { padding: 16px 0 32px; }
 
-  .summary { color: var(--muted); font-size: .92rem; padding: 4px 0 12px; }
+  /* ---------- värskuse riba ---------- */
+  .freshness {
+    display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+    font-size: .84rem; color: var(--muted); padding: 8px 12px; margin-bottom: 12px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  }
+  .freshness .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .freshness .dot.ok { background: var(--ok); }
+  .freshness .dot.warn { background: var(--warn); }
+  .freshness .dot.bad { background: var(--bad); }
+
+  /* ---------- tööriistariba ---------- */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .toolbar input[type="search"] {
+    flex: 1 1 240px; min-width: 180px; padding: 8px 12px; font-size: .92rem;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink);
+  }
+  .toolbar select, .toolbar button {
+    padding: 8px 10px; font-size: .86rem; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--ink); cursor: pointer;
+  }
+  .toolbar button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .toolbar .spacer { flex: 1 1 auto; }
+
+  .summary { color: var(--muted); font-size: .92rem; padding: 2px 0 10px; }
   .summary b { color: var(--ink); font-weight: 600; }
-
-  .actions { display: flex; gap: 8px; margin-bottom: 14px; }
+  .actions { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .actions button {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    border-radius: 8px;
-    padding: 6px 14px;
-    font-size: .86rem;
-    cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 8px; padding: 6px 14px; font-size: .86rem; cursor: pointer;
   }
   .actions button:hover { background: var(--bg); }
 
-  /* puu */
+  /* ---------- puu ---------- */
   .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
-  .tree ul { padding-left: 20px; }
-  .tree li { margin: 0; }
-  .group { display: flex; align-items: center; gap: 6px; padding: 4px 0; cursor: pointer; border-radius: 6px; }
+  .tree ul { padding-left: 18px; border-left: 1px dashed var(--line); margin-left: 7px; }
+  .group {
+    display: flex; align-items: center; gap: 6px; padding: 5px 6px; cursor: pointer;
+    border-radius: 6px; user-select: none;
+  }
   .group:hover { background: var(--surface); }
-  .group .caret { flex: none; width: 16px; text-align: center; color: var(--muted); font-size: .8rem; }
+  .group .caret { flex: none; width: 14px; text-align: center; color: var(--muted); font-size: .75rem; }
   .group .glabel { font-weight: 600; }
-  .group .glabel a { color: var(--ink); }
-  .group .gcount { color: var(--muted); font-size: .82rem; }
-  .leaf { display: flex; align-items: baseline; gap: 10px; padding: 3px 0 3px 6px; border-radius: 6px; }
+  .group .gcount { color: var(--muted); font-size: .8rem; }
+  .leaf { display: flex; align-items: baseline; gap: 10px; padding: 3px 6px; border-radius: 6px; }
   .leaf:hover { background: var(--surface); }
-  .leaf .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; transform: translateY(-1px); }
+  .leaf .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; transform: translateY(-1px); }
   .dot.ok { background: var(--ok); }
   .dot.warn { background: var(--warn); }
   .dot.bad { background: var(--bad); }
+  .dot.none { background: var(--line); }
   .leaf .lname { color: var(--ink); }
   .leaf .lname:hover { text-decoration: underline; }
-  .leaf .ltime { margin-left: auto; color: var(--muted); font-size: .8rem; white-space: nowrap; }
-  .leaf .rbadge { flex: none; margin-left: -2px; font-size: .85rem; cursor: help; }
+  .leaf .ltime { margin-left: auto; color: var(--muted); font-size: .78rem; white-space: nowrap; }
+  .leaf .rbadge {
+    flex: none; margin-left: -2px; font-size: .82rem; cursor: pointer;
+    background: none; border: 0; padding: 0 2px; line-height: 1;
+  }
+  .leaf .host { color: var(--muted); font-size: .78rem; }
+  mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; }
 
-  section.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  section.panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 16px;
+  }
   .panel h3 { margin: 0 0 10px; font-size: .95rem; font-weight: 600; }
   h2 { font-size: 1.1rem; font-weight: 700; margin: 4px 0 12px; }
 
-  .stat-grid { display: flex; flex-wrap: wrap; gap: 24px; padding: 4px 0 16px; }
-  .stat { font-size: .92rem; }
-  .stat .lbl { color: var(--muted); margin-right: 4px; }
-  .stat b { font-weight: 600; }
+  .stat-grid { display: flex; flex-wrap: wrap; gap: 12px; padding: 2px 0 16px; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 14px; min-width: 130px;
+  }
+  .stat .v { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .stat .lbl { color: var(--muted); font-size: .78rem; }
 
   .cov-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: .9rem; }
-  .cov-label { flex: 0 0 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cov-label { flex: 0 0 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cov-bar { flex: 1 1 auto; height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; border: 1px solid var(--line); }
   .cov-bar > span { display: block; height: 100%; background: var(--accent); }
   .cov-num { flex: 0 0 60px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -116,24 +225,95 @@
   table.cohorts tr:last-child td { border-bottom: none; }
   table.cohorts td.num, table.cohorts th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
-  .run-row { display: flex; gap: 10px; align-items: center; margin: 5px 0; font-size: .88rem; }
-  .run-date { flex: 0 0 120px; color: var(--muted); }
-  .run-status { flex: 0 0 150px; }
+  .run-row { display: flex; gap: 10px; align-items: center; margin: 5px 0; font-size: .86rem; }
+  .run-date { flex: 0 0 128px; color: var(--muted); }
+  .run-status { flex: 0 0 160px; }
   .run-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .run-bad { color: var(--bad); font-weight: 600; }
 
-  .change-item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
-  .change-item .ct { font-weight: 600; }
-  .change-item .cd { color: var(--muted); font-size: .82rem; margin: 2px 0 8px; }
-  .change-item .cb { font-size: .9rem; }
+  .ch-day {
+    font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+    margin: 18px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px;
+  }
+  .change-item {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 10px;
+  }
+  .change-item .ct { font-weight: 600; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .change-item .ct button.linklike {
+    background: none; border: 0; padding: 0; font: inherit; color: var(--accent);
+    cursor: pointer; text-align: left;
+  }
+  .change-item .ct button.linklike:hover { text-decoration: underline; }
+  .change-item .cd { color: var(--muted); font-size: .78rem; margin: 2px 0 6px; }
+  .change-item .cb { font-size: .88rem; }
   .change-item .cb p { margin: 4px 0; }
   .change-item .cb ul { margin: 6px 0 0 18px; padding: 0; }
   .change-item .cb li { margin: 2px 0; }
   .change-item .cb hr { border: none; border-top: 1px solid var(--line); margin: 10px 0; }
-  .ch-day { font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
-  .meta { color: var(--muted); font-size: .88rem; margin-bottom: 10px; }
+  .pill {
+    display: inline-block; font-size: .72rem; padding: 1px 7px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+  }
+  .pill.up { color: var(--ok); border-color: currentColor; }
+  .pill.down { color: var(--bad); border-color: currentColor; }
+  .pill.same { color: var(--warn); border-color: currentColor; }
+  .meta { color: var(--muted); font-size: .86rem; margin-bottom: 10px; }
+
+  /* ---------- kuumakaart (kalender) ---------- */
+  .heat { display: flex; gap: 3px; align-items: flex-start; overflow-x: auto; padding: 4px 0; }
+  .heat-col { display: flex; flex-direction: column; gap: 3px; }
+  .heat-cell { width: 13px; height: 13px; border-radius: 3px; background: var(--bg); border: 1px solid var(--line); }
+  .heat-cell.l1 { background: #bfdbfe; border-color: #93c5fd; }
+  .heat-cell.l2 { background: #93c5fd; border-color: #60a5fa; }
+  .heat-cell.l3 { background: #60a5fa; border-color: #3b82f6; }
+  .heat-cell.l4 { background: #2563eb; border-color: #1d4ed8; }
+  html[data-theme="dark"] .heat-cell.l1 { background: #1e3a8a; }
+  html[data-theme="dark"] .heat-cell.l2 { background: #1d4ed8; }
+  html[data-theme="dark"] .heat-cell.l3 { background: #3b82f6; }
+  html[data-theme="dark"] .heat-cell.l4 { background: #60a5fa; }
+  .heat-legend { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: .78rem; margin-top: 6px; }
+
+  /* ---------- ajajoon (sparkline) ---------- */
+  .spark { vertical-align: middle; }
+  .trend-row { display: flex; gap: 10px; align-items: center; padding: 4px 0; font-size: .88rem; }
+  .trend-row .tname { flex: 0 0 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .trend-row .tval { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ---------- võrdlusaken ---------- */
+  .modal .card.wide { max-width: 1100px; }
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .compare-grid figure { margin: 0; }
+  .compare-grid figcaption { font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+  .compare-grid iframe { width: 100%; height: 460px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  @media (max-width: 760px) { .compare-grid { grid-template-columns: 1fr; } .compare-grid iframe { height: 320px; } }
+
+  /* ---------- soovitusvorm ---------- */
+  .suggest { margin: 6px 0 12px; }
+  .suggest label { display: block; font-size: .84rem; margin-bottom: 4px; }
+  .suggest-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .suggest input {
+    padding: 7px 10px; font-size: .86rem; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--bg); color: var(--ink); min-width: 160px; flex: 1 1 180px;
+  }
+
+  /* ---------- asutuse vaade (modal) ---------- */
+  .modal[hidden] { display: none; }
+  .modal {
+    position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start;
+    justify-content: center; padding: 40px 16px; overflow: auto;
+    background: rgba(6, 12, 24, .55);
+  }
+  .modal .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    max-width: 720px; width: 100%; padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .modal h2 { margin: 0 0 4px; font-size: 1.15rem; }
+  .modal .close { float: right; }
+  .modal .kv { color: var(--muted); font-size: .85rem; margin-bottom: 12px; }
 
   footer { border-top: 1px solid var(--line); background: var(--surface); padding: 16px 0 22px; margin-top: 12px; }
-  footer .wrap { font-size: .85rem; color: var(--muted); }
+  footer .wrap { font-size: .84rem; color: var(--muted); }
   .footer-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; }
   .footer-links a { color: var(--muted); }
   .footer-links a:hover { color: var(--ink); }
@@ -142,9 +322,29 @@
 
   .loading, .empty { text-align: center; color: var(--muted); padding: 40px 16px; }
   .error { text-align: center; color: var(--bad); padding: 40px 16px; }
+
+  /* ---------- laius kitsal ekraanil ---------- */
+  @media (max-width: 640px) {
+    .cov-label { flex: 1 1 100%; }
+    .leaf { flex-wrap: wrap; }
+    .leaf .ltime { margin-left: 0; }
+    .modal { padding: 12px 8px; }
+  }
+
+  /* ---------- trükk ---------- */
+  @media print {
+    header, footer, .toolbar, .actions, .freshness, .tabs, .modal { display: none !important; }
+    body { background: #fff; color: #000; }
+    .wrap { max-width: none; padding: 0; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .75em; color: #555; }
+    .change-item, section.panel { break-inside: avoid; box-shadow: none; }
+    .leaf, .group { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Liigu sisuni</a>
+
 <header>
   <div class="wrap">
     <div class="brand">
@@ -154,46 +354,105 @@
          <a id="oigusLink" href="#" target="_blank" rel="noopener">õiguslik alus</a> ·
          <a id="teavitusLink" href="#" target="_blank" rel="noopener">teavitused</a></p>
     </div>
-    <nav class="tabs">
-      <button id="tabArhiiv" class="tab active">Arhiiv</button>
-      <button id="tabMuutused" class="tab">Muutused</button>
-      <button id="tabStatistika" class="tab">Statistika</button>
+    <nav class="tabs" role="tablist" aria-label="Vaated">
+      <button id="tabArhiiv" class="tab" role="tab" aria-selected="true" aria-controls="arhiivSec" data-i18n="tab_arhiiv">Arhiiv</button>
+      <button id="tabMuutused" class="tab" role="tab" aria-selected="false" aria-controls="muutusedSec" tabindex="-1" data-i18n="tab_muutused">Muutused</button>
+      <button id="tabStatistika" class="tab" role="tab" aria-selected="false" aria-controls="statistikaSec" tabindex="-1" data-i18n="tab_statistika">Statistika</button>
     </nav>
+    <button id="langToggle" class="iconbtn" type="button" aria-label="Switch language / Vaheta keelt" title="Eesti / English">ET</button>
+    <button id="themeToggle" class="iconbtn" type="button" aria-label="Vaheta hele ja tumeda režiimi vahel" title="Hele/tume režiim">🌗</button>
   </div>
 </header>
 
-<main class="wrap">
-  <section id="arhiivSec">
+<main class="wrap" id="main">
+  <div class="freshness" id="freshness" role="status" aria-live="polite">Laadin andmeid…</div>
+
+  <section id="arhiivSec" role="tabpanel" aria-labelledby="tabArhiiv">
+    <div class="toolbar">
+      <label class="sr-only" for="search">Otsi asutust, domeeni või aadressi</label>
+      <input id="search" type="search" placeholder="Otsi asutust, domeeni või aadressi…" autocomplete="off" spellcheck="false" data-i18n-ph="search_placeholder">
+      <label class="sr-only" for="fOlek">Filtreeri oleku järgi</label>
+      <select id="fOlek">
+        <option value="" data-i18n="all_states">Kõik olekud</option>
+        <option value="Värskelt salvestatud" data-i18n="state_fresh">🟢 Värskelt salvestatud</option>
+        <option value="Eelmine koopia" data-i18n="state_stale">🟡 Eelmine koopia</option>
+        <option value="Ajutine tõrge" data-i18n="state_fail">🔴 Ajutine tõrge</option>
+      </select>
+      <label class="sr-only" for="fValdkond">Filtreeri valdkonna järgi</label>
+      <select id="fValdkond"><option value="" data-i18n="all_categories">Kõik valdkonnad</option></select>
+      <button id="fRoster" type="button" aria-pressed="false" title="Näita ainult lehti, mille isikkooseis on viimase 7 päeva jooksul muutunud" data-i18n="roster_toggle">👥 Muutunud (7 p)</button>
+      <span class="spacer"></span>
+      <button id="btnCsv" type="button" title="Laadi filtreeritud tulemused CSV-na alla" data-i18n="csv">⬇ CSV</button>
+    </div>
     <div class="summary" id="summary"></div>
     <div class="actions">
-      <button id="expandAll">Laienda kõik</button>
-      <button id="collapseAll">Sulge kõik</button>
+      <button id="expandAll" type="button" data-i18n="expand_all">Laienda kõik</button>
+      <button id="collapseAll" type="button" data-i18n="collapse_all">Sulge kõik</button>
     </div>
     <div id="tree"><div class="loading">Laadin andmeid…</div></div>
   </section>
 
-  <section id="muutusedSec" hidden>
-    <h2>Viimased muutused</h2>
+  <section id="muutusedSec" role="tabpanel" aria-labelledby="tabMuutused" hidden>
+    <h2 data-i18n="changes_title">Isikkooseisu muudatused</h2>
+    <div class="toolbar">
+      <label class="sr-only" for="fAjavahemik">Ajavahemik</label>
+      <select id="fAjavahemik">
+        <option value="" data-i18n="all_time">Kogu ajalugu</option>
+        <option value="1" data-i18n="last_24h">Viimased 24 h</option>
+        <option value="7" data-i18n="last_7d">Viimased 7 päeva</option>
+        <option value="30" data-i18n="last_30d">Viimased 30 päeva</option>
+      </select>
+      <label class="sr-only" for="fMuutuseLiik">Muutuse liik</label>
+      <select id="fMuutuseLiik">
+        <option value="" data-i18n="all_changes">Kõik muutused</option>
+        <option value="koosseis" data-i18n="changes_roster">👥 Koosseis</option>
+        <option value="ametikohad" data-i18n="changes_positions">📋 Ametikohad</option>
+      </select>
+      <label class="sr-only" for="searchMuutused">Otsi muudatustest</label>
+      <input id="searchMuutused" type="search" placeholder="Otsi asutust…" autocomplete="off" spellcheck="false" data-i18n-ph="search_orgs">
+      <span class="spacer"></span>
+      <button id="btnCsvMuutused" type="button" title="Laadi muudatused CSV-na alla">⬇ CSV</button>
+    </div>
     <div class="meta" id="changesMeta"></div>
     <div id="changesBody"></div>
   </section>
 
-  <section id="statistikaSec" hidden>
-    <h2>Statistika</h2>
+  <section id="statistikaSec" role="tabpanel" aria-labelledby="tabStatistika" hidden>
+    <h2 data-i18n="stats_title">Statistika</h2>
     <div class="stat-grid" id="statSummary"></div>
 
     <section class="panel">
-      <h3>Katvus valdkondade kaupa</h3>
+      <h3 data-i18n="coverage_title">Katvus valdkondade kaupa</h3>
       <div id="coverageBody"></div>
     </section>
 
     <section class="panel">
-      <h3>Maakondade ülevaade</h3>
+      <h3 data-i18n="domains_title">Enim jälgitud domeenid</h3>
+      <div id="domainBody"></div>
+    </section>
+
+    <section class="panel">
+      <h3 data-i18n="counties_title">Maakondade ülevaade</h3>
       <div id="cohortBody"></div>
     </section>
 
     <section class="panel">
-      <h3>Jooksude ajalugu</h3>
+      <h3 data-i18n="heatmap_title">Muudatuste aktiivsus (viimased 12 nädalat)</h3>
+      <div id="heatmapBody"></div>
+    </section>
+
+    <section class="panel">
+      <h3 data-i18n="trend_title">Koosseisu trend asutuste kaupa</h3>
+      <div id="trendBody"></div>
+    </section>
+
+    <section class="panel">
+      <h3 data-i18n="linkrot_title">Peatatud lingid (link rot)</h3>
+      <div id="linkrotBody"></div>
+    </section>
+
+    <section class="panel">
+      <h3 data-i18n="history_title">Jooksude ajalugu</h3>
       <div id="historyBody"></div>
     </section>
   </section>
@@ -202,10 +461,47 @@
 <footer>
   <div class="wrap">
     <div class="footer-links" id="footerLinks"></div>
+    <form class="suggest" id="suggestForm">
+      <label for="suggestUrl" data-i18n="suggest_label">Soovita uut lehte arhiveerimiseks</label>
+      <div class="suggest-row">
+        <input id="suggestUrl" type="url" placeholder="https://www.naide.ee/kontakt" autocomplete="off">
+        <input id="suggestName" type="text" placeholder="Asutuse nimi" autocomplete="off" data-i18n-ph="suggest_name">
+        <button type="submit" class="iconbtn" data-i18n="suggest_button">➕ Ava soovitusvorm</button>
+      </div>
+    </form>
     <div class="footer-note">Autor ja haldaja: <a href="https://github.com/accessone67" target="_blank" rel="noopener">Tambet Paide (@accessone67)</a></div>
     <div class="footer-note">Andmed pärinevad repositooriumi ekspordifailidest; koopiad asuvad <a href="https://web.archive.org" target="_blank" rel="noopener">Internet Archive'i Wayback Machine'is</a>.</div>
   </div>
 </footer>
+
+<div class="modal" id="compareModal" hidden role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+  <div class="card wide" id="compareCard">
+    <button class="iconbtn close" id="compareClose" type="button" aria-label="Sulge">✕</button>
+    <h2 id="compareTitle" data-i18n="compare_title">Enne ja pärast kõrvuti</h2>
+    <div class="kv" id="compareMeta"></div>
+    <div class="compare-grid">
+      <figure>
+        <figcaption id="compareEnneLabel">enne</figcaption>
+        <iframe id="compareEnne" title="Enne" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </figure>
+      <figure>
+        <figcaption id="compareParastLabel">pärast</figcaption>
+        <iframe id="compareParast" title="Pärast" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </figure>
+    </div>
+    <p class="meta" id="compareNote" data-i18n="compare_note">Koopiad tulevad Internet Archive'i Wayback Machine'ist. Kui aken jääb tühjaks, ava koopiad uues vahelehes (lingid ülal).</p>
+    <p id="compareLinks"></p>
+  </div>
+</div>
+
+<div class="modal" id="orgModal" hidden role="dialog" aria-modal="true" aria-labelledby="orgTitle">
+  <div class="card" id="orgCard">
+    <button class="iconbtn close" id="orgClose" type="button" aria-label="Sulge">✕</button>
+    <h2 id="orgTitle">Asutus</h2>
+    <div class="kv" id="orgMeta"></div>
+    <div id="orgBody"></div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -220,8 +516,10 @@
     return { owner: owner, repo: repo, branch: "main" };
   }
   var info = repoInfo();
-  var base = "https://raw.githubusercontent.com/" + info.owner + "/" + info.repo + "/" + info.branch + "/";
+  var rawBase = "https://raw.githubusercontent.com/" + info.owner + "/" + info.repo + "/" + info.branch + "/";
+  var dataBase = "data/";
   var repoUrl = "https://github.com/" + info.owner + "/" + info.repo;
+  var pageUrl = location.origin + location.pathname;
   document.getElementById("repoLink").href = repoUrl;
   document.getElementById("oigusLink").href = repoUrl + "/blob/main/OIGUSLIK-ANALUUS.md";
   document.getElementById("teavitusLink").href = repoUrl + "/blob/main/TEAVITUSED.md";
@@ -229,9 +527,119 @@
   // ---------- olek ----------
   var section = "arhiiv";
   var expanded = {};
-  var records = [], statusData = null, coverage = null;
+  var records = [], view = [];
+  var statusData = null, coverage = null;
   var rosterItems = [], eventsItems = [], runHistory = [];
   var changeByUrl = {};
+  var filters = { q: "", olek: "", valdkond: "", rosterOnly: false };
+  var timelineByUrl = {};      // normUrl -> [[iso, isikute arv], ...]
+  var linkRot = [];            // peatatud lingid (exports/link-rot.json)
+  var nameByUrl = {};          // normUrl -> asutuse nimi
+  var LANG = "et";
+  var STR = {
+    et: {
+      tab_arhiiv: "Arhiiv", tab_muutused: "Muutused", tab_statistika: "Statistika",
+      search_placeholder: "Otsi asutust, domeeni või aadressi…",
+      all_states: "Kõik olekud", state_fresh: "🟢 Värskelt salvestatud",
+      state_stale: "🟡 Eelmine koopia", state_fail: "🔴 Ajutine tõrge",
+      all_categories: "Kõik valdkonnad", roster_toggle: "👥 Muutunud (7 p)", csv: "⬇ CSV",
+      expand_all: "Laienda kõik", collapse_all: "Sulge kõik",
+      changes_title: "Isikkooseisu muudatused", all_time: "Kogu ajalugu",
+      last_24h: "Viimased 24 h", last_7d: "Viimased 7 päeva", last_30d: "Viimased 30 päeva",
+      all_changes: "Kõik muutused", changes_roster: "👥 Koosseis",
+      changes_positions: "📋 Ametikohad", search_orgs: "Otsi asutust…",
+      stats_title: "Statistika", coverage_title: "Katvus valdkondade kaupa",
+      domains_title: "Enim jälgitud domeenid", counties_title: "Maakondade ülevaade",
+      heatmap_title: "Muudatuste aktiivsus (viimased 12 nädalat)",
+      trend_title: "Koosseisu trend asutuste kaupa",
+      linkrot_title: "Peatatud lingid (link rot)", history_title: "Jooksude ajalugu",
+      compare_title: "Enne ja pärast kõrvuti", compare_button: "Võrdle kõrvuti",
+      compare_before: "Enne (vanem koopia)", compare_after: "Pärast (uus koopia)",
+      compare_note: "Koopiad tulevad Internet Archive'i Wayback Machine'ist. Kui aken jääb tühjaks, ava koopiad uues vahelehes (lingid allpool).",
+      compare_open_before: "Ava „enne” uues vahelehes", compare_open_after: "Ava „pärast” uues vahelehes",
+      suggest_label: "Soovita uut lehte arhiveerimiseks", suggest_name: "Asutuse nimi",
+      suggest_button: "➕ Ava soovitusvorm",
+      loading: "Laadin andmeid…", fresh_ok: "Andmed on värsked",
+      fresh_warn: "Andmed vananevad", fresh_bad: "Andmed on aegunud",
+      generated: "genereeritud", success: "õnnestumine", next_check: "järgmine kontroll",
+      pages: "lehte", showing: "Näidatakse", clear_filters: "tühjenda filtrid",
+      changes_count: "Isikkooseisu muudatusi", no_results: "Valitud filtritele vastavaid muudatusi ei leitud.",
+      stat_watched: "Jälgitavat lehte", stat_fresh: "🟢 Värskelt salvestatud",
+      stat_stale: "🟡 Eelmine koopia", stat_fail: "🔴 Ajutine tõrge",
+      stat_riik: "Riigiasutusi", stat_counties: "Maakondi", stat_media: "Meedialehti",
+      stat_changes: "Isikkooseisu muudatusi", stat_zero: "Ebaõnnestunud jookse",
+      stat_paused: "Peatatud linke", stat_trend: "Ajajoonega asutusi",
+      no_data: "Andmeid pole.", heat_less: "vähem", heat_more: "rohkem",
+      trend_none: "Ajajoon koguneb – iga arhiveerimisjooks lisab asutustele uue punkti.",
+      linkrot_none: "Ühtegi peatatud linki ei ole.",
+      linkrot_since: "Peatatud", linkrot_last: "Viimane koopia",
+      org_changes: "muutusi registris", org_last_copy: "viimane koopia",
+      org_success: "õnnestumine", org_series: "Koosseisu ajajoon",
+      org_series_none: "Ajajoon koguneb (esimene punkt lisatud hiljuti).",
+      theme_title: "Hele/tume režiim", err_load: "Andmete laadimine ebaõnnestus"
+    },
+    en: {
+      tab_arhiiv: "Archive", tab_muutused: "Changes", tab_statistika: "Statistics",
+      search_placeholder: "Search organisation, domain or URL…",
+      all_states: "All states", state_fresh: "🟢 Freshly saved",
+      state_stale: "🟡 Previous copy", state_fail: "🔴 Temporary failure",
+      all_categories: "All categories", roster_toggle: "👥 Changed (7 d)", csv: "⬇ CSV",
+      expand_all: "Expand all", collapse_all: "Collapse all",
+      changes_title: "Staff register changes", all_time: "All time",
+      last_24h: "Last 24 h", last_7d: "Last 7 days", last_30d: "Last 30 days",
+      all_changes: "All changes", changes_roster: "👥 Staff count",
+      changes_positions: "📋 Positions", search_orgs: "Search organisation…",
+      stats_title: "Statistics", coverage_title: "Coverage by category",
+      domains_title: "Most watched domains", counties_title: "Counties overview",
+      heatmap_title: "Change activity (last 12 weeks)",
+      trend_title: "Staff count trend by organisation",
+      linkrot_title: "Paused links (link rot)", history_title: "Run history",
+      compare_title: "Before and after side by side", compare_button: "Compare side by side",
+      compare_before: "Before (older copy)", compare_after: "After (newer copy)",
+      compare_note: "Copies come from the Internet Archive Wayback Machine. If a frame stays empty, open the copies in a new tab (links below).",
+      compare_open_before: "Open “before” in new tab", compare_open_after: "Open “after” in new tab",
+      suggest_label: "Suggest a new page for archiving", suggest_name: "Organisation name",
+      suggest_button: "➕ Open suggestion form",
+      loading: "Loading data…", fresh_ok: "Data is fresh",
+      fresh_warn: "Data is getting old", fresh_bad: "Data is outdated",
+      generated: "generated", success: "success rate", next_check: "next check",
+      pages: "pages", showing: "Showing", clear_filters: "clear filters",
+      changes_count: "Staff register changes", no_results: "No changes match the selected filters.",
+      stat_watched: "Watched pages", stat_fresh: "🟢 Freshly saved",
+      stat_stale: "🟡 Previous copy", stat_fail: "🔴 Temporary failure",
+      stat_riik: "State institutions", stat_counties: "Counties", stat_media: "Media outlets",
+      stat_changes: "Staff register changes", stat_zero: "Failed runs",
+      stat_paused: "Paused links", stat_trend: "Orgs with a timeline",
+      no_data: "No data.", heat_less: "less", heat_more: "more",
+      trend_none: "The timeline is filling up – every archiving run adds a new point.",
+      linkrot_none: "No paused links.",
+      linkrot_since: "Paused", linkrot_last: "Last copy",
+      org_changes: "changes in register", org_last_copy: "last copy",
+      org_success: "success rate", org_series: "Staff count timeline",
+      org_series_none: "Timeline is filling up (first point added recently).",
+      theme_title: "Light/dark mode", err_load: "Failed to load data"
+    }
+  };
+  function t(key) {
+    var d = STR[LANG] || STR.et;
+    return (key in d) ? d[key] : (STR.et[key] || key);
+  }
+  function applyLang() {
+    LANG = (new URLSearchParams(location.search).get("lang") === "en") ? "en" : "et";
+    document.documentElement.lang = LANG;
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+    }
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for (var j = 0; j < phs.length; j++) {
+      phs[j].setAttribute("placeholder", t(phs[j].getAttribute("data-i18n-ph")));
+    }
+    var lt = document.getElementById("langToggle");
+    if (lt) lt.textContent = (LANG === "et") ? "ET" : "EN";
+  }
+  var muutusedFilter = { aeg: "", liik: "", q: "" };
+  var orgIndex = {};
 
   // ---------- abifunktsioonid ----------
   function normUrl(u) {
@@ -257,6 +665,16 @@
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
+  function hl(text, q) {
+    text = String(text == null ? "" : text);
+    if (!q) return esc(text);
+    var out = "", low = text.toLowerCase(), ql = q.toLowerCase(), i = 0, j;
+    while ((j = low.indexOf(ql, i)) !== -1) {
+      out += esc(text.slice(i, j)) + "<mark>" + esc(text.slice(j, j + ql.length)) + "</mark>";
+      i = j + ql.length;
+    }
+    return out + esc(text.slice(i));
+  }
   function relTime(iso) {
     if (!iso) return "";
     var d = new Date(iso);
@@ -264,13 +682,13 @@
     var diff = Date.now() - d.getTime();
     if (diff < 0) diff = 0;
     var min = Math.floor(diff / 60000);
-    if (min < 1) return "just praegu";
-    if (min < 60) return min + " min tagasi";
+    if (min < 1) return LANG === "en" ? "just now" : "just praegu";
+    if (min < 60) return LANG === "en" ? min + " min ago" : min + " min tagasi";
     var h = Math.floor(min / 60);
-    if (h < 24) return h + " h tagasi";
+    if (h < 24) return LANG === "en" ? h + " h ago" : h + " h tagasi";
     var days = Math.floor(h / 24);
-    if (days < 30) return days + " p tagasi";
-    return d.toLocaleDateString("et-EE");
+    if (days < 30) return LANG === "en" ? days + " d ago" : days + " p tagasi";
+    return d.toLocaleDateString(LANG === "et" ? "et-EE" : "en-GB");
   }
   function parseCSV(text) {
     text = text.replace(/^\uFEFF/, "");
@@ -333,14 +751,25 @@
     });
     return { map: map, nameMap: nameMap };
   }
+  function parseRosterJSON(text) {
+    try {
+      var d = JSON.parse(text);
+      return (d && d.items) ? d.items.filter(function (i) { return i.staatus === "muutus"; }) : [];
+    } catch (e) { return []; }
+  }
   function parseRSS(xmlText) {
     var items = [];
     try {
       var doc = new DOMParser().parseFromString(xmlText, "text/xml");
       doc.querySelectorAll("item").forEach(function (it) {
+        var t = (it.querySelector("title") || {}).textContent || "";
+        var link = (it.querySelector("link") || {}).textContent || "";
         items.push({
-          title: (it.querySelector("title") || {}).textContent || "",
-          link: (it.querySelector("link") || {}).textContent || "",
+          title: t,
+          link: link,
+          asutus: t.split(" · ").slice(1).join(" · ").split(":")[0] || link,
+          final_url: link,
+          muutus: /koosseis/.test(t) ? "koosseis" : "ametikohad",
           pubDate: (it.querySelector("pubDate") || {}).textContent || "",
           desc: (it.querySelector("description") || {}).textContent || ""
         });
@@ -367,44 +796,118 @@
       return { iso: c[0] || "", status: c[1] || "", dur: +c[2] || 0, success: +c[3] || 0, total: +c[4] || 0, pct: +c[5] || 0 };
     }).sort(function (a, b) { return a.iso < b.iso ? 1 : -1; });
   }
-  function changeDate(it) {
-    var m = (it.desc || "").match(/pärast \((\d{2}\.\d{2}\.\d{4})\)/);
-    if (m) return m[1];
-    var d = new Date(it.pubDate);
-    return isNaN(d.getTime()) ? "" : d.toLocaleDateString("et-EE");
-  }
-  function rosterDate(it) {
-    var d = new Date(it.pubDate);
+  function itemDate(it) {
+    var iso = it.snapshot_parast_iso || it.avastatud_utc || "";
+    if (iso) return new Date(iso);
+    var d = new Date(it.pubDate || "");
     if (!isNaN(d.getTime())) return d;
     var m = (it.desc || "").match(/pärast \((\d{2})\.(\d{2})\.(\d{4})\)/);
     if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
     return null;
+  }
+  function dayKey(d) {
+    if (!d) return "(kuupäev teadmata)";
+    return d.toLocaleDateString("et-EE", { day: "2-digit", month: "2-digit", year: "numeric" });
   }
   function isRecentChange(u) {
     var d = changeByUrl[normUrl(u)];
     if (!d) return false;
     return (Date.now() - d.getTime()) <= 7 * 24 * 3600 * 1000;
   }
+  function slugify(s) {
+    return String(s).toLowerCase()
+      .replace(/[õäöüšž]/g, function (c) { return ({ "õ": "o", "ä": "a", "ö": "o", "ü": "u", "š": "s", "ž": "z" })[c]; })
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function hostOf(u) {
+    try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+  }
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, ms); })
+    ]);
+  }
 
-  // ---------- laadimine ----------
+  // ---------- andmete laadimine ----------
+  // Eelistus: saidi enda artefakt (data/…, sama origin → kiire ja ilma
+  // välise hosti sõltuvuseta). Kui seda pole (nt kohalik arendus või vana
+  // deploy), langetakse tagasi raw.githubusercontent.com peale.
+  function fetchText(rel, rawPath) {
+    var local = dataBase + rel;
+    var remote = rawBase + rawPath;
+    function tryLocal() {
+      return fetch(local, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      });
+    }
+    return tryLocal().catch(function () {
+      return fetch(remote).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      });
+    });
+  }
+  function fetchJSON(rel, rawPath) {
+    return fetchText(rel, rawPath).then(function (t) { return JSON.parse(t); });
+  }
+
   function load() {
     return Promise.all([
-      fetch(base + "exports/status.json").then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); }),
-      fetch(base + "exports/snapshots.csv").then(function (r) { if (!r.ok) throw new Error("csv " + r.status); return r.text(); }),
-      fetch(base + "master.txt").then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }),
-      fetch(base + "community.txt").then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }),
-      fetch(base + "exports/coverage.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch(base + "exports/roster-muudatused.xml").then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }),
-      fetch(base + "exports/events.xml").then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }),
-      fetch(base + "state/archive-history.tsv").then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; })
+      fetchJSON("status.json", "exports/status.json"),
+      fetchText("snapshots.csv", "exports/snapshots.csv"),
+      fetchText("master.txt", "master.txt").catch(function () { return ""; }),
+      fetchText("community.txt", "community.txt").catch(function () { return ""; }),
+      fetchJSON("coverage.json", "exports/coverage.json").catch(function () { return null; }),
+      fetchText("roster-muudatused.json", "exports/roster-muudatused.json")
+        .then(parseRosterJSON)
+        .catch(function () {
+          return fetchText("roster-muudatused.xml", "exports/roster-muudatused.xml")
+            .then(parseRSS).catch(function () { return []; });
+        }),
+      fetchText("events.xml", "exports/events.xml").catch(function () { return ""; }),
+      fetchText("archive-history.tsv", "state/archive-history.tsv").catch(function () { return ""; }),
+      // Kompaktne otsinguindeks (exports/index.json) – kui olemas, ei pea
+      // 570 KB snapshots.csv-i tõmbama. Puudumisel langetakse CSV peale.
+      fetchJSON("index.json", "exports/index.json").catch(function () { return null; }),
+      fetchJSON("link-rot.json", "exports/link-rot.json").catch(function () { return null; }),
+      fetchJSON("koosseis-ajajoon.json", "exports/koosseis-ajajoon.json").catch(function () { return null; })
     ]);
+  }
+
+  // ---------- index.json -> kirjed (sama kuju kui CSV-st) ----------
+  function recordsFromIndex(idx) {
+    var olekud = idx.olekud || [];
+    var hier = idx.hierarhiad || [];
+    return (idx.kirjed || []).map(function (r) {
+      var h = hier[r.h] || { v: "", g: "", p: [] };
+      var f = r.f || "";
+      var ts = r.ts || "";
+      return {
+        nimetus: r.n || "",
+        kategooria: h.v || "",
+        alarühm: (h.p || []).join(" - "),
+        olek: olekud[r.o] || "",
+        ajatempel_eesti: r.t || "",
+        ajatempel_utc: "",
+        url: r.u || f,
+        final_url: f,
+        onnestumine_protsent: r.pct,
+        onnestumine: r.pct + "%",
+        ava_koopia_url: ts ? "https://web.archive.org/web/" + ts + "/" + f : "",
+        vordle_url: "https://web.archive.org/web/changes/" + f,
+        ajalugu_url: "https://web.archive.org/web/*/" + f,
+        group: { top: h.v || "", cohort: h.g || "", path: h.p || [] }
+      };
+    });
   }
 
   function init() {
     load().then(function (res) {
       statusData = res[0];
       coverage = res[4];
-      rosterItems = parseRSS(res[5]);
+      rosterItems = res[5] || [];
       eventsItems = parseAtom(res[6]);
       runHistory = parseHistory(res[7]);
 
@@ -415,21 +918,35 @@
       Object.keys(cmap.map).forEach(function (k) { groupMap[k] = cmap.map[k]; });
       Object.keys(cmap.nameMap).forEach(function (k) { if (!(k in nameMap)) nameMap[k] = cmap.nameMap[k]; });
 
-      var grid = parseCSV(res[1]);
-      var header = grid[0].map(function (h) { return h.trim(); });
+      var idxData = res[8];
+      var grid = [];
+      var header = [];
       var col = {};
+      if (idxData && idxData.kirjed && idxData.kirjed.length) {
+        // Kiire tee: kompaktne indeks (hierarhia ja olekud on juba sees).
+        records = recordsFromIndex(idxData);
+        records.forEach(function (r) {
+          if (!r.group || !r.group.top) r.group = { top: r.kategooria, cohort: "", path: [] };
+        });
+      } else {
+      grid = parseCSV(res[1]);
+      header = (grid[0] || []).map(function (h) { return h.trim(); });
       header.forEach(function (h, i) { col[h] = i; });
       records = grid.slice(1).filter(function (r) { return r.length > 1; }).map(function (r) {
         return {
           nimetus: r[col.nimetus] || "",
           kategooria: r[col.kategooria] || "",
+          alarühm: r[col.alarühm] || "",
           olek: r[col.olek] || "",
           ajatempel_eesti: r[col.ajatempel_eesti] || "",
           ajatempel_utc: r[col.ajatempel_utc] || "",
           url: r[col.url] || "",
           final_url: r[col.final_url] || "",
           onnestumine_protsent: r[col.onnestumine_protsent] || "",
-          ava_koopia_url: r[col.ava_koopia_url] || ""
+          onnestumine: r[col.onnestumine] || "",
+          ava_koopia_url: r[col.ava_koopia_url] || "",
+          vordle_url: r[col.vordle_muudatusi_url] || "",
+          ajalugu_url: r[col.ajalugu_url] || ""
         };
       });
       records.forEach(function (r) {
@@ -437,33 +954,142 @@
         if (!g && r.nimetus && nameMap[r.nimetus]) g = nameMap[r.nimetus];
         r.group = g || { top: r.kategooria, cohort: "", path: [] };
       });
+      }
 
-      // URL -> viimane isikkooseisu muutuse kuupäev (7-päeva indikaator jaoks).
+      // Koosseisu ajajoon (URL -> aegrida) ja link rot.
+      timelineByUrl = {};
+      var tl = res[10];
+      if (tl && tl.asutused) {
+        tl.asutused.forEach(function (o) {
+          if (o.url && o.punktid && o.punktid.length) timelineByUrl[normUrl(o.url)] = o.punktid;
+        });
+      }
+      linkRot = (res[9] && res[9].lingid) || [];
+
+      // URL -> asutuse nimi (ajajoone ja link rot'i kuvamiseks).
+      nameByUrl = {};
+      records.forEach(function (r) {
+        var key = normUrl(r.final_url || r.url || "");
+        if (key && !nameByUrl[key]) nameByUrl[key] = r.nimetus || "";
+      });
+
+      // URL -> viimane isikkooseisu muutuse kuupäev (7-päeva indikaatori jaoks).
       changeByUrl = {};
       rosterItems.forEach(function (it) {
-        var u = normUrl(it.link);
+        var u = normUrl(it.final_url || it.link || "");
         if (!/^https?:/.test(u)) return;
-        var d = rosterDate(it);
+        var d = itemDate(it);
         if (!d) return;
         if (!(u in changeByUrl) || d > changeByUrl[u]) changeByUrl[u] = d;
       });
 
+      // Asutuse register (asutuse vaate ja otselinkide jaoks).
+      orgIndex = {};
+      rosterItems.forEach(function (it) {
+        var name = it.asutus || it.nimetus || "";
+        var slug = slugify(name);
+        if (!slug) return;
+        if (!orgIndex[slug]) orgIndex[slug] = { name: name, items: [], url: it.final_url || it.url || "" };
+        orgIndex[slug].items.push(it);
+        if (!orgIndex[slug].url && (it.final_url || it.url)) orgIndex[slug].url = it.final_url || it.url;
+      });
+      Object.keys(orgIndex).forEach(function (k) {
+        orgIndex[k].items.sort(function (a, b) {
+          return (itemDate(b) || 0) - (itemDate(a) || 0);
+        });
+      });
+
+      buildValdkondOptions();
+      applyFilters();
+      renderFreshness();
       renderSummary();
       renderTree();
       renderChanges();
       renderStatistics();
+      applyUrlState();
     }).catch(function (err) {
-      document.getElementById("tree").innerHTML = '<div class="error">Andmete laadimine ebaõnnestus: ' + esc(err.message) + '</div>';
+      document.getElementById("tree").innerHTML =
+        '<div class="error">' + esc(t("err_load")) + ': ' + esc(err.message) +
+        '<br><br>Värskenda lehte või vaata andmeid otse <a href="' + repoUrl + '">repositooriumist</a>.</div>';
+      document.getElementById("freshness").textContent = "Andmete laadimine ebaõnnestus.";
     });
   }
+
+  // ---------- värskus ----------
+  function renderFreshness() {
+    var el = document.getElementById("freshness");
+    var gen = statusData && statusData.generated_at_utc;
+    if (!gen) { el.textContent = t("no_data"); return; }
+    var d = new Date(gen);
+    var hours = (Date.now() - d.getTime()) / 3600000;
+    var cls = "ok", txt = t("fresh_ok");
+    if (hours > 36) { cls = "bad"; txt = t("fresh_bad") + " · " + relTime(gen); }
+    else if (hours > 14) { cls = "warn"; txt = t("fresh_warn"); }
+    var lr = (statusData && statusData.last_run) || {};
+    el.innerHTML =
+      '<span class="dot ' + cls + '" aria-hidden="true"></span>' +
+      '<span>' + esc(txt) + ' · ' + esc(t("generated")) + ' ' + esc((d).toLocaleString(LANG === "et" ? "et-EE" : "en-GB")) + ' (' + esc(relTime(gen)) + ')</span>' +
+      (lr.success_percent != null ? '<span>' + esc(t("success")) + ' <b>' + esc(lr.success_percent) + '%</b></span>' : '') +
+      (statusData && statusData.next_check_eest ? '<span>' + esc(t("next_check")) + ' ' + esc(statusData.next_check_eest) + '</span>' : '');
+  }
+
+  // ---------- filtrid ----------
+  function buildValdkondOptions() {
+    var sel = document.getElementById("fValdkond");
+    var seen = {}, list = [];
+    records.forEach(function (r) {
+      var t = (r.group && r.group.top) || r.kategooria || "(määramata)";
+      if (!seen[t]) { seen[t] = 1; list.push(t); }
+    });
+    list.sort();
+    list.forEach(function (t) {
+      var o = document.createElement("option");
+      o.value = t;
+      o.textContent = t;
+      sel.appendChild(o);
+    });
+  }
+  function applyFilters() {
+    var q = (filters.q || "").trim().toLowerCase();
+    view = records.filter(function (r) {
+      if (filters.olek && r.olek !== filters.olek) return false;
+      if (filters.valdkond && ((r.group && r.group.top) || r.kategooria) !== filters.valdkond) return false;
+      if (filters.rosterOnly && !isRecentChange(r.final_url || r.url)) return false;
+      if (!q) return true;
+      var hay = [r.nimetus, r.url, r.final_url, r.kategooria, r.alarühm,
+        (r.group && r.group.cohort) || "", ((r.group && r.group.path) || []).join(" ")].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+  function isFiltered() {
+    return !!(filters.q || filters.olek || filters.valdkond || filters.rosterOnly);
+  }
+
   // ---------- kokkuvõte ----------
   function renderSummary() {
     var lr = (statusData && statusData.last_run) || {};
     var pct = lr.success_percent != null ? lr.success_percent : null;
+    var shown = view.length, total = records.length;
     document.getElementById("summary").innerHTML =
-      '<b>' + (statusData ? statusData.watched_urls : records.length) + '</b> lehte' +
-      (pct != null ? ' · õnnestumine <b>' + pct + '%</b>' : '') +
-      (statusData && statusData.generated_at_eest ? ' · uuendatud <b>' + esc(statusData.generated_at_eest) + '</b>' : '');
+      (isFiltered()
+        ? esc(t("showing")) + ' <b>' + shown + '</b> / ' + total + ' ' + esc(t("pages"))
+        : '<b>' + total + '</b> ' + esc(t("pages"))) +
+      (pct != null ? ' · ' + esc(t("success")) + ' <b>' + esc(pct) + '%</b>' : '') +
+      (statusData && statusData.generated_at_eest ? ' · <b>' + esc(statusData.generated_at_eest) + '</b>' : '') +
+      (isFiltered() ? ' · <a href="#" id="clearFilters">' + esc(t("clear_filters")) + '</a>' : '');
+    var clr = document.getElementById("clearFilters");
+    if (clr) {
+      clr.addEventListener("click", function (e) {
+        e.preventDefault();
+        document.getElementById("search").value = "";
+        document.getElementById("fOlek").value = "";
+        document.getElementById("fValdkond").value = "";
+        var rb = document.getElementById("fRoster");
+        rb.setAttribute("aria-pressed", "false");
+        filters = { q: "", olek: "", valdkond: "", rosterOnly: false };
+        afterFilterChange();
+      });
+    }
   }
 
   // ---------- puu ----------
@@ -471,12 +1097,12 @@
     if (olek === "Värskelt salvestatud") return "ok";
     if (olek === "Eelmine koopia") return "warn";
     if (olek === "Ajutine tõrge") return "bad";
-    return "";
+    return "none";
   }
-  function buildTree(records) {
+  function buildTree(list) {
     function mk() { return { children: {}, rows: [], order: Infinity }; }
     var root = mk();
-    records.forEach(function (r) {
+    list.forEach(function (r) {
       var g = r.group || { top: r.kategooria, cohort: "", path: [] };
       var keys = [g.top || r.kategooria];
       if (g.cohort) keys.push(g.cohort);
@@ -502,6 +1128,8 @@
   }
   function treeHTML(node, keys, depth) {
     var h = "";
+    var q = (filters.q || "").trim();
+    var forceOpen = !!q;
 
     var rows = node.rows.slice().sort(function (a, b) {
       var oa = (a.group && a.group.order != null) ? a.group.order : Infinity;
@@ -510,10 +1138,15 @@
     });
     rows.forEach(function (r) {
       var changed = isRecentChange(r.final_url || r.url);
-      h += '<li class="leaf"><span class="dot ' + dotClass(r.olek) + '"></span>' +
-        '<a class="lname" href="' + esc(r.ava_koopia_url || r.url) + '" target="_blank" rel="noopener">' + esc(r.nimetus) + '</a>' +
-        (changed ? '<span class="rbadge" title="Isikkooseis muutus viimase 7 päeva jooksul">👥</span>' : '') +
-        '<span class="ltime">' + esc(relTime(r.ajatempel_utc)) + '</span></li>';
+      var slug = slugify(r.nimetus);
+      h += '<li class="leaf"><span class="dot ' + dotClass(r.olek) + '" title="' + esc(r.olek || "") + '"></span>' +
+        '<a class="lname" href="' + esc(r.ava_koopia_url || r.url) + '" target="_blank" rel="noopener">' +
+        hl(r.nimetus, q) + '</a>' +
+        (changed
+          ? '<button type="button" class="rbadge" data-org="' + esc(slug) + '" title="Isikkooseis muutus viimase 7 päeva jooksul – vaata lähemalt" aria-label="Isikkooseis muutus: vaata lähemalt">👥</button>'
+          : '') +
+        '<span class="host">' + esc(hostOf(r.url)) + '</span>' +
+        '<span class="ltime" title="' + esc(r.ajatempel_eesti || "") + '">' + esc(relTime(r.ajatempel_utc)) + '</span></li>';
     });
 
     var labels = Object.keys(node.children).sort(function (a, b) {
@@ -523,14 +1156,11 @@
     h += labels.map(function (cl) {
       var child = node.children[cl];
       var key = keys.concat([cl]).join("||");
-      var open = isOpen(key);
-      // Rühma nimi on nüüd puhas tekst: klikk avab/sulgeb rühma (nagu kolmnurk).
-      // Rühma enda leht (kui on) kuvatakse rühma sees lehena, mitte nime lingina.
-      var lbl = esc(cl);
+      var open = forceOpen || isOpen(key);
       var inner = open ? treeHTML(child, keys.concat([cl]), depth + 1) : "";
-      return '<li><div class="group" data-key="' + esc(key) + '">' +
-        '<span class="caret">' + (open ? "▾" : "▸") + '</span>' +
-        '<span class="glabel">' + lbl + '</span>' +
+      return '<li><div class="group" role="button" tabindex="0" data-key="' + esc(key) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        '<span class="caret" aria-hidden="true">' + (open ? "▾" : "▸") + '</span>' +
+        '<span class="glabel">' + hl(cl, q) + '</span>' +
         '<span class="gcount">' + size(child) + '</span></div>' +
         (open ? '<ul>' + inner + '</ul>' : '') + '</li>';
     }).join("");
@@ -540,11 +1170,28 @@
   function renderTree() {
     var el = document.getElementById("tree");
     if (!records.length) { el.innerHTML = '<div class="empty">Andmeid pole.</div>'; return; }
-    var root = buildTree(records);
+    if (!view.length) {
+      el.innerHTML = '<div class="empty">Ühtegi lehte ei vasta filtritele. ' +
+        '<a href="#" id="clearFilters2">Tühjenda filtrid</a>.</div>';
+      var c2 = document.getElementById("clearFilters2");
+      if (c2) {
+        c2.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.getElementById("search").value = "";
+          document.getElementById("fOlek").value = "";
+          document.getElementById("fValdkond").value = "";
+          document.getElementById("fRoster").setAttribute("aria-pressed", "false");
+          filters = { q: "", olek: "", valdkond: "", rosterOnly: false };
+          afterFilterChange();
+        });
+      }
+      return;
+    }
+    var root = buildTree(view);
     el.innerHTML = '<ul class="tree">' + treeHTML(root, [], 0) + '</ul>';
   }
   function setAll(open) {
-    var root = buildTree(records);
+    var root = buildTree(view);
     function collect(node, keys) {
       Object.keys(node.children).forEach(function (k) {
         var key = keys.concat([k]).join("||");
@@ -555,33 +1202,335 @@
     collect(root, []);
     renderTree();
   }
+  function toggleGroup(key) {
+    if (isOpen(key)) {
+      Object.keys(expanded).forEach(function (k) {
+        if (k === key || k.indexOf(key + "||") === 0) delete expanded[k];
+      });
+    } else {
+      expanded[key] = true;
+    }
+    renderTree();
+  }
+  function afterFilterChange() {
+    applyFilters();
+    renderSummary();
+    renderTree();
+    syncUrl();
+  }
 
   // ---------- muutused ----------
+  function deltaPill(it) {
+    var enne = +it.isikuid_enne || 0, parast = +it.isikuid_parast || 0;
+    var net = parast - enne;
+    if (it.muutus !== "koosseis") return '<span class="pill">📋 ametikohad</span>';
+    if (net > 0) return '<span class="pill up">📈 ' + enne + ' → ' + parast + ' (+' + net + ')</span>';
+    if (net < 0) return '<span class="pill down">📉 ' + enne + ' → ' + parast + ' (−' + Math.abs(net) + ')</span>';
+    return '<span class="pill same">🔁 ' + enne + ' → ' + parast + '</span>';
+  }
+  // Muudatuste nimekiri koos kehtivate filtritega (kasutavad nii vaade kui CSV-eksport).
+  function changeList() {
+    var now = Date.now();
+    var q = (muutusedFilter.q || "").trim().toLowerCase();
+    var maxDays = muutusedFilter.aeg ? +muutusedFilter.aeg : 0;
+    var all = rosterItems.concat(eventsItems.map(function (e) {
+      return { asutus: e.title || "Sündmus", muutus: "sündmus", title: e.title, desc: e.desc, pubDate: e.pubDate };
+    }));
+    var filtered = all.filter(function (it) {
+      var d = itemDate(it);
+      if (maxDays && d && (now - d.getTime()) > maxDays * 86400000) return false;
+      if (muutusedFilter.liik && (it.muutus || "") !== muutusedFilter.liik) return false;
+      if (q && (String(it.asutus || it.title || "") + " " + (it.final_url || it.link || "")).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    return { all: all, filtered: filtered };
+  }
   function renderChanges() {
     var body = document.getElementById("changesBody");
     document.getElementById("changesMeta").innerHTML =
-      'Isikkooseisu muudatusi: <b>' + rosterItems.length + '</b> · ' +
+      esc(t("changes_count")) + ': <b>' + rosterItems.length + '</b> · ' +
       '<a href="' + repoUrl + '/blob/main/ISIKKOOSEIS-MUUDATUSED.md" target="_blank" rel="noopener">Kumulatiivne logi</a> · ' +
-      '<a href="' + base + 'exports/roster-muudatused.xml" target="_blank" rel="noopener">RSS</a>';
-    var all = rosterItems.concat(eventsItems);
+      '<a href="' + rawBase + 'exports/roster-muudatused.xml" target="_blank" rel="noopener">RSS</a> · ' +
+      '<a href="' + rawBase + 'exports/feed.json" target="_blank" rel="noopener">JSON Feed</a> · ' +
+      '<a href="' + rawBase + 'exports/roster-muudatused.csv" target="_blank" rel="noopener">CSV</a>';
+
+    var res = changeList();
+    var all = res.all;
+    var filtered = res.filtered;
+
     var groups = {};
-    all.forEach(function (it) {
-      var day = changeDate(it) || "(kuupäev teadmata)";
+    filtered.forEach(function (it) {
+      var day = dayKey(itemDate(it));
       if (!groups[day]) groups[day] = [];
       groups[day].push(it);
     });
+    var days = Object.keys(groups).sort(function (a, b) {
+      function parse(s) { var m = s.match(/^(\d{2})\.(\d{2})\.(\d{4})$/); return m ? +(m[3] + m[2] + m[1]) : 0; }
+      return parse(b) - parse(a);
+    });
+
     var html = "";
-    Object.keys(groups).sort().reverse().forEach(function (day) {
-      html += '<h3 class="ch-day">' + esc(day) + '</h3>';
+    if (filtered.length !== all.length) {
+      html += '<div class="meta">Näidatakse <b>' + filtered.length + '</b> / ' + all.length + ' kirjet.</div>';
+    }
+    days.forEach(function (day) {
+      html += '<h3 class="ch-day">' + esc(day) + ' <span class="pill">' + groups[day].length + '</span></h3>';
       groups[day].forEach(function (it) {
-        var d = new Date(it.pubDate);
-        var when = isNaN(d.getTime()) ? "" : d.toLocaleString("et-EE");
-        html += '<div class="change-item"><div class="ct">' + esc(it.title) + '</div>' +
-          (when ? '<div class="cd">' + esc(when) + '</div>' : '') +
-          '<div class="cb">' + (it.desc || "") + '</div></div>';
+        var d = itemDate(it);
+        var when = d ? d.toLocaleString("et-EE") : "";
+        var name = it.asutus || it.title || "(tundmatu)";
+        var slug = slugify(name);
+        var head = it.muutus === "sündmus"
+          ? '<span>' + esc(name) + '</span>'
+          : '<button type="button" class="linklike" data-org="' + esc(slug) + '">' + esc(name) + '</button>' + deltaPill(it);
+        html += '<div class="change-item" id="' + esc(it.id || "") + '"><div class="ct">' + head + '</div>' +
+          (when ? '<div class="cd">' + esc(when) + (d ? ' · ' + esc(relTime(d.toISOString())) : '') + '</div>' : '') +
+          '<div class="cb">' + changeBodyHtml(it) + '</div></div>';
       });
     });
-    body.innerHTML = html || '<div class="empty">Muudatusi ei ole veel registreeritud.</div>';
+    body.innerHTML = html || '<div class="empty">' + esc(t("no_results")) + '</div>';
+  }
+
+  // ---------- asutuse vaade ----------
+  function openOrg(slug) {
+    var org = orgIndex[slug];
+    var modal = document.getElementById("orgModal");
+    if (!org) {
+      modal.hidden = true;
+      return;
+    }
+    document.getElementById("orgTitle").textContent = org.name;
+    var rec = null;
+    records.forEach(function (r) {
+      if (!rec && (normUrl(r.final_url || r.url) === normUrl(org.url) || r.nimetus === org.name)) rec = r;
+    });
+    var meta = [];
+    if (rec) {
+      meta.push((rec.group && rec.group.path || []).join(" › ") || rec.alarühm || "");
+      meta.push(t("org_last_copy") + " " + (rec.ajatempel_eesti || "–"));
+      meta.push(t("org_success") + " " + (rec.onnestumine || (rec.onnestumine_protsent + "%")));
+    }
+    meta.push(t("org_changes") + " " + org.items.length);
+    document.getElementById("orgMeta").innerHTML = esc(meta.filter(Boolean).join(" · "));
+
+    var links = [];
+    if (rec && rec.ava_koopia_url) links.push('<a href="' + esc(rec.ava_koopia_url) + '" target="_blank" rel="noopener">Ava viimane koopia</a>');
+    if (rec && rec.vordle_url) links.push('<a href="' + esc(rec.vordle_url) + '" target="_blank" rel="noopener">Võrdle muudatusi</a>');
+    if (rec && rec.ajalugu_url) links.push('<a href="' + esc(rec.ajalugu_url) + '" target="_blank" rel="noopener">Kogu ajalugu</a>');
+    links.push('<a href="' + esc(org.url || "#") + '" target="_blank" rel="noopener">Originaalleht</a>');
+
+    var rows = org.items.map(function (it) {
+      var dd = itemDate(it);
+      var when = dd ? dd.toLocaleDateString("et-EE") : "";
+      return '<div class="change-item"><div class="ct">' + deltaPill(it) +
+        '<span style="color:var(--muted);font-weight:400">' + esc(when) + '</span></div>' +
+        '<div class="cb">' + changeBodyHtml(it) + '</div></div>';
+    }).join("");
+
+    // Koosseisu ajajoon (kui aegrida on vähemalt kaks punkti).
+    var series = timelineByUrl[normUrl(org.url)] || [];
+    var seriesHtml = "";
+    if (series.length > 1) {
+      var first = +series[0][1], last = +series[series.length - 1][1];
+      var delta = last - first;
+      var cls = delta > 0 ? "up" : (delta < 0 ? "down" : "same");
+      seriesHtml = '<p class="meta"><b>' + esc(t("org_series")) + ':</b> ' + sparkline(series, 160, 34) +
+        ' ' + esc(first + " → " + last) +
+        ' <span class="pill ' + cls + '">' + (delta > 0 ? "+" + delta : (delta < 0 ? "−" + Math.abs(delta) : "0")) + '</span></p>';
+    } else if (series.length === 1) {
+      seriesHtml = '<p class="meta"><b>' + esc(t("org_series")) + ':</b> ' + esc(series[0][1]) +
+        ' · ' + esc(t("org_series_none")) + '</p>';
+    }
+
+    document.getElementById("orgBody").innerHTML =
+      seriesHtml + '<p>' + links.join(' · ') + '</p>' + (rows || '<div class="empty">' + esc(t("no_results")) + '</div>');
+    modal.hidden = false;
+    document.getElementById("orgClose").focus();
+  }
+  function closeOrg() {
+    document.getElementById("orgModal").hidden = true;
+    if (location.hash.indexOf("#asutus/") === 0) {
+      history.replaceState(null, "", location.pathname + location.search + "#" + section);
+    }
+  }
+
+  // ---------- ajajoon (sparkline) ----------
+  function sparkline(points, width, height) {
+    if (!points || points.length < 2) return "";
+    var vals = points.map(function (p) { return +p[1] || 0; });
+    var min = Math.min.apply(null, vals);
+    var max = Math.max.apply(null, vals);
+    var w = width || 120, h = height || 26, pad = 3;
+    var span = (max - min) || 1;
+    var step = (w - pad * 2) / (vals.length - 1);
+    var d = vals.map(function (v, i) {
+      var x = pad + i * step;
+      var y = h - pad - ((v - min) / span) * (h - pad * 2);
+      return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+    }).join(" ");
+    var label = points[0][1] + " → " + points[points.length - 1][1];
+    return '<svg class="spark" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h +
+      '" style="color:var(--accent)" role="img" aria-label="' + esc(label) + '">' +
+      '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+
+  // ---------- kuumakaart: muudatuste aktiivsus päevade kaupa ----------
+  function renderHeatmap() {
+    var el = document.getElementById("heatmapBody");
+    if (!el) return;
+    var days = {};
+    rosterItems.forEach(function (it) {
+      var d = itemDate(it);
+      if (!d) return;
+      var k = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      days[k] = (days[k] || 0) + 1;
+    });
+    var weeks = 12;
+    var end = new Date(); end.setHours(0, 0, 0, 0);
+    var start = new Date(end.getTime() - (weeks * 7 - 1) * 86400000);
+    var wd = (start.getDay() + 6) % 7;                    // 0 = esmaspäev
+    start = new Date(start.getTime() - wd * 86400000);
+    var cols = [], col = [], total = 0;
+    for (var ts = start.getTime(); ts <= end.getTime(); ts += 86400000) {
+      var d = new Date(ts);
+      var key = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      var n = days[key] || 0;
+      total += n;
+      var lvl = n === 0 ? 0 : (n === 1 ? 1 : (n === 2 ? 2 : (n <= 4 ? 3 : 4)));
+      col.push('<span class="heat-cell' + (lvl ? " l" + lvl : "") + '" title="' + esc(key + " · " + n) + '"></span>');
+      if (col.length === 7) { cols.push(col); col = []; }
+    }
+    if (col.length) cols.push(col);
+    el.innerHTML = '<div class="heat">' + cols.map(function (c) {
+      return '<div class="heat-col">' + c.join("") + '</div>';
+    }).join("") + '</div>' +
+      '<div class="heat-legend">' + esc(t("heat_less")) +
+      ' <span class="heat-cell"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span>' +
+      '<span class="heat-cell l3"></span><span class="heat-cell l4"></span> ' + esc(t("heat_more")) +
+      ' · <b>' + total + '</b> ' + (LANG === "et" ? "muutust viimase 12 nädala jooksul" : "changes in the last 12 weeks") +
+      '</div>';
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  // ---------- koosseisu trend ----------
+  function renderTrend() {
+    var el = document.getElementById("trendBody");
+    if (!el) return;
+    var rows = [];
+    Object.keys(timelineByUrl).forEach(function (key) {
+      var pts = timelineByUrl[key];
+      if (!pts || pts.length < 2) return;
+      var delta = (+pts[pts.length - 1][1]) - (+pts[0][1]);
+      rows.push({ key: key, name: nameByUrl[key] || key, pts: pts, delta: delta });
+    });
+    rows.sort(function (a, b) { return Math.abs(b.delta) - Math.abs(a.delta); });
+    if (!rows.length) {
+      el.innerHTML = '<div class="empty">' + esc(t("trend_none")) + '</div>';
+      return;
+    }
+    el.innerHTML = rows.slice(0, 12).map(function (r) {
+      var cls = r.delta > 0 ? "up" : (r.delta < 0 ? "down" : "");
+      var sign = r.delta > 0 ? "+" + r.delta : (r.delta < 0 ? "−" + Math.abs(r.delta) : "0");
+      return '<div class="trend-row"><span class="tname" title="' + esc(r.name) + '">' + esc(r.name) + '</span>' +
+        sparkline(r.pts) +
+        '<span class="tval">' + esc(r.pts[0][1] + " → " + r.pts[r.pts.length - 1][1]) + '</span>' +
+        '<span class="pill ' + cls + '">' + esc(sign) + '</span></div>';
+    }).join("");
+  }
+
+  // ---------- link rot ----------
+  function renderLinkRot() {
+    var el = document.getElementById("linkrotBody");
+    if (!el) return;
+    if (!linkRot.length) {
+      el.innerHTML = '<div class="empty">' + esc(t("linkrot_none")) + '</div>';
+      return;
+    }
+    var rows = linkRot.slice(0, 50).map(function (l) {
+      var d = new Date(l.peatatud_utc || "");
+      var since = isNaN(d.getTime()) ? esc(l.peatatud_utc || "") : esc(d.toLocaleDateString("et-EE"));
+      return '<tr><td><b>' + esc(l.nimi || l.url) + '</b><br><span class="host">' + esc(hostOf(l.url)) + '</span></td>' +
+        '<td>' + since + '</td><td>' + esc(l.viimane_koopia || "–") + '</td>' +
+        '<td><a href="https://web.archive.org/web/*/' + esc(l.url) + '" target="_blank" rel="noopener">' +
+        (LANG === "et" ? "Ajalugu" : "History") + '</a></td></tr>';
+    }).join("");
+    var head = LANG === "et"
+      ? '<tr><th>Leht</th><th>' + esc(t("linkrot_since")) + '</th><th>' + esc(t("linkrot_last")) + '</th><th></th></tr>'
+      : '<tr><th>Page</th><th>' + esc(t("linkrot_since")) + '</th><th>' + esc(t("linkrot_last")) + '</th><th></th></tr>';
+    el.innerHTML = '<table class="cohorts"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  // ---------- enne/pärast võrdlusaken ----------
+  function openCompare(enne, parast, title) {
+    var modal = document.getElementById("compareModal");
+    if (!modal) return;
+    document.getElementById("compareTitle").textContent = title || t("compare_title");
+    document.getElementById("compareEnneLabel").textContent = t("compare_before");
+    document.getElementById("compareParastLabel").textContent = t("compare_after");
+    var fe = document.getElementById("compareEnne");
+    var fp = document.getElementById("compareParast");
+    fe.src = enne || "about:blank";
+    fp.src = parast || "about:blank";
+    var links = [];
+    if (enne) links.push('<a href="' + esc(enne) + '" target="_blank" rel="noopener">' + esc(t("compare_open_before")) + '</a>');
+    if (parast) links.push('<a href="' + esc(parast) + '" target="_blank" rel="noopener">' + esc(t("compare_open_after")) + '</a>');
+    document.getElementById("compareLinks").innerHTML = links.join(" · ");
+    modal.hidden = false;
+    document.getElementById("compareClose").focus();
+  }
+  function closeCompare() {
+    var modal = document.getElementById("compareModal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.getElementById("compareEnne").src = "about:blank";
+    document.getElementById("compareParast").src = "about:blank";
+  }
+  function changeBodyHtml(it) {
+    // RSS/Atom-i kirjel on sisu juba HTML-ina olemas; JSON-i kirjel ehitame
+    // lingid ja võrdlusnupu väljade põhjal.
+    if (it.desc) return it.desc;
+    var enne = it.snapshot_enne_url || "";
+    var parast = it.snapshot_parast_url || "";
+    var orig = it.final_url || it.url || "";
+    var parts = [];
+    if (enne || parast || orig) {
+      parts.push('<p>' +
+        (enne ? '<a href="' + esc(enne) + '" target="_blank" rel="noopener">enne</a>' : "") +
+        (enne && parast ? " → " : "") +
+        (parast ? '<a href="' + esc(parast) + '" target="_blank" rel="noopener">pärast</a>' : "") +
+        (orig ? (enne || parast ? " · " : "") + '<a href="' + esc(orig) + '" target="_blank" rel="noopener">originaal</a>' : "") +
+        '</p>');
+    }
+    if (enne || parast) {
+      parts.push('<p><button type="button" class="linklike" data-compare="1" data-enne="' + esc(enne) +
+        '" data-parast="' + esc(parast) + '" data-title="' + esc(it.asutus || it.nimetus || "") + '">🖼 ' +
+        esc(t("compare_button")) + '</button></p>');
+    }
+    return parts.join("");
+  }
+
+  // ---------- soovitusvorm (eeltäidetud GitHubi issue) ----------
+  function initSuggest() {
+    var form = document.getElementById("suggestForm");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var url = (document.getElementById("suggestUrl").value || "").trim();
+      var name = (document.getElementById("suggestName").value || "").trim();
+      var q = [];
+      if (url) q.push("url=" + encodeURIComponent(url));
+      if (name) q.push("name=" + encodeURIComponent(name));
+      var link = repoUrl + "/issues/new?template=lisa-url.yml" + (q.length ? "&" + q.join("&") : "");
+      window.open(link, "_blank", "noopener");
+    });
+  }
+
+  // ---------- teenustöötaja (PWA / offline) ----------
+  function registerSW() {
+    if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
+    try {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    } catch (e) {}
   }
 
   // ---------- statistika ----------
@@ -612,14 +1561,23 @@
     });
 
     function st(label, value) {
-      return '<span class="stat"><span class="lbl">' + esc(label) + '</span><b>' + esc(value) + '</b></span>';
+      return '<div class="stat"><div class="v">' + esc(value) + '</div><div class="lbl">' + esc(label) + '</div></div>';
     }
+    var zeroRuns = runHistory.filter(function (r) { return r.total > 0 && r.success === 0; }).length;
     document.getElementById("statSummary").innerHTML =
-      st("Lehti", records.length) +
-      st("Riigiasutusi", riik) +
-      st("Maakondi", Object.keys(counties).length) +
-      st("Meedia", media) +
-      st("Olekud", "🟢 " + sts.fresh + " · 🟡 " + sts.stale + " · 🔴 " + sts.fail);
+      st(t("stat_watched"), records.length) +
+      st(t("stat_fresh"), sts.fresh) +
+      st(t("stat_stale"), sts.stale) +
+      st(t("stat_fail"), sts.fail) +
+      st(t("stat_riik"), riik) +
+      st(t("stat_counties"), Object.keys(counties).length) +
+      st(t("stat_media"), media) +
+      st(t("stat_changes"), rosterItems.length) +
+      (zeroRuns ? st(t("stat_zero"), zeroRuns) : "") +
+      (linkRot.length ? st(t("stat_paused"), linkRot.length) : "") +
+      st(t("stat_trend"), Object.keys(timelineByUrl).filter(function (k) {
+        return (timelineByUrl[k] || []).length > 1;
+      }).length);
 
     // katvus (põhikategooriad)
     var cats = [];
@@ -641,6 +1599,20 @@
         '<span class="cov-num">' + d.n + '</span></div>';
     }).join("");
 
+    // enim jälgitud domeenid
+    var doms = (coverage && coverage.top_domeenid) || [];
+    if (doms.length) {
+      var dmax = doms[0][1] || 1;
+      document.getElementById("domainBody").innerHTML = doms.slice(0, 12).map(function (d) {
+        var w = Math.round(d[1] / dmax * 100);
+        return '<div class="cov-row"><span class="cov-label" title="' + esc(d[0]) + '">' + esc(d[0]) + '</span>' +
+          '<span class="cov-bar"><span style="width:' + w + '%"></span></span>' +
+          '<span class="cov-num">' + d[1] + '</span></div>';
+      }).join("");
+    } else {
+      document.getElementById("domainBody").innerHTML = '<div class="empty">Domeenide statistika puudub.</div>';
+    }
+
     // maakondade ülevaade
     var crows = Object.keys(counties).sort(function (a, b) { return counties[b].n - counties[a].n; });
     var ch = '<table class="cohorts"><thead><tr><th>Maakond</th><th class="num">Lehti</th><th class="num">Värske</th><th class="num">Eelmine</th><th class="num">Tõrge</th><th class="num">Õnnestumine</th></tr></thead><tbody>';
@@ -651,28 +1623,135 @@
         '</td><td class="num">' + c.stale + '</td><td class="num">' + c.fail + '</td><td class="num">' + avg + '%</td></tr>';
     });
     ch += '</tbody></table>';
-    document.getElementById("cohortBody").innerHTML = ch;
+    document.getElementById("cohortBody").innerHTML = crows.length ? ch : '<div class="empty">Maakondade andmeid pole.</div>';
 
-    // jooksude ajalugu
-    document.getElementById("historyBody").innerHTML = runHistory.slice(0, 12).map(function (r) {
+    // jooksude ajalugu (0% jooksud eraldi esile tõstetud)
+    document.getElementById("historyBody").innerHTML = runHistory.slice(0, 20).map(function (r) {
       var d = new Date(r.iso);
       var when = isNaN(d.getTime()) ? esc(r.iso) : d.toLocaleDateString("et-EE") + " " + d.toLocaleTimeString("et-EE", { hour: "2-digit", minute: "2-digit" });
+      var bad = r.total > 0 && r.success === 0;
       return '<div class="run-row"><span class="run-date">' + when + '</span>' +
         '<span class="run-status">' + esc(r.status) + '</span>' +
-        '<span class="run-meta">' + r.pct + '% · ' + r.success + '/' + r.total + ' · ' + Math.round(r.dur / 60) + ' min</span></div>';
-    }).join("") || '<div class="empty">Ajalugu pole.</div>';
+        '<span class="run-meta' + (bad ? ' run-bad' : '') + '"' +
+        (bad ? ' title="Kõik katsed ebaõnnestusid – tõenäoliselt Wayback Machine blokeeris jooksu"' : '') + '>' +
+        r.pct + '% · ' + r.success + '/' + r.total + ' · ' + Math.round(r.dur / 60) + ' min' + (bad ? ' ⚠️' : '') + '</span></div>';
+    }).join("") || '<div class="empty">' + esc(t("no_data")) + '</div>';
+
+    renderHeatmap();
+    renderTrend();
+    renderLinkRot();
+  }
+
+  // ---------- CSV-eksport ----------
+  function csvCell(v) {
+    var s = v == null ? "" : String(v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function downloadCsv(filename, rows) {
+    var text = "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+    var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+  function exportArchiveCsv() {
+    var rows = [["nimetus", "url", "final_url", "valdkond", "alarühm", "olek", "ajatempel_eesti",
+      "onnestumine_protsent", "ava_koopia_url", "isikkooseis_muutus_7p"]];
+    view.forEach(function (r) {
+      rows.push([r.nimetus, r.url, r.final_url, (r.group && r.group.top) || r.kategooria, r.alarühm,
+        r.olek, r.ajatempel_eesti, r.onnestumine_protsent, r.ava_koopia_url,
+        isRecentChange(r.final_url || r.url) ? "jah" : "ei"]);
+    });
+    downloadCsv("eesti-veebiarhiiv-filtreeritud.csv", rows);
+  }
+  function exportChangesCsv() {
+    var rows = [["id", "kuupaev", "asutus", "muutus", "isikuid_enne", "isikuid_parast",
+      "lisandus", "lahkus", "arhiiv_enne", "arhiiv_parast", "originaal"]];
+    changeList().filtered.forEach(function (it) {
+      var d = itemDate(it);
+      rows.push([it.id || "", d ? d.toISOString() : "", it.asutus || it.nimetus || "", it.muutus || "",
+        it.isikuid_enne, it.isikuid_parast, it.lisandus, it.lahkus,
+        it.snapshot_enne_url || "", it.snapshot_parast_url || "", it.final_url || ""]);
+    });
+    downloadCsv("isikkooseisu-muudatused.csv", rows);
   }
 
   // ---------- vahekaardid ----------
-  function setSection(s) {
+  function setSection(s, opts) {
     section = s;
-    document.getElementById("tabArhiiv").classList.toggle("active", s === "arhiiv");
-    document.getElementById("tabMuutused").classList.toggle("active", s === "muutused");
-    document.getElementById("tabStatistika").classList.toggle("active", s === "statistika");
-    document.getElementById("arhiivSec").hidden = (s !== "arhiiv");
-    document.getElementById("muutusedSec").hidden = (s !== "muutused");
-    document.getElementById("statistikaSec").hidden = (s !== "statistika");
+    var map = {
+      arhiiv: ["tabArhiiv", "arhiivSec"],
+      muutused: ["tabMuutused", "muutusedSec"],
+      statistika: ["tabStatistika", "statistikaSec"]
+    };
+    Object.keys(map).forEach(function (k) {
+      var tab = document.getElementById(map[k][0]);
+      var sec = document.getElementById(map[k][1]);
+      var on = (k === s);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+      tab.classList.toggle("active", on);
+      sec.hidden = !on;
+    });
     if (s === "muutused") renderChanges();
+    if (!opts || !opts.silent) syncUrl();
+  }
+
+  // ---------- URL-i olek (jagatavad lingid) ----------
+  function syncUrl() {
+    if (!history.replaceState) return;
+    var p = new URLSearchParams();
+    if (filters.q) p.set("q", filters.q);
+    if (filters.olek) p.set("olek", filters.olek);
+    if (filters.valdkond) p.set("valdkond", filters.valdkond);
+    if (filters.rosterOnly) p.set("muutunud", "1");
+    if (muutusedFilter.aeg) p.set("aeg", muutusedFilter.aeg);
+    if (muutusedFilter.liik) p.set("liik", muutusedFilter.liik);
+    var qs = p.toString();
+    var hash = "#" + section;
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + hash);
+  }
+  function applyUrlState() {
+    var p = new URLSearchParams(location.search);
+    if (p.get("q")) { filters.q = p.get("q"); document.getElementById("search").value = filters.q; }
+    if (p.get("olek")) { filters.olek = p.get("olek"); document.getElementById("fOlek").value = filters.olek; }
+    if (p.get("valdkond")) { filters.valdkond = p.get("valdkond"); document.getElementById("fValdkond").value = filters.valdkond; }
+    if (p.get("muutunud") === "1") { filters.rosterOnly = true; document.getElementById("fRoster").setAttribute("aria-pressed", "true"); }
+    if (p.get("aeg")) { muutusedFilter.aeg = p.get("aeg"); document.getElementById("fAjavahemik").value = muutusedFilter.aeg; }
+    if (p.get("liik")) { muutusedFilter.liik = p.get("liik"); document.getElementById("fMuutuseLiik").value = muutusedFilter.liik; }
+
+    var h = location.hash.replace(/^#/, "");
+    if (h.indexOf("asutus/") === 0) {
+      applyFilters();
+      renderSummary();
+      renderTree();
+      openOrg(h.slice(7));
+      return;
+    }
+    if (h === "muutused" || h === "statistika") setSection(h, { silent: true });
+    if (isFiltered()) { applyFilters(); renderSummary(); renderTree(); }
+  }
+
+  // ---------- teema ----------
+  function applyTheme(t) {
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    else document.documentElement.removeAttribute("data-theme");
+  }
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved) applyTheme(saved);
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme");
+      var dark = cur ? cur === "dark"
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var next = dark ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
   }
 
   // ---------- footer ----------
@@ -685,10 +1764,12 @@
         ["Teavitused asutustele", repoUrl + "/blob/main/TEAVITUSED.md"]
       ]],
       ["Andmed", [
-        ["Snapshots CSV", base + "exports/snapshots.csv"],
-        ["Muudatuste RSS", base + "exports/events.xml"],
-        ["Isikkooseisu RSS", base + "exports/roster-muudatused.xml"],
-        ["Katvus JSON", base + "exports/coverage.json"]
+        ["Snapshots CSV", rawBase + "exports/snapshots.csv"],
+        ["Muudatuste RSS", rawBase + "exports/events.xml"],
+        ["Isikkooseisu RSS", rawBase + "exports/roster-muudatused.xml"],
+        ["Isikkooseisu JSON Feed", rawBase + "exports/feed.json"],
+        ["Muudatused CSV", rawBase + "exports/roster-muudatused.csv"],
+        ["Katvus JSON", rawBase + "exports/coverage.json"]
       ]],
       ["Kaastöö", [
         ["Soovita uus leht", repoUrl + "/issues/new?template=lisa-url.yml"],
@@ -704,32 +1785,110 @@
 
   // ---------- sündmused ----------
   function wire() {
-    document.getElementById("tabArhiiv").addEventListener("click", function () { setSection("arhiiv"); });
-    document.getElementById("tabMuutused").addEventListener("click", function () { setSection("muutused"); });
-    document.getElementById("tabStatistika").addEventListener("click", function () { setSection("statistika"); });
+    var tabs = ["tabArhiiv", "tabMuutused", "tabStatistika"];
+    var secs = { tabArhiiv: "arhiiv", tabMuutused: "muutused", tabStatistika: "statistika" };
+    tabs.forEach(function (id, i) {
+      var el = document.getElementById(id);
+      el.addEventListener("click", function () { setSection(secs[id]); });
+      // nooleklahvidega vahekaartide vahel liikumine (WAI-ARIA tabs)
+      el.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        document.getElementById(next).focus();
+        setSection(secs[next]);
+      });
+    });
+
+    var search = document.getElementById("search");
+    var timer = null;
+    search.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        filters.q = search.value;
+        afterFilterChange();
+      }, 120);
+    });
+    search.addEventListener("keydown", function (e) { if (e.key === "Escape") { search.value = ""; filters.q = ""; afterFilterChange(); } });
+    document.getElementById("fOlek").addEventListener("change", function (e) { filters.olek = e.target.value; afterFilterChange(); });
+    document.getElementById("fValdkond").addEventListener("change", function (e) { filters.valdkond = e.target.value; afterFilterChange(); });
+    document.getElementById("fRoster").addEventListener("click", function (e) {
+      var on = e.currentTarget.getAttribute("aria-pressed") === "true";
+      e.currentTarget.setAttribute("aria-pressed", on ? "false" : "true");
+      filters.rosterOnly = !on;
+      afterFilterChange();
+    });
+    document.getElementById("btnCsv").addEventListener("click", exportArchiveCsv);
+    document.getElementById("btnCsvMuutused").addEventListener("click", exportChangesCsv);
+
+    document.getElementById("fAjavahemik").addEventListener("change", function (e) { muutusedFilter.aeg = e.target.value; renderChanges(); });
+    document.getElementById("fMuutuseLiik").addEventListener("change", function (e) { muutusedFilter.liik = e.target.value; renderChanges(); });
+    document.getElementById("searchMuutused").addEventListener("input", function (e) { muutusedFilter.q = e.target.value; renderChanges(); });
+
     document.getElementById("expandAll").addEventListener("click", function () { setAll(true); });
     document.getElementById("collapseAll").addEventListener("click", function () { setAll(false); });
 
     document.getElementById("tree").addEventListener("click", function (e) {
+      var badge = e.target.closest(".rbadge");
+      if (badge) { e.preventDefault(); openOrg(badge.getAttribute("data-org")); return; }
       var g = e.target.closest(".group");
       if (!g) return;
       if (e.target.closest("a")) return;
-      var key = g.getAttribute("data-key");
-      if (isOpen(key)) {
-        // sulgemine: eemalda ka kõigi alagruppide olek, et uuesti avades oleksid need kinni
-        Object.keys(expanded).forEach(function (k) {
-          if (k === key || k.indexOf(key + "||") === 0) delete expanded[k];
-        });
-      } else {
-        expanded[key] = true;
-      }
-      renderTree();
+      toggleGroup(g.getAttribute("data-key"));
     });
+    document.getElementById("tree").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var g = e.target.closest(".group");
+      if (!g) return;
+      e.preventDefault();
+      var key = g.getAttribute("data-key");
+      toggleGroup(key);
+      // fookus taasta sama rühma elemendile (renderTree joonistas puu uuesti)
+      var again = document.querySelector('.group[data-key="' + (window.CSS && CSS.escape ? CSS.escape(key) : key.replace(/"/g, '\\"')) + '"]');
+      if (again) again.focus();
+    });
+
+    document.getElementById("changesBody").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-org]");
+      if (btn) openOrg(btn.getAttribute("data-org"));
+    });
+    document.getElementById("orgClose").addEventListener("click", closeOrg);
+    document.getElementById("orgModal").addEventListener("click", function (e) {
+      if (e.target.id === "orgModal") closeOrg();
+    });
+    // Võrdlusaken (enne/pärast kõrvuti) – avatakse muudatuste kirje nupust.
+    document.getElementById("compareClose").addEventListener("click", closeCompare);
+    document.getElementById("compareModal").addEventListener("click", function (e) {
+      if (e.target.id === "compareModal") closeCompare();
+    });
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-compare]") : null;
+      if (!btn) return;
+      openCompare(btn.getAttribute("data-enne"), btn.getAttribute("data-parast"),
+        btn.getAttribute("data-title"));
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !document.getElementById("orgModal").hidden) closeOrg();
+      if (e.key === "Escape" && !document.getElementById("compareModal").hidden) closeCompare();
+    });
+    // Keelelüliti (ET/EN) – keel on URL-is (?lang=en), seega jagatav.
+    document.getElementById("langToggle").addEventListener("click", function () {
+      var next = (LANG === "et") ? "en" : "et";
+      var url = new URL(location.href);
+      if (next === "en") url.searchParams.set("lang", "en");
+      else url.searchParams.delete("lang");
+      location.href = url.toString();
+    });
+    initSuggest();
+    window.addEventListener("hashchange", applyUrlState);
   }
 
   // ---------- start ----------
+  applyLang();
+  initTheme();
   renderFooter();
   wire();
+  registerSW();
   init();
 })();
 </script>

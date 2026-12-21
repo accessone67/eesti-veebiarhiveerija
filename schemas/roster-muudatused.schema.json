@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/roster-muudatused.schema.json",
+  "title": "Eesti veebiarhiiv – isikkooseisu muudatused (exports/roster-muudatused.json)",
+  "type": "object",
+  "required": [
+    "items",
+    "generated_at_utc"
+  ],
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "hoiatused": {
+      "type": "object"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "staatus",
+          "muutus",
+          "asutus",
+          "isikuid_enne",
+          "isikuid_parast",
+          "final_url",
+          "snapshot_parast_iso",
+          "avastatud_utc"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "staatus": {
+            "type": "string",
+            "enum": [
+              "muutus",
+              "kahtlane"
+            ]
+          },
+          "muutus": {
+            "type": "string",
+            "enum": [
+              "koosseis",
+              "ametikohad",
+              "KAHTLANE"
+            ]
+          },
+          "asutus": {
+            "type": "string"
+          },
+          "nimetus": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "final_url": {
+            "type": "string"
+          },
+          "isikuid_enne": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "isikuid_parast": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lisandus": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "lahkus": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ametikoht_muutus": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "meetod": {
+            "type": "string"
+          },
+          "snapshot_enne_iso": {
+            "type": "string"
+          },
+          "snapshot_parast_iso": {
+            "type": "string"
+          },
+          "snapshot_enne_url": {
+            "type": "string"
+          },
+          "snapshot_parast_url": {
+            "type": "string"
+          },
+          "avastatud_utc": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

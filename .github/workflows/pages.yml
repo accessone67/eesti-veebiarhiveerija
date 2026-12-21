@@ -4,7 +4,16 @@ on:
   push:
     branches: [main]
     paths:
+      # Lisaks saidi enda failidele käivitub deploy ka siis, kui arhiivi
+      # ekspordid muutuvad – need kopeeritakse saidi artefakti (site/data/),
+      # nii ei pea leht andmeid väliselt hostilt (raw.githubusercontent.com)
+      # tõmbama ja värskendub iga arhiveerimisjooksu järel automaatselt.
       - 'site/**'
+      - 'exports/**'
+      - 'master.txt'
+      - 'community.txt'
+      - 'state/archive-history.tsv'
+      - 'state/roster-timeline.tsv'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -26,6 +35,28 @@ jobs:
     steps:
       - name: Lae repositoorium alla
         uses: actions/checkout@v7
+
+      - name: Kopeeri andmed saidi artefakti
+        # site/index.html loeb andmeid suhtelise teega (data/…). Kui mõni fail
+        # puudub, langetakse lehe JS-is automaatselt raw.githubusercontent.com
+        # peale – seega on see samm puhas kiirendus, mitte kõvakohustus.
+        run: |
+          set -euo pipefail
+          mkdir -p site/data
+          for f in exports/status.json exports/coverage.json exports/snapshots.csv \
+                   exports/roster-muudatused.json exports/roster-muudatused.xml \
+                   exports/roster-muudatused.csv exports/feed.json exports/events.xml \
+                   exports/index.json exports/asutused.json exports/link-rot.json \
+                   exports/koosseis-ajajoon.json exports/weekly-digest.md \
+                   master.txt community.txt; do
+            [[ -f "${f}" ]] && cp "${f}" "site/data/$(basename "${f}")"
+          done
+          # Valdkondlikud RSS-voogud (roster-riik.xml, roster-maakonnad.xml, ...)
+          for f in exports/roster-*.xml; do
+            [[ -f "${f}" ]] && cp "${f}" "site/data/$(basename "${f}")"
+          done
+          [[ -f state/archive-history.tsv ]] && cp state/archive-history.tsv site/data/
+          ls -la site/data
 
       - name: Seadista GitHub Pages
         uses: actions/configure-pages@v6

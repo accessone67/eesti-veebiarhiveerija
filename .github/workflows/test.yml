@@ -3,6 +3,14 @@ name: Testid
 on:
   push:
     branches: [main]
+    # Vt sonarcloud.yml: andmecommitid ei puuduta koodi. Testid käivituvad
+    # ikkagi igal PR-il (ilma paths-ignore'ita) ja koodimuudatustel.
+    paths-ignore:
+      - 'STATUS.md'
+      - 'ISIKKOOSEIS-MUUDATUSED.md'
+      - 'exports/**'
+      - 'state/**'
+      - 'site/data/**'
   pull_request:
 
 permissions:
@@ -15,13 +23,13 @@ jobs:
       - name: Lae repositoorium alla
         uses: actions/checkout@v7
 
-      - name: Pythoni ühiktestid (archive.sh, detect_isikkooseis, roster_extract, coverage_report, site JS, dedupe)
+      - name: Pythoni ühiktestid (archive.sh, detect_isikkooseis, roster_extract, coverage_report, build_api, weekly_digest, skeemid, site JS, dedupe)
         run: python3 -m unittest discover -s tests -v
 
       - name: Testide katvus
         run: |
           set -euo pipefail
           pip install --quiet coverage
-          python3 -m coverage run --source=detect_isikkooseis,roster_extract,coverage_report,verify_snapshots \
+          python3 -m coverage run --source=detect_isikkooseis,roster_extract,coverage_report,verify_snapshots,build_api,weekly_digest \
             -m unittest discover -s tests
           python3 -m coverage report -m

@@ -97,6 +97,10 @@ jobs:
         if: inputs.dry_run != true
         run: python3 coverage_report.py
 
+      - name: Ehita avalik andme-API (index.json, asutused.json, link-rot.json)
+        if: inputs.dry_run != true
+        run: python3 build_api.py
+
       - name: Committi ja pushi arhiveerimise tulemused
         if: (success() || failure()) && steps.checkout.outcome == 'success' && inputs.dry_run != true
         run: |
@@ -298,9 +302,13 @@ jobs:
           existing=()
           for f in ISIKKOOSEIS-MUUDATUSED.md \
                    state/roster-baseline.tsv \
+                   state/roster-timeline.tsv \
                    state/roster-cdx-cache.tsv \
                    exports/roster-muudatused.json \
-                   exports/roster-muudatused.xml; do
+                   exports/roster-muudatused.xml \
+                   exports/roster-muudatused.csv \
+                   exports/feed.json \
+                   exports/koosseis-ajajoon.json; do
             [[ -f "${f}" ]] && existing+=("${f}")
           done
 
@@ -355,9 +363,14 @@ jobs:
           path: |
             ISIKKOOSEIS-MUUDATUSED.md
             state/roster-baseline.tsv
+            state/roster-timeline.tsv
             state/roster-cdx-cache.tsv
             exports/roster-muudatused.json
             exports/roster-muudatused.xml
+            exports/roster-muudatused.csv
+            exports/feed.json
+            exports/koosseis-ajajoon.json
+            exports/roster-*.xml
           if-no-files-found: ignore
           retention-days: 7
 

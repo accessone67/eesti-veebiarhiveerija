@@ -1869,6 +1869,8 @@ write_status() {
   local empty_group_seen
   local g grp grp_total grp_fresh ug child coh
   local -a CAT_LIST url_list render_urls xlabels bars
+  local zero_runs hist_days attn p low_pct low_a low_ok u2 cat_i legend
+  local -a low=()
   local -a _cat_order _present_cat_list _present_group_list GROUP_ORDER grp_subcats children_sorted
   declare -A SEEN_LABEL CAT_SEEN SEEN_ORDER PRESENT_CAT PRESENT_GROUP
   declare -A SUBCAT_COHORT _cohort_seen
@@ -1934,6 +1936,9 @@ write_status() {
     echo "| 👥 Isikkooseisu muudatused | [Vaata ISIKKOOSEIS-MUUDATUSED.md](./ISIKKOOSEIS-MUUDATUSED.md) |"
     echo "| 🔔 Isikkooseisu RSS | [Telli roster-muudatused.xml](${RAW_EXPORTS}/roster-muudatused.xml) |"
     echo "| 🔔 RSS/Atom teavitused | [Telli events.xml](${RAW_EXPORTS}/events.xml) |"
+    echo "| 🧾 Masinloetav register (JSON) | [roster-muudatused.json](${RAW_EXPORTS}/roster-muudatused.json) |"
+    echo "| 📑 Muudatuste register (CSV) | [roster-muudatused.csv](${RAW_EXPORTS}/roster-muudatused.csv) |"
+    echo "| 🖥️ Otsitav veebivaade | [Ava GitHub Pages](https://accessone67.github.io/eesti-veebiarhiveerija/) |"
     echo "| ➕ Uue lehe soovitamine | [Täida veebivorm](${ISSUE_URL}) |"
     echo "| 📖 Käsiraamat ajakirjanikele ja kogukonnale | [Ava Wiki](https://github.com/${REPO}/wiki) |"
     echo ""
@@ -1944,13 +1949,16 @@ write_status() {
     echo ""
     echo "## Sisukord"
     echo ""
-    echo "1. [Viimased olulised muudatused](#viimased-olulised-muudatused)"
-    echo "2. [Hetkel kättesaamatud või aegunud lehed](#hetkel-kättesaamatud-või-aegunud-lehed)"
-    echo "3. [Arhiivi ülevaade](#arhiivi-ülevaade)"
-    echo "4. [Kogu arhiiv valdkondade kaupa](#kogu-arhiiv-valdkondade-kaupa)"
-    echo "5. [Lisavaated uurimistööks](#lisavaated-uurimistööks)"
-    echo "6. [Kuidas arhiivi kasutada ja artiklis viidata](#kuidas-arhiivi-kasutada-ja-artiklis-viidata)"
-    echo "7. [⚙️ Tehniline info ja arendajatele](#tehniline-info-ja-arendajatele)"
+    echo "1. [Tähelepanu – mida tasub kohe vaadata](#tahelepanu)"
+    echo "2. [Viimased olulised muudatused](#viimased-olulised-muudatused)"
+    echo "3. [Hetkel kättesaamatud või aegunud lehed](#hetkel-kättesaamatud-või-aegunud-lehed)"
+    echo "4. [Arhiivi ülevaade](#arhiivi-ülevaade)"
+    echo "5. [Kogu arhiiv valdkondade kaupa](#kogu-arhiiv-valdkondade-kaupa)"
+    echo "6. [Lisavaated uurimistööks](#lisavaated-uurimistööks)"
+    echo "7. [Kuidas arhiivi kasutada ja artiklis viidata](#kuidas-arhiivi-kasutada-ja-artiklis-viidata)"
+    echo "8. [⚙️ Tehniline info ja arendajatele](#tehniline-info)"
+    echo ""
+    echo "_Veebivaade: [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) — otsitav ja filtreeritav. See fail on sama info masinloetaval kujul: [exports/status.json](${RAW_EXPORTS}/status.json). Genereritud: \`$(utc_iso)\`_"
     echo ""
 
     if (( REPORT_ONLY == 1 )); then
@@ -1968,6 +1976,46 @@ write_status() {
     fi
     echo "> [!${alert_kind}]"
     echo "> ${alert_text}"
+    echo ""
+
+    # ---------- 3b. Tähelepanu koondvaade ----------
+    # Lugeja näeb kohe, kas midagi on katki, ilma et peaks tuhandeid ridu
+    # läbi kerima. Kõik loendurid on siinkohal juba laetud.
+    zero_runs=0; hist_days=30
+    for h in "${HISTORY_ROWS[@]}"; do
+      IFS=$'\t' read -r _ _ _ sc tot _ _ <<< "${h}"
+      [[ "${sc}" =~ ^[0-9]+$ && "${tot}" =~ ^[0-9]+$ ]] || continue
+      (( tot > 0 && sc == 0 )) && zero_runs=$((zero_runs+1))
+    done
+
+    echo '<a id="tahelepanu"></a>'
+    echo ""
+    echo "### 📌 Tähelepanu – mida tasub kohe vaadata"
+    echo ""
+    attn=0
+    if (( ${#FAIL_SET[@]} > 0 )); then
+      echo "- 🔴 **${#FAIL_SET[@]}** lehte ei vastanud viimasel kontrollil — [vaata loetelu](#ei-vastanud)"
+      attn=$((attn+1))
+    fi
+    if (( ${#DEAD[@]} > 0 )); then
+      echo "- ⏸️ **${#DEAD[@]}** linki on peatatud korduvate tõrgete tõttu — [vaata loetelu](#peatatud)"
+      attn=$((attn+1))
+    fi
+    if (( ${#SNAP_VERIFY_DELETED[@]} > 0 )); then
+      echo "- 🚫 **${#SNAP_VERIFY_DELETED[@]}** arhiveeritud koopiat ei leitud Wayback Machine'i indeksist — [vaata](#kustutatud-koopiad)"
+      attn=$((attn+1))
+    fi
+    if (( zero_runs > 0 )); then
+      echo "- ⚠️ **${zero_runs}** jooksu viimase ${hist_days} päeva jooksul ebaõnnestus täielikult (0% õnnestumine) — vt [jooksude ajalugu](#arhiivi-ülevaade)"
+      attn=$((attn+1))
+    fi
+    if (( ${#ROSTER_CHANGED[@]} > 0 )); then
+      echo "- 👥 **${#ROSTER_CHANGED[@]}** lehel on tuvastatud isikkooseisu muutus — [vaata registrit](./ISIKKOOSEIS-MUUDATUSED.md)"
+      attn=$((attn+1))
+    fi
+    if (( attn == 0 )); then
+      echo "_Kõik korras: ühtegi tõrget, peatatud linki, kadunud koopiat ega ebaõnnestunud jooksu ei tuvastatud._"
+    fi
     echo ""
 
     # ---------- 4. Viimased olulised muudatused ----------
@@ -2001,6 +2049,8 @@ write_status() {
     echo ""
 
     if (( ${#FAIL_SET[@]} > 0 )); then
+      echo '<a id="ei-vastanud"></a>'
+      echo ""
       echo "### 🔴 Viimasel kontrollil ei vastanud"
       echo ""
       echo "| Leht | Põhjus | Eelmine koopia |"
@@ -2122,7 +2172,46 @@ write_status() {
       echo ""
     fi
 
+    # 0% õnnestumisega jooksud ei ole „halb päev“, vaid märk sellest, et
+    # Internet Archive blokeeris jooksu (rate-limit / Connection refused).
+    if (( zero_runs > 0 )); then
+      echo "> [!WARNING]"
+      echo "> **${zero_runs}** jooksu viimase ${hist_days} päeva jooksul lõpetas **0% õnnestumisega** – kõik katsed ebaõnnestusid. See ei tähenda, et lehed kadunud oleksid: põhjuseks on tavaliselt Internet Archive'i ajutine blokeering (rate-limit, Connection refused). Varasemad koopiad on endiselt allolevas tabelis olemas."
+      echo ""
+    fi
+
+    # ---------- 6a. Kõige ebatöökindlamad lehed ----------
+    # Ülevaate tabel annab kogupildi, aga ei ütle, MILLISED lehed vaevavad.
+    # Siia kogunevad lehed, mille eluea õnnestumine on alla 80%.
+    echo "### 🎯 Kõige ebatöökindlamad lehed"
+    echo ""
+    echo "Lehed, mille eluea õnnestumine on **alla 80%** (vähemalt 3 katset). Tasub käsitsi üle vaadata: võib-olla on aadress muutunud, leht suletud või blokeerib arhiveerija. Väärtused tulevad veerust *Õnnestumine*."
+    echo ""
+    low=()
+    for u2 in "${!URL_STATS[@]}"; do
+      IFS=$'\t' read -r low_a low_ok <<< "${URL_STATS[$u2]}"
+      [[ "${low_a}" =~ ^[0-9]+$ && "${low_ok}" =~ ^[0-9]+$ ]] || continue
+      (( low_a >= 3 )) || continue
+      low_pct=$(( low_ok * 100 / low_a ))
+      (( low_pct < 80 )) || continue
+      low+=("$(printf '%03d' "${low_pct}")"$'\t'"${low_a}"$'\t'"${low_ok}"$'\t'"${u2}")
+    done
+    if (( ${#low[@]} > 0 )); then
+      echo "| Leht | Õnnestumine | Õnnestunud / katsed | Lingid |"
+      echo "|---|---|---|---|"
+      while IFS=$'\t' read -r p low_a low_ok u2; do
+        [[ -n "${u2}" ]] || continue
+        name="${URL_LABEL[$u2]:-$(default_label "$u2")}"
+        echo "| **$(md_text "${name}")** ($(ext_link "$(default_label "$u2")")) | $((10#$p))% | ${low_ok} / ${low_a} | [Ajalugu](https://web.archive.org/web/*/$(md_url "$u2")) |"
+      done < <(printf '%s\n' "${low[@]}" | LC_ALL=C sort -n | head -n 15)
+    else
+      echo "_Kõigi lehtede eluea õnnestumine on vähemalt 80%._"
+    fi
+    echo ""
+
     # ---------- 6b. Waybackist kustutatud koopiad ----------
+    echo '<a id="kustutatud-koopiad"></a>'
+    echo ""
     echo "### 🚫 Waybackist kustutatud koopiad"
     echo ""
     echo "Kontrollitakse, kas iga lehe viimane arhiveeritud koopia on Internet Archive'i Wayback Machine'is endiselt olemas (ei ole sealt kustutatud ega eemaldatud). Allpool on koopiad, mida indeksist enam ei leitud."
@@ -2148,10 +2237,12 @@ write_status() {
     echo "## Kogu arhiiv valdkondade kaupa"
     echo ""
     echo "Iga lehe kohta on kolm linki: **Ava koopia** (täpne salvestatud versioon), **Võrdle muudatusi** (näitab, kuidas leht ajas muutus) ja **Ajalugu** (kõik salvestatud hetked). Veerg **Õnnestumine** näitab lehe ajaloolist õnnestumise määra: mitu protsenti selle lehe arhiveerimiskatsetest on õnnestunud (sulgudes õnnestunud/katsed)."
+    echo ""
+    legend="**Olekute legend:** 🟢 värskelt salvestatud · 🟡 varasem koopia (selles jooksus ei uuendatud) · ⏳ ootel järgmist jooksu · 🔴 viimasel katsel ei vastanud · ↪️ aadress on ümbersuunatud"
     if (( ${#ROSTER_CHANGED[@]} > 0 )); then
-      echo ""
-      echo "👥 = lehe **isikkooseisus on tuvastatud muutus** – vaata [ISIKKOOSEIS-MUUDATUSED.md](./ISIKKOOSEIS-MUUDATUSED.md)."
+      legend+=" · 👥 lehe **isikkooseisus on tuvastatud muutus** ([register](./ISIKKOOSEIS-MUUDATUSED.md))"
     fi
+    echo "${legend}"
     echo ""
   } >> "${tmp}"
 
@@ -2188,7 +2279,26 @@ write_status() {
     CAT_LIST+=("$cat")
   done
 
+  # Valdkondade kiirviited: 2000+ realises tabelis ei leia lugeja muidu üles
+  # seda, mida otsib. Iga valdkonna juures on vastav ankur (<a id="valdkond-N">).
+  if (( ${#CAT_LIST[@]} > 1 )); then
+    cat_i=0
+    {
+      printf '**Hüppa valdkonda:** '
+      for cat in "${CAT_LIST[@]}"; do
+        cat_i=$((cat_i+1))
+        [[ "${cat_i}" -gt 1 ]] && printf ' · '
+        printf '[%s](#valdkond-%d)' "$(md_text "${cat}")" "${cat_i}"
+      done
+      echo ""
+      echo ""
+    } >> "${tmp}"
+  fi
+
+  cat_i=0
   for cat in "${CAT_LIST[@]}"; do
+    cat_i=$((cat_i+1))
+    echo "<a id=\"valdkond-${cat_i}\"></a>" >> "${tmp}"
     url_list=(); total=0; fresh_cnt=0
     PRESENT_GROUP=()
     SUBCAT_COHORT=()
@@ -2358,21 +2468,26 @@ write_status() {
     echo ""
     echo "</details>"
     echo ""
+    echo '<a id="peatatud"></a>'
+    echo ""
     echo "<details><summary><b>⏸️ Ajutiselt peatatud (mitte-töötavad) lehed</b></summary>"
     echo ""
-    echo "| Leht | Taaskontrolli kuupäev (Eesti) | Ajalugu |"
-    echo "|---|---|---|"
+    echo "Link rot'i arhiiv: lehed, mis on korduvate tõrgete tõttu ajutiselt peatatud. Veerg **Peatatud** näitab, millal leht lakkas vastamast – nii on näha, kui kaua see on maas olnud. Masinloetav kujul: [exports/link-rot.json](${RAW_EXPORTS}/link-rot.json)."
+    echo ""
+    echo "| Leht | Peatatud (Eesti) | Taaskontroll (Eesti) | Ajalugu |"
+    echo "|---|---|---|---|"
   } >> "${tmp}"
   paused=0
   for u in $(printf '%s\n' "${!DEAD[@]}" | LC_ALL=C sort); do
     dead_ts="${DEAD[$u]}"
     retry_unix=$((dead_ts + DEAD_RETRY_AFTER))
     retry_eet=$(ee_time "$retry_unix")
+    dead_eet=$(ee_time "$dead_ts")
     name="${URL_LABEL[$u]:-$(default_label "$u")}"
-    echo "| **$(md_text "$name")** ($(ext_link "$(default_label "$u")")) | ${retry_eet} | [Ajalugu](https://web.archive.org/web/*/$(md_url "$u")) |" >> "${tmp}"
+    echo "| **$(md_text "$name")** ($(ext_link "$(default_label "$u")")) | ${dead_eet} | ${retry_eet} | [Ajalugu](https://web.archive.org/web/*/$(md_url "$u")) |" >> "${tmp}"
     paused=$((paused+1))
   done
-  if (( paused == 0 )); then echo "| – | – | – |" >> "${tmp}"; fi
+  if (( paused == 0 )); then echo "| – | – | – | – |" >> "${tmp}"; fi
   {
     echo ""
     echo "</details>"
@@ -2402,6 +2517,8 @@ write_status() {
 
   # ---------- 10. Tehniline info ja arendajatele ----------
   {
+    echo '<a id="tehniline-info"></a>'
+    echo ""
     echo "## ⚙️ Tehniline info ja arendajatele"
     echo ""
     echo "<details><summary><b>Jooksu üksikasjad ja seadistus</b></summary>"

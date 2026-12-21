@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
 """detect_isikkooseis.py ühiktestid (käivitamine: python3 -m unittest discover -s tests)."""
+import csv
 import gzip
+import io
 import json
 import os
 import ssl
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 import zlib
 from datetime import datetime, timedelta, timezone
 from unittest import mock
@@ -551,6 +554,82 @@ class RenderTest(unittest.TestCase):
         rss = detect.render_rss({"items": [], "hoiatused": {}}, "https://naide.ee/feed", "https://github.com/x/y")
         self.assertNotIn("<item>", rss)
 
+    def test_render_md_sorted_chronologically(self):
+        # Kirjed tuleb järjestada sündmuse aja järgi, mitte lisamise järjekorras.
+        vana = _item(id="vana", asutus="Vana Asutus", snapshot_parast_iso="2026-01-01T00:00:00Z")
+        uus = _item(id="uus", asutus="Uus Asutus", snapshot_parast_iso="2026-03-01T00:00:00Z",
+                    avastatud_utc="2026-01-02T00:00:00Z")
+        keskmine = _item(id="kesk", asutus="Keskmine Asutus", snapshot_parast_iso="2026-02-01T00:00:00Z")
+        history = {"items": [vana, uus, keskmine], "hoiatused": {}}
+        md = detect.render_md(history, "https://naide.ee/feed")
+        self.assertLess(md.index("Uus Asutus"), md.index("Keskmine Asutus"))
+        self.assertLess(md.index("Keskmine Asutus"), md.index("Vana Asutus"))
+
+    def test_render_md_month_sections(self):
+        items = [_item(id="a%d" % i, asutus="Asutus %d" % i,
+                       snapshot_parast_iso="2026-01-%02dT00:00:00Z" % (i + 1)) for i in range(7)]
+        items.append(_item(id="b1", asutus="Veebruari Asutus", snapshot_parast_iso="2026-02-05T00:00:00Z"))
+        md = detect.render_md({"items": items, "hoiatused": {}}, "https://naide.ee/feed")
+        self.assertIn("<summary><b>jaanuar 2026</b>", md)
+        self.assertIn("<summary><b>veebruar 2026</b>", md)
+        self.assertIn("Kokkuvõte", md)
+
+    def test_render_md_delta_symbols(self):
+        md = detect.render_md({"items": [_item()], "hoiatused": {}}, "https://naide.ee/feed")
+        self.assertIn("📈", md)          # 10 -> 11 kasv
+        self.assertIn("10 → 11 (+1)", md)
+
+    def test_render_rss_channel_metadata(self):
+        rss = detect.render_rss({"items": [_item()], "hoiatused": {}},
+                                "https://naide.ee/feed", "https://github.com/x/y")
+        for tag in ("<ttl>60</ttl>", "<managingEditor>", "<generator>", "<pubDate>",
+                    "<copyright>", "<category>isikkooseis</category>"):
+            self.assertIn(tag, rss)
+        # XML peab olema läbivormindatav (sh kanali metaandmetega).
+        ET.fromstring(rss)
+
+    def test_render_rss_pubdate_on_snapshot_time(self):
+        # pubDate peab olema sündmuse (hetktõmmise) aeg, mitte tuvastusaeg.
+        it = _item(snapshot_parast_iso="2026-01-02T00:00:00Z",
+                   avastatud_utc="2026-01-09T12:00:00Z")
+        rss = detect.render_rss({"items": [it], "hoiatused": {}},
+                                "https://naide.ee/feed", "https://github.com/x/y")
+        self.assertIn("<pubDate>Fri, 02 Jan 2026 02:00:00 +0200</pubDate>", rss)
+        self.assertIn("<strong>Tuvastatud:</strong> 09.01.2026", rss)
+
+    def test_render_rss_item_title_has_date_and_delta(self):
+        rss = detect.render_rss({"items": [_item()], "hoiatused": {}},
+                                "https://naide.ee/feed", "https://github.com/x/y")
+        self.assertIn("02.01.2026 · Riigikohus: koosseis 10 → 11 (+1)", rss)
+        self.assertIn("<category>muutus:koosseis</category>", rss)
+
+    def test_render_json_feed_valid(self):
+        feed = json.loads(detect.render_json_feed(
+            {"items": [_item()], "hoiatused": {}}, "https://naide.ee/feed.json",
+            "https://github.com/x/y"))
+        self.assertEqual(feed["version"], "https://jsonfeed.org/version/1.1")
+        self.assertEqual(len(feed["items"]), 1)
+        it = feed["items"][0]
+        self.assertEqual(it["id"], "abc123")
+        self.assertEqual(it["url"], "https://naide.ee")
+        self.assertIn("Riigikohus", it["title"])
+        self.assertEqual(it["date_published"], "2026-01-02T00:00:00Z")
+
+    def test_render_csv_header_and_rows(self):
+        csv_text = detect.render_csv({"items": [_item(), _item(id="teine", asutus="Kui, komaga")]})
+        read = list(csv.reader(io.StringIO(csv_text)))
+        self.assertEqual(read[0][0], "id")
+        self.assertEqual(len(read), 3)
+        self.assertEqual({r[0] for r in read[1:]}, {"abc123", "teine"})
+        # Komaga asutuse nimi peab olema CSV-s korrektselt eskapitud.
+        self.assertIn("Kui, komaga", [r[3] for r in read[1:]])
+
+    def test_normalize_direction_zeroes_inconsistent(self):
+        it = _item(isikuid_enne=10, isikuid_parast=11, lisandus=0, lahkus=0)
+        out = detect._normalize_direction(it)
+        self.assertIsNone(out["lisandus"])
+        self.assertIsNone(out["lahkus"])
+
     def test_render_md_includes_kahtlased(self):
         hoiatus = {
             "staatus": "kahtlane",
@@ -569,6 +648,76 @@ class RenderTest(unittest.TestCase):
         md = detect.render_md(history, "https://naide.ee/feed")
         self.assertIn("Kahtlased tuvastused", md)
         self.assertIn("⚠️ kahtlane", md)
+
+
+class TimelineTest(unittest.TestCase):
+    def setUp(self):
+        detect._TIMELINE.clear()
+
+    def test_timeline_add_dedupes_same_timestamp(self):
+        detect.timeline_add("https://naide.ee", "20260102000000", 10)
+        detect.timeline_add("https://naide.ee", "20260102000000", 12)
+        self.assertEqual(detect._TIMELINE["https://naide.ee"], [("20260102000000", 12)])
+
+    def test_timeline_add_keeps_sorted_order(self):
+        detect.timeline_add("https://naide.ee", "20260103000000", 12)
+        detect.timeline_add("https://naide.ee", "20260101000000", 10)
+        self.assertEqual([ts for ts, _ in detect._TIMELINE["https://naide.ee"]],
+                         ["20260101000000", "20260103000000"])
+
+    def test_timeline_json_shape(self):
+        detect.timeline_add("https://naide.ee", "20260101000000", 10)
+        out = json.loads(detect.render_timeline_json(detect._TIMELINE, "2026-01-02T00:00:00Z"))
+        self.assertEqual(out["generated_at_utc"], "2026-01-02T00:00:00Z")
+        self.assertEqual(out["asutused"][0]["url"], "https://naide.ee")
+        self.assertEqual(out["asutused"][0]["punktid"], [["2026-01-01T00:00:00Z", 10]])
+
+    def test_timeline_roundtrip_tsv(self):
+        detect.timeline_add("https://naide.ee", "20260101000000", 10)
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "tl.tsv")
+            detect.save_timeline(path)
+            again = detect.load_timeline(path)
+        self.assertEqual(again, {"https://naide.ee": [("20260101000000", 10)]})
+
+    def test_seed_from_baseline_respects_anonymity(self):
+        baseline = {
+            "https://suur.ee": {"wayback_ts": "20260101000000", "isikute_arv": 12},
+            "https://vaike.ee": {"wayback_ts": "20260101000000", "isikute_arv": 3},
+            "https://politsei.ee/jaoskond": {"wayback_ts": "20260101000000", "isikute_arv": 10},
+        }
+        lookup = {"https://politsei.ee/jaoskond": {"alarühm": "Riik - Jõustruktuurid ja staabid"}}
+        seeded = detect.seed_timeline_from_baseline(baseline, lookup)
+        self.assertEqual(seeded, 1)
+        self.assertIn("https://suur.ee", detect._TIMELINE)
+        self.assertNotIn("https://vaike.ee", detect._TIMELINE)      # alla K_ANONYMITY
+        self.assertNotIn("https://politsei.ee/jaoskond", detect._TIMELINE)  # alla SECURITY_MIN_ROSTER
+
+
+class ValdkondFeedTest(unittest.TestCase):
+    def test_valdkond_feeds_group_items(self):
+        lookup = {
+            "https://a.ee": {"alarühm": "Riik - Ministeeriumid"},
+            "https://b.ee": {"alarühm": "Riik - Ametid"},
+            "https://c.ee": {"alarühm": "Maakonnad - Tartumaa"},
+        }
+        items = [
+            _item(id="1", final_url="https://a.ee", asutus="A"),
+            _item(id="2", final_url="https://b.ee", asutus="B"),
+            _item(id="3", final_url="https://c.ee", asutus="C"),
+        ]
+        feeds = detect.render_valdkond_feeds(
+            {"items": items, "hoiatused": {}, "generated_at_utc": "2026-01-02T00:00:00Z"},
+            "https://naide.ee/exports/roster-muudatused.xml", "https://github.com/x/y",
+            status_lookup=lookup)
+        self.assertEqual(sorted(feeds), ["roster-maakonnad.xml", "roster-riik.xml"])
+        self.assertEqual(feeds["roster-riik.xml"]["nimi"], "Riik")
+        self.assertEqual(len(feeds["roster-riik.xml"]["kirjed"]), 2)
+        self.assertTrue(feeds["roster-riik.xml"]["url"].endswith("/exports/roster-riik.xml"))
+
+    def test_valdkond_slug_ascii(self):
+        self.assertEqual(detect._valdkond_slug("Maakonnad"), "maakonnad")
+        self.assertEqual(detect._valdkond_slug("Väljaanded & Meedia"), "valjaanded-meedia")
 
 
 # ---------------------------------------------------------------------------
@@ -858,6 +1007,8 @@ class MainLocalTest(unittest.TestCase):
             jfile = os.path.join(d, "history.json")
             rss = os.path.join(d, "feed.xml")
             md = os.path.join(d, "CHANGELOG.md")
+            jfeed = os.path.join(d, "feed.json")
+            csvfile = os.path.join(d, "muudatused.csv")
             argv = [
                 "detect_isikkooseis.py",
                 "--local-current", cur,
@@ -867,12 +1018,18 @@ class MainLocalTest(unittest.TestCase):
                 "--json", jfile,
                 "--rss", rss,
                 "--changelog", md,
+                "--json-feed", jfeed,
+                "--csv", csvfile,
                 "--workers", "1",
             ]
             with mock.patch("sys.argv", argv):
                 rc = detect.main()
             self.assertEqual(rc, 0)
             self.assertTrue(os.path.exists(jfile))
+            # Uued väljundid (JSON Feed, CSV) peavad samuti tekkima – ja
+            # temp-kataloogi, mitte repositooriumi exports/ alla.
+            self.assertTrue(os.path.exists(jfeed))
+            self.assertTrue(os.path.exists(csvfile))
             with open(jfile, encoding="utf-8") as fh:
                 history = json.load(fh)
             # 6 -> 5 muutus on tuvastatud ja emiteeritud (üle k-anonüümsuse läve).
