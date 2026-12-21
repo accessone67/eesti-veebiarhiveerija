@@ -31,13 +31,13 @@ jobs:
         run: bash -n archive.sh dedupe.sh mirror_archive_today.sh verify_autorsus.sh
 
       - name: Pythoni süntaksikontroll
-        run: python3 -m py_compile detect_isikkooseis.py roster_extract.py coverage_report.py verify_snapshots.py build_api.py weekly_digest.py
+        run: python3 -m py_compile detect_isikkooseis.py roster_extract.py coverage_report.py verify_snapshots.py build_api.py weekly_digest.py dns_check.py watchlist_log.py backfill_timeline.py pr_url_check.py
 
       - name: Ruff (Pythoni linter)
         run: |
           set -euo pipefail
           pip install --quiet ruff
-          ruff check --select E4,E7,E9,F detect_isikkooseis.py roster_extract.py coverage_report.py verify_snapshots.py build_api.py weekly_digest.py
+          ruff check --select E4,E7,E9,F detect_isikkooseis.py roster_extract.py coverage_report.py verify_snapshots.py build_api.py weekly_digest.py dns_check.py watchlist_log.py backfill_timeline.py pr_url_check.py
 
       - name: Mypy (tüübikontroll)
         run: |
@@ -45,7 +45,8 @@ jobs:
           pip install --quiet mypy
           mypy --ignore-missing-imports --follow-imports=skip \
                detect_isikkooseis.py roster_extract.py coverage_report.py verify_snapshots.py \
-               build_api.py weekly_digest.py
+               build_api.py weekly_digest.py dns_check.py watchlist_log.py \
+               backfill_timeline.py pr_url_check.py
 
       - name: ShellCheck
         run: |

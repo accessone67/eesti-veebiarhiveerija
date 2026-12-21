@@ -1,0 +1,1947 @@
+{
+ "schema": "eesti-veebiarhiiv/dns",
+ "schema_version": 1,
+ "generated_at_utc": "2026-12-21T09:20:04Z",
+ "kontrollitud": 323,
+ "ei_resolvi": 0,
+ "domeenid": [
+  {
+   "domeen": "112.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.112.ee/et/haeirekeskus"
+  },
+  {
+   "domeen": "advokatuur.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://advokatuur.ee/et/advokatuurist/kontakt"
+  },
+  {
+   "domeen": "agri.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://agri.ee/kontakt"
+  },
+  {
+   "domeen": "airport.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://airport.ee/kontaktid/"
+  },
+  {
+   "domeen": "ajaloomuuseum.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://ajaloomuuseum.ee/kontakt"
+  },
+  {
+   "domeen": "akadeemia.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.akadeemia.ee/kontakt/"
+  },
+  {
+   "domeen": "aki.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.aki.ee/kontakt"
+  },
+  {
+   "domeen": "alutagusevald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.alutagusevald.ee/kontakt"
+  },
+  {
+   "domeen": "anija.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/"
+  },
+  {
+   "domeen": "annestiil.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://annestiil.delfi.ee/"
+  },
+  {
+   "domeen": "antsla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://antsla.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/"
+  },
+  {
+   "domeen": "arenduskeskused.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.arenduskeskused.ee/meeskond/"
+  },
+  {
+   "domeen": "aripaev.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.aripaev.ee/"
+  },
+  {
+   "domeen": "artun.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.artun.ee/et/kontakt/"
+  },
+  {
+   "domeen": "arvamus.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://arvamus.delfi.ee/"
+  },
+  {
+   "domeen": "astangu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.astangu.ee/et/koik-kontaktid"
+  },
+  {
+   "domeen": "audiitorkogu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.audiitorkogu.ee/est/tootajad"
+  },
+  {
+   "domeen": "bns.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.bns.ee/"
+  },
+  {
+   "domeen": "concert.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://concert.ee/kontakt/"
+  },
+  {
+   "domeen": "cr14.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.cr14.ee/about-us/"
+  },
+  {
+   "domeen": "delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.delfi.ee/"
+  },
+  {
+   "domeen": "diplomaatia.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://diplomaatia.ee/"
+  },
+  {
+   "domeen": "draamateater.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.draamateater.ee/kontakt/"
+  },
+  {
+   "domeen": "dv.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.dv.ee/"
+  },
+  {
+   "domeen": "eadse.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://eadse.ee/organisatsioon/kontakt/"
+  },
+  {
+   "domeen": "eamt.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://eamt.ee/uldinfo/kontaktid/"
+  },
+  {
+   "domeen": "eans.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.eans.ee/vota-meiega-uhendust"
+  },
+  {
+   "domeen": "edasi.org",
+   "ok": true,
+   "viga": "",
+   "url": "https://edasi.org/"
+  },
+  {
+   "domeen": "eesti.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.eesti.ee/eraisik/et/kontaktid"
+  },
+  {
+   "domeen": "eestikirik.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://eestikirik.ee/"
+  },
+  {
+   "domeen": "eestiloto.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.eestiloto.ee/kontakt"
+  },
+  {
+   "domeen": "eestinaine.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://eestinaine.delfi.ee/"
+  },
+  {
+   "domeen": "eestinoorsooteater.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.eestinoorsooteater.ee/teater/kontakt/"
+  },
+  {
+   "domeen": "eestipank.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.eestipank.ee/kontakt"
+  },
+  {
+   "domeen": "eestiraadio.err.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://eestiraadio.err.ee/vikerraadio"
+  },
+  {
+   "domeen": "egt.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.egt.ee/kontakt"
+  },
+  {
+   "domeen": "ehitusuudised.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ehitusuudised.ee/"
+  },
+  {
+   "domeen": "eis.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://eis.ee/meist/kontaktid/"
+  },
+  {
+   "domeen": "ekei.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ekei.ee/et/ekei-kui-organisatsioon/kontaktandmed"
+  },
+  {
+   "domeen": "eki.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://eki.ee/kontakt/"
+  },
+  {
+   "domeen": "ekspress.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://ekspress.delfi.ee/"
+  },
+  {
+   "domeen": "elering.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.elering.ee/kontakt"
+  },
+  {
+   "domeen": "elron.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://elron.ee/uldinfo/uldkontaktid"
+  },
+  {
+   "domeen": "elva.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.elva.ee/kontaktid"
+  },
+  {
+   "domeen": "elvl.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://elvl.ee/kontakt"
+  },
+  {
+   "domeen": "emta.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.emta.ee/kontakt"
+  },
+  {
+   "domeen": "emu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.emu.ee/kontaktid"
+  },
+  {
+   "domeen": "endla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.endla.ee/inimesed/administratsioon"
+  },
+  {
+   "domeen": "energia.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.energia.ee/ettevottest/kontaktid"
+  },
+  {
+   "domeen": "epa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.epa.ee/kontakt"
+  },
+  {
+   "domeen": "erjk.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.erjk.ee/et/kontaktinfo"
+  },
+  {
+   "domeen": "erm.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.erm.ee/inimesed/"
+  },
+  {
+   "domeen": "err.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.err.ee/"
+  },
+  {
+   "domeen": "erso.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://erso.ee/kontakt/"
+  },
+  {
+   "domeen": "esm.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://esm.ee/muuseumist/kontakt/"
+  },
+  {
+   "domeen": "espa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.espa.ee/"
+  },
+  {
+   "domeen": "estinst.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://estinst.ee/kontakt/"
+  },
+  {
+   "domeen": "estonianworld.com",
+   "ok": true,
+   "viga": "",
+   "url": "https://estonianworld.com/"
+  },
+  {
+   "domeen": "etag.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://etag.ee/eesti-teadusagentuur/kontaktid/"
+  },
+  {
+   "domeen": "evm.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://evm.ee/kontakt"
+  },
+  {
+   "domeen": "evr.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.evr.ee/et/kontakt/uldkontaktid"
+  },
+  {
+   "domeen": "fi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.fi.ee/et/finantsinspektsioon/kontaktid"
+  },
+  {
+   "domeen": "filmi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://filmi.ee/tegijale/instituut/noukogu/"
+  },
+  {
+   "domeen": "fin.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.fin.ee/riigihanked-riigiabi-osalused/riigihanked/kontaktid"
+  },
+  {
+   "domeen": "fiu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://fiu.ee/kontakt"
+  },
+  {
+   "domeen": "geenius.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://geenius.delfi.ee/"
+  },
+  {
+   "domeen": "haademeeste.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://haademeeste.ee/kontakt"
+  },
+  {
+   "domeen": "haapsalu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://haapsalu.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/"
+  },
+  {
+   "domeen": "haljala.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.haljala.ee/kontakt"
+  },
+  {
+   "domeen": "harjuelu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://harjuelu.ee/"
+  },
+  {
+   "domeen": "harku.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.harku.ee/kontaktid"
+  },
+  {
+   "domeen": "harno.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://harno.ee/kontakt"
+  },
+  {
+   "domeen": "hiiuleht.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://hiiuleht.ee/"
+  },
+  {
+   "domeen": "hiiumaahaigla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://hiiumaahaigla.ee/haigla.html"
+  },
+  {
+   "domeen": "hm.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.hm.ee/kontakt"
+  },
+  {
+   "domeen": "hol.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.hol.ee/et/kontakt"
+  },
+  {
+   "domeen": "hoolekandeteenused.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.hoolekandeteenused.ee/kontakt/"
+  },
+  {
+   "domeen": "icds.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://icds.ee/et/kontakt/"
+  },
+  {
+   "domeen": "imelineajalugu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.imelineajalugu.ee/"
+  },
+  {
+   "domeen": "imelineteadus.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.imelineteadus.ee/"
+  },
+  {
+   "domeen": "info.err.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://info.err.ee/kontaktid"
+  },
+  {
+   "domeen": "integratsioon.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.integratsioon.ee/kontaktid"
+  },
+  {
+   "domeen": "itk.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.itk.ee/kontakt"
+  },
+  {
+   "domeen": "ivkh.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ivkh.ee/"
+  },
+  {
+   "domeen": "ivol.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://ivol.ee/organisatsioon/kontakt/"
+  },
+  {
+   "domeen": "jarvateataja.postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://jarvateataja.postimees.ee/"
+  },
+  {
+   "domeen": "jarvavald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/"
+  },
+  {
+   "domeen": "jmh.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.jmh.ee/kontakt/"
+  },
+  {
+   "domeen": "joelahtme.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://joelahtme.ee/kontakt"
+  },
+  {
+   "domeen": "jogevahaigla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://jogevahaigla.ee/kontaktid/"
+  },
+  {
+   "domeen": "johvi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/"
+  },
+  {
+   "domeen": "justdigi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.justdigi.ee/kontakt"
+  },
+  {
+   "domeen": "kadrina.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/"
+  },
+  {
+   "domeen": "kaitseinvesteeringud.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kaitseinvesteeringud.ee/organisatsioon/kontaktid/"
+  },
+  {
+   "domeen": "kaitseliit.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kaitseliit.ee/et/kontakt/"
+  },
+  {
+   "domeen": "kaitseministeerium.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kaitseministeerium.ee/kontakt"
+  },
+  {
+   "domeen": "kambja.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kambja.ee/kontakt"
+  },
+  {
+   "domeen": "kanal2.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kanal2.ee/et"
+  },
+  {
+   "domeen": "kanepi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kanepi.ee/kontakt"
+  },
+  {
+   "domeen": "kapo.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kapo.ee/et/content/kontaktid/"
+  },
+  {
+   "domeen": "kastre.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/"
+  },
+  {
+   "domeen": "kbfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kbfi.ee/keaf/tootajad/"
+  },
+  {
+   "domeen": "keeleamet.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.keeleamet.ee/kontakt"
+  },
+  {
+   "domeen": "kehtna.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kehtna.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/"
+  },
+  {
+   "domeen": "keila.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://keila.ee/kontakt"
+  },
+  {
+   "domeen": "kemit.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kemit.ee/kontakt"
+  },
+  {
+   "domeen": "keskhaigla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.keskhaigla.ee/haiglast/uldkontaktid"
+  },
+  {
+   "domeen": "keskkonnaagentuur.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://keskkonnaagentuur.ee/kontakt"
+  },
+  {
+   "domeen": "keskkonnaamet.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://keskkonnaamet.ee/kontakt"
+  },
+  {
+   "domeen": "kihnu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kihnu.ee/juhtimine/vallavalitsus/kontaktid/"
+  },
+  {
+   "domeen": "kiilivald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kiilivald.ee/kontakt"
+  },
+  {
+   "domeen": "kik.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kik.ee/et/kontaktid"
+  },
+  {
+   "domeen": "kirmus.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kirmus.ee/et/meist/tootajad"
+  },
+  {
+   "domeen": "kliimaministeerium.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kliimaministeerium.ee/kontakt"
+  },
+  {
+   "domeen": "kliinikum.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kliinikum.ee/haiglast/kontaktid/"
+  },
+  {
+   "domeen": "kogu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kogu.ee/kontakt/"
+  },
+  {
+   "domeen": "kohila.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kohila.ee/vald-uudised-ja-kontakt/valla-info/kontakt/"
+  },
+  {
+   "domeen": "kohtla-jarve.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kohtla-jarve.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/"
+  },
+  {
+   "domeen": "kohus.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus"
+  },
+  {
+   "domeen": "konkurentsiamet.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.konkurentsiamet.ee/kontakt"
+  },
+  {
+   "domeen": "kosevald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kosevald.ee/kontakt"
+  },
+  {
+   "domeen": "kov.torva.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kov.torva.ee/kontakt"
+  },
+  {
+   "domeen": "kpkoda.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kpkoda.ee/koda/koik-kontaktid/"
+  },
+  {
+   "domeen": "kra.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kra.ee/ametist/kontaktid/"
+  },
+  {
+   "domeen": "kroonika.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kroonika.delfi.ee/"
+  },
+  {
+   "domeen": "kuku.postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kuku.postimees.ee/"
+  },
+  {
+   "domeen": "kul.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kul.ee/kontakt"
+  },
+  {
+   "domeen": "kulka.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kulka.ee/meist/tootajad"
+  },
+  {
+   "domeen": "kultuurileht.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kultuurileht.ee/kontakt/"
+  },
+  {
+   "domeen": "kunstimuuseum.ekm.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad"
+  },
+  {
+   "domeen": "kutsekoda.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kutsekoda.ee/kontakt/"
+  },
+  {
+   "domeen": "kuusalu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.kuusalu.ee/kontakt"
+  },
+  {
+   "domeen": "kvak.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://kvak.ee/kontakt/"
+  },
+  {
+   "domeen": "laaneharju.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://laaneharju.ee/kontakt"
+  },
+  {
+   "domeen": "laanemaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://laanemaa.ee/"
+  },
+  {
+   "domeen": "laanenigula.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.laanenigula.ee/kontakt"
+  },
+  {
+   "domeen": "laanerannavald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.laanerannavald.ee/kontakt"
+  },
+  {
+   "domeen": "labris.agri.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://labris.agri.ee/kontaktid"
+  },
+  {
+   "domeen": "lastehaigla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.lastehaigla.ee/patsient-ja-pere/infoabi/olulised-telefonid"
+  },
+  {
+   "domeen": "leh.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.leh.ee/kontakt/tootajad"
+  },
+  {
+   "domeen": "lennuakadeemia.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://lennuakadeemia.ee/kontakt/tootajad/juhtkond"
+  },
+  {
+   "domeen": "levila.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.levila.ee/"
+  },
+  {
+   "domeen": "levira.com",
+   "ok": true,
+   "viga": "",
+   "url": "https://levira.com/et-ee/contact-us"
+  },
+  {
+   "domeen": "loksalinn.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://loksalinn.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/"
+  },
+  {
+   "domeen": "loodusmuuseum.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://loodusmuuseum.ee/et/team"
+  },
+  {
+   "domeen": "lounaleht.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.lounaleht.ee/"
+  },
+  {
+   "domeen": "lounapostimees.postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://lounapostimees.postimees.ee/"
+  },
+  {
+   "domeen": "luunja.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://luunja.ee/vald-uudised-ja-kontakt/kontakt/"
+  },
+  {
+   "domeen": "lyganuse.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://lyganuse.ee/vald-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/"
+  },
+  {
+   "domeen": "maakodu.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://maakodu.delfi.ee/"
+  },
+  {
+   "domeen": "maaleht.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://maaleht.delfi.ee/"
+  },
+  {
+   "domeen": "maardu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://maardu.ee/kontakt"
+  },
+  {
+   "domeen": "maaruum.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://maaruum.ee/kontakt"
+  },
+  {
+   "domeen": "marjamaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad"
+  },
+  {
+   "domeen": "meedialiit.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://meedialiit.ee/liikmed/"
+  },
+  {
+   "domeen": "meremuuseum.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://meremuuseum.ee/organisatsioonist/kontakt/"
+  },
+  {
+   "domeen": "mes.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://mes.ee/kontakt"
+  },
+  {
+   "domeen": "metk.agri.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://metk.agri.ee/kontakt"
+  },
+  {
+   "domeen": "metrosert.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://metrosert.ee/kontakt/"
+  },
+  {
+   "domeen": "mil.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://mil.ee/kontakt/"
+  },
+  {
+   "domeen": "mke.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.mke.ee/"
+  },
+  {
+   "domeen": "mkm.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://mkm.ee/kontakt"
+  },
+  {
+   "domeen": "mu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.mu.ee/"
+  },
+  {
+   "domeen": "muhu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://muhu.ee/vald-uudised-ja-kontakt/kontakt/kontaktid/"
+  },
+  {
+   "domeen": "muinsuskaitseamet.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.muinsuskaitseamet.ee/kontakt"
+  },
+  {
+   "domeen": "mulgivald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/"
+  },
+  {
+   "domeen": "mustvee.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://mustvee.ee/kontaktid/"
+  },
+  {
+   "domeen": "muurileht.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.muurileht.ee/"
+  },
+  {
+   "domeen": "narva-joesuu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://narva-joesuu.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/"
+  },
+  {
+   "domeen": "narva.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.narva.ee/kontakt"
+  },
+  {
+   "domeen": "narvahaigla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://narvahaigla.ee/et/kontaktid"
+  },
+  {
+   "domeen": "neti.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.neti.ee/teema/INFO_JA_MEEDIA/Ajalehed/"
+  },
+  {
+   "domeen": "news.err.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://news.err.ee/"
+  },
+  {
+   "domeen": "nooruse.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.nooruse.ee/kontakt/"
+  },
+  {
+   "domeen": "notar.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.notar.ee/notarite-koda/meie-inimesed/"
+  },
+  {
+   "domeen": "nvv.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://nvv.ee/kontakt"
+  },
+  {
+   "domeen": "objektiiv.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://objektiiv.ee/"
+  },
+  {
+   "domeen": "ohtuleht.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ohtuleht.ee/"
+  },
+  {
+   "domeen": "oiguskantsler.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.oiguskantsler.ee/meist/ametkond"
+  },
+  {
+   "domeen": "ojk.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://ojk.ee/kontakt"
+  },
+  {
+   "domeen": "omamaitse.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://omamaitse.delfi.ee/"
+  },
+  {
+   "domeen": "omnivagroup.com",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.omnivagroup.com/et/kontaktid/"
+  },
+  {
+   "domeen": "online.le.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://online.le.ee/"
+  },
+  {
+   "domeen": "opera.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://opera.ee/et/kontakt/"
+  },
+  {
+   "domeen": "opleht.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.opleht.ee/"
+  },
+  {
+   "domeen": "otepaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.otepaa.ee/kontakt"
+  },
+  {
+   "domeen": "paide.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/"
+  },
+  {
+   "domeen": "pallasart.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://pallasart.ee/main-page/kontakt/"
+  },
+  {
+   "domeen": "parnu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://parnu.ee/kontaktid"
+  },
+  {
+   "domeen": "parnu.postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://parnu.postimees.ee/"
+  },
+  {
+   "domeen": "peipsivald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.peipsivald.ee/kontakt"
+  },
+  {
+   "domeen": "perejakodu.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://perejakodu.delfi.ee/"
+  },
+  {
+   "domeen": "ph.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ph.ee/et/kontaktid"
+  },
+  {
+   "domeen": "pohja-sakala.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.pohja-sakala.ee/kontakt"
+  },
+  {
+   "domeen": "pohjarannik.postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://pohjarannik.postimees.ee/"
+  },
+  {
+   "domeen": "pol.parnumaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://pol.parnumaa.ee/"
+  },
+  {
+   "domeen": "politsei.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.politsei.ee/et/kontaktid/politsei-_ja_piirivalveamet"
+  },
+  {
+   "domeen": "poltsamaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad"
+  },
+  {
+   "domeen": "polva.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://polva.ee/kontaktid/"
+  },
+  {
+   "domeen": "polvahgl.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.polvahgl.ee/kontakt/"
+  },
+  {
+   "domeen": "polvamaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.polvamaa.ee/polvamaa-omavalitsuste-liit/kontakt/"
+  },
+  {
+   "domeen": "postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.postimees.ee/"
+  },
+  {
+   "domeen": "pparnumaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.pparnumaa.ee/vald-uudised-ja-kontakt/kontakt/uldkontaktid-ja-teenistujad"
+  },
+  {
+   "domeen": "president.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://president.ee/kontakt"
+  },
+  {
+   "domeen": "pria.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://pria.ee/teenistujad"
+  },
+  {
+   "domeen": "prokuratuur.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed"
+  },
+  {
+   "domeen": "pta.agri.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://pta.agri.ee/kontakt"
+  },
+  {
+   "domeen": "ra.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ra.ee/kontakt/"
+  },
+  {
+   "domeen": "raasiku.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://raasiku.ee/vald-uudised-kontaktandmed/kontaktid-info/uldkontaktid-teenistujad"
+  },
+  {
+   "domeen": "rae.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid"
+  },
+  {
+   "domeen": "rakvere.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://rakvere.ee/kontakt"
+  },
+  {
+   "domeen": "rakvereteater.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rakvereteater.ee/kontakt"
+  },
+  {
+   "domeen": "rakverevald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://rakverevald.ee/vald-kontakt-ja-uudised/kontakt-ja-info/kontakt/"
+  },
+  {
+   "domeen": "rapina.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rapina.ee/kontakt/"
+  },
+  {
+   "domeen": "rapla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://rapla.ee/vald-uudised-ja-kontakt/valla-info/kontakt/"
+  },
+  {
+   "domeen": "raplahaigla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://raplahaigla.ee/kontakt/"
+  },
+  {
+   "domeen": "rara.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rara.ee/kontakt/"
+  },
+  {
+   "domeen": "ravimiamet.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ravimiamet.ee/kontakt"
+  },
+  {
+   "domeen": "rbestonia.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rbestonia.ee/kontaktid/"
+  },
+  {
+   "domeen": "regionaalhaigla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.regionaalhaigla.ee/kontaktid-ja-asukoht/uldkontakt-ja-rekvisiidid"
+  },
+  {
+   "domeen": "rescue.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rescue.ee/et/kontaktid/paasteamet"
+  },
+  {
+   "domeen": "rh.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rh.ee/registratuuri-kontakt/"
+  },
+  {
+   "domeen": "ria.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ria.ee/kontakt"
+  },
+  {
+   "domeen": "riha.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.riha.ee/"
+  },
+  {
+   "domeen": "riigikantselei.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://riigikantselei.ee/kontakt"
+  },
+  {
+   "domeen": "riigikogu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.riigikogu.ee/riigikogu/riigikogu-kantselei/kontaktid/"
+  },
+  {
+   "domeen": "riigikohus.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.riigikohus.ee/et/kontakt/kontaktid"
+  },
+  {
+   "domeen": "riigikontroll.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.riigikontroll.ee/kontakt"
+  },
+  {
+   "domeen": "riigilaevastik.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://riigilaevastik.ee/kontakt"
+  },
+  {
+   "domeen": "riigiteataja.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.riigiteataja.ee/tagasiside"
+  },
+  {
+   "domeen": "riikliklepitaja.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.riikliklepitaja.ee/riikliku-lepitaja-kantselei/tootajate-kontaktandmed/"
+  },
+  {
+   "domeen": "rik.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rik.ee/et/asutusest/kontaktid"
+  },
+  {
+   "domeen": "riks.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.riks.ee/meist/kontaktid"
+  },
+  {
+   "domeen": "rit.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rit.ee/kontakt"
+  },
+  {
+   "domeen": "rkas.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://rkas.ee/et/kontakt"
+  },
+  {
+   "domeen": "rmit.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rmit.ee/kontakt"
+  },
+  {
+   "domeen": "rmk.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://rmk.ee/kontaktid/"
+  },
+  {
+   "domeen": "rol.raplamaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://rol.raplamaa.ee/rol/rol-buroo/"
+  },
+  {
+   "domeen": "rougevald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://rougevald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/"
+  },
+  {
+   "domeen": "rtk.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.rtk.ee/kontakt"
+  },
+  {
+   "domeen": "ruhnu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://ruhnu.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/"
+  },
+  {
+   "domeen": "rus.delfi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://rus.delfi.ee/"
+  },
+  {
+   "domeen": "rus.err.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://rus.err.ee/"
+  },
+  {
+   "domeen": "rus.postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://rus.postimees.ee/"
+  },
+  {
+   "domeen": "saarde.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://saarde.ee/kontakt"
+  },
+  {
+   "domeen": "saarehaigla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://saarehaigla.ee/kontakt/"
+  },
+  {
+   "domeen": "saaremaavald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.saaremaavald.ee/kontakt"
+  },
+  {
+   "domeen": "saartehaal.postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://saartehaal.postimees.ee/"
+  },
+  {
+   "domeen": "saarteliinid.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://saarteliinid.ee/kontakt/"
+  },
+  {
+   "domeen": "sakala.postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://sakala.postimees.ee/"
+  },
+  {
+   "domeen": "sakuvald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://sakuvald.ee/vald-uudised-ja-kontakt/kontakt-uudised-ja-teated/kontakt/"
+  },
+  {
+   "domeen": "salmh.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.salmh.ee/kontakt/"
+  },
+  {
+   "domeen": "sauevald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad"
+  },
+  {
+   "domeen": "setomaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://setomaa.ee/vald-uudised-ja-kontakt/valla-info/kontakt/"
+  },
+  {
+   "domeen": "sillamae.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad"
+  },
+  {
+   "domeen": "sirp.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.sirp.ee/"
+  },
+  {
+   "domeen": "sisekaitse.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.sisekaitse.ee/kontaktid"
+  },
+  {
+   "domeen": "siseministeerium.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.siseministeerium.ee/kontakt"
+  },
+  {
+   "domeen": "sm.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.sm.ee/kontakt"
+  },
+  {
+   "domeen": "smit.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.smit.ee/et/kontaktid"
+  },
+  {
+   "domeen": "sonumid.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://sonumid.ee/"
+  },
+  {
+   "domeen": "sonumitooja.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://sonumitooja.ee/"
+  },
+  {
+   "domeen": "sotsiaalkindlustusamet.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://sotsiaalkindlustusamet.ee/kontakt"
+  },
+  {
+   "domeen": "stat.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.stat.ee/et/statistikaamet/kontakt"
+  },
+  {
+   "domeen": "sudalinnateater.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.sudalinnateater.ee/"
+  },
+  {
+   "domeen": "tai.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tai.ee/et/kontakt"
+  },
+  {
+   "domeen": "tallinn.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tallinn.ee/et/kontakt"
+  },
+  {
+   "domeen": "taltech.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://taltech.ee/kontaktid"
+  },
+  {
+   "domeen": "tapa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tapa.ee/kontakt"
+  },
+  {
+   "domeen": "tartu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://tartu.ee/kontaktid"
+  },
+  {
+   "domeen": "tartu.postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://tartu.postimees.ee/"
+  },
+  {
+   "domeen": "tartumaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tartumaa.ee/kontakt"
+  },
+  {
+   "domeen": "tartuteataja.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://tartuteataja.ee/"
+  },
+  {
+   "domeen": "tartuvald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://tartuvald.ee/kontakt"
+  },
+  {
+   "domeen": "tehik.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tehik.ee/kontakt"
+  },
+  {
+   "domeen": "telegram.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.telegram.ee/"
+  },
+  {
+   "domeen": "terviseamet.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.terviseamet.ee/kontakt"
+  },
+  {
+   "domeen": "tervisekassa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://tervisekassa.ee/tervisekassa/kontakt"
+  },
+  {
+   "domeen": "tervisemuuseum.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://tervisemuuseum.ee/meist/asutuse-andmed/"
+  },
+  {
+   "domeen": "tf.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tf.ee/et/organisatsiooni-struktuur"
+  },
+  {
+   "domeen": "ti.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ti.ee/kontakt"
+  },
+  {
+   "domeen": "tktk.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tktk.ee/korgkool/kontaktid/"
+  },
+  {
+   "domeen": "tlu.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tlu.ee/kontakt"
+  },
+  {
+   "domeen": "tootukassa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tootukassa.ee/et/kontaktid/juhatus-ja-noukogu"
+  },
+  {
+   "domeen": "torivald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.torivald.ee/kontakt"
+  },
+  {
+   "domeen": "transpordiamet.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://transpordiamet.ee/kontakt"
+  },
+  {
+   "domeen": "ts.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ts.ee/uldkontakt/"
+  },
+  {
+   "domeen": "ttja.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://ttja.ee/kontakt"
+  },
+  {
+   "domeen": "ttk.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ttk.ee/et/kontaktileht"
+  },
+  {
+   "domeen": "tv3.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tv3.ee/"
+  },
+  {
+   "domeen": "tyri.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tyri.ee/kontakt"
+  },
+  {
+   "domeen": "ugala.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.ugala.ee/teatrist/kontakt/"
+  },
+  {
+   "domeen": "ut.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://ut.ee/et/kontakt"
+  },
+  {
+   "domeen": "uueduudised.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://uueduudised.ee/"
+  },
+  {
+   "domeen": "v-maarja.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://v-maarja.ee/kontakt"
+  },
+  {
+   "domeen": "vald.hiiumaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://vald.hiiumaa.ee/kontakt"
+  },
+  {
+   "domeen": "valga.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://valga.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/"
+  },
+  {
+   "domeen": "valgahaigla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://valgahaigla.ee/kontakt/"
+  },
+  {
+   "domeen": "valimised.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.valimised.ee/et/kontaktandmed"
+  },
+  {
+   "domeen": "valisluureamet.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://valisluureamet.ee/"
+  },
+  {
+   "domeen": "valitsus.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://valitsus.ee/peaminister-ministrid/peaminister/peaministri-buroo"
+  },
+  {
+   "domeen": "vana.svm.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.vana.svm.ee/"
+  },
+  {
+   "domeen": "vanemuine.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://vanemuine.ee/info/kontakt/"
+  },
+  {
+   "domeen": "vanglateenistus.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://vanglateenistus.ee/asutus-uudised-ja-kontaktid/kontakt/vanglate-osakond"
+  },
+  {
+   "domeen": "viimsi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://viimsi.ee/kontaktid"
+  },
+  {
+   "domeen": "viljandi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/"
+  },
+  {
+   "domeen": "viljandihaigla.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://viljandihaigla.ee/kontaktid-ja-arveinfo/"
+  },
+  {
+   "domeen": "viljandivald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.viljandivald.ee/kontakt"
+  },
+  {
+   "domeen": "vinnivald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/"
+  },
+  {
+   "domeen": "virol.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://virol.ee/"
+  },
+  {
+   "domeen": "viru-nigula.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://viru-nigula.ee/uldkontaktid"
+  },
+  {
+   "domeen": "virumaateataja.postimees.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://virumaateataja.postimees.ee/"
+  },
+  {
+   "domeen": "vm.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://vm.ee/kontakt"
+  },
+  {
+   "domeen": "vol.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://vol.ee/kontakt/"
+  },
+  {
+   "domeen": "volinik.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.volinik.ee/vota-meiega-uhendust.html"
+  },
+  {
+   "domeen": "vooremaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.vooremaa.ee/"
+  },
+  {
+   "domeen": "vormsi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/"
+  },
+  {
+   "domeen": "voru.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.voru.ee/kontakt"
+  },
+  {
+   "domeen": "vorumaa.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://vorumaa.ee/meist/kontakt/"
+  },
+  {
+   "domeen": "vorumaateataja.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.vorumaateataja.ee/"
+  },
+  {
+   "domeen": "voruvald.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://voruvald.ee/kontakt"
+  },
+  {
+   "domeen": "wi.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://wi.ee/instituudist/tuutaja"
+  },
+  {
+   "domeen": "xn--jgeva-dua.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad"
+  }
+ ]
+}

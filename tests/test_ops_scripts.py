@@ -1,0 +1,203 @@
+# -*- coding: utf-8 -*-
+"""Operatsiooniskriptide testid: dns_check, watchlist_log, backfill_timeline, pr_url_check."""
+import json
+import os
+import socket
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+import backfill_timeline  # noqa: E402
+import detect_isikkooseis as detect  # noqa: E402
+import dns_check  # noqa: E402
+import pr_url_check  # noqa: E402
+import watchlist_log  # noqa: E402
+
+
+# ---------------------------------------------------------------------------
+# dns_check
+# ---------------------------------------------------------------------------
+class DnsCheckTest(unittest.TestCase):
+    def test_host_of_strips_www(self):
+        self.assertEqual(dns_check.host_of("https://www.naide.ee/kontakt"), "naide.ee")
+        self.assertEqual(dns_check.host_of("https://naide.ee"), "naide.ee")
+        self.assertEqual(dns_check.host_of(""), "")
+
+    def test_dead_domain_detected_in_run(self):
+        with tempfile.TemporaryDirectory() as d:
+            master = os.path.join(d, "master.txt")
+            with open(master, "w", encoding="utf-8") as fh:
+                fh.write("# ===== Eesti avalik veeb =====\n")
+                fh.write("https://kadunud.ee/kontakt\n")
+                fh.write("https://terve.ee/\n")
+
+            def checker(host, timeout=5.0):
+                if host == "kadunud.ee":
+                    return {"domeen": host, "ok": False, "viga": "domeen ei resolvi (NXDOMAIN)"}
+                return {"domeen": host, "ok": True, "viga": ""}
+
+            out = dns_check.run([master], workers=2, timeout=1.0, checker=checker)
+        self.assertEqual(out["kontrollitud"], 2)
+        self.assertEqual(out["ei_resolvi"], 1)
+        dead = [r for r in out["domeenid"] if not r["ok"]]
+        self.assertEqual(dead[0]["domeen"], "kadunud.ee")
+        self.assertEqual(out["schema"], "eesti-veebiarhiiv/dns")
+
+    def test_gaierror_codes(self):
+        real = socket.getaddrinfo
+
+        def fake_getaddrinfo(host, port, *a, **kw):
+            if host == "kadunud.ee":
+                raise socket.gaierror(socket.EAI_NONAME, "Name or service not known")
+            if host == "ajutine.ee":
+                raise socket.gaierror(socket.EAI_AGAIN, "Temporary failure in name resolution")
+            return []
+
+        socket.getaddrinfo = fake_getaddrinfo
+        try:
+            self.assertFalse(dns_check.check_host("kadunud.ee")["ok"])
+            self.assertTrue(dns_check.check_host("ajutine.ee")["ok"])
+            self.assertTrue(dns_check.check_host("terve.ee")["ok"])
+        finally:
+            socket.getaddrinfo = real
+
+
+# ---------------------------------------------------------------------------
+# watchlist_log
+# ---------------------------------------------------------------------------
+class WatchlistLogTest(unittest.TestCase):
+    def test_first_run_creates_no_events(self):
+        with tempfile.TemporaryDirectory() as d:
+            master = os.path.join(d, "master.txt")
+            with open(master, "w", encoding="utf-8") as fh:
+                fh.write("https://a.ee/\nhttps://b.ee/\n")
+            entries = watchlist_log.run([master], os.path.join(d, "state.tsv"),
+                                        os.path.join(d, "log.tsv"), iso="2026-01-01T00:00:00Z")
+            self.assertEqual(entries, [])
+            state = watchlist_log.read_state(os.path.join(d, "state.tsv"))
+            self.assertEqual(sorted(state), ["https://a.ee/", "https://b.ee/"])
+
+    def test_add_and_remove_detected(self):
+        with tempfile.TemporaryDirectory() as d:
+            master = os.path.join(d, "master.txt")
+            state = os.path.join(d, "state.tsv")
+            log = os.path.join(d, "log.tsv")
+            with open(master, "w", encoding="utf-8") as fh:
+                fh.write("https://a.ee/\nhttps://b.ee/\n")
+            watchlist_log.run([master], state, log, iso="2026-01-01T00:00:00Z")
+
+            with open(master, "w", encoding="utf-8") as fh:
+                fh.write("https://a.ee/\nhttps://c.ee/\n")
+            entries = watchlist_log.run([master], state, log, iso="2026-01-08T00:00:00Z")
+            events = {(e["sundmus"], e["url"]) for e in entries}
+            self.assertEqual(events, {("lisandus", "https://c.ee/"), ("eemaldus", "https://b.ee/")})
+            logged = watchlist_log.read_log(log)
+            self.assertEqual(len(logged), 2)
+
+
+# ---------------------------------------------------------------------------
+# backfill_timeline
+# ---------------------------------------------------------------------------
+class BackfillTest(unittest.TestCase):
+    def setUp(self):
+        detect._TIMELINE.clear()
+
+    def test_pick_spread_even(self):
+        pts = [(str(i), "https://a.ee") for i in range(10)]
+        picked = backfill_timeline.pick_spread(pts, 4)
+        self.assertEqual(len(picked), 4)
+        self.assertEqual(picked[0][0], "0")
+        self.assertEqual(picked[-1][0], "9")
+
+    def test_pick_spread_returns_all_when_few(self):
+        pts = [("1", "u"), ("2", "u")]
+        self.assertEqual(backfill_timeline.pick_spread(pts, 6), pts)
+
+    def test_select_candidates_prefers_empty_timeline(self):
+        rows = [
+            {"final_url": "https://a.ee", "nimetus": "A", "alarühm": "Riik - Ametid"},
+            {"final_url": "https://b.ee", "nimetus": "B", "alarühm": "Riik - Ametid"},
+        ]
+        timeline = {"https://a.ee": [("1", 10), ("2", 11)]}
+        cands = backfill_timeline.select_candidates(rows, timeline, limit=1, max_points=6)
+        self.assertEqual([c["url"] for c in cands], ["https://b.ee"])
+
+    def test_backfill_one_adds_points(self):
+        cand = {"url": "https://naide.ee/kontakt", "nimi": "Näide", "alarühm": "Riik - Ametid"}
+        cdx_rows = json.dumps([
+            ["timestamp", "original"],
+            ["20260101000000", "https://naide.ee/kontakt"],
+            ["20260201000000", "https://naide.ee/kontakt"],
+        ]).encode()
+        added = backfill_timeline.backfill_one(
+            cand, "20251201000000", "20260301000000", 6, 1, 0.0, None,
+            fetch_cdx=lambda *a, **kw: cdx_rows,
+            fetch_html=lambda ts, orig: b"<html></html>",
+            fingerprint_fn=lambda raw, fname, src: {"isikute_arv": 12, "meetod": "tabel"})
+        self.assertEqual(added, 2)
+        self.assertEqual(len(detect._TIMELINE["https://naide.ee/kontakt"]), 2)
+
+    def test_backfill_respects_anonymity_threshold(self):
+        cand = {"url": "https://vaike.ee", "nimi": "Väike", "alarühm": "Riik - Ametid"}
+        cdx_rows = json.dumps([["timestamp", "original"],
+                               ["20260101000000", "https://vaike.ee"]]).encode()
+        added = backfill_timeline.backfill_one(
+            cand, "20251201000000", "20260301000000", 6, 1, 0.0, None,
+            fetch_cdx=lambda *a, **kw: cdx_rows,
+            fetch_html=lambda ts, orig: b"<html></html>",
+            fingerprint_fn=lambda raw, fname, src: {"isikute_arv": 3, "meetod": "tabel"})
+        self.assertEqual(added, 0)
+        self.assertNotIn("https://vaike.ee", detect._TIMELINE)
+
+    def test_security_group_needs_higher_threshold(self):
+        self.assertEqual(backfill_timeline.min_roster_for("Riik - Jõustruktuurid ja staabid"),
+                         detect.SECURITY_MIN_ROSTER)
+        self.assertEqual(backfill_timeline.min_roster_for("Riik - Ametid"), detect.K_ANONYMITY)
+
+
+# ---------------------------------------------------------------------------
+# pr_url_check
+# ---------------------------------------------------------------------------
+class PrUrlCheckTest(unittest.TestCase):
+    def test_report_marks_ok_and_problems(self):
+        urls = ["https://ok.ee/", "https://katki.ee/"]
+
+        def http_fn(url):
+            return (200, url) if url.startswith("https://ok") else (0, "DNS viga")
+
+        def wayback_fn(url):
+            return "20261220000000" if url.startswith("https://ok") else ""
+
+        report, problems = pr_url_check.build_report(
+            urls, {"https://ok.ee/": 1}, http_fn=http_fn, wayback_fn=wayback_fn)
+        self.assertEqual(problems, 1)
+        self.assertIn("✅ 200", report)
+        self.assertIn("❌", report)
+        self.assertIn("ei vasta", report)
+
+    def test_report_flags_duplicates(self):
+        report, problems = pr_url_check.build_report(
+            ["https://dup.ee/"], {"https://dup.ee/": 3},
+            http_fn=lambda u: (200, u), wayback_fn=lambda u: "")
+        self.assertEqual(problems, 1)
+        self.assertIn("3x", report)
+
+    def test_report_empty_for_no_urls(self):
+        self.assertEqual(pr_url_check.build_report([], {}), ("", 0))
+
+    def test_existing_urls_counts(self):
+        with tempfile.TemporaryDirectory() as d:
+            master = os.path.join(d, "master.txt")
+            with open(master, "w", encoding="utf-8") as fh:
+                fh.write("https://a.ee/\nhttps://a.ee/\nhttps://b.ee/\n")
+            counts = pr_url_check.existing_urls([master])
+            self.assertEqual(counts["https://a.ee"], 2)
+            self.assertEqual(counts["https://b.ee"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

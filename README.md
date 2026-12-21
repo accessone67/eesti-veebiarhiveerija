@@ -7,6 +7,7 @@
 [![SonarQube kvaliteedivärav](https://sonarcloud.io/api/project_badges/measure?project=accessone67_eesti-veebiarhiveerija&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=accessone67_eesti-veebiarhiveerija)
 
 [![Arhiivi seis](https://img.shields.io/badge/arhiivi_seis-STATUS.md-informational)](STATUS.md)
+[![Arhiivi seis (dünaamiline)](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/badge.json)](STATUS.md)
 [![Isikkooseisu muudatused](https://img.shields.io/badge/isikkooseisu_muudatused-ISIKKOOSEIS--MUUDATUSED.md-informational)](ISIKKOOSEIS-MUUDATUSED.md)
 [![Ametlikud teavitused](https://img.shields.io/badge/ametlikud_teavitused-TEAVITUSED.md-informational)](TEAVITUSED.md)
 [![Autorluse tõend](https://img.shields.io/badge/autorluse_tõend-AUTORLUS.md-informational)](AUTORLUS.md)
@@ -62,6 +63,20 @@ käsitsi haldamist pole vaja.
 >   jäävad kättesaadavaks ka võrguühenduseta.
 > - **Soovitusvorm** – jaluses sisesta URL ja nimi, avaneb eeltäidetud GitHubi
 >   issue-vorm uue lehe lisamiseks.
+> - **Asutuste vahekaart** – sorteeritav register kõigist asutustest (muudatuste arv,
+>   õnnestumine, viimane muudatus, ajajoone sparkline); klõps avab asutuse aken.
+> - **Sündmuste vahekaart** – ümbersuunamised ja muud sündmused (`events.xml`),
+>   nimekirja muudatused (lisandus/eemaldus) ja domeenid, mis ei resolvi.
+> - **Tabelivaade** – lüliti „🌳 Puu / ▦ Tabel”; veerupealkirjast sorteerimine,
+>   otsingufiltrid kehtivad mõlemale.
+> - **Arhiivi kasv ajas** – graafik (jälgitavad lehed + peatatud lingid päevade
+>   kaupa, `exports/trend.json`) ja saidi kvaliteediskoor (Lighthouse + axe).
+> - **Otseteed ja jagamine** – `/` otsingusse, `↓`/`↑` tulemustes, `Esc` tühjendab;
+>   muudatusel „🔗” nupp, mis kopeerib püsilingi (`#muudatus/<id>`); „🖨 Prindi”.
+> - **Kontrollileht** – `kontrolli.html`: kuidas ise räsi ja allkirju kontrollida
+>   (SHA-256 kalkulaator jookseb brauseris).
+> - **Ilma JavaScriptita** – `<noscript>` plokk päris arvudega (genereeritakse
+>   deploy ajal `build_api.py --prerender` abil).
 
 ## Miks see projekt?
 
@@ -126,6 +141,10 @@ käsitsi haldamist pole vaja.
 | 🗂️ Valdkondlikud RSS-voogud | [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) · [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) |
 | 🗓️ **Nädala kokkuvõte** | [weekly-digest.md](exports/weekly-digest.md) · [kõik kokkuvõtted](https://github.com/accessone67/eesti-veebiarhiveerija/issues?q=label%3Aweekly-digest) |
 | ⏸️ Peatatud lingid (link rot) | [link-rot.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/link-rot.json) |
+| 🗓️ **Kuukokkuvõte ja väljaanne** | [Väljaanded (Release'id)](https://github.com/accessone67/eesti-veebiarhiveerija/releases) · [monthly-digest.md](exports/monthly-digest.md) |
+| 🔍 **Kuidas ise kontrollida** | [kontrolli.html](https://accessone67.github.io/eesti-veebiarhiveerija/kontrolli.html) · [verify_autorsus.sh](verify_autorsus.sh) |
+| 🌐 Domeenide DNS-seis | [dns-status.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/dns-status.json) |
+| 📈 Aegread (kasv, link rot, jooksud) | [trend.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/trend.json) |
 | ➕ Uue lehe soovitamise veebivorm | [Lisa uus veebileht](https://github.com/accessone67/eesti-veebiarhiveerija/issues/new?template=lisa-url.yml) |
 | 🌐 **Otsitav veebivaade** | [Ava veebileht](https://accessone67.github.io/eesti-veebiarhiveerija/) |
 
@@ -150,6 +169,11 @@ veebivaatega): `https://accessone67.github.io/eesti-veebiarhiveerija/data/<fail>
 | [`exports/feed.json`](exports/feed.json) | JSON Feed 1.1 muudatustest | – |
 | [`exports/roster-<valdkond>.xml`](exports/) | Valdkondlikud RSS-voogud (`roster-riik.xml`, `roster-maakonnad.xml`) | – |
 | [`exports/koosseis-ajajoon.json`](exports/koosseis-ajajoon.json) | Isikute arv ajas asutuse kohta (ainult k-anonüümsuse läve ületavad arvud) | – |
+| [`exports/trend.json`](exports/trend.json) | Aegread: lehtede arv valdkondade kaupa, peatatud lingid, jooksude õnnestumine | [`schemas/trend.schema.json`](schemas/trend.schema.json) |
+| [`exports/summary.json`](exports/summary.json) | Koondarvud (märgiste ja noscript-vaate jaoks) | [`schemas/summary.schema.json`](schemas/summary.schema.json) |
+| [`exports/badge.json`](exports/badge.json) | shields.io „endpoint” märgis (uueneb ise iga jooksuga) | [`schemas/badge.schema.json`](schemas/badge.schema.json) |
+| [`exports/dns-status.json`](exports/dns-status.json) | Kas domeenid resolvivad (NXDOMAIN = kadunud domeen) | [`schemas/dns-status.schema.json`](schemas/dns-status.schema.json) |
+| [`exports/watchlist.json`](exports/watchlist.json) | Nimekirja muudatused: lisandus/eemaldus | – |
 
 Igas JSON-failis on väli `schema_version` – tarbija saab formaadi muutumisel
 varakult reageerida. Skeemidele vastavust kontrollitakse CI-s (`tests/test_schemas.py`).
@@ -382,9 +406,9 @@ veel, et jooks ei tööta.
 | [`community.txt`](community.txt) | Kogukonna nimekiri – siia saab igaüks lisada oma URL-e. |
 | [`exports/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/exports) | Ajakirjandusele ja arendajale: `snapshots.csv`, `events.xml` (RSS/Atom), `roster-muudatused.xml` (isikkooseisu RSS), `feed.json` (JSON Feed 1.1), `roster-muudatused.csv` (muudatuste register), `roster-muudatused.json`, `status.json` (sh `next_check_eest`), `coverage.json` (katvus). |
 | [`wiki/`](https://github.com/accessone67/eesti-veebiarhiveerija/wiki) | Käsiraamatu lähtelehed – sünkroonitakse automaatselt GitHub Wiki-sse. |
-| [`site/`](site) | GitHub Pages'i veebivaate lähtefail (`index.html`) – avaldatakse töövooga `pages.yml`. |
+| [`site/`](site) | GitHub Pages'i veebivaade: `index.html` (viis vahekaarti), `kontrolli.html` (räsi-/allkirjakontroll), `sw.js` + `manifest.webmanifest` (PWA), `sitemap.xml`, `robots.txt`, `icon.svg`. |
 | [`state/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/state) | Masinloetavad olekufailid (jooksu ajalugu, sündmused, loendurid, isikkooseisu aegread `roster-timeline.tsv`). |
-| [`.github/workflows/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/workflows) | Töövood: [`archive-snapshot.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml) (arhiveerimine), [`schedule-watchdog.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/schedule-watchdog.yml) (ajakava järelevalve), [`dead-links-alert.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/dead-links-alert.yml) (surnud linkide hoiatus), [`mirror-archive-today.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/mirror-archive-today.yml) (archive.today peegeldus), `lint.yml` (bash/python + ShellCheck + ruff + mypy), `test.yml` (220 testi + katvus), `sonarcloud.yml`, `wiki-sync.yml`, `pages.yml`, `weekly-digest.yml` (nädalakokkuvõte + Issue), `site-quality.yml` (axe-core + Lighthouse), `dependabot-auto-merge.yml`. |
+| [`.github/workflows/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/workflows) | Töövood: [`archive-snapshot.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml) (arhiveerimine), [`schedule-watchdog.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/schedule-watchdog.yml) (ajakava järelevalve), [`dead-links-alert.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/dead-links-alert.yml) (surnud linkide hoiatus), [`mirror-archive-today.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/mirror-archive-today.yml) (archive.today peegeldus), `lint.yml` (bash/python + ShellCheck + ruff + mypy), `test.yml` (220 testi + katvus), `sonarcloud.yml`, `wiki-sync.yml`, `pages.yml`, `weekly-digest.yml` (nädalakokkuvõte + Issue), `site-quality.yml` (axe-core + Lighthouse → `state/site-quality.json`), `backfill-timeline.yml` (ajajoone täitmine), `pr-url-check.yml` (PR-i URL-i kontroll), `monthly-release.yml` (kuukokkuvõte + Release), `dependabot-auto-merge.yml`. |
 | [`.github/ISSUE_TEMPLATE/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/ISSUE_TEMPLATE) | Vormid: uue lehe soovitamine (`lisa-url.yml`) ja eemaldamistaotlus (`eemaldamistaotlus.yml`). |
 | [`archive.sh`](archive.sh) | Peamine arhiveerimisskript. |
 | [`detect_isikkooseis.py`](detect_isikkooseis.py) | Isikkooseisu muutuste tuvastamine Waybacki hetktõmmistelt (käivitatakse arhiveerimisjooksu järel). |
@@ -394,12 +418,18 @@ veel, et jooks ei tööta.
 | [`mirror_archive_today.sh`](mirror_archive_today.sh) | Valikuline best-effort peegeldus archive.today-sse (mitteametlik sisestuspunkt; käivitatav käsitsi või töövooga `mirror-archive-today.yml`). |
 | [`coverage_report.py`](coverage_report.py) | Katvuse aruanne: URL-id valdkondade/koondgruppide kaupa (`exports/coverage.json`) – käivitub automaatselt arhiveerimisjooksus. |
 | [`build_api.py`](build_api.py) | Ehitab avaliku andme-API: `exports/index.json`, `exports/asutused.json`, `exports/link-rot.json` – käivitub automaatselt arhiveerimisjooksus. |
-| [`weekly_digest.py`](weekly_digest.py) | Nädala kokkuvõte (`exports/weekly-digest.md`) – töövoog `weekly-digest.yml` avab iga esmaspäev Issue. |
+| [`weekly_digest.py`](weekly_digest.py) | Nädala/kuu kokkuvõte (`exports/weekly-digest.md`, `monthly-digest.md`) – `weekly-digest.yml` (Issue) ja `monthly-release.yml` (Release). |
+| [`dns_check.py`](dns_check.py) | Kontrollib domeenide DNS-i → `exports/dns-status.json` (eristab „ajutine tõrge” ja „domeen kadus”). |
+| [`watchlist_log.py`](watchlist_log.py) | Jälgib `master.txt`/`community.txt` muudatusi → `state/watchlist-log.tsv`. |
+| [`backfill_timeline.py`](backfill_timeline.py) | Täidab koosseisu ajajoont ajalooliste Waybacki hetktõmmistega (`backfill-timeline.yml`). |
+| [`pr_url_check.py`](pr_url_check.py) | Kontrollib PR-is lisatud URL-e (vastab? duplikaat? Wayback?) – `pr-url-check.yml` kommenteerib tulemuse PR-i. |
 | [`schemas/`](schemas) | JSON-skeemid ekspordifailidele (draft 2020-12). |
-| [`tests/`](tests) | Ühiktestid (265+ testi: `archive.sh`, `detect_isikkooseis.py`, `roster_extract.py`, `verify_snapshots.py`, `coverage_report.py`, `build_api.py`, `weekly_digest.py`, skeemid, `site/index.html`, `dedupe.sh`) – CI töövoog `test.yml`. |
+| [`tests/`](tests) | Ühiktestid (287+ testi: `archive.sh`, `detect_isikkooseis.py`, `roster_extract.py`, `verify_snapshots.py`, `coverage_report.py`, `build_api.py`, `weekly_digest.py`, `dns_check.py`, `watchlist_log.py`, `backfill_timeline.py`, `pr_url_check.py`, skeemid, `site/index.html`, `dedupe.sh`) – CI töövoog `test.yml`. |
 | [`TEAVITUSED.md`](TEAVITUSED.md) | Vabatahtlike teavituste logi – kellele ja millal on projekti olemasolust teavitatud (ainult originaalrepositooriumi autori tegevuse kohta). |
 | [`AUTORLUS.md`](AUTORLUS.md) | Autorluse tõend – GPG-allkirjastatav deklaratsioon autorlusest. |
 | [`verify_autorsus.sh`](verify_autorsus.sh) | Autorluse tõendi kontrollskript (GPG-allkiri + commit'ide allkirjad). |
+| [`CITATION.cff`](CITATION.cff) | Viitamisinfo (GitHubi „Cite this repository” nupp, BibTeX/APA). |
+| [`schemas/`](schemas) | JSON-skeemid kõigile ekspordifailidele (draft 2020-12). |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versiooniajalugu (Keep a Changelog, SemVer). |
 | [`OIGUSLIK-ANALUUS.md`](OIGUSLIK-ANALUUS.md) | Õiguslik vastavushinnang (Avaliku teabe seadus). |
 | [`SECURITY.md`](SECURITY.md) | Turvaprobleemidest teavitamine ja turvapõhimõtted. |

@@ -728,6 +728,7 @@ class NetworkTest(unittest.TestCase):
         # Testide isoleerimiseks: CDX vahemälu ja vealoendurid ei tohi
         # ühest testist teise lekkida.
         detect._CDX_CACHE.clear()
+        detect._CDX_DOMAIN.clear()
         detect._FAILURE_COUNTS.clear()
 
     def _ok(self, data: bytes):
@@ -886,6 +887,41 @@ class NetworkTest(unittest.TestCase):
         self.assertEqual(
             detect.cdx_previous("https://naide.ee", "20260103000000", timeout=10, delay=0.01),
             ("20260102000000", "https://naide.ee"))
+
+    @mock.patch("detect_isikkooseis.http_get")
+    def test_cdx_domain_prefetch_avoids_per_url_query(self, http_get):
+        # Domeeni-eelvaade annab ajatemplid ühe päringuga; üksikpäringut ei tehta.
+        http_get.return_value = json.dumps([
+            ["timestamp", "original"],
+            ["20260102000000", "https://naide.ee/kontakt"],
+            ["20260103000000", "https://naide.ee/kontakt"],
+        ]).encode()
+        got = detect.cdx_previous("https://naide.ee/kontakt", "20260103000000",
+                                  timeout=10, delay=0.01)
+        self.assertEqual(got, ("20260102000000", "https://naide.ee/kontakt"))
+        self.assertEqual(http_get.call_count, 1)
+        self.assertIn("matchType=domain", http_get.call_args[0][0])
+
+    @mock.patch("detect_isikkooseis.http_get")
+    def test_cdx_domain_prefetch_falls_back_when_too_big(self, http_get):
+        # Limiit täis -> eelvaadet ei usaldata, tehakse üksikpäring.
+        big = [["timestamp", "original"]] + [
+            ["2026010%d000000" % (i % 9), "https://naide.ee/p%d" % i]
+            for i in range(detect._CDX_DOMAIN_MAX_ROWS + 5)
+        ]
+        http_get.return_value = json.dumps(big).encode()
+        detect.cdx_previous("https://naide.ee/kontakt", "20260103000000",
+                            timeout=10, delay=0.01)
+        detect.cdx_previous("https://naide.ee/kontakt", "20260103000000",
+                            timeout=10, delay=0.01)
+        # esimene päring = domeeni eelvaade, teine = üksikpäring (cache'i ei kirjutatud)
+        self.assertGreaterEqual(http_get.call_count, 2)
+        self.assertIn("matchType=domain", http_get.call_args_list[0][0][0])
+        self.assertNotIn("matchType=domain", http_get.call_args_list[1][0][0])
+
+    def test_domain_of_strips_www(self):
+        self.assertEqual(detect._domain_of("https://www.naide.ee/kontakt"), "naide.ee")
+        self.assertEqual(detect._domain_of("https://naide.ee"), "naide.ee")
 
     @mock.patch("detect_isikkooseis.http_get")
     def test_cdx_previous_none(self, http_get):

@@ -10,6 +10,50 @@ standardit.
 
 ### Lisatud
 
+- **„Asutused” vahekaart** veebivaates – sorteeritav register kõigist asutustest
+  (muudatused, õnnestumine, viimane muudatus, ajajoone sparkline) koos CSV-ekspordiga.
+- **„Sündmused” vahekaart** – `events.xml` sündmused, nimekirja muudatused
+  (`state/watchlist-log.tsv` → `exports/watchlist.json`) ja domeenid, mis ei resolvi.
+- **Tabelivaade** („🌳 Puu / ▦ Tabel”) sorteeritavate veergudega; otsingufiltrid
+  kehtivad mõlemale vaatele.
+- **Arhiivi kasv ajas** (`exports/trend.json`): jälgitavate lehtede arv valdkondade
+  kaupa, peatatud lingid ja jooksude õnnestumine päevade kaupa.
+- **Saidi kvaliteediskoor** – `site-quality.yml` kirjutab Lighthouse'i ja axe-core'i
+  tulemused `state/site-quality.json`-i ja commitib need; vaade näitab neid statistikas.
+- **Otseteed ja jagamine** – `/` otsingusse, `↓`/`↑` tulemustes, `Esc` tühjendab;
+  muudatusel „🔗” püsilink (`#muudatus/<id>`); „🖨 Prindi” nupp; `aria-live`
+  tulemuste arvule.
+- **Ilma JavaScriptita** – `build_api.py --prerender` kirjutab deploy ajal
+  `<noscript>` ploki päris arvudega.
+- **`site/kontrolli.html`** – „Kuidas ise kontrollida”: SHA-256 kalkulaator
+  (jookseb brauseris), räside ja allkirjade selgitus, otselingid andmetele.
+- **`CITATION.cff`** – GitHubi „Cite this repository” (BibTeX/APA).
+- **Dünaamiline märgis** – `exports/badge.json` (shields.io endpoint) uueneb iga
+  jooksuga, ei pea README-s teksti käsitsi muutma.
+- **DNS-kontroll** (`dns_check.py` → `exports/dns-status.json`) – eristab
+  „ajutine tõrge” ja „domeen kadus” (NXDOMAIN); `link-rot.json`-is `domeen_ok`.
+- **Nimekirja muudatuste logi** (`watchlist_log.py`) – millal üks leht
+  `master.txt`-i lisandus või sealt eemaldati.
+- **Ajajoone tagantjärele täitmine** (`backfill_timeline.py` + `backfill-timeline.yml`)
+  – kuni 25 asutust nädalas, kuni 6 ajaloolist punkti, k-anonüümsuse lävega.
+- **PR-i URL-i kontroll** (`pr_url_check.py` + `pr-url-check.yml`) – bot kontrollib
+  lisatud aadressid (HTTP staatus, duplikaat, Wayback) ja kommenteerib PR-i.
+- **Kuukokkuvõte ja väljaanne** (`monthly-release.yml`) – igal kuul Release
+  `arhiiv-YYYY-MM` koos `exports/monthly-digest.md` ja `exports.zip`-iga
+  (ühtlasi meie enda andmete varukoopia).
+
+### Muudetud
+
+- **`detect_isikkooseis.py`**: CDX-päringute koondamine domeeni kaupa
+  (`matchType=domain`) – üks päring annab kõigi sama domeeni lehtede ajatemplid;
+  limiidi täitumisel langetakse ausalt üksikpäringute peale.
+- **`weekly_digest.py`** oskab ka kuukokkuvõtet (`--days 30`) ning lisab
+  nimekirja muudatused ja mitteresolvuvad domeenid.
+- **Skeemid**: lisandusid `badge`, `trend`, `dns-status` ja `summary` skeemid.
+
+
+### Lisatud
+
 - **Avalik andme-API** (`build_api.py` → `exports/index.json`, `exports/asutused.json`,
   `exports/link-rot.json`) koos JSON-skeemidega (`schemas/`, draft 2020-12) ja
   CI-s kontrollitava vastavusega (`tests/test_schemas.py`). `index.json` on

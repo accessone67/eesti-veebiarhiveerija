@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/badge.schema.json",
+  "title": "Eesti veebiarhiiv – shields.io märgis (exports/badge.json)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "label",
+    "message",
+    "color"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "label": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
+    "cacheSeconds": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

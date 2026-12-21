@@ -1,0 +1,88 @@
+name: Kuukokkuvõte ja väljaanne
+
+# Iga kuu 1. päeval kell 06:41 UTC (08:41 Eesti aeg):
+#   1. koostab kuu kokkuvõtte (exports/monthly-digest.md) – sama loogika kui
+#      nädalakokkuvõttel, aga 30 päeva aknaga;
+#   2. teeb GitHub Release'i (tag `arhiiv-YYYY-MM`) koos kokkuvõttega ja
+#      ekspordifailide zip-arhiiviga (exports.zip) – nii on igal kuul
+#      allalaaditav hetkeseis ja oma andmete varukoopia.
+
+on:
+  schedule:
+    - cron: '41 6 1 * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Ajavahemik päevades (tühi = 30)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lae repositoorium alla
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Koosta kuukokkuvõte
+        env:
+          DAYS: ${{ inputs.days }}
+        run: |
+          set -euo pipefail
+          days="${DAYS:-30}"; [[ "${days}" =~ ^[0-9]+$ ]] || days=30
+          python3 weekly_digest.py --days "${days}" --out exports/monthly-digest.md
+
+      - name: Committi kuukokkuvõte
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- exports/monthly-digest.md
+          if git diff --cached --quiet; then
+            echo "Kokkuvõte ei muutunud."
+            exit 0
+          fi
+          git commit -m "docs: kuu kokkuvõte [$(date -u +%Y-%m-%dT%H:%M:%SZ)]"
+          for i in 1 2 3; do
+            git fetch origin "${{ github.ref_name }}" --depth=20 || true
+            git rebase -X theirs "origin/${{ github.ref_name }}" || { git rebase --abort; exit 1; }
+            git push origin "HEAD:${{ github.ref_name }}" && exit 0
+          done
+
+      - name: Pakenda ekspordid
+        run: |
+          set -euo pipefail
+          cd exports && zip -9 -q -r ../exports.zip . && cd ..
+          ls -la exports.zip
+
+      - name: Ava GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="arhiiv-$(date -u +%Y-%m)"
+          gh label create monthly-release --description "Kuukokkuvõte ja andmete väljaanne" --color 1D76DB >/dev/null 2>&1 || true
+          if gh release view "${tag}" >/dev/null 2>&1; then
+            echo "Väljaanne ${tag} on juba olemas – lisan ainult vara."
+            gh release upload "${tag}" exports.zip --clobber
+            exit 0
+          fi
+          {
+            cat exports/monthly-digest.md
+            echo ""
+            echo "---"
+            echo "Manuses \`exports.zip\`: kõik masinloetavad ekspordid (CSV, JSON, RSS, skeemid) selle hetke seisuga."
+          } > /tmp/notes.md
+          gh release create "${tag}" exports.zip \
+            --title "Arhiivi seis — $(date -u +%m.%Y)" \
+            --notes-file /tmp/notes.md

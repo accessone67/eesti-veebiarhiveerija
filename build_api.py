@@ -37,6 +37,7 @@ from urllib.parse import urlparse
 import coverage_report
 
 SCHEMA_VERSION = 1
+TREND_MAX_DAYS = 120
 # Olekute koodid (indeks viitab siinsele loendile – hoiab faili väiksena).
 # Viimane ("") on „muu/tundmatu”.
 OLEKUD = ("Värskelt salvestatud", "Eelmine koopia", "Ajutine tõrge", "")
@@ -110,6 +111,21 @@ def snapshot_ts(ava_url: str) -> str:
     return ""
 
 
+def _read_status(path: str) -> dict:
+    if not path or not os.path.isfile(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def _today() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
 def read_dead(path: str) -> dict[str, int]:
     """Loeb state/archive-dead.tsv: URL -> peatamise unix-aeg."""
     if not path or not os.path.isfile(path):
@@ -130,27 +146,240 @@ def read_dead(path: str) -> dict[str, int]:
     return out
 
 
-def build_link_rot(snapshots: list[dict], dead: dict[str, int]) -> dict:
+def read_dns(path: str) -> dict[str, dict]:
+    """Loeb exports/dns-status.json: host -> {ok, viga}."""
+    if not path or not os.path.isfile(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    out: dict[str, dict] = {}
+    for row in data.get("domeenid", []):
+        host = (row.get("domeen") or "").strip().lower()
+        if host:
+            out[host] = {"ok": bool(row.get("ok")), "viga": row.get("viga") or ""}
+    return out
+
+
+def build_badge(link_rot: dict, status: dict, summary: dict, dns: dict) -> dict:
+    """Shields.io „endpoint” märgis (dünaamiline, ei pea teksti käsitsi muutma).
+
+    Kasutus README-s:
+      https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/.../exports/badge.json
+    """
+    lr = status.get("last_run") or {}
+    pct = int(lr.get("success_percent") or 0)
+    watched = int(summary.get("jalgitavaid") or 0)
+    color = "brightgreen" if pct >= 95 else ("yellow" if pct >= 80 else "red")
+    if not watched:
+        color = "lightgrey"
+    return {
+        "schemaVersion": 1,
+        "label": "arhiivi seis",
+        "message": "%d lehte · %d%%" % (watched, pct),
+        "color": color,
+        "cacheSeconds": 3600,
+    }
+
+
+def build_summary(status: dict, snapshots: list[dict], roster: dict, link_rot: dict,
+                  dead_domains: int = 0) -> dict:
+    """Kokkuvõtlikud arvud (noscript-vaate, märgiste ja kiirpilgu jaoks)."""
+    olekud: dict[str, int] = {}
+    for s in snapshots:
+        olekud[s["olek"]] = olekud.get(s["olek"], 0) + 1
+    muutusi = sum(r.get("muutusi", 0) for r in roster.values())
+    asutusi = sum(1 for r in roster.values() if r.get("muutusi", 0) > 0)
+    return {
+        "schema": "eesti-veebiarhiiv/summary",
+        "schema_version": SCHEMA_VERSION,
+        "generated_at_utc": status.get("generated_at_utc", ""),
+        "generated_at_eest": status.get("generated_at_eest", ""),
+        "jalgitavaid": len(snapshots),
+        "olekud": olekud,
+        "viimase_jooksu_onnestumine": (status.get("last_run") or {}).get("success_percent"),
+        "jarjekordne_kontroll": status.get("next_check_eest", ""),
+        "muudatusi": muutusi,
+        "muudetud_asutusi": asutusi,
+        "peatatud_lingid": link_rot.get("kokku", 0),
+        "surnud_domeene": dead_domains,
+    }
+
+
+def append_daily_series(path: str, row: dict, day: str) -> list[dict]:
+    """Lisab päeva rea aegrida TSV-i (sama päeva rida kirjutatakse üle).
+
+    Vorming: iso_paev<TAB>kokku<TAB>peatatud<TAB>valdkonnad_json
+    """
+    import json as _json
+    rows: list[dict] = []
+    if path and os.path.isfile(path):
+        with open(path, encoding="utf-8") as fh:
+            for raw in fh:
+                line = raw.rstrip("\n")
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) < 4:
+                    continue
+                try:
+                    rows.append({"paev": parts[0], "kokku": int(parts[1]),
+                                 "peatatud": int(parts[2]), "valdkonnad": _json.loads(parts[3])})
+                except ValueError:
+                    continue
+    rows = [r for r in rows if r["paev"] != day]
+    rows.append({"paev": day, **row})
+    rows.sort(key=lambda r: r["paev"])
+    rows = rows[-TREND_MAX_DAYS:]
+    if path:
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            fh.write("# iso_paev<TAB>kokku<TAB>peatatud<TAB>valdkonnad_json\n")
+            for r in rows:
+                fh.write("%s\t%d\t%d\t%s\n" % (r["paev"], r["kokku"], r["peatatud"],
+                                                  _json.dumps(r["valdkonnad"], ensure_ascii=False)))
+        os.replace(tmp, path)
+    return rows
+
+
+def build_trend(rows: list[dict], runs: list[dict]) -> dict:
+    """Aegread: lehtede arv valdkondade kaupa + peatatud lingid + jooksude õnnestumine."""
+    paevad = [r["paev"] for r in rows]
+    valdkonnad: dict[str, list[int]] = {}
+    for r in rows:
+        for k, v in (r.get("valdkonnad") or {}).items():
+            valdkonnad.setdefault(k, []).append(int(v))
+    return {
+        "schema": "eesti-veebiarhiiv/trend",
+        "schema_version": SCHEMA_VERSION,
+        "paevad": paevad,
+        "kokku": [r["kokku"] for r in rows],
+        "peatatud": [r["peatatud"] for r in rows],
+        "valdkonnad": valdkonnad,
+        "jooksud": runs,
+    }
+
+
+def read_run_series(path: str, limit: int = 120) -> list[dict]:
+    """Jooksude ajalugu kõvera jaoks (iso, pct)."""
+    runs: list[dict] = []
+    if not path or not os.path.isfile(path):
+        return runs
+    with open(path, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) < 6:
+                continue
+            try:
+                runs.append({"iso": parts[0], "pct": int(parts[5] or 0)})
+            except ValueError:
+                continue
+    return runs[-limit:]
+
+
+def build_watchlist(path: str, limit: int = 100) -> dict:
+    """Nimekirja muudatuste logi avalik koopia (exports/watchlist.json)."""
+    rows: list[dict] = []
+    if path and os.path.isfile(path):
+        with open(path, encoding="utf-8") as fh:
+            for raw in fh:
+                line = raw.rstrip("\n")
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) < 3:
+                    continue
+                rows.append({"iso": parts[0], "sundmus": parts[1], "url": parts[2],
+                             "nimi": parts[3] if len(parts) > 3 else ""})
+    rows = rows[-limit:][::-1]
+    return {
+        "schema": "eesti-veebiarhiiv/watchlist",
+        "schema_version": SCHEMA_VERSION,
+        "kokku": len(rows),
+        "sundmused": rows,
+    }
+
+
+def inject_noscript(html_path: str, summary: dict, link_rot: dict) -> bool:
+    """Asendab HTML-is märgise <!-- NOSCRIPT --> arvudega <noscript> plokiga.
+
+    Nii näeb sisu ka siis, kui JavaScript on välja lülitatud (või otsimootor).
+    """
+    marker = "<!-- NOSCRIPT -->"
+    if not html_path or not os.path.isfile(html_path):
+        return False
+    with open(html_path, encoding="utf-8") as fh:
+        html = fh.read()
+    if marker not in html:
+        return False
+    olekud = summary.get("olekud") or {}
+    rows = "".join(
+        "<li><b>%s</b>: %d</li>" % (k or "–", v) for k, v in sorted(olekud.items(), key=lambda kv: -kv[1]))
+    block = (
+        "<noscript><div class=\"noscript\"><h2>Eesti veebiarhiveerija — arhiivi seis</h2>"
+        "<p>JavaScript on välja lülitatud. Allpool on viimased teadaolevad arvud ja lingid "
+        "andmetele:</p><ul>"
+        "<li>Jälgitavaid lehti: <b>%d</b></li>%s"
+        "<li>Isikkooseisu muudatusi: <b>%d</b> (%d asutusel)</li>"
+        "<li>Peatatud linke: <b>%d</b></li>"
+        "</ul><p><a href=\"STATUS.md\">STATUS.md</a> · "
+        "<a href=\"ISIKKOOSEIS-MUUDATUSED.md\">ISIKKOOSEIS-MUUDATUSED.md</a> · "
+        "<a href=\"exports/snapshots.csv\">snapshots.csv</a> · "
+        "<a href=\"exports/roster-muudatused.xml\">RSS</a></p></div></noscript>"
+        % (summary.get("jalgitavaid", 0), rows, summary.get("muudatusi", 0),
+           summary.get("muudetud_asutusi", 0), summary.get("peatatud_lingid", 0)))
+    html = html.replace(marker, block, 1)
+    with open(html_path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    return True
+
+
+def _host(url: str) -> str:
+    try:
+        from urllib.parse import urlparse
+        return (urlparse(url).hostname or "").lower().removeprefix("www.")
+    except ValueError:
+        return ""
+
+
+def build_link_rot(snapshots: list[dict], dead: dict[str, int],
+                   dns: dict[str, dict] | None = None) -> dict:
     """Link rot'i arhiiv: peatatud lingid koos peatamise aja ja viimase koopiaga.
 
     Masinloetav vastus küsimusele „mis on arhiivist kadunud ja mis ajast?”.
+    `dns` (exports/dns-status.json) lisab info, kas domeen üldse resolvib –
+    „domeen kadus” on tugevam signaal kui „ajutine tõrge”.
     """
     from datetime import datetime, timezone
 
+    dns = dns or {}
     by_url = {norm_url(s["url"]): s for s in snapshots}
     by_final = {norm_url(s["final_url"]): s for s in snapshots}
     lingid: list[dict] = []
     for url in sorted(dead):
         ts = dead[url]
         snap = by_url.get(norm_url(url)) or by_final.get(norm_url(url)) or {}
-        lingid.append({
+        host = _host(url)
+        dns_row = dns.get(host)
+        row = {
             "nimi": snap.get("nimetus", ""),
             "url": url,
             "peatatud_utc": datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "viimane_koopia": snap.get("ajatempel_eesti", ""),
             "viimane_koopia_ts": snap.get("ts", ""),
             "onnestumine_protsent": snap.get("pct", 0),
-        })
+        }
+        if dns_row is not None:
+            row["domeen_ok"] = bool(dns_row.get("ok"))
+            if not dns_row.get("ok"):
+                row["domeeni_viga"] = dns_row.get("viga") or ""
+        lingid.append(row)
     return {
         "schema": "eesti-veebiarhiiv/link-rot",
         "schema_version": SCHEMA_VERSION,
@@ -313,7 +542,14 @@ def main() -> int:
     ap.add_argument("--roster", default="exports/roster-muudatused.json")
     ap.add_argument("--timeline", default="exports/koosseis-ajajoon.json")
     ap.add_argument("--dead", default="state/archive-dead.tsv")
+    ap.add_argument("--dns", default="exports/dns-status.json")
+    ap.add_argument("--status", default="exports/status.json")
+    ap.add_argument("--runs", default="state/archive-history.tsv")
+    ap.add_argument("--trend-state", default="state/archive-trend.tsv")
+    ap.add_argument("--watchlist-log", default="state/watchlist-log.tsv")
     ap.add_argument("--out-dir", default="exports")
+    ap.add_argument("--prerender", default="",
+                    help="HTML-fail, mille <!-- NOSCRIPT --> märgis asendatakse arvudega (nt site/index.html)")
     args = ap.parse_args()
 
     snapshots = read_snapshots(args.snapshots)
@@ -325,9 +561,29 @@ def main() -> int:
     index = build_index(snapshots)
     asutused = build_asutused(snapshots, read_roster(args.roster), read_timeline(args.timeline))
 
-    link_rot = build_link_rot(snapshots, read_dead(args.dead))
+    dns = read_dns(args.dns)
+    roster = read_roster(args.roster)
+    link_rot = build_link_rot(snapshots, read_dead(args.dead), dns)
+    status = _read_status(args.status)
+    summary = build_summary(status, snapshots, roster, link_rot,
+                            dead_domains=sum(1 for v in dns.values() if not v.get("ok")))
+    badge = build_badge(link_rot, status, summary, dns)
+
+    # Aegread: lehtede arv valdkondade kaupa + peatatud lingid päeva kohta.
+    valdkonnad: dict[str, int] = {}
+    for rec in index["kirjed"]:
+        v = (index["hierarhiad"][rec["h"]]["v"] if index["hierarhiad"] else "") or "muu"
+        valdkonnad[v] = valdkonnad.get(v, 0) + 1
+    day = (summary.get("generated_at_utc") or "")[:10] or _today()
+    rows = append_daily_series(args.trend_state, {
+        "kokku": len(snapshots), "peatatud": link_rot["kokku"], "valdkonnad": valdkonnad}, day)
+    trend = build_trend(rows, read_run_series(args.runs))
+
+    watchlist = build_watchlist(args.watchlist_log)
     for name, payload in (("index.json", index), ("asutused.json", asutused),
-                          ("link-rot.json", link_rot)):
+                          ("link-rot.json", link_rot), ("summary.json", summary),
+                          ("badge.json", badge), ("trend.json", trend),
+                          ("watchlist.json", watchlist)):
         path = os.path.join(args.out_dir, name)
         tmp = path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
@@ -335,8 +591,13 @@ def main() -> int:
             fh.write("\n")
         os.replace(tmp, path)
 
-    print("API: index.json (%d kirjet) · asutused.json (%d asutust) · link-rot.json (%d peatatud)" % (
-        len(index["kirjed"]), asutused["kokku"], link_rot["kokku"]))
+    if args.prerender:
+        done = inject_noscript(args.prerender, summary, link_rot)
+        print("noscript-eelrenderdus: %s" % ("sisse kirjutatud" if done else "märgist ei leitud"))
+
+    print("API: index.json (%d kirjet) · asutused.json (%d asutust) · link-rot.json (%d peatatud) · "
+          "trend.json (%d päeva) · summary.json · badge.json" % (
+              len(index["kirjed"]), asutused["kokku"], link_rot["kokku"], len(rows)))
     return 0
 
 

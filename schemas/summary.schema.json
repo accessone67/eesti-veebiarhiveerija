@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/summary.schema.json",
+  "title": "Eesti veebiarhiiv – kokkuvõte (exports/summary.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "jalgitavaid",
+    "olekud",
+    "muudatusi",
+    "muudetud_asutusi",
+    "peatatud_lingid"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": [
+        "eesti-veebiarhiiv/summary"
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "generated_at_eest": {
+      "type": "string"
+    },
+    "jalgitavaid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "olekud": {
+      "type": "object"
+    },
+    "viimase_jooksu_onnestumine": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "jarjekordne_kontroll": {
+      "type": "string"
+    },
+    "muudatusi": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "muudetud_asutusi": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "peatatud_lingid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "surnud_domeene": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

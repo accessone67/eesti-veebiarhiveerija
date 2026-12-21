@@ -604,18 +604,106 @@ def download_snapshot(ava_url: str, timeout: int, delay: float,
     return data
 
 
+# Domeenipõhine CDX-eelvaade: kui ühe domeeni alt on palju lehti (nt
+# politsei.ee 324 lehte), teeks iga leht eraldi CDX-päringu. Üks
+# `matchType=domain` päring annab kõigi selle domeeni lehtede ajatemplid
+# korraga – säästab aega ja Waybacki koormust. Kui domeeni vastus on liiga
+# suur (lõikab limiidi peale), langetakse ausalt üksikpäringute peale.
+_CDX_DOMAIN: dict[str, "dict[str, list[tuple[str, str]]] | None"] = {}
+_CDX_DOMAIN_MAX_ROWS = 1500
+_CDX_DOMAIN_WINDOW_DAYS = 21
+CDX_DOMAIN_PREFETCH = True
+
+
+def _domain_of(url: str) -> str:
+    try:
+        host = (urllib.parse.urlparse(url).hostname or "").lower()
+    except ValueError:
+        return ""
+    return host[4:] if host.startswith("www.") else host
+
+
+def cdx_domain_prefetch(domain: str, current_ts: str, timeout: int, delay: float,
+                        limiter: "RateLimiter | None" = None) -> "dict[str, list[tuple[str, str]]] | None":
+    """Üks CDX-päring kogu domeeni kohta (viimased N päeva).
+
+    Tagastab `url -> [(ts, original), ...]` või None, kui vastus on liiga suur
+    või päring ebaõnnestus (siis tuleb teha üksikpäringud).
+    """
+    if not domain:
+        return None
+    try:
+        end = datetime.strptime(current_ts[:8], "%Y%m%d")
+    except ValueError:
+        return None
+    from_ts = (end - timedelta(days=_CDX_DOMAIN_WINDOW_DAYS)).strftime("%Y%m%d") + "000000"
+    q = urllib.parse.quote(domain, safe="")
+    url = ("https://web.archive.org/cdx/search/cdx?url=%s&matchType=domain&output=json"
+           "&fl=timestamp,original&filter=statuscode:200&from=%s&limit=%d"
+           % (q, from_ts, _CDX_DOMAIN_MAX_ROWS))
+    data = http_get(url, timeout, retries=3, delay=delay, limiter=limiter)
+    if data is None:
+        return None
+    try:
+        rows = json.loads(data.decode("utf-8", errors="ignore"))
+    except Exception:
+        return None
+    if not isinstance(rows, list):
+        return None
+    body = rows[1:]
+    if len(body) >= _CDX_DOMAIN_MAX_ROWS:
+        return None                      # limiit täis – vastus võib olla puudulik
+    out: dict[str, list[tuple[str, str]]] = {}
+    for row in body:
+        if not isinstance(row, list) or len(row) < 2:
+            continue
+        ts, original = str(row[0]), str(row[1])
+        if ts.isdigit() and original.startswith("http"):
+            out.setdefault(strip_fragment(original), []).append((ts, original))
+    for k in out:
+        out[k].sort()
+    return out
+
+
+def _cdx_from_domain(key: str, current_ts: str, timeout: int, delay: float,
+                     limiter: "RateLimiter | None") -> "tuple[str, str] | None":
+    """Otsib eelvaatest kõige värskema hetktõmmise enne current_ts."""
+    domain = _domain_of(key)
+    if not domain or not CDX_DOMAIN_PREFETCH:
+        return None
+    if domain not in _CDX_DOMAIN:
+        _CDX_DOMAIN[domain] = cdx_domain_prefetch(domain, current_ts, timeout, delay, limiter)
+    dmap = _CDX_DOMAIN.get(domain)
+    if not dmap:
+        return None
+    best: tuple[str, str] | None = None
+    for ts, original in dmap.get(key, []):
+        if ts < current_ts:
+            best = (ts, original)
+    if best is None:
+        return None
+    with _CDX_CACHE_LOCK:
+        _CDX_CACHE[key] = best
+    return best
+
+
 def cdx_previous(final_url: str, current_ts: str, timeout: int,
                  delay: float = 0.5, limiter: "RateLimiter | None" = None) -> tuple[str, str] | None:
     """Leiab CDX API-st kõige värskema õnnestunud hetktõmmise ENNE current_ts.
 
     Tagastab (wayback_ts, original) või None. Tulemus hoitakse vahemälus
     (AINULT URL + ajatemplid), et esimesel jooksul CDX-päringuid mitte korrata.
+    Enne üksikpäringut proovitakse domeenipõhist eelvaadet (vt ülal).
     """
     key = strip_fragment(final_url)
     with _CDX_CACHE_LOCK:
         cached = _CDX_CACHE.get(key)
     if cached is not None:
         return cached
+
+    from_domain = _cdx_from_domain(key, current_ts, timeout, delay, limiter)
+    if from_domain is not None:
+        return from_domain
 
     q = urllib.parse.quote(key, safe="")
     url = ("https://web.archive.org/cdx/search/cdx?url=%s&output=json"

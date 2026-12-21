@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: site-quality-${{ github.ref }}
@@ -83,6 +83,68 @@ jobs:
             --assert.assertions.categories:accessibility=warn \
             --assert.assertions.categories:best-practices=warn \
             --assert.assertions.categories:seo=warn
+
+      - name: Kirjuta kvaliteeditulemused (state/site-quality.json)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, json, os, re
+          from datetime import datetime, timezone
+
+          cats = {}
+          for path in glob.glob("/tmp/lhci/**/*.json", recursive=True):
+              try:
+                  data = json.load(open(path, encoding="utf-8"))
+              except Exception:
+                  continue
+              c = data.get("categories")
+              if isinstance(c, dict) and c:
+                  for key, val in c.items():
+                      score = val.get("score") if isinstance(val, dict) else None
+                      if score is not None:
+                          cats[key] = {"score": int(round(score * 100))}
+                  break
+
+          violations = None
+          try:
+              text = open("/tmp/axe.txt", encoding="utf-8", errors="ignore").read()
+              m = re.search(r"(\d+)\s+violation", text)
+              if m:
+                  violations = int(m.group(1))
+          except OSError:
+              pass
+
+          payload = {
+              "schema": "eesti-veebiarhiiv/site-quality",
+              "schema_version": 1,
+              "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "kategooriad": cats,
+              "axe": {"violations": violations},
+          }
+          os.makedirs("state", exist_ok=True)
+          with open("state/site-quality.json", "w", encoding="utf-8") as fh:
+              json.dump(payload, fh, ensure_ascii=False, indent=1)
+              fh.write("\n")
+          print(json.dumps(payload, ensure_ascii=False))
+          PY
+
+      - name: Committi kvaliteeditulemus
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [[ -f state/site-quality.json ]] || exit 0
+          git add state/site-quality.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: uuenda saidi kvaliteediskoori [$(date -u +%Y-%m-%dT%H:%M:%SZ)]"
+          for i in 1 2 3; do
+            git fetch origin "${{ github.ref_name }}" --depth=20 || true
+            git rebase -X theirs "origin/${{ github.ref_name }}" || { git rebase --abort; exit 1; }
+            git push origin "HEAD:${{ github.ref_name }}" && exit 0
+          done
 
       - name: Laadi kvaliteediraportid üles
         if: always()

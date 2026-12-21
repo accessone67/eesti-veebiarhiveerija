@@ -31,6 +31,10 @@ PAIRS = [
     ("index.schema.json", "exports/index.json"),
     ("asutused.schema.json", "exports/asutused.json"),
     ("link-rot.schema.json", "exports/link-rot.json"),
+    ("badge.schema.json", "exports/badge.json"),
+    ("trend.schema.json", "exports/trend.json"),
+    ("dns-status.schema.json", "exports/dns-status.json"),
+    ("summary.schema.json", "exports/summary.json"),
 ]
 
 
@@ -109,6 +113,18 @@ class ExportsMatchSchemaTest(unittest.TestCase):
 
     def test_link_rot_matches_schema(self):
         self._check("link-rot.schema.json", "exports/link-rot.json")
+
+    def test_badge_matches_schema(self):
+        self._check("badge.schema.json", "exports/badge.json")
+
+    def test_trend_matches_schema(self):
+        self._check("trend.schema.json", "exports/trend.json")
+
+    def test_dns_status_matches_schema(self):
+        self._check("dns-status.schema.json", "exports/dns-status.json")
+
+    def test_summary_matches_schema(self):
+        self._check("summary.schema.json", "exports/summary.json")
 
 
 class ValidatorSelfTest(unittest.TestCase):

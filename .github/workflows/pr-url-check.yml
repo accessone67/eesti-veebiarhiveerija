@@ -1,0 +1,68 @@
+name: PR-i URL-i kontroll
+
+# Kui pull request muudab nimekirja (master.txt / community.txt), kontrollib
+# see töövoog lisatud aadressid automaatselt:
+#   - kas URL vastab (HTTP staatus),
+#   - kas on juba nimekirjas (duplikaat),
+#   - kas Wayback Machine'is on olemasolev koopia,
+# ja postitab tulemuse PR-i kommentaarina (uuendab sama kommentaari).
+# Nii ei pea hooldaja iga uut rida käsitsi üle kontrollima.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'master.txt'
+      - 'community.txt'
+      - '.github/workflows/pr-url-check.yml'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-url-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lae repositoorium alla
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Kontrolli lisatud URL-e
+        id: check
+        run: |
+          set -euo pipefail
+          git fetch origin "${{ github.base_ref }}" --depth=50 || true
+          python3 pr_url_check.py \
+            --base "origin/${{ github.base_ref }}" \
+            --out /tmp/report.md \
+            --github-output "${GITHUB_OUTPUT}"
+
+      - name: Postita või uuenda kommentaari
+        if: steps.check.outputs.urls != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          PROBLEMS: ${{ steps.check.outputs.problems }}
+        run: |
+          set -euo pipefail
+          marker="<!-- pr-url-check -->"
+          {
+            echo "${marker}"
+            cat /tmp/report.md
+            echo ""
+            echo "_Automaatne kontroll (töövoog pr-url-check.yml). Probleeme: ${PROBLEMS}._"
+          } > /tmp/comment.md
+
+          existing="$(gh pr view "${PR}" --json comments --jq '.comments[] | select(.body | contains("<!-- pr-url-check -->")) | .url' | head -n1 || true)"
+          if [[ -n "${existing}" ]]; then
+            gh pr comment "${PR}" --body-file /tmp/comment.md --edit-last || \
+              gh pr comment "${PR}" --body-file /tmp/comment.md
+          else
+            gh pr comment "${PR}" --body-file /tmp/comment.md
+          fi

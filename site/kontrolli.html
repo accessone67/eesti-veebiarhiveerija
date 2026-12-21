@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuidas ise kontrollida — Eesti veebiarhiveerija</title>
+<meta name="description" content="Kuidas ise kontrollida Eesti veebiarhiveerija andmeid: räsid, arhiveeritud koopiad, allkirjad ja käsud.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="data:text/css,">
+<style>
+  :root { --bg:#f8f9fa; --surface:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; --ok:#16a34a; --bad:#dc2626; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b1220; --surface:#131c2e; --ink:#e5eaf3; --muted:#94a3b8; --line:#26334a; --accent:#60a5fa; --ok:#4ade80; --bad:#f87171; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 28px 0 8px; }
+  p, li { font-size: .95rem; }
+  a { color: var(--accent); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86rem; }
+  code { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  pre { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  input, textarea { flex: 1 1 320px; padding: 9px 11px; font-size: .9rem; border: 1px solid var(--line);
+                    border-radius: 8px; background: var(--bg); color: var(--ink); font-family: ui-monospace, monospace; }
+  button { padding: 9px 14px; font-size: .9rem; border: 1px solid var(--line); border-radius: 8px;
+           background: var(--accent); color: #fff; cursor: pointer; }
+  button.ghost { background: var(--surface); color: var(--ink); }
+  .out { margin-top: 10px; font-family: ui-monospace, monospace; font-size: .82rem; word-break: break-all; color: var(--muted); }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  .back { display: inline-block; margin-bottom: 14px; font-size: .9rem; }
+  footer { margin-top: 36px; color: var(--muted); font-size: .82rem; border-top: 1px solid var(--line); padding-top: 14px; }
+  ol { padding-left: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Tagasi arhiivi</a>
+  <h1>Kuidas ise kontrollida</h1>
+  <p>Sellel lehel on kõik, mida vajad, et <b>ise kontrollida</b> Eesti veebiarhiveerija andmeid – ilma, et peaks meid usaldama.</p>
+
+  <h2>1. Kontrolli, et muudatus on päriselt arhiveeritud</h2>
+  <p>Iga isikkooseisu muudatuse kirje juures on kaks linki:</p>
+  <ul>
+    <li><b>enne</b> – vanem Wayback Machine'i koopia,</li>
+    <li><b>pärast</b> – uuem koopia.</li>
+  </ul>
+  <p>Avage mõlemad ja võrrelge ise: kas kontaktide loendis on tõesti teine arv inimesi. Meie register ütleb ainult <b>arvu</b> (nt <code>76 → 75</code>), mitte nimesid – nii ei avalda me isikuandmeid.</p>
+  <p>Kiirem viis: veebivaates on muudatuse juures nupp <b>„🖼 Võrdle kõrvuti”</b>, mis avab mõlemad koopiad kõrvuti.</p>
+
+  <h2>2. Kontrolli räsi (SHA-256)</h2>
+  <p>Muudatuse kirjes on väljad <code>koosseisu_sha_enne</code> ja <code>koosseisu_sha_parast</code> – need on räsid (SHA-256) lehe isikkooseisu loendist, mis arvutati hetkel, kui koopia alla laaditi. Kui arvutad räsi uuesti samast sisust, peab tulemus kattuma.</p>
+  <div class="card">
+    <p style="margin-top:0"><b>Räsi kalkulaator</b> (jookseb sinu brauseris, andmeid ei saadeta kuhugi):</p>
+    <div class="row">
+      <textarea id="in" rows="3" placeholder="Kleebi siia tekst (nt kontaktide lehe sisu) või lisa fail…"></textarea>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input id="file" type="file" aria-label="Vali fail">
+      <button id="go" type="button">Arvuta SHA-256</button>
+      <button id="copy" type="button" class="ghost">Kopeeri</button>
+    </div>
+    <div class="out" id="out" role="status" aria-live="polite"></div>
+  </div>
+  <p><b>NB!</b> Meie räsi arvutatakse <i>normaliseeritud</i> isikute loendist (nimi + ametikoht rea kohta), mitte toorest HTML-ist – seega toore HTML-i räsi ei kattu. Räsi mõte on tõendada, et kaks hetkeandmestikku on samad või erinevad, mitte asendada koopiate võrdlemist.</p>
+
+  <h2>3. Kontrolli, et koopiad on tõesti Wayback Machine'is</h2>
+  <p>Iga link viib aadressile kujul <code>https://web.archive.org/web/&lt;ajatempel&gt;/&lt;url&gt;</code>. Ajatempel on 14 kohta (<code>YYYYMMDDhhmmss</code>) ja on samas failis väljal <code>snapshot_parast_ts</code> – kui link muudetaks, ei kattuks see ajatempliga.</p>
+
+  <h2>4. Kontrolli andmete ja koodi päritolu (GPG)</h2>
+  <p>Autorluse tõend ja allkirjad on repositooriumis:</p>
+  <pre>git clone https://github.com/accessone67/eesti-veebiarhiveerija.git
+cd eesti-veebiarhiveerija
+bash verify_autorsus.sh</pre>
+  <p>Skript kontrollib <a href="https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/AUTORLUS.md">AUTORLUS.md</a> allkirja ja commit'ide allkirju. Täpsem selgitus: <a href="https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Viitamine-ja-toendatavus">wiki: Viitamine ja tõendatavus</a>.</p>
+
+  <h2>5. Kontrolli meie väiteid ise (andmed on avatud)</h2>
+  <ul>
+    <li><a href="data/snapshots.csv">snapshots.csv</a> – kõik 825 lehte, nende olek ja viimane koopia;</li>
+    <li><a href="data/roster-muudatused.json">roster-muudatused.json</a> – muudatuste register räsidega;</li>
+    <li><a href="data/index.json">index.json</a> – kompaktne otsinguindeks;</li>
+    <li><a href="data/status.json">status.json</a> – viimase jooksu tulemus;</li>
+    <li><a href="https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/STATUS.md">STATUS.md</a> – sama info inimloetavalt.</li>
+  </ul>
+
+  <footer>
+    Eesti veebiarhiveerija · <a href="https://github.com/accessone67/eesti-veebiarhiveerija">repositoorium</a> ·
+    <a href="./">arhiivi vaade</a> · MIT-litsents
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var out = document.getElementById("out");
+  var input = document.getElementById("in");
+
+  function hex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  }
+  function sha256(data) {
+    if (!window.crypto || !window.crypto.subtle) {
+      out.innerHTML = '<span class="bad">Sinu brauser ei toeta WebCrypto API-t (vaja HTTPS-i või localhosti).</span>';
+      return;
+    }
+    window.crypto.subtle.digest("SHA-256", data).then(function (buf) {
+      var h = hex(buf);
+      out.innerHTML = '<span class="ok">' + h + '</span>';
+      out.setAttribute("data-hash", h);
+    }).catch(function (e) {
+      out.innerHTML = '<span class="bad">Viga: ' + (e && e.message ? e.message : e) + '</span>';
+    });
+  }
+  document.getElementById("go").addEventListener("click", function () {
+    sha256(new TextEncoder().encode(input.value || ""));
+  });
+  input.addEventListener("input", function () {
+    if (input.value.length && input.value.length < 5000) sha256(new TextEncoder().encode(input.value));
+  });
+  document.getElementById("file").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () { sha256(reader.result); };
+    reader.readAsArrayBuffer(f);
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var h = out.getAttribute("data-hash");
+    if (h && navigator.clipboard) navigator.clipboard.writeText(h);
+  });
+})();
+</script>
+</body>
+</html>

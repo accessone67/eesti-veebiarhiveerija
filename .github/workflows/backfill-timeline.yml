@@ -1,0 +1,85 @@
+name: Ajajoone tagantjärele täitmine
+
+# Koosseisu ajajoon (state/roster-timeline.tsv) saab iga arhiveerimisjooksu kohta
+# ühe punkti – trend tekiks alles kuude pärast. See töövoog kiirendab: kord
+# nädalas võtab ette kuni N asutust, kelle ajajoon on kõige hõredam, ja lisab
+# nende varasemad Waybacki hetktõmmised (kuni 6 punkti asutuse kohta).
+#
+# Privaatsus: arv lisatakse ainult siis, kui see ületab k-anonüümsuse läve
+# (tundlike rühmade puhul kõrgeima) – sama reegel kui detect_isikkooseis.py-s.
+
+on:
+  schedule:
+    - cron: '17 4 * * 0'          # pühapäeviti 04:17 UTC (06:17 Eesti aeg)
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Mitu asutust sellel korral (tühi = 25)'
+        required: false
+        type: string
+        default: ''
+      days:
+        description: 'Kui palju tagasi vaadata (tühi = 180)'
+        required: false
+        type: string
+        default: ''
+      max_runtime:
+        description: 'Pehme ajapiirang sekundites (tühi = 900)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backfill-timeline
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lae repositoorium alla
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Täida ajajoont ajalooliste hetktõmmistega
+        env:
+          LIMIT: ${{ inputs.limit }}
+          DAYS: ${{ inputs.days }}
+          MAX_RUNTIME: ${{ inputs.max_runtime }}
+        run: |
+          set -euo pipefail
+          limit="${LIMIT:-25}"; [[ "${limit}" =~ ^[0-9]+$ ]] || limit=25
+          days="${DAYS:-180}";   [[ "${days}" =~ ^[0-9]+$ ]] || days=180
+          budget="${MAX_RUNTIME:-900}"; [[ "${budget}" =~ ^[0-9]+$ ]] || budget=900
+          timeout 1200 python3 backfill_timeline.py \
+            --limit "${limit}" --days "${days}" --max-runtime "${budget}"
+
+      - name: Committi ajajoon
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          existing=()
+          for f in state/roster-timeline.tsv exports/koosseis-ajajoon.json; do
+            [[ -f "${f}" ]] && existing+=("${f}")
+          done
+          (( ${#existing[@]} )) || { echo "Faile pole."; exit 0; }
+          git add -- "${existing[@]}"
+          if git diff --cached --quiet; then
+            echo "Ajajoon ei muutunud."
+            exit 0
+          fi
+          git commit -m "chore: täienda koosseisu ajajoont [$(date -u +%Y-%m-%dT%H:%M:%SZ)]"
+          for i in 1 2 3; do
+            git fetch origin "${{ github.ref_name }}" --depth=20 || true
+            git rebase -X theirs "origin/${{ github.ref_name }}" || { git rebase --abort; exit 1; }
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              exit 0
+            fi
+          done
+          echo "::error::git push ebaõnnestus pärast 3 katset."
+          exit 1

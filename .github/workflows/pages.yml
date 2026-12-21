@@ -36,6 +36,11 @@ jobs:
       - name: Lae repositoorium alla
         uses: actions/checkout@v7
 
+      - name: Eelrenderda arvud ja koosta API-failid
+        # build_api.py kirjutab API-failid ja asendab site/index.html-is
+        # <!-- NOSCRIPT --> ploki päris arvudega (vaade ka ilma JavaScriptita).
+        run: python3 build_api.py --prerender site/index.html
+
       - name: Kopeeri andmed saidi artefakti
         # site/index.html loeb andmeid suhtelise teega (data/…). Kui mõni fail
         # puudub, langetakse lehe JS-is automaatselt raw.githubusercontent.com
@@ -48,6 +53,8 @@ jobs:
                    exports/roster-muudatused.csv exports/feed.json exports/events.xml \
                    exports/index.json exports/asutused.json exports/link-rot.json \
                    exports/koosseis-ajajoon.json exports/weekly-digest.md \
+                   exports/weekly-digest.md exports/badge.json exports/summary.json \
+                   exports/trend.json exports/watchlist.json exports/dns-status.json \
                    master.txt community.txt; do
             [[ -f "${f}" ]] && cp "${f}" "site/data/$(basename "${f}")"
           done
@@ -55,7 +62,9 @@ jobs:
           for f in exports/roster-*.xml; do
             [[ -f "${f}" ]] && cp "${f}" "site/data/$(basename "${f}")"
           done
-          [[ -f state/archive-history.tsv ]] && cp state/archive-history.tsv site/data/
+          for f in state/archive-history.tsv state/site-quality.json; do
+            [[ -f "${f}" ]] && cp "${f}" "site/data/$(basename "${f}")"
+          done
           ls -la site/data
 
       - name: Seadista GitHub Pages

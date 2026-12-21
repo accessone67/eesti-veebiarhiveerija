@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/dns-status.schema.json",
+  "title": "Eesti veebiarhiiv – domeenide DNS (exports/dns-status.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "kontrollitud",
+    "ei_resolvi",
+    "domeenid"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": [
+        "eesti-veebiarhiiv/dns"
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "kontrollitud": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ei_resolvi": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "domeenid": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "domeen",
+          "ok"
+        ],
+        "properties": {
+          "domeen": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "viga": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

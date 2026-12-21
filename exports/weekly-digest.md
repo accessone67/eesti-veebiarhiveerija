@@ -13,6 +13,7 @@
 | Keskmine õnnestumine | 57% |
 | Jälgitavaid lehti | 825 |
 | Peatatud linke | 0 |
+| Domeene, mis ei resolvi | 0 |
 
 ## Suurimad muutused
 

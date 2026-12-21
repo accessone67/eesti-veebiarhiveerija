@@ -50,8 +50,36 @@ def _ee_date(dt: datetime | None) -> str:
     return dt.astimezone(EET).strftime("%d.%m.%Y") if dt else "–"
 
 
+def read_watchlist_log(path: str, start: datetime, end: datetime) -> dict:
+    """Nimekirja muudatused (lisandus/eemaldus) ajavahemikus."""
+    out: dict[str, list[dict]] = {"lisandus": [], "eemaldus": []}
+    if not path or not os.path.isfile(path):
+        return out
+    with open(path, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) < 3:
+                continue
+            dt = _parse_iso(parts[0])
+            if not dt or not (start <= dt <= end):
+                continue
+            key = "lisandus" if parts[1] == "lisandus" else "eemaldus"
+            out[key].append({"url": parts[2], "nimi": parts[3] if len(parts) > 3 else ""})
+    return out
+
+
+def read_dead_domains(path: str) -> list[dict]:
+    """Domeenid, mis ei resolvi (exports/dns-status.json)."""
+    data = _load_json(path)
+    return [r for r in data.get("domeenid", []) if not r.get("ok")]
+
+
 def collect(history: dict, status: dict, runs: list[dict], dead: list[dict] | dict,
-            now: datetime, days: int = 7) -> dict:
+            now: datetime, days: int = 7, watchlist: dict | None = None,
+            dead_domains: list[dict] | None = None) -> dict:
     """Kogub kokkuvõtte andmed (viimased `days` päeva kuni `now`)."""
     start = now - timedelta(days=days)
     items = []
@@ -96,6 +124,9 @@ def collect(history: dict, status: dict, runs: list[dict], dead: list[dict] | di
         "avg_pct": avg,
         "watched": int(status.get("watched_urls") or 0),
         "paused": len(dead),
+        "days": days,
+        "watchlist": watchlist or {"lisandus": [], "eemaldus": []},
+        "dead_domains": dead_domains or [],
     }
 
 
@@ -104,10 +135,13 @@ def render(agg: dict, dead: list[dict] | None = None) -> str:
     dead = dead or []
     start, end = agg["start"], agg["end"]
     items = agg["items"]
+    days = int(agg.get("days") or 7)
+    title_word = "Kuu kokkuvõte" if days >= 28 else "Nädala kokkuvõte"
+    period_word = "kuust" if days >= 28 else "nädalast"
     lines = [
-        "# Nädala kokkuvõte — %s … %s" % (_ee_date(start), _ee_date(end)),
+        "# %s — %s … %s" % (title_word, _ee_date(start), _ee_date(end)),
         "",
-        "> Automaatne kokkuvõte Eesti avaliku veebi arhiivi viimasest nädalast.",
+        "> Automaatne kokkuvõte Eesti avaliku veebi arhiivi viimasest %s." % period_word,
         "> Aeg: Eesti aeg (EET/EEST). Alusandmed: `exports/roster-muudatused.json`,",
         "> `exports/status.json`, `state/archive-history.tsv`.",
         "",
@@ -121,6 +155,7 @@ def render(agg: dict, dead: list[dict] | None = None) -> str:
         "| Keskmine õnnestumine | %d%% |" % agg["avg_pct"],
         "| Jälgitavaid lehti | %d |" % agg["watched"],
         "| Peatatud linke | %d |" % agg["paused"],
+        "| Domeene, mis ei resolvi | %d |" % len(agg.get("dead_domains") or []),
         "",
     ]
 
@@ -151,6 +186,28 @@ def render(agg: dict, dead: list[dict] | None = None) -> str:
                   "| Asutus | Muutusi | + / − |", "|---|---:|---|"]
         for name, rec in active:
             lines.append("| **%s** | %d | +%d / −%d |" % (name, rec["n"], rec["plus"], rec["minus"]))
+        lines.append("")
+
+    wl = agg.get("watchlist") or {}
+    adds = wl.get("lisandus") or []
+    rems = wl.get("eemaldus") or []
+    if adds or rems:
+        lines += ["## Jälgitava nimekirja muudatused", "",
+                  "- Lisandus **%d** uut lehte" % len(adds),
+                  "- Eemaldati **%d** lehte" % len(rems), ""]
+        for row in adds[:10]:
+            lines.append("- ➕ %s" % (row.get("url") or ""))
+        for row in rems[:10]:
+            lines.append("- ➖ %s" % (row.get("url") or ""))
+        lines.append("")
+
+    dd = agg.get("dead_domains") or []
+    if dd:
+        lines += ["## Domeenid, mis ei resolvi", "",
+                  "Need domeenid ei vasta DNS-päringule (NXDOMAIN) – tõenäoliselt on asutus lõplikult kadunud. Koopiad on endiselt Wayback Machine'is.", "",
+                  "| Domeen | Leht |", "|---|---|"]
+        for row in dd[:15]:
+            lines.append("| `%s` | %s |" % (row.get("domeen") or "", row.get("url") or "–"))
         lines.append("")
 
     if dead:
@@ -204,14 +261,19 @@ def main() -> int:
     ap.add_argument("--status", default="exports/status.json")
     ap.add_argument("--runs", default="state/archive-history.tsv")
     ap.add_argument("--link-rot", default="exports/link-rot.json")
+    ap.add_argument("--dns", default="exports/dns-status.json")
+    ap.add_argument("--watchlist-log", default="state/watchlist-log.tsv")
     ap.add_argument("--out", default="exports/weekly-digest.md")
     args = ap.parse_args()
 
     now = datetime.now(timezone.utc)
     dead_payload = _load_json(args.link_rot)
     dead = dead_payload.get("lingid", []) if isinstance(dead_payload, dict) else []
+    start = now - timedelta(days=args.days)
     agg = collect(_load_json(args.history), _load_json(args.status),
-                  _read_runs(args.runs), dead, now, args.days)
+                  _read_runs(args.runs), dead, now, args.days,
+                  watchlist=read_watchlist_log(args.watchlist_log, start, now),
+                  dead_domains=read_dead_domains(args.dns))
     text = render(agg, dead)
 
     if args.out:

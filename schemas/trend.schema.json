@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/trend.schema.json",
+  "title": "Eesti veebiarhiiv – aegread (exports/trend.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "paevad",
+    "kokku",
+    "peatatud"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": [
+        "eesti-veebiarhiiv/trend"
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "paevad": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kokku": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "peatatud": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "valdkonnad": {
+      "type": "object"
+    },
+    "jooksud": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "iso",
+          "pct"
+        ],
+        "properties": {
+          "iso": {
+            "type": "string"
+          },
+          "pct": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

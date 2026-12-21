@@ -97,6 +97,14 @@ jobs:
         if: inputs.dry_run != true
         run: python3 coverage_report.py
 
+      - name: Kontrolli domeenide DNS-i
+        if: inputs.dry_run != true
+        run: python3 dns_check.py
+
+      - name: Jälgi nimekirja muudatusi (master.txt / community.txt)
+        if: inputs.dry_run != true
+        run: python3 watchlist_log.py
+
       - name: Ehita avalik andme-API (index.json, asutused.json, link-rot.json)
         if: inputs.dry_run != true
         run: python3 build_api.py
