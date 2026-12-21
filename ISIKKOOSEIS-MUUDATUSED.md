@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-21.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-104-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
+![uuendatud](https://img.shields.io/badge/uuendatud-21.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-105-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,8 +9,8 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 21.12.2026 01:05 EET |
-| 📊 **Muudatusi kokku** | 104 |
+| 🕒 **Viimati uuendatud** | 21.12.2026 06:31 EET |
+| 📊 **Muudatusi kokku** | 105 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 📋 **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 📖 **Lugemisjuhend** | [Wiki: Isikkooseisu muudatuste jälgimine](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine) |
@@ -19,6 +19,8 @@
 
 ## 📌 Viimased muudatused
 
+- **20.12.2026 18:50** · 👥 **Viljandi Linnavalitsus** — koosseis muutus (76 → 75 isikut; lisandus 0, lahkus 1)
+  - Arhiiv: [enne](https://web.archive.org/web/20261219102547/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) → [pärast](https://web.archive.org/web/20261220165000/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) · [Originaal](https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/)
 - **20.12.2026 08:15** · 👥 **Konkurentsiamet** — koosseis muutus (55 → 54 isikut; lisandus 0, lahkus 1)
   - Arhiiv: [enne](https://web.archive.org/web/20261218184809/https://www.konkurentsiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261220061522/https://www.konkurentsiamet.ee/kontakt) · [Originaal](https://www.konkurentsiamet.ee/kontakt)
 - **19.12.2026 12:25** · 👥 **Viljandi Linnavalitsus** — koosseis muutus (77 → 76 isikut; lisandus 0, lahkus 1)
@@ -27,16 +29,15 @@
   - Arhiiv: [enne](https://web.archive.org/web/20261217085832/https://www.ttk.ee/et/kontaktileht) → [pärast](https://web.archive.org/web/20261219112358/https://www.ttk.ee/et/kontaktileht) · [Originaal](https://www.ttk.ee/et/kontaktileht)
 - **19.12.2026 12:02** · 👥 **Eesti Keele Instituut** — koosseis muutus (13 → 13 isikut; lisandus 1, lahkus 1)
   - Arhiiv: [enne](https://web.archive.org/web/20261217065421/https://eki.ee/kontakt/) → [pärast](https://web.archive.org/web/20261219100248/https://eki.ee/kontakt/) · [Originaal](https://eki.ee/kontakt/)
-- **19.12.2026 11:41** · 👥 **Saarde Vallavalitsus** — koosseis muutus (24 → 23 isikut; lisandus 2, lahkus 3)
-  - Arhiiv: [enne](https://web.archive.org/web/20261217070229/https://saarde.ee/kontakt) → [pärast](https://web.archive.org/web/20261219094119/https://saarde.ee/kontakt) · [Originaal](https://saarde.ee/kontakt)
 
 ## 📜 Kogu ajalugu
 
 <details>
-<summary>Näita kõiki 104 kirjet</summary>
+<summary>Näita kõiki 105 kirjet</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| 20.12.2026 18:50 | **Viljandi Linnavalitsus** | 👥 koosseis | 76 → 75 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261219102547/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) → [pärast](https://web.archive.org/web/20261220165000/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) | [Viljandi Linnavalitsus](https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) |
 | 20.12.2026 08:15 | **Konkurentsiamet** | 👥 koosseis | 55 → 54 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261218184809/https://www.konkurentsiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261220061522/https://www.konkurentsiamet.ee/kontakt) | [Konkurentsiamet](https://www.konkurentsiamet.ee/kontakt) |
 | 19.12.2026 12:25 | **Viljandi Linnavalitsus** | 👥 koosseis | 77 → 76 (lisandus 0, lahkus 1) | [enne](https://web.archive.org/web/20261217085149/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) → [pärast](https://web.archive.org/web/20261219102547/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) | [Viljandi Linnavalitsus](https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) |
 | 19.12.2026 13:23 | **Tallinna Tervishoiu Kõrgkool** | 👥 koosseis | 314 → 315 (lisandus 1, lahkus 0) | [enne](https://web.archive.org/web/20261217085832/https://www.ttk.ee/et/kontaktileht) → [pärast](https://web.archive.org/web/20261219112358/https://www.ttk.ee/et/kontaktileht) | [Tallinna Tervishoiu Kõrgkool](https://www.ttk.ee/et/kontaktileht) |
