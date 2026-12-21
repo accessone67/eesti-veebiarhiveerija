@@ -110,7 +110,24 @@
    "koosseisu_sha_enne": "45c1c15d90c1095a82ce45c4f92708d41eb799cb9f724ff6df0d92489ad68061",
    "koosseisu_sha_parast": "77f4b55ccd8d1dbd2cc1478e3d947fccf681587a0d0a9f47b232c2061d1aa528",
    "ametite_sha_enne": "653757cf0e369988f617913afe7b1af5f6a7bd90009743b8ed552ba0a40c5914",
-   "ametite_sha_parast": "2e03d00e115af58844806ff99ef3a672b9557efc9ca039c498c33b261f8e0032"
+   "ametite_sha_parast": "2e03d00e115af58844806ff99ef3a672b9557efc9ca039c498c33b261f8e0032",
+   "muudatused": {
+    "read_enne": 731,
+    "read_parast": 723,
+    "read": -8,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 237,
+    "telefon_parast": 237,
+    "telefon": 0,
+    "link_enne": 364,
+    "link_parast": 361,
+    "link": -3,
+    "pilt_enne": 149,
+    "pilt_parast": 147,
+    "pilt": -2
+   }
   },
   {
    "id": "95975d515041566f",
@@ -136,7 +153,24 @@
    "koosseisu_sha_enne": "a25770990855c3008148d08492031fbc7f03fa09a013947a82acf1985d4b3bea",
    "koosseisu_sha_parast": "45ce8688602059d80d1ad73ffa6c590d9aeeab3782493f1f60344f1e87e46d83",
    "ametite_sha_enne": "3515b0d4ae5f3db8156b6628106f131b1d57bc996548a1b88f580f8b99b1a6d8",
-   "ametite_sha_parast": "96d0bba16c76c80fed97eca2f84eaeb67a439e00fc18e9a1998b8ed33253e13f"
+   "ametite_sha_parast": "96d0bba16c76c80fed97eca2f84eaeb67a439e00fc18e9a1998b8ed33253e13f",
+   "muudatused": {
+    "read_enne": 1520,
+    "read_parast": 1523,
+    "read": 3,
+    "epost_enne": 207,
+    "epost_parast": 208,
+    "epost": 1,
+    "telefon_enne": 1213,
+    "telefon_parast": 1213,
+    "telefon": 0,
+    "link_enne": 935,
+    "link_parast": 936,
+    "link": 1,
+    "pilt_enne": 225,
+    "pilt_parast": 226,
+    "pilt": 1
+   }
   },
   {
    "id": "0427c383d70c7005",
@@ -162,7 +196,24 @@
    "koosseisu_sha_enne": "b3278f8b6a59d0cd2d0ad8412f5a85357da09ad694a3f7c47c8212480708433d",
    "koosseisu_sha_parast": "6389580f92b0c56c47be96497eeb6c670c98c814f092f03dbd68245bccd01a1b",
    "ametite_sha_enne": "02603f6ef9849c02812583451296b3d18b3c5c09188cfaf302cf9f228747d008",
-   "ametite_sha_parast": "c04926c37933bb34dcd00b2e81b66a95e97d88bc917c5ad2a0cba318200cb731"
+   "ametite_sha_parast": "c04926c37933bb34dcd00b2e81b66a95e97d88bc917c5ad2a0cba318200cb731",
+   "muudatused": {
+    "read_enne": 216,
+    "read_parast": 214,
+    "read": -2,
+    "epost_enne": 14,
+    "epost_parast": 14,
+    "epost": 0,
+    "telefon_enne": 25,
+    "telefon_parast": 24,
+    "telefon": -1,
+    "link_enne": 187,
+    "link_parast": 185,
+    "link": -2,
+    "pilt_enne": 14,
+    "pilt_parast": 14,
+    "pilt": 0
+   }
   },
   {
    "id": "9b7ab714643264fb",
@@ -188,7 +239,24 @@
    "koosseisu_sha_enne": "ac93836c6866c07754255b44916f30a0726c9e160376d03121c292563f108931",
    "koosseisu_sha_parast": "5c073584fc9f76795c7da2bc5077f64275b3364ca9bf788223ab2735d8f4d122",
    "ametite_sha_enne": "475deddd10dd816953b6325a37685f28331a5e8eef5306c484ceac4992744e17",
-   "ametite_sha_parast": "08ca6765ea71b1a4e8072e9ccc6c51df683602179e9631882e6014228d8d2a15"
+   "ametite_sha_parast": "08ca6765ea71b1a4e8072e9ccc6c51df683602179e9631882e6014228d8d2a15",
+   "muudatused": {
+    "read_enne": 425,
+    "read_parast": 416,
+    "read": -9,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 89,
+    "telefon_parast": 75,
+    "telefon": -14,
+    "link_enne": 283,
+    "link_parast": 279,
+    "link": -4,
+    "pilt_enne": 29,
+    "pilt_parast": 28,
+    "pilt": -1
+   }
   },
   {
    "id": "068f7536b0a44c65",
@@ -214,7 +282,24 @@
    "koosseisu_sha_enne": "728b767383e9270db1277587f9af838059ef93587425abfa1b19a7a62b2a27b9",
    "koosseisu_sha_parast": "b0d9f6a3fd1e8066c52a50f9c87283743b9c6076e45593423d8b98cf45b7cbaf",
    "ametite_sha_enne": "5159038c68b2bb34e35e8f30a636704b1edfff476706d23d11cc2d88a11794c4",
-   "ametite_sha_parast": "67a17c7a5f0ae45b73aae2a930ff93badc223320d656c57fb921c89f5be5d2e5"
+   "ametite_sha_parast": "67a17c7a5f0ae45b73aae2a930ff93badc223320d656c57fb921c89f5be5d2e5",
+   "muudatused": {
+    "read_enne": 2202,
+    "read_parast": 2218,
+    "read": 16,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 417,
+    "telefon_parast": 438,
+    "telefon": 21,
+    "link_enne": 446,
+    "link_parast": 441,
+    "link": -5,
+    "pilt_enne": 52,
+    "pilt_parast": 51,
+    "pilt": -1
+   }
   },
   {
    "id": "502bf603a7d492dd",
@@ -240,7 +325,24 @@
    "koosseisu_sha_enne": "45c85b66faf8726bf6269404bc99c743f6116ab36f200e23246205e969fb810a",
    "koosseisu_sha_parast": "09142128fa1df56bc8029992a03c987ffa302997a4b3534ebe2b34726c4f41d8",
    "ametite_sha_enne": "c15c8e55d4c371331a03e790e678b38ab53c6c542f021d28a9b8e4bc8adf8fdd",
-   "ametite_sha_parast": "0b289da2306ccee67e426448a80842fc97efa39aa241ff8447b477456703e5a3"
+   "ametite_sha_parast": "0b289da2306ccee67e426448a80842fc97efa39aa241ff8447b477456703e5a3",
+   "muudatused": {
+    "read_enne": 776,
+    "read_parast": 775,
+    "read": -1,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 215,
+    "telefon_parast": 221,
+    "telefon": 6,
+    "link_enne": 458,
+    "link_parast": 459,
+    "link": 1,
+    "pilt_enne": 48,
+    "pilt_parast": 47,
+    "pilt": -1
+   }
   },
   {
    "id": "1ec99f53f32ba729",
@@ -266,7 +368,24 @@
    "koosseisu_sha_enne": "9aac21dd6cd1bca51e1d04b7843fd45f0dd4c32ee47398369500777155100982",
    "koosseisu_sha_parast": "98de6bf73763178bfe931e4d81a53a53664af3b5847c77ee2a0490bc9b51f206",
    "ametite_sha_enne": "9d504acc883f913a5df9fd14c43e1ee0295f971a9d9e2b7825cb4d07292210b0",
-   "ametite_sha_parast": "eca99de220d18d6b314af771094268e947fd3e62c44910cbd0e1c05ce51de23f"
+   "ametite_sha_parast": "eca99de220d18d6b314af771094268e947fd3e62c44910cbd0e1c05ce51de23f",
+   "muudatused": {
+    "read_enne": 4044,
+    "read_parast": 4033,
+    "read": -11,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 752,
+    "telefon_parast": 753,
+    "telefon": 1,
+    "link_enne": 1695,
+    "link_parast": 1691,
+    "link": -4,
+    "pilt_enne": 3,
+    "pilt_parast": 3,
+    "pilt": 0
+   }
   },
   {
    "id": "4a074816fc2b921f",
@@ -292,7 +411,24 @@
    "koosseisu_sha_enne": "90425c8aca8a4be0b723efc3ac00548731655e290dc98ae4725eb99fbc715767",
    "koosseisu_sha_parast": "3025a03f784566d61b58a64fa9095851be93b50a3648bf8f95a9f4fccc328a86",
    "ametite_sha_enne": "46c5adc50c1364620b3f1d2ce94cce10cdd2e4d5d4f0220db304432c0b7c6af2",
-   "ametite_sha_parast": "e08689577cae438a60e86eedd9bfe908b704b2d4ced8ba1e448d8fc6e37df28e"
+   "ametite_sha_parast": "e08689577cae438a60e86eedd9bfe908b704b2d4ced8ba1e448d8fc6e37df28e",
+   "muudatused": {
+    "read_enne": 644,
+    "read_parast": 675,
+    "read": 31,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 188,
+    "telefon_parast": 210,
+    "telefon": 22,
+    "link_enne": 407,
+    "link_parast": 408,
+    "link": 1,
+    "pilt_enne": 42,
+    "pilt_parast": 42,
+    "pilt": 0
+   }
   },
   {
    "id": "44b4d7f362c4ae1f",
@@ -318,7 +454,24 @@
    "koosseisu_sha_enne": "06254dead0aeea3f322c5679f199cc354ee5988ae181300fd52371e4b772b0e4",
    "koosseisu_sha_parast": "49055dc0de54b78ee2e23d42c7b318144871e9f26eab046f539d383ff13c267f",
    "ametite_sha_enne": "010fbdcc7d1954cd61bf13dce202505b7cc77d309794c2e9765eb721edc96a7c",
-   "ametite_sha_parast": "5ddc6b8294c236648b9d296cb7c5fc8733ec6c48c0aeaca8ba3af4303f007cf8"
+   "ametite_sha_parast": "5ddc6b8294c236648b9d296cb7c5fc8733ec6c48c0aeaca8ba3af4303f007cf8",
+   "muudatused": {
+    "read_enne": 502,
+    "read_parast": 502,
+    "read": 0,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 119,
+    "telefon_parast": 114,
+    "telefon": -5,
+    "link_enne": 334,
+    "link_parast": 334,
+    "link": 0,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "39dff6fcac0717c6",
@@ -344,7 +497,24 @@
    "koosseisu_sha_enne": "ba397e3ac050e3a20d7d8e1894ada16911ccabb638f0528e13da2f8d25fbb685",
    "koosseisu_sha_parast": "7b0df94e3558ec468fb42a13195a8379cdb59e985ee2cb9658ea3312b8586752",
    "ametite_sha_enne": "22201f7bd8111d99f38debbf0e31c7d932dfab381ddf517b2f7ae8f5d2658d9c",
-   "ametite_sha_parast": "2efd131336b6b5260313c2225965407d6992b96b862ceb3dce08cfd6df3b6380"
+   "ametite_sha_parast": "2efd131336b6b5260313c2225965407d6992b96b862ceb3dce08cfd6df3b6380",
+   "muudatused": {
+    "read_enne": 1170,
+    "read_parast": 1180,
+    "read": 10,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 303,
+    "telefon_parast": 349,
+    "telefon": 46,
+    "link_enne": 588,
+    "link_parast": 592,
+    "link": 4,
+    "pilt_enne": 9,
+    "pilt_parast": 9,
+    "pilt": 0
+   }
   },
   {
    "id": "1a93b4a2bd5cb97b",
@@ -370,7 +540,24 @@
    "koosseisu_sha_enne": "391e140656d49f8771ff6747e5654d7f10121b19c60a30c83ea273aea25f6864",
    "koosseisu_sha_parast": "cb69a1b49421685b8ec65dc4977005b4e24f80bb0006238ac581fbe47eaa543f",
    "ametite_sha_enne": "ababca63a769c97f383ab39a8965c2828e7663dfe1ec6a6d1bc19695317a8bcc",
-   "ametite_sha_parast": "9ecac94c08c1228dab1cbaada925a4861abd5db8fb3655759a5f80a6d5ab50ab"
+   "ametite_sha_parast": "9ecac94c08c1228dab1cbaada925a4861abd5db8fb3655759a5f80a6d5ab50ab",
+   "muudatused": {
+    "read_enne": 648,
+    "read_parast": 649,
+    "read": 1,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 178,
+    "telefon_parast": 174,
+    "telefon": -4,
+    "link_enne": 392,
+    "link_parast": 391,
+    "link": -1,
+    "pilt_enne": 52,
+    "pilt_parast": 52,
+    "pilt": 0
+   }
   },
   {
    "id": "b081db05fd427587",
@@ -396,7 +583,24 @@
    "koosseisu_sha_enne": "423cc658b6863499249a41313a48eaa9bfafd1a2f9c74189e2f8e5e92bf02524",
    "koosseisu_sha_parast": "eb307e783a9afdba06c854a0566c15ed508f00bad72baa633443b1858acefd04",
    "ametite_sha_enne": "73089be102aba5674b6dbcf1a37d4775d221617b4e0b4936808bef7bf3a1fbea",
-   "ametite_sha_parast": "940a7b4c935408741b8a9cf121ca8178e74f283d268a7453590392dc801190e8"
+   "ametite_sha_parast": "940a7b4c935408741b8a9cf121ca8178e74f283d268a7453590392dc801190e8",
+   "muudatused": {
+    "read_enne": 463,
+    "read_parast": 463,
+    "read": 0,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 114,
+    "telefon_parast": 113,
+    "telefon": -1,
+    "link_enne": 281,
+    "link_parast": 281,
+    "link": 0,
+    "pilt_enne": 109,
+    "pilt_parast": 109,
+    "pilt": 0
+   }
   },
   {
    "id": "db4988a3ac2ce026",
@@ -422,7 +626,24 @@
    "koosseisu_sha_enne": "cdd77700238408f41760c89db109f2d065c3543a8a914df95356b49df0e6e810",
    "koosseisu_sha_parast": "df57c77bfbde3e5674d436f49ab41d4a7b685eb7bc6a8399b7f6aaffd20c3b09",
    "ametite_sha_enne": "535140cef793f7df5ca704eec49f0cf92f70b040c1be255a595009788e2103ca",
-   "ametite_sha_parast": "e89fd48b5c5e1b8b28cf0e48e0f5df38e118db80b7bc0f4271aa9524336b4745"
+   "ametite_sha_parast": "e89fd48b5c5e1b8b28cf0e48e0f5df38e118db80b7bc0f4271aa9524336b4745",
+   "muudatused": {
+    "read_enne": 2536,
+    "read_parast": 2541,
+    "read": 5,
+    "epost_enne": 318,
+    "epost_parast": 319,
+    "epost": 1,
+    "telefon_enne": 1543,
+    "telefon_parast": 1574,
+    "telefon": 31,
+    "link_enne": 1703,
+    "link_parast": 1706,
+    "link": 3,
+    "pilt_enne": 27,
+    "pilt_parast": 27,
+    "pilt": 0
+   }
   },
   {
    "id": "04f635de5317b8a2",
@@ -448,7 +669,24 @@
    "koosseisu_sha_enne": "9e5d170ccd871af9c8f6148221e988ea3b137c2ffd6f1244ef9c6c4e3f353ae2",
    "koosseisu_sha_parast": "5ad9458c42c034f9e0407bed0aa48bb5ebb3926ca5563bbd7708874d57a93d79",
    "ametite_sha_enne": "330acc8eacafe086b2ccaaf18aa55cd49e00954a32c9fcf7c95b597747bf4157",
-   "ametite_sha_parast": "351fab5a811f6770c8c8f9628edf4e23bc43ae55635a2eaf4fb527358de5daa1"
+   "ametite_sha_parast": "351fab5a811f6770c8c8f9628edf4e23bc43ae55635a2eaf4fb527358de5daa1",
+   "muudatused": {
+    "read_enne": 1306,
+    "read_parast": 1295,
+    "read": -11,
+    "epost_enne": 267,
+    "epost_parast": 264,
+    "epost": -3,
+    "telefon_enne": 452,
+    "telefon_parast": 453,
+    "telefon": 1,
+    "link_enne": 455,
+    "link_parast": 453,
+    "link": -2,
+    "pilt_enne": 9,
+    "pilt_parast": 9,
+    "pilt": 0
+   }
   },
   {
    "id": "28af8e5b473a757c",
@@ -474,7 +712,24 @@
    "koosseisu_sha_enne": "fc59870fc2861bd1f3530efa75b3e31ccb44dc6c7a21c730e93679622e201deb",
    "koosseisu_sha_parast": "86e576b2c037f6e69d844f177da2e1236ed44c2d0c96840f4acc8a0e5c46cdd7",
    "ametite_sha_enne": "e7d07dbd8e69d3618b759fdfe94e8391f0f851f5eac7cf49c4475475293f59e8",
-   "ametite_sha_parast": "94b5afac3028c00898fb429bee68aa27293e384ca8b00e7700901877f627e53e"
+   "ametite_sha_parast": "94b5afac3028c00898fb429bee68aa27293e384ca8b00e7700901877f627e53e",
+   "muudatused": {
+    "read_enne": 2515,
+    "read_parast": 2500,
+    "read": -15,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 518,
+    "telefon_parast": 564,
+    "telefon": 46,
+    "link_enne": 1167,
+    "link_parast": 1161,
+    "link": -6,
+    "pilt_enne": 5,
+    "pilt_parast": 5,
+    "pilt": 0
+   }
   },
   {
    "id": "9c53cb84cd2b8cc8",
@@ -500,7 +755,24 @@
    "koosseisu_sha_enne": "9a3d164cc51b6b43738f593f823addd416b2472889be451ce7d08527f0447fd2",
    "koosseisu_sha_parast": "c0a457a5c96ce26bece655caa377f6786901ba8bd099aa118e74641a65f70593",
    "ametite_sha_enne": "936e77b2aa65a5945c2cdf6f0a5b5ea113c7b72b18129c52032c17c8b28c5fbb",
-   "ametite_sha_parast": "7179f020d30ece05d6dded086e5e9d89defc7709613098e936d07c86cfa5519c"
+   "ametite_sha_parast": "7179f020d30ece05d6dded086e5e9d89defc7709613098e936d07c86cfa5519c",
+   "muudatused": {
+    "read_enne": 1353,
+    "read_parast": 1355,
+    "read": 2,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 350,
+    "telefon_parast": 332,
+    "telefon": -18,
+    "link_enne": 779,
+    "link_parast": 780,
+    "link": 1,
+    "pilt_enne": 113,
+    "pilt_parast": 113,
+    "pilt": 0
+   }
   },
   {
    "id": "0e9b4e40880dcf6f",
@@ -526,7 +798,24 @@
    "koosseisu_sha_enne": "d03840c659d406893ee780838ec91c56aa7d0518acf69cc9b2b51eb4632e593e",
    "koosseisu_sha_parast": "4679c71ed88231f021a3ec9ad1d1a77f29140d3b2bc4f4cb942e830c658c0416",
    "ametite_sha_enne": "33972e54b6f4238ba9fa32cca810c83a8e87cff0067b44918759e8cdc61fb14d",
-   "ametite_sha_parast": "db722ea000f5cf59d903e5c51b81da5ebbbba5832fe2f67a171852c13e1f4d08"
+   "ametite_sha_parast": "db722ea000f5cf59d903e5c51b81da5ebbbba5832fe2f67a171852c13e1f4d08",
+   "muudatused": {
+    "read_enne": 738,
+    "read_parast": 723,
+    "read": -15,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 159,
+    "telefon_parast": 133,
+    "telefon": -26,
+    "link_enne": 439,
+    "link_parast": 433,
+    "link": -6,
+    "pilt_enne": 3,
+    "pilt_parast": 3,
+    "pilt": 0
+   }
   },
   {
    "id": "fab15e72144c1cec",
@@ -552,7 +841,24 @@
    "koosseisu_sha_enne": "c95cedfc2565fd8d9b6a0e06444c0609e750a156960a242f3b1a25c8b38271fa",
    "koosseisu_sha_parast": "dcaef3a0b2d7b7f189b4fe175d9e431f014aeffa0934ffaf66053528f79ed25d",
    "ametite_sha_enne": "c2769da44a5cd8772e12324b77d505fc998bdef6b026d3cb199ff19063d43f90",
-   "ametite_sha_parast": "a1c2aad8b5b1df667831f804efc075d5fc8b9b2e22ee5ca6b4d753c437fb854a"
+   "ametite_sha_parast": "a1c2aad8b5b1df667831f804efc075d5fc8b9b2e22ee5ca6b4d753c437fb854a",
+   "muudatused": {
+    "read_enne": 763,
+    "read_parast": 762,
+    "read": -1,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 114,
+    "telefon_parast": 115,
+    "telefon": 1,
+    "link_enne": 465,
+    "link_parast": 465,
+    "link": 0,
+    "pilt_enne": 11,
+    "pilt_parast": 11,
+    "pilt": 0
+   }
   },
   {
    "id": "27d0d845dfb854cb",
@@ -578,7 +884,24 @@
    "koosseisu_sha_enne": "ec2e24b6b5be449137b813f290b0266d0b8c2077c0764ee18ef6681a1ca73662",
    "koosseisu_sha_parast": "7173ee9d3672bd5f084b368f9d489a3a9d5703e610f602e8ad639eb65045cc95",
    "ametite_sha_enne": "2d3ccda4ba960d552e440de2ac11d8322d6ab22662658f4f00449a7a0ce43669",
-   "ametite_sha_parast": "bfb4e38ff4adcd7effcbdcd70c9e1426748ba7b2f048b4cc30e13a39b75287d2"
+   "ametite_sha_parast": "bfb4e38ff4adcd7effcbdcd70c9e1426748ba7b2f048b4cc30e13a39b75287d2",
+   "muudatused": {
+    "read_enne": 287,
+    "read_parast": 284,
+    "read": -3,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 38,
+    "telefon_parast": 47,
+    "telefon": 9,
+    "link_enne": 115,
+    "link_parast": 115,
+    "link": 0,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "adac57360eb7b2de",
@@ -604,7 +927,24 @@
    "koosseisu_sha_enne": "9343fd0a7d34312ed582257801f33b1fd01324a5ea42260bc0ae2b653adaba55",
    "koosseisu_sha_parast": "ed4c402f29ecc91a0f9c2c9e6875e9a9a02d3a524d776444acdc9e66cd58ffa4",
    "ametite_sha_enne": "f87490cbb1470cef3f3734327d244fea91fda4413add3077a265cc00f6c5a371",
-   "ametite_sha_parast": "95de84138fac6d1af10df890ac439bf273494cceed926ca19d69227f6d4cba81"
+   "ametite_sha_parast": "95de84138fac6d1af10df890ac439bf273494cceed926ca19d69227f6d4cba81",
+   "muudatused": {
+    "read_enne": 702,
+    "read_parast": 705,
+    "read": 3,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 272,
+    "telefon_parast": 283,
+    "telefon": 11,
+    "link_enne": 498,
+    "link_parast": 502,
+    "link": 4,
+    "pilt_enne": 70,
+    "pilt_parast": 71,
+    "pilt": 1
+   }
   },
   {
    "id": "bf406bf4701b25bc",
@@ -630,7 +970,24 @@
    "koosseisu_sha_enne": "1f22c3070427cff697d4d54fa8e6ad33a41aadbdd5f3780efbf6e6270c103bdf",
    "koosseisu_sha_parast": "0052d2059eca7c23b4b1eabc1da82a565800c7390fdb1dda18b7ce962f1f2a1f",
    "ametite_sha_enne": "00aa2adf80b07fe2f00f33b022bf7a9ecc16eeec672d52dca6f696032f5061ca",
-   "ametite_sha_parast": "35005dbbe29239c0975aa8211cd2851b2792fab2b6cce9f207451825a33c22fa"
+   "ametite_sha_parast": "35005dbbe29239c0975aa8211cd2851b2792fab2b6cce9f207451825a33c22fa",
+   "muudatused": {
+    "read_enne": 4419,
+    "read_parast": 4405,
+    "read": -14,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 1096,
+    "telefon_parast": 1047,
+    "telefon": -49,
+    "link_enne": 2124,
+    "link_parast": 2119,
+    "link": -5,
+    "pilt_enne": 5,
+    "pilt_parast": 5,
+    "pilt": 0
+   }
   },
   {
    "id": "04003f8d49492e66",
@@ -656,7 +1013,24 @@
    "koosseisu_sha_enne": "3025a03f784566d61b58a64fa9095851be93b50a3648bf8f95a9f4fccc328a86",
    "koosseisu_sha_parast": "90425c8aca8a4be0b723efc3ac00548731655e290dc98ae4725eb99fbc715767",
    "ametite_sha_enne": "e08689577cae438a60e86eedd9bfe908b704b2d4ced8ba1e448d8fc6e37df28e",
-   "ametite_sha_parast": "46c5adc50c1364620b3f1d2ce94cce10cdd2e4d5d4f0220db304432c0b7c6af2"
+   "ametite_sha_parast": "46c5adc50c1364620b3f1d2ce94cce10cdd2e4d5d4f0220db304432c0b7c6af2",
+   "muudatused": {
+    "read_enne": 638,
+    "read_parast": 644,
+    "read": 6,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 196,
+    "telefon_parast": 188,
+    "telefon": -8,
+    "link_enne": 407,
+    "link_parast": 407,
+    "link": 0,
+    "pilt_enne": 42,
+    "pilt_parast": 42,
+    "pilt": 0
+   }
   },
   {
    "id": "05cb0a7e7887f3ca",
@@ -682,7 +1056,24 @@
    "koosseisu_sha_enne": "7eee7fc9692694022af5e62e25312a9c2cd263bdce8316ac350384ef6c8d4aef",
    "koosseisu_sha_parast": "5b956c8e241246881f6720fd7697e13fbaec211090ec6c8502bfcffb38299e66",
    "ametite_sha_enne": "409da4045d63db3a44553e187863fb9ebf491abbe87f5fce955b2b23124d4ae8",
-   "ametite_sha_parast": "74c2efd6085f77afb0a8b9d8f9d4125c3d75f7a4040d2d0ee3e829188ba8fcc9"
+   "ametite_sha_parast": "74c2efd6085f77afb0a8b9d8f9d4125c3d75f7a4040d2d0ee3e829188ba8fcc9",
+   "muudatused": {
+    "read_enne": 905,
+    "read_parast": 919,
+    "read": 14,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 178,
+    "telefon_parast": 168,
+    "telefon": -10,
+    "link_enne": 506,
+    "link_parast": 510,
+    "link": 4,
+    "pilt_enne": 2,
+    "pilt_parast": 2,
+    "pilt": 0
+   }
   },
   {
    "id": "d33f2c7aeedf699b",
@@ -708,7 +1099,24 @@
    "koosseisu_sha_enne": "6049b3f32dbfb885bb6778b2db2ef92d4c125e85560a1d0f20f777eb7b307e5a",
    "koosseisu_sha_parast": "5719edf268e3672fcd7c301e5220a6b0f0af5dac766e02d1883baf4e99964802",
    "ametite_sha_enne": "0c107df69784357400066974c21eda4b20c93fe9a5441fa3d442a31ab7bf1616",
-   "ametite_sha_parast": "8f06fd4d82526b8b4a540bb36160a357c5b8b756d5b95fbcd6c470978a66071d"
+   "ametite_sha_parast": "8f06fd4d82526b8b4a540bb36160a357c5b8b756d5b95fbcd6c470978a66071d",
+   "muudatused": {
+    "read_enne": 2740,
+    "read_parast": 2740,
+    "read": 0,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 604,
+    "telefon_parast": 636,
+    "telefon": 32,
+    "link_enne": 1105,
+    "link_parast": 1105,
+    "link": 0,
+    "pilt_enne": 4,
+    "pilt_parast": 4,
+    "pilt": 0
+   }
   },
   {
    "id": "2d2222dabf7ff53a",
@@ -734,7 +1142,24 @@
    "koosseisu_sha_enne": "e453010d52057f7c5743367aa76d34f67459758ad6931e9e1cb651787e407cd4",
    "koosseisu_sha_parast": "9e5d170ccd871af9c8f6148221e988ea3b137c2ffd6f1244ef9c6c4e3f353ae2",
    "ametite_sha_enne": "213b5d96de542880b4761be1615e8f30d376150a9a90c3cb4f04c26afdd3fca1",
-   "ametite_sha_parast": "330acc8eacafe086b2ccaaf18aa55cd49e00954a32c9fcf7c95b597747bf4157"
+   "ametite_sha_parast": "330acc8eacafe086b2ccaaf18aa55cd49e00954a32c9fcf7c95b597747bf4157",
+   "muudatused": {
+    "read_enne": 1337,
+    "read_parast": 1306,
+    "read": -31,
+    "epost_enne": 268,
+    "epost_parast": 267,
+    "epost": -1,
+    "telefon_enne": 473,
+    "telefon_parast": 452,
+    "telefon": -21,
+    "link_enne": 455,
+    "link_parast": 455,
+    "link": 0,
+    "pilt_enne": 9,
+    "pilt_parast": 9,
+    "pilt": 0
+   }
   },
   {
    "id": "a9f81b68a03c8356",
@@ -760,7 +1185,24 @@
    "koosseisu_sha_enne": "7c7cef4619bd26a32bc4a65f15f2234bf0d05dedebd34cbd003cbe2f259aeba4",
    "koosseisu_sha_parast": "7c7cef4619bd26a32bc4a65f15f2234bf0d05dedebd34cbd003cbe2f259aeba4",
    "ametite_sha_enne": "5d2d25b45b439385f59a2fac675fd6e73b49d2722f3063cf8a82a0eeccf15db9",
-   "ametite_sha_parast": "041fbe402f90d12aa54f392c9b2d45305c51454010003b5c0381b917e104365c"
+   "ametite_sha_parast": "041fbe402f90d12aa54f392c9b2d45305c51454010003b5c0381b917e104365c",
+   "muudatused": {
+    "read_enne": 352,
+    "read_parast": 352,
+    "read": 0,
+    "epost_enne": 13,
+    "epost_parast": 13,
+    "epost": 0,
+    "telefon_enne": 24,
+    "telefon_parast": 24,
+    "telefon": 0,
+    "link_enne": 310,
+    "link_parast": 310,
+    "link": 0,
+    "pilt_enne": 3,
+    "pilt_parast": 3,
+    "pilt": 0
+   }
   },
   {
    "id": "9612b642e3716c49",
@@ -786,7 +1228,24 @@
    "koosseisu_sha_enne": "90cb3e8281a173d042a3904254f23edfa53486698b20b7229904312fd631a54a",
    "koosseisu_sha_parast": "0b2cbd0b8bc117e8ec7669dab896a9dca297889972339652f4f474298291c24c",
    "ametite_sha_enne": "73c5942a79ee971a0640670e5ba9dd0e59b17c4a027c05c1fc975b5688b1cceb",
-   "ametite_sha_parast": "80c0ba13735969da1ff34bc4d37051a08874a7ee25f509a42d542b86c85f010c"
+   "ametite_sha_parast": "80c0ba13735969da1ff34bc4d37051a08874a7ee25f509a42d542b86c85f010c",
+   "muudatused": {
+    "read_enne": 122,
+    "read_parast": 122,
+    "read": 0,
+    "epost_enne": 3,
+    "epost_parast": 3,
+    "epost": 0,
+    "telefon_enne": 25,
+    "telefon_parast": 25,
+    "telefon": 0,
+    "link_enne": 155,
+    "link_parast": 155,
+    "link": 0,
+    "pilt_enne": 3,
+    "pilt_parast": 3,
+    "pilt": 0
+   }
   },
   {
    "id": "77090cc35801712b",
@@ -812,7 +1271,24 @@
    "koosseisu_sha_enne": "f9b535b5206a4f3bef1aeb114aa82db05535f49869977f79c08cd056687ec671",
    "koosseisu_sha_parast": "d22a79a1c02e95e628447b85cca84e6d79c8289b5d2073ca351f8a87f377f62b",
    "ametite_sha_enne": "5861da33a6098ad9313d254af4fa6915d13e6f4dad2565aa12588e30603b05f2",
-   "ametite_sha_parast": "781421ee2a36331e4f887d7ca9fee4d00786973fb2a40eb526b895c52a148957"
+   "ametite_sha_parast": "781421ee2a36331e4f887d7ca9fee4d00786973fb2a40eb526b895c52a148957",
+   "muudatused": {
+    "read_enne": 6195,
+    "read_parast": 6201,
+    "read": 6,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 3404,
+    "telefon_parast": 3469,
+    "telefon": 65,
+    "link_enne": 4278,
+    "link_parast": 4282,
+    "link": 4,
+    "pilt_enne": 1169,
+    "pilt_parast": 1170,
+    "pilt": 1
+   }
   },
   {
    "id": "0c537ef84de6dc0d",
@@ -838,7 +1314,24 @@
    "koosseisu_sha_enne": "370651aa2d1766773b6039ae9a0961c4b19618fd49bb574ce65ae3a9e669b25b",
    "koosseisu_sha_parast": "fe420aa34ff2f00046063b89bb4ae78a61c5bfaea5e72ed1c25050fceb2eeb42",
    "ametite_sha_enne": "011c2d8035a0e7d4e43d9c64b2d8227c7bc59b0e81ffdaa1b118ac3312b343e7",
-   "ametite_sha_parast": "ca064dc09f2638bc619819edf12dae17d68cdf13243355c3c2d73b13510914e9"
+   "ametite_sha_parast": "ca064dc09f2638bc619819edf12dae17d68cdf13243355c3c2d73b13510914e9",
+   "muudatused": {
+    "read_enne": 2199,
+    "read_parast": 2196,
+    "read": -3,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 719,
+    "telefon_parast": 689,
+    "telefon": -30,
+    "link_enne": 949,
+    "link_parast": 945,
+    "link": -4,
+    "pilt_enne": 4,
+    "pilt_parast": 4,
+    "pilt": 0
+   }
   },
   {
    "id": "1ad2f000284cd3ff",
@@ -864,7 +1357,24 @@
    "koosseisu_sha_enne": "1c26d9198a905d2fe98ee33f105993e249ccb2db8310f5d3f090924d3e406f65",
    "koosseisu_sha_parast": "1c26d9198a905d2fe98ee33f105993e249ccb2db8310f5d3f090924d3e406f65",
    "ametite_sha_enne": "ab2a7446c82221a2672f4055859cb63cb59e3d07b1ba1a28fed880ac8744689f",
-   "ametite_sha_parast": "baaf09b887b580e588cd0ed8cc2e35dac545ce17c96be518b543602370909ef3"
+   "ametite_sha_parast": "baaf09b887b580e588cd0ed8cc2e35dac545ce17c96be518b543602370909ef3",
+   "muudatused": {
+    "read_enne": 78,
+    "read_parast": 77,
+    "read": -1,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 53,
+    "telefon_parast": 53,
+    "telefon": 0,
+    "link_enne": 77,
+    "link_parast": 77,
+    "link": 0,
+    "pilt_enne": 0,
+    "pilt_parast": 0,
+    "pilt": 0
+   }
   },
   {
    "id": "3d0dcc84a282f724",
@@ -890,7 +1400,24 @@
    "koosseisu_sha_enne": "c549e690bd172afebfda92b322b83cb7feb52661de727f1b4e737f0b011b71f1",
    "koosseisu_sha_parast": "161269dc67a621e8ce41700a2af34bf5bb676df24409b031ac7c8941716bff3c",
    "ametite_sha_enne": "178c4dc922327bbba54f982dd1665c3bbd1d1e57fe34a35858d73ab54c2167bf",
-   "ametite_sha_parast": "167629beb46b4be4dd7f42499c3eace134ef2ec2609d56dc76da47b6334e549b"
+   "ametite_sha_parast": "167629beb46b4be4dd7f42499c3eace134ef2ec2609d56dc76da47b6334e549b",
+   "muudatused": {
+    "read_enne": 797,
+    "read_parast": 794,
+    "read": -3,
+    "epost_enne": 164,
+    "epost_parast": 163,
+    "epost": -1,
+    "telefon_enne": 171,
+    "telefon_parast": 170,
+    "telefon": -1,
+    "link_enne": 728,
+    "link_parast": 725,
+    "link": -3,
+    "pilt_enne": 10,
+    "pilt_parast": 10,
+    "pilt": 0
+   }
   },
   {
    "id": "0aa7a05e1e27a380",
@@ -916,7 +1443,24 @@
    "koosseisu_sha_enne": "32d9193f74b7e62576374daaaf258976f360fb84fcecca05527b2fa1d38ad450",
    "koosseisu_sha_parast": "845474d4023e5776e95e36faf851a0615b5620bf76624f16adcc30f113de4eef",
    "ametite_sha_enne": "06c6fcba5a2096e27b8950cc505755e4cea6b9e759b6fcbb324521f9e463c05e",
-   "ametite_sha_parast": "efbd77f69c0b985f675bb577656f585a5c9dee419441ab8d74ebb902a4aa3362"
+   "ametite_sha_parast": "efbd77f69c0b985f675bb577656f585a5c9dee419441ab8d74ebb902a4aa3362",
+   "muudatused": {
+    "read_enne": 1189,
+    "read_parast": 1193,
+    "read": 4,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 264,
+    "telefon_parast": 275,
+    "telefon": 11,
+    "link_enne": 595,
+    "link_parast": 597,
+    "link": 2,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "ce37f1dcb0faccc7",
@@ -942,7 +1486,24 @@
    "koosseisu_sha_enne": "a355ed39036fcd7be4c65a435fa9fd9e4a804da23519593638e63329148cd8cb",
    "koosseisu_sha_parast": "aeb756382b91adf4e755d476eb92238aece0d4f40c18b1761ef100c97ede0b88",
    "ametite_sha_enne": "a098e8f8d6dad56887b8527b031cfb5bff29f6ad53100c45bffd69f9f220d753",
-   "ametite_sha_parast": "35afa8593418df4fbee02e22e376d1db488876150307fa982366cac58eeb7acb"
+   "ametite_sha_parast": "35afa8593418df4fbee02e22e376d1db488876150307fa982366cac58eeb7acb",
+   "muudatused": {
+    "read_enne": 2677,
+    "read_parast": 2674,
+    "read": -3,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 558,
+    "telefon_parast": 549,
+    "telefon": -9,
+    "link_enne": 1260,
+    "link_parast": 1258,
+    "link": -2,
+    "pilt_enne": 3,
+    "pilt_parast": 3,
+    "pilt": 0
+   }
   },
   {
    "id": "f1f8d0180ab27cdc",
@@ -968,7 +1529,24 @@
    "koosseisu_sha_enne": "2f9f939bc7f3c1d42306b38160da883ba8ccd8651f6857c8f85e87de63da9950",
    "koosseisu_sha_parast": "61a348a3cfa941bb7d6e2def3c971de07858b5d4425470aebb828b83de28313f",
    "ametite_sha_enne": "1b84ca7226ad99ac24389587d84d9326442562b9c901f7f558fca4bc516db132",
-   "ametite_sha_parast": "a82debf6a58c74110272a7fd70c23c9393ca659d20aca4e025902046d82d6774"
+   "ametite_sha_parast": "a82debf6a58c74110272a7fd70c23c9393ca659d20aca4e025902046d82d6774",
+   "muudatused": {
+    "read_enne": 4522,
+    "read_parast": 4522,
+    "read": 0,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 1123,
+    "telefon_parast": 1160,
+    "telefon": 37,
+    "link_enne": 1982,
+    "link_parast": 1982,
+    "link": 0,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "0d64209f559bab95",
@@ -994,7 +1572,24 @@
    "koosseisu_sha_enne": "ae4be2b4d895bbd897e9e936cb086a892eaef0c8bd685c5c1b6442277f0e0f9b",
    "koosseisu_sha_parast": "10405d7a594c89b8df0e9c69dab63690e72b9c279be2bbab6b9807a0727f2c0a",
    "ametite_sha_enne": "6b356e0327c34bfaa200e91135f38735c50a8f65221fc8f589feb358f2d88cd4",
-   "ametite_sha_parast": "81c96941242ddbbe9f03111b84c6e4cad2c7a1613dcde84238d686ea83e8def6"
+   "ametite_sha_parast": "81c96941242ddbbe9f03111b84c6e4cad2c7a1613dcde84238d686ea83e8def6",
+   "muudatused": {
+    "read_enne": 2576,
+    "read_parast": 2587,
+    "read": 11,
+    "epost_enne": 9,
+    "epost_parast": 9,
+    "epost": 0,
+    "telefon_enne": 566,
+    "telefon_parast": 610,
+    "telefon": 44,
+    "link_enne": 1358,
+    "link_parast": 1368,
+    "link": 10,
+    "pilt_enne": 5,
+    "pilt_parast": 4,
+    "pilt": -1
+   }
   },
   {
    "id": "22801bd0a6ff3ba7",
@@ -1020,7 +1615,24 @@
    "koosseisu_sha_enne": "9399c15db3e08f780ebf29cae85700b67976690878e5b35bea4ed2876c06b1ea",
    "koosseisu_sha_parast": "1dd3b17133bd39b87efea54f5d0d3abb80e97cc3a170994a6ce360bd0825f772",
    "ametite_sha_enne": "26da0378f571d9a6d0f7d2358f6e7919d5508566fd2acc50a75403daa794f23a",
-   "ametite_sha_parast": "76512e88ad93e1efe4df06ba9b6ea13195bd0e09ddff5e112a2729973679a2fb"
+   "ametite_sha_parast": "76512e88ad93e1efe4df06ba9b6ea13195bd0e09ddff5e112a2729973679a2fb",
+   "muudatused": {
+    "read_enne": 471,
+    "read_parast": 473,
+    "read": 2,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 129,
+    "telefon_parast": 130,
+    "telefon": 1,
+    "link_enne": 295,
+    "link_parast": 295,
+    "link": 0,
+    "pilt_enne": 136,
+    "pilt_parast": 136,
+    "pilt": 0
+   }
   },
   {
    "id": "6200090e40e024bd",
@@ -1046,7 +1658,24 @@
    "koosseisu_sha_enne": "8aa519aee0d2a19e921c31452270e111b2240544a99f7d0969174f36fc1172d8",
    "koosseisu_sha_parast": "1f22c3070427cff697d4d54fa8e6ad33a41aadbdd5f3780efbf6e6270c103bdf",
    "ametite_sha_enne": "0187a15f3a51fd57580a6d28e664a852cbc882f41dcf8738d234eb6570ae8c79",
-   "ametite_sha_parast": "00aa2adf80b07fe2f00f33b022bf7a9ecc16eeec672d52dca6f696032f5061ca"
+   "ametite_sha_parast": "00aa2adf80b07fe2f00f33b022bf7a9ecc16eeec672d52dca6f696032f5061ca",
+   "muudatused": {
+    "read_enne": 4407,
+    "read_parast": 4419,
+    "read": 12,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 1092,
+    "telefon_parast": 1102,
+    "telefon": 10,
+    "link_enne": 2120,
+    "link_parast": 2124,
+    "link": 4,
+    "pilt_enne": 5,
+    "pilt_parast": 5,
+    "pilt": 0
+   }
   },
   {
    "id": "3169e91d489b9c32",
@@ -1072,7 +1701,24 @@
    "koosseisu_sha_enne": "b092d363f8ce054bae23f0d549dae4f69ef0edcf48dde2b5f9c45f07c0bf2d2e",
    "koosseisu_sha_parast": "b092d363f8ce054bae23f0d549dae4f69ef0edcf48dde2b5f9c45f07c0bf2d2e",
    "ametite_sha_enne": "5c7509d903223e2873dee941d277d1992805224c2b558bc57a8897c259049e99",
-   "ametite_sha_parast": "6d004366394d6179d7c149d91037fcebb9d223d62f2032d82a259246b6c7a7d6"
+   "ametite_sha_parast": "6d004366394d6179d7c149d91037fcebb9d223d62f2032d82a259246b6c7a7d6",
+   "muudatused": {
+    "read_enne": 375,
+    "read_parast": 372,
+    "read": -3,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 108,
+    "telefon_parast": 107,
+    "telefon": -1,
+    "link_enne": 259,
+    "link_parast": 259,
+    "link": 0,
+    "pilt_enne": 79,
+    "pilt_parast": 79,
+    "pilt": 0
+   }
   },
   {
    "id": "3ec1c3276f4accf4",
@@ -1098,7 +1744,24 @@
    "koosseisu_sha_enne": "feeffbf99702f42c7728fa6f1fc070f159eb79b0bff13db08bc6dda9e95b70d6",
    "koosseisu_sha_parast": "1cc199a252de06bcf33675197977fec487136659460cfd04ddf83d37223bad85",
    "ametite_sha_enne": "888afe5f36a84a8a4bda0bc16af6bd2b007b0d2c936f623997aa4e602b804f23",
-   "ametite_sha_parast": "6d08ad8fd6905f9a19bd3496191a9a124de4322b19b08a12f91694cf818d2a7a"
+   "ametite_sha_parast": "6d08ad8fd6905f9a19bd3496191a9a124de4322b19b08a12f91694cf818d2a7a",
+   "muudatused": {
+    "read_enne": 471,
+    "read_parast": 471,
+    "read": 0,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 211,
+    "telefon_parast": 218,
+    "telefon": 7,
+    "link_enne": 334,
+    "link_parast": 334,
+    "link": 0,
+    "pilt_enne": 71,
+    "pilt_parast": 71,
+    "pilt": 0
+   }
   },
   {
    "id": "297957168aad497e",
@@ -1124,7 +1787,24 @@
    "koosseisu_sha_enne": "87e9ab0c2c74bdf277b7d88265cea466246a02bfe459f78a709f233aca1742f6",
    "koosseisu_sha_parast": "78a875124e6c33a2ffe4e5866616c415375b8bc91b07579e06b617bb690404d4",
    "ametite_sha_enne": "56401824fcceb74a1ae388012631c33c0ca5e6d17c7adda9ab56047703606470",
-   "ametite_sha_parast": "7ac0d57d653714bc0413ecdee0c2790b6f6af35891452a6f4f0f375b311a9fee"
+   "ametite_sha_parast": "7ac0d57d653714bc0413ecdee0c2790b6f6af35891452a6f4f0f375b311a9fee",
+   "muudatused": {
+    "read_enne": 3707,
+    "read_parast": 3708,
+    "read": 1,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 736,
+    "telefon_parast": 778,
+    "telefon": 42,
+    "link_enne": 1673,
+    "link_parast": 1673,
+    "link": 0,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "1b3607cf787e1788",
@@ -1150,7 +1830,24 @@
    "koosseisu_sha_enne": "76808171be8208550c07a08eb2d9c1fa9861fea9451c6b4f3cae00b582f0e1f6",
    "koosseisu_sha_parast": "de09eadc14e37bb2011a8f9aeda6e968ae1717960be2d6ac00304cfee73a8b99",
    "ametite_sha_enne": "e5f79608c38186a2c66ffded0deca56c4974bac9692e3e94f990073eb963fc82",
-   "ametite_sha_parast": "d82225cc8f10e3939dabb93f78047c6b002c2c33fe6cda7b910c3376da2f1c73"
+   "ametite_sha_parast": "d82225cc8f10e3939dabb93f78047c6b002c2c33fe6cda7b910c3376da2f1c73",
+   "muudatused": {
+    "read_enne": 1384,
+    "read_parast": 1383,
+    "read": -1,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 426,
+    "telefon_parast": 398,
+    "telefon": -28,
+    "link_enne": 772,
+    "link_parast": 771,
+    "link": -1,
+    "pilt_enne": 5,
+    "pilt_parast": 5,
+    "pilt": 0
+   }
   },
   {
    "id": "c0d8f9474c3305c6",
@@ -1176,7 +1873,24 @@
    "koosseisu_sha_enne": "dc78183ed82594878777839a8fbdeab1a0ffe81092fc2429316cb2dcbe87ca0c",
    "koosseisu_sha_parast": "79849fc324427191e77cf29d3a74cf11f1098f59932642602b6d675d89cbd671",
    "ametite_sha_enne": "63dbc52a29bbad8ee10dccbe58e3e6c6bdf11d424c4984308685c0a45c8150ae",
-   "ametite_sha_parast": "b038ed3c0da3c1d182cc89efa75108cef745c8f253bb35e8d8634b0da1549492"
+   "ametite_sha_parast": "b038ed3c0da3c1d182cc89efa75108cef745c8f253bb35e8d8634b0da1549492",
+   "muudatused": {
+    "read_enne": 3518,
+    "read_parast": 3518,
+    "read": 0,
+    "epost_enne": 2,
+    "epost_parast": 2,
+    "epost": 0,
+    "telefon_enne": 852,
+    "telefon_parast": 922,
+    "telefon": 70,
+    "link_enne": 1704,
+    "link_parast": 1704,
+    "link": 0,
+    "pilt_enne": 2,
+    "pilt_parast": 2,
+    "pilt": 0
+   }
   },
   {
    "id": "5c23c44d8ee505ab",
@@ -1202,7 +1916,24 @@
    "koosseisu_sha_enne": "e53d2a080efa8424f063f34e858b02442f8be1eaeced91e1b23a8afb98d1dc7e",
    "koosseisu_sha_parast": "ff2791b66e3518ea3386aaa85837cccedab3922f0b105b548b27a769909c2c19",
    "ametite_sha_enne": "64528896f7a074c641942de0970b06bcc5ce64433c9e692f00c02cec4aea18e0",
-   "ametite_sha_parast": "d7d744dec561c46cb73d5a6a0aaf14d407f77ee805b33a6bdc733a0d43da8a11"
+   "ametite_sha_parast": "d7d744dec561c46cb73d5a6a0aaf14d407f77ee805b33a6bdc733a0d43da8a11",
+   "muudatused": {
+    "read_enne": 1712,
+    "read_parast": 1724,
+    "read": 12,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 368,
+    "telefon_parast": 355,
+    "telefon": -13,
+    "link_enne": 927,
+    "link_parast": 931,
+    "link": 4,
+    "pilt_enne": 4,
+    "pilt_parast": 4,
+    "pilt": 0
+   }
   },
   {
    "id": "6f7ad146dae98e57",
@@ -1228,7 +1959,24 @@
    "koosseisu_sha_enne": "985d808136fea9290493d60ca95a5f8cd5cd18baeeeb88b188a998ea3c6a6f01",
    "koosseisu_sha_parast": "423cc658b6863499249a41313a48eaa9bfafd1a2f9c74189e2f8e5e92bf02524",
    "ametite_sha_enne": "76dd899af9b462dd910307edf87bfdfcd65745e6eba2490d8cff1dcb52d23caa",
-   "ametite_sha_parast": "73089be102aba5674b6dbcf1a37d4775d221617b4e0b4936808bef7bf3a1fbea"
+   "ametite_sha_parast": "73089be102aba5674b6dbcf1a37d4775d221617b4e0b4936808bef7bf3a1fbea",
+   "muudatused": {
+    "read_enne": 461,
+    "read_parast": 463,
+    "read": 2,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 114,
+    "telefon_parast": 114,
+    "telefon": 0,
+    "link_enne": 280,
+    "link_parast": 281,
+    "link": 1,
+    "pilt_enne": 109,
+    "pilt_parast": 109,
+    "pilt": 0
+   }
   },
   {
    "id": "a97d55d7744c765d",
@@ -1254,7 +2002,24 @@
    "koosseisu_sha_enne": "afca997b2a66f6cbda4890d99662e123f6be292223ea4f5119e6b12a50bfe94b",
    "koosseisu_sha_parast": "1c9faa678f016b5287adf5b28345e5a2a568d3bd188e04837168a05df690049c",
    "ametite_sha_enne": "44f18e630a7dabdd5517c6efe760b5a079a27fa80c732abc2685d1f3386251b0",
-   "ametite_sha_parast": "a93a512e65a75da2a6089e4969b18059f5410ddd75cf39dc0d44cf08e5457831"
+   "ametite_sha_parast": "a93a512e65a75da2a6089e4969b18059f5410ddd75cf39dc0d44cf08e5457831",
+   "muudatused": {
+    "read_enne": 132,
+    "read_parast": 137,
+    "read": 5,
+    "epost_enne": 4,
+    "epost_parast": 4,
+    "epost": 0,
+    "telefon_enne": 41,
+    "telefon_parast": 41,
+    "telefon": 0,
+    "link_enne": 149,
+    "link_parast": 153,
+    "link": 4,
+    "pilt_enne": 4,
+    "pilt_parast": 3,
+    "pilt": -1
+   }
   },
   {
    "id": "d0f70b1e37d28e1d",
@@ -1280,7 +2045,24 @@
    "koosseisu_sha_enne": "e0556f1cf2a8666b255a148999c6adbe25ef6feb4c4beeec0ddb78c8a6d34c17",
    "koosseisu_sha_parast": "de1b1b7f89f9b0f54e9235f79f596a961626d510a47dc3a9da1b26fb932ea5c8",
    "ametite_sha_enne": "7075c2bacbcc332cd508e512f77e597de6d8bb5b73524b6af23eec4ca17252ed",
-   "ametite_sha_parast": "b229740795b5b4240f86192299673f77e1ec8c9fc0831749cfe51ea8c677b4a4"
+   "ametite_sha_parast": "b229740795b5b4240f86192299673f77e1ec8c9fc0831749cfe51ea8c677b4a4",
+   "muudatused": {
+    "read_enne": 447,
+    "read_parast": 442,
+    "read": -5,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 167,
+    "telefon_parast": 161,
+    "telefon": -6,
+    "link_enne": 299,
+    "link_parast": 299,
+    "link": 0,
+    "pilt_enne": 71,
+    "pilt_parast": 71,
+    "pilt": 0
+   }
   },
   {
    "id": "374c68dc5d46ea04",
@@ -1306,7 +2088,24 @@
    "koosseisu_sha_enne": "cfb772a7f98d393277b8a601c2e3de6960d1bb485c63bcfd68507122f7d3c0ee",
    "koosseisu_sha_parast": "e68666b6e3818dbf1d384f45ffa0ffae663a9c082a99e91f564bad4975e0727d",
    "ametite_sha_enne": "9092add4e71eb8df5bc789496220c0b24feb957dae9c896d0790fda3b7eee09e",
-   "ametite_sha_parast": "c7db81c2200bebe9e93053ed33aea8592ac27599f09f1da415f1cc140b48d980"
+   "ametite_sha_parast": "c7db81c2200bebe9e93053ed33aea8592ac27599f09f1da415f1cc140b48d980",
+   "muudatused": {
+    "read_enne": 380,
+    "read_parast": 383,
+    "read": 3,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 98,
+    "telefon_parast": 97,
+    "telefon": -1,
+    "link_enne": 233,
+    "link_parast": 235,
+    "link": 2,
+    "pilt_enne": 94,
+    "pilt_parast": 94,
+    "pilt": 0
+   }
   },
   {
    "id": "56558cd9a64d60f8",
@@ -1332,7 +2131,24 @@
    "koosseisu_sha_enne": "8c64fddf3349ce749694f82ff9820708fea8cee4ac304de43d957c35299d0f68",
    "koosseisu_sha_parast": "3025a03f784566d61b58a64fa9095851be93b50a3648bf8f95a9f4fccc328a86",
    "ametite_sha_enne": "06cabc3ba70b0819847f3fc8fb6499256452c2d2ddeb9577fe1b7a074554f21b",
-   "ametite_sha_parast": "e08689577cae438a60e86eedd9bfe908b704b2d4ced8ba1e448d8fc6e37df28e"
+   "ametite_sha_parast": "e08689577cae438a60e86eedd9bfe908b704b2d4ced8ba1e448d8fc6e37df28e",
+   "muudatused": {
+    "read_enne": 636,
+    "read_parast": 636,
+    "read": 0,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 197,
+    "telefon_parast": 196,
+    "telefon": -1,
+    "link_enne": 407,
+    "link_parast": 407,
+    "link": 0,
+    "pilt_enne": 42,
+    "pilt_parast": 42,
+    "pilt": 0
+   }
   },
   {
    "id": "7987b676a0fbe180",
@@ -1358,7 +2174,24 @@
    "koosseisu_sha_enne": "644d1a7640b50f7971a17ac5df1fe66ecb681aa12e8f9a40d66f7449b9418563",
    "koosseisu_sha_parast": "9a3d164cc51b6b43738f593f823addd416b2472889be451ce7d08527f0447fd2",
    "ametite_sha_enne": "579d7c3dbcd4bf02e438a6f2284194b1a57f24ef675e3ee54aa217efc29e9575",
-   "ametite_sha_parast": "936e77b2aa65a5945c2cdf6f0a5b5ea113c7b72b18129c52032c17c8b28c5fbb"
+   "ametite_sha_parast": "936e77b2aa65a5945c2cdf6f0a5b5ea113c7b72b18129c52032c17c8b28c5fbb",
+   "muudatused": {
+    "read_enne": 1353,
+    "read_parast": 1353,
+    "read": 0,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 330,
+    "telefon_parast": 327,
+    "telefon": -3,
+    "link_enne": 779,
+    "link_parast": 779,
+    "link": 0,
+    "pilt_enne": 113,
+    "pilt_parast": 113,
+    "pilt": 0
+   }
   },
   {
    "id": "8c6041f0f8bab71b",
@@ -1384,7 +2217,24 @@
    "koosseisu_sha_enne": "cce2659d685cfa7ccec82ff74d50cb03f480ae6a73a8819e0fe68fb73f89fb77",
    "koosseisu_sha_parast": "90cb3e8281a173d042a3904254f23edfa53486698b20b7229904312fd631a54a",
    "ametite_sha_enne": "aa1532093b0bc5b59322c69e529772dcbb8408314d49100c7d01c48323ea01f7",
-   "ametite_sha_parast": "73c5942a79ee971a0640670e5ba9dd0e59b17c4a027c05c1fc975b5688b1cceb"
+   "ametite_sha_parast": "73c5942a79ee971a0640670e5ba9dd0e59b17c4a027c05c1fc975b5688b1cceb",
+   "muudatused": {
+    "read_enne": 122,
+    "read_parast": 122,
+    "read": 0,
+    "epost_enne": 3,
+    "epost_parast": 3,
+    "epost": 0,
+    "telefon_enne": 25,
+    "telefon_parast": 25,
+    "telefon": 0,
+    "link_enne": 155,
+    "link_parast": 155,
+    "link": 0,
+    "pilt_enne": 3,
+    "pilt_parast": 3,
+    "pilt": 0
+   }
   },
   {
    "id": "1cdd3847ddbffdff",
@@ -1410,7 +2260,24 @@
    "koosseisu_sha_enne": "036f40169500509ef0dd56f7c7baba6f5164d70e5be1ccd373d5c2e051ea1b33",
    "koosseisu_sha_parast": "f9b535b5206a4f3bef1aeb114aa82db05535f49869977f79c08cd056687ec671",
    "ametite_sha_enne": "a27a90aa1000711fec51a89ce78d8668d43ab23ed2f30d940622cce88f516aa5",
-   "ametite_sha_parast": "5861da33a6098ad9313d254af4fa6915d13e6f4dad2565aa12588e30603b05f2"
+   "ametite_sha_parast": "5861da33a6098ad9313d254af4fa6915d13e6f4dad2565aa12588e30603b05f2",
+   "muudatused": {
+    "read_enne": 6183,
+    "read_parast": 6195,
+    "read": 12,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 3379,
+    "telefon_parast": 3465,
+    "telefon": 86,
+    "link_enne": 4270,
+    "link_parast": 4278,
+    "link": 8,
+    "pilt_enne": 1167,
+    "pilt_parast": 1169,
+    "pilt": 2
+   }
   },
   {
    "id": "13fc89be2736f65e",
@@ -1436,7 +2303,24 @@
    "koosseisu_sha_enne": "0aa26d63d892771c93d81d973ab31b6cf6e9cb77ca792b4b5f77ac1543f885c5",
    "koosseisu_sha_parast": "42532fc478d52082d765573a969299af0ec490f63e0aa979a84c03572ae20fb3",
    "ametite_sha_enne": "4497a717acc2a24be1abfed0c90a40d3ca89352b0db36b47ebfd8d47432042ce",
-   "ametite_sha_parast": "ed2ea58bfb9a835f571f9fbcc01c9183aa2826b1256daf3a3ee12d5c9112393b"
+   "ametite_sha_parast": "ed2ea58bfb9a835f571f9fbcc01c9183aa2826b1256daf3a3ee12d5c9112393b",
+   "muudatused": {
+    "read_enne": 775,
+    "read_parast": 767,
+    "read": -8,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 200,
+    "telefon_parast": 192,
+    "telefon": -8,
+    "link_enne": 422,
+    "link_parast": 418,
+    "link": -4,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "c671f4478c61b0ac",
@@ -1462,7 +2346,24 @@
    "koosseisu_sha_enne": "1c26d9198a905d2fe98ee33f105993e249ccb2db8310f5d3f090924d3e406f65",
    "koosseisu_sha_parast": "1c26d9198a905d2fe98ee33f105993e249ccb2db8310f5d3f090924d3e406f65",
    "ametite_sha_enne": "baaf09b887b580e588cd0ed8cc2e35dac545ce17c96be518b543602370909ef3",
-   "ametite_sha_parast": "ab2a7446c82221a2672f4055859cb63cb59e3d07b1ba1a28fed880ac8744689f"
+   "ametite_sha_parast": "ab2a7446c82221a2672f4055859cb63cb59e3d07b1ba1a28fed880ac8744689f",
+   "muudatused": {
+    "read_enne": 77,
+    "read_parast": 78,
+    "read": 1,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 53,
+    "telefon_parast": 53,
+    "telefon": 0,
+    "link_enne": 77,
+    "link_parast": 77,
+    "link": 0,
+    "pilt_enne": 0,
+    "pilt_parast": 0,
+    "pilt": 0
+   }
   },
   {
    "id": "7ee8aec483c40621",
@@ -1488,7 +2389,24 @@
    "koosseisu_sha_enne": "39802f6119cbdd5dd8f3f7a624a58010f7aaf3d10465dd471dd4f61be0762c0a",
    "koosseisu_sha_parast": "03e960835438fa93c9f46162024867f8281b7b8ca045c452b65d20050b9be9be",
    "ametite_sha_enne": "77b6c8f573ed2dd8672867307e1d3ba0ceefdfc92cdcc65d8fb3a675198ba178",
-   "ametite_sha_parast": "5bff3178d4b5f1c6714a9cb1012f0de5ba923a8241e8876df62c72eedf2cad11"
+   "ametite_sha_parast": "5bff3178d4b5f1c6714a9cb1012f0de5ba923a8241e8876df62c72eedf2cad11",
+   "muudatused": {
+    "read_enne": 458,
+    "read_parast": 455,
+    "read": -3,
+    "epost_enne": 2,
+    "epost_parast": 2,
+    "epost": 0,
+    "telefon_enne": 193,
+    "telefon_parast": 187,
+    "telefon": -6,
+    "link_enne": 282,
+    "link_parast": 282,
+    "link": 0,
+    "pilt_enne": 3,
+    "pilt_parast": 3,
+    "pilt": 0
+   }
   },
   {
    "id": "f98d863f9bb0aec3",
@@ -1514,7 +2432,24 @@
    "koosseisu_sha_enne": "39fc08fa8a8d152f6becf88b684dc6be550580c53390b56a7ee16bb3e7fc4bae",
    "koosseisu_sha_parast": "eb0d0ce02a1c507519b31bac0d8e7bbc6d504026d7d92a3abbd2fe83e668e74e",
    "ametite_sha_enne": "8e7bc44d4b70790fd2eed0033be76ea23e0883f4fc8aa7e51d6adbaf1d32f1fe",
-   "ametite_sha_parast": "81a55aebeba0a0cf870f82d3b689f27f0f5e2955c906532b77e926bccbcdc360"
+   "ametite_sha_parast": "81a55aebeba0a0cf870f82d3b689f27f0f5e2955c906532b77e926bccbcdc360",
+   "muudatused": {
+    "read_enne": 1691,
+    "read_parast": 1695,
+    "read": 4,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 776,
+    "telefon_parast": 756,
+    "telefon": -20,
+    "link_enne": 825,
+    "link_parast": 827,
+    "link": 2,
+    "pilt_enne": 2,
+    "pilt_parast": 2,
+    "pilt": 0
+   }
   },
   {
    "id": "f40461ab9bed6d06",
@@ -1540,7 +2475,24 @@
    "koosseisu_sha_enne": "eabfdd253bec9c5406257f66abaf4f59a78d7d25643a2d067fcce09df73f31fb",
    "koosseisu_sha_parast": "9b695aa6701cc0c6cfbaa45ee310b8395481b47e4d114269bfa901bc94878351",
    "ametite_sha_enne": "b65a8f920626085cc2cda71dbd96c181cbf57819baaa0b439f102ec404caa26f",
-   "ametite_sha_parast": "34eb899c4df3633ae90fd69d672a3ee7cf95d9f78ec168f863189223cd730b4d"
+   "ametite_sha_parast": "34eb899c4df3633ae90fd69d672a3ee7cf95d9f78ec168f863189223cd730b4d",
+   "muudatused": {
+    "read_enne": 697,
+    "read_parast": 696,
+    "read": -1,
+    "epost_enne": 32,
+    "epost_parast": 31,
+    "epost": -1,
+    "telefon_enne": 80,
+    "telefon_parast": 80,
+    "telefon": 0,
+    "link_enne": 517,
+    "link_parast": 516,
+    "link": -1,
+    "pilt_enne": 4,
+    "pilt_parast": 4,
+    "pilt": 0
+   }
   },
   {
    "id": "6d9bf0b863cce237",
@@ -1566,7 +2518,24 @@
    "koosseisu_sha_enne": "1d12c8bc461aa9ad398a1a5347b6d88a966370c93c04b83c761552ab69e0b6b9",
    "koosseisu_sha_parast": "ef5c0e18861c36b97238668889b382ff430fe3803fccb1f252d26d66e232b833",
    "ametite_sha_enne": "1884cbc26baf129ff98d7497dd19e8d1fea69c86ea693e89f01516c1b8b352dd",
-   "ametite_sha_parast": "ed74e6bdf34a9f51c5270258fff9274787ce0f9adec08f8ece9f0306bdd74f4b"
+   "ametite_sha_parast": "ed74e6bdf34a9f51c5270258fff9274787ce0f9adec08f8ece9f0306bdd74f4b",
+   "muudatused": {
+    "read_enne": 2725,
+    "read_parast": 2725,
+    "read": 0,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 611,
+    "telefon_parast": 609,
+    "telefon": -2,
+    "link_enne": 1193,
+    "link_parast": 1187,
+    "link": -6,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "94977fe11de6e41b",
@@ -1592,7 +2561,24 @@
    "koosseisu_sha_enne": "71c7d8ba1a890bb9519208a5a2aed6af6f7047547c80abb41cc8d13c05748eb8",
    "koosseisu_sha_parast": "3d8d2546f0dcbdd111d4d4ce8f82bf00332ede310642f8639ffd8164bfa241af",
    "ametite_sha_enne": "5e9fd24618e55dae65bb680de4369a7700da5188a2024d61b0c6f721d39512fa",
-   "ametite_sha_parast": "f872cbfd4fc31068e988a179ee22ad92a1e364533d54e97356a36ab01e581a34"
+   "ametite_sha_parast": "f872cbfd4fc31068e988a179ee22ad92a1e364533d54e97356a36ab01e581a34",
+   "muudatused": {
+    "read_enne": 4017,
+    "read_parast": 4032,
+    "read": 15,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 704,
+    "telefon_parast": 641,
+    "telefon": -63,
+    "link_enne": 1776,
+    "link_parast": 1782,
+    "link": 6,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "da30f0d6c5167fc0",
@@ -1618,7 +2604,24 @@
    "koosseisu_sha_enne": "a25770990855c3008148d08492031fbc7f03fa09a013947a82acf1985d4b3bea",
    "koosseisu_sha_parast": "a25770990855c3008148d08492031fbc7f03fa09a013947a82acf1985d4b3bea",
    "ametite_sha_enne": "194f981584853c03c80dbc5c527cdf86b3d092999b463e53daf5172978526898",
-   "ametite_sha_parast": "3515b0d4ae5f3db8156b6628106f131b1d57bc996548a1b88f580f8b99b1a6d8"
+   "ametite_sha_parast": "3515b0d4ae5f3db8156b6628106f131b1d57bc996548a1b88f580f8b99b1a6d8",
+   "muudatused": {
+    "read_enne": 1517,
+    "read_parast": 1520,
+    "read": 3,
+    "epost_enne": 207,
+    "epost_parast": 207,
+    "epost": 0,
+    "telefon_enne": 1213,
+    "telefon_parast": 1213,
+    "telefon": 0,
+    "link_enne": 935,
+    "link_parast": 935,
+    "link": 0,
+    "pilt_enne": 225,
+    "pilt_parast": 225,
+    "pilt": 0
+   }
   },
   {
    "id": "c01e74595747f4dd",
@@ -1644,7 +2647,24 @@
    "koosseisu_sha_enne": "280a5d0cd3378fb2521d4a373bf146c63fdb2cd382dbf8020d1de0d4e7c3dd18",
    "koosseisu_sha_parast": "044df85d64aacb142da2d1ed458facf8fa44d5731c785030b282e764f67d3938",
    "ametite_sha_enne": "7e7fea8d3a226472928234832db8477cdbf603ec7a4ee89ab5712307b3c436be",
-   "ametite_sha_parast": "4fc61996719d436b15751c260f48eea86aebe4214273668c5c1378cd0308dd17"
+   "ametite_sha_parast": "4fc61996719d436b15751c260f48eea86aebe4214273668c5c1378cd0308dd17",
+   "muudatused": {
+    "read_enne": 1056,
+    "read_parast": 1057,
+    "read": 1,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 207,
+    "telefon_parast": 205,
+    "telefon": -2,
+    "link_enne": 520,
+    "link_parast": 521,
+    "link": 1,
+    "pilt_enne": 65,
+    "pilt_parast": 65,
+    "pilt": 0
+   }
   },
   {
    "id": "5df3d8833e606ebb",
@@ -1670,7 +2690,24 @@
    "koosseisu_sha_enne": "611cb59715d43ba64bdf0a1c4386b389d21d102b6fb26266599379006309a99f",
    "koosseisu_sha_parast": "d70c1d71eea416d2c8afe14e0541e4f5e6707e9b1ceb7a7eacb60c4bd35871ad",
    "ametite_sha_enne": "e35200cd7d61903a98cbdf0b757112dec8f1fbe6669a835746c3b35c19b48000",
-   "ametite_sha_parast": "7dff45fff41f520f54fbdf9fdf093400aac6e8f0057c402bdade80e2360f24fe"
+   "ametite_sha_parast": "7dff45fff41f520f54fbdf9fdf093400aac6e8f0057c402bdade80e2360f24fe",
+   "muudatused": {
+    "read_enne": 7588,
+    "read_parast": 7588,
+    "read": 0,
+    "epost_enne": 481,
+    "epost_parast": 481,
+    "epost": 0,
+    "telefon_enne": 661,
+    "telefon_parast": 662,
+    "telefon": 1,
+    "link_enne": 2210,
+    "link_parast": 2208,
+    "link": -2,
+    "pilt_enne": 6,
+    "pilt_parast": 6,
+    "pilt": 0
+   }
   },
   {
    "id": "a3803423e739cd13",
@@ -1696,7 +2733,24 @@
    "koosseisu_sha_enne": "d3ba2f825767089d061ff7a50164baa106a1a637b9fef82cd22494adde73c036",
    "koosseisu_sha_parast": "2326a91462072b5c593edd4dce9d6e583a51fedfbd98e6e000604743a3fddf7e",
    "ametite_sha_enne": "35e3c516a11216afcd471fd47ee7cc4c27480a8547d6997c0c0accf0cd1976db",
-   "ametite_sha_parast": "3f38388cf15732083daf45632b012b2f5dc57605a56f117b4625b78284f727c2"
+   "ametite_sha_parast": "3f38388cf15732083daf45632b012b2f5dc57605a56f117b4625b78284f727c2",
+   "muudatused": {
+    "read_enne": 3899,
+    "read_parast": 3911,
+    "read": 12,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 967,
+    "telefon_parast": 938,
+    "telefon": -29,
+    "link_enne": 1695,
+    "link_parast": 1699,
+    "link": 4,
+    "pilt_enne": 2,
+    "pilt_parast": 2,
+    "pilt": 0
+   }
   },
   {
    "id": "0a667b7b6e9190cd",
@@ -1722,7 +2776,24 @@
    "koosseisu_sha_enne": "79849fc324427191e77cf29d3a74cf11f1098f59932642602b6d675d89cbd671",
    "koosseisu_sha_parast": "dc78183ed82594878777839a8fbdeab1a0ffe81092fc2429316cb2dcbe87ca0c",
    "ametite_sha_enne": "b038ed3c0da3c1d182cc89efa75108cef745c8f253bb35e8d8634b0da1549492",
-   "ametite_sha_parast": "63dbc52a29bbad8ee10dccbe58e3e6c6bdf11d424c4984308685c0a45c8150ae"
+   "ametite_sha_parast": "63dbc52a29bbad8ee10dccbe58e3e6c6bdf11d424c4984308685c0a45c8150ae",
+   "muudatused": {
+    "read_enne": 3518,
+    "read_parast": 3518,
+    "read": 0,
+    "epost_enne": 2,
+    "epost_parast": 2,
+    "epost": 0,
+    "telefon_enne": 929,
+    "telefon_parast": 852,
+    "telefon": -77,
+    "link_enne": 1704,
+    "link_parast": 1704,
+    "link": 0,
+    "pilt_enne": 2,
+    "pilt_parast": 2,
+    "pilt": 0
+   }
   },
   {
    "id": "ea5b083154ac1af8",
@@ -1748,7 +2819,24 @@
    "koosseisu_sha_enne": "1c9a45e55c06c5da6ef2023ed2f9f4e43370345b49b2af5b7fc0d294bd2975d5",
    "koosseisu_sha_parast": "ef38a112904ba59b4ea8ad83734318e7c9b02d57c30cad25698fc6441fe43552",
    "ametite_sha_enne": "63eda6fd4bd5a52d74e968cd2ade12c444484795c792c00f1b6264cddde7cc4d",
-   "ametite_sha_parast": "7d4f857ac1a6d1e31806fb7b1fc99205a32944b4aa2e4a817054266605bf8074"
+   "ametite_sha_parast": "7d4f857ac1a6d1e31806fb7b1fc99205a32944b4aa2e4a817054266605bf8074",
+   "muudatused": {
+    "read_enne": 495,
+    "read_parast": 501,
+    "read": 6,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 123,
+    "telefon_parast": 130,
+    "telefon": 7,
+    "link_enne": 301,
+    "link_parast": 304,
+    "link": 3,
+    "pilt_enne": 139,
+    "pilt_parast": 140,
+    "pilt": 1
+   }
   },
   {
    "id": "a12acb45512bded9",
@@ -1774,7 +2862,24 @@
    "koosseisu_sha_enne": "d89fb5912f4e9fab2ad9ac6150717d391c1be432f2322579d6036b508bff7a61",
    "koosseisu_sha_parast": "1fc84ecdee528c22aac9c89115511eec020cc119cfc6b1e9177f545d22692277",
    "ametite_sha_enne": "646a3df712b5a981fc9bee7c2b127053494a35f1b3725810b791fb0a1e01b6a9",
-   "ametite_sha_parast": "559c5e9a7197249b26162231bb89f42732db585fd9a4f03be5ce238968c822da"
+   "ametite_sha_parast": "559c5e9a7197249b26162231bb89f42732db585fd9a4f03be5ce238968c822da",
+   "muudatused": {
+    "read_enne": 669,
+    "read_parast": 667,
+    "read": -2,
+    "epost_enne": 2,
+    "epost_parast": 2,
+    "epost": 0,
+    "telefon_enne": 192,
+    "telefon_parast": 202,
+    "telefon": 10,
+    "link_enne": 413,
+    "link_parast": 413,
+    "link": 0,
+    "pilt_enne": 44,
+    "pilt_parast": 44,
+    "pilt": 0
+   }
   },
   {
    "id": "ace3611c59dbacdf",
@@ -1800,7 +2905,24 @@
    "koosseisu_sha_enne": "63771a1f294d3d450f93a37a043c533174bab86873c96ac0a9cafaed63c6a7b8",
    "koosseisu_sha_parast": "607a2aa74523e1d1aaa3c0a9824c6bccd2a6b451c9b266a71591329c98c9adbf",
    "ametite_sha_enne": "679cc7d226a304de77eacc4c1608efc70879138ff64d938d0ceb70176b63ee80",
-   "ametite_sha_parast": "f894794fe5182eed43b9f2029a6fced633850b81ff50ad5f3b96985630de3fac"
+   "ametite_sha_parast": "f894794fe5182eed43b9f2029a6fced633850b81ff50ad5f3b96985630de3fac",
+   "muudatused": {
+    "read_enne": 76,
+    "read_parast": 78,
+    "read": 2,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 53,
+    "telefon_parast": 53,
+    "telefon": 0,
+    "link_enne": 75,
+    "link_parast": 77,
+    "link": 2,
+    "pilt_enne": 0,
+    "pilt_parast": 0,
+    "pilt": 0
+   }
   },
   {
    "id": "01aacc2f6d13dbe0",
@@ -1826,7 +2948,24 @@
    "koosseisu_sha_enne": "1dfa9635d47fca7019bc8329424796cabf6891ebe8a5c7528d041eecab6419db",
    "koosseisu_sha_parast": "2f9f939bc7f3c1d42306b38160da883ba8ccd8651f6857c8f85e87de63da9950",
    "ametite_sha_enne": "c6281a2fb2dc48a80d80c685e163bdf0d275104c7675abfe96990e98db99840b",
-   "ametite_sha_parast": "1b84ca7226ad99ac24389587d84d9326442562b9c901f7f558fca4bc516db132"
+   "ametite_sha_parast": "1b84ca7226ad99ac24389587d84d9326442562b9c901f7f558fca4bc516db132",
+   "muudatused": {
+    "read_enne": 4508,
+    "read_parast": 4520,
+    "read": 12,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 1138,
+    "telefon_parast": 1051,
+    "telefon": -87,
+    "link_enne": 1977,
+    "link_parast": 1981,
+    "link": 4,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "0dce1cfca2ad9706",
@@ -1852,7 +2991,24 @@
    "koosseisu_sha_enne": "13e434f870cb4f222d3924e3972379b33e13b8a68b6ba3001d420769595a2b5b",
    "koosseisu_sha_parast": "4af80d831999249482e342e73218968b133ff5b37bab55e2b3608f42cffdcac1",
    "ametite_sha_enne": "3f88db69111e91973182a36b0827bbe864bea658237f7bb03482dd3725cc9005",
-   "ametite_sha_parast": "aa3c21f4c836cd05a81523d1845681a76205b2c98775de3386617b5464f01664"
+   "ametite_sha_parast": "aa3c21f4c836cd05a81523d1845681a76205b2c98775de3386617b5464f01664",
+   "muudatused": {
+    "read_enne": 5595,
+    "read_parast": 5609,
+    "read": 14,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 1167,
+    "telefon_parast": 1129,
+    "telefon": -38,
+    "link_enne": 2015,
+    "link_parast": 2019,
+    "link": 4,
+    "pilt_enne": 6,
+    "pilt_parast": 6,
+    "pilt": 0
+   }
   },
   {
    "id": "19ba782c299f1ec6",
@@ -1878,7 +3034,24 @@
    "koosseisu_sha_enne": "93c61472ed6730c1447054395033cc18d6a9e11402cdedde4777d40dd2cb7836",
    "koosseisu_sha_parast": "6955b4eed275e8fb2a5c86e1732c8bdd3650bc1178440cdcd5586e533d962b37",
    "ametite_sha_enne": "1ac65baf008e5794c344b6f78508141a513ed63006057ef827bcd820cc318e41",
-   "ametite_sha_parast": "8c4206e69c3ef52ed1df9e7ba2a94974800fb65751fe27743efbc11f86bbb49f"
+   "ametite_sha_parast": "8c4206e69c3ef52ed1df9e7ba2a94974800fb65751fe27743efbc11f86bbb49f",
+   "muudatused": {
+    "read_enne": 2117,
+    "read_parast": 2131,
+    "read": 14,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 591,
+    "telefon_parast": 645,
+    "telefon": 54,
+    "link_enne": 1121,
+    "link_parast": 1129,
+    "link": 8,
+    "pilt_enne": 5,
+    "pilt_parast": 5,
+    "pilt": 0
+   }
   },
   {
    "id": "f307d7a3d9d0eb54",
@@ -1904,7 +3077,24 @@
    "koosseisu_sha_enne": "a7e521829fefee4e65b9656be7be9f46cf93c1669ebb3101f029cb62dd088928",
    "koosseisu_sha_parast": "108413c9c562ab59ff590dd70b4d648de36ece3a4850c2d3a7ac4903d14cc6a3",
    "ametite_sha_enne": "4098fe1455ba79f39677f03423f9438520bb58be59f8d313f7a3d82e55063379",
-   "ametite_sha_parast": "99d62c0df33c130b28c31ebb4194e3d5bd12c122f01edf6fafc881b81c68d0fd"
+   "ametite_sha_parast": "99d62c0df33c130b28c31ebb4194e3d5bd12c122f01edf6fafc881b81c68d0fd",
+   "muudatused": {
+    "read_enne": 9531,
+    "read_parast": 9555,
+    "read": 24,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 1913,
+    "telefon_parast": 1902,
+    "telefon": -11,
+    "link_enne": 4421,
+    "link_parast": 4429,
+    "link": 8,
+    "pilt_enne": 2,
+    "pilt_parast": 2,
+    "pilt": 0
+   }
   },
   {
    "id": "a08630670812dc52",
@@ -1930,7 +3120,24 @@
    "koosseisu_sha_enne": "7880c0cf6bb14d2058c8c18cf2740cc5ff4f989f7e5eceb76abd247c2ff38493",
    "koosseisu_sha_parast": "fb42a5e4dc322d8c127aa8560197b48c747065a85786918bc0934622fd8371f8",
    "ametite_sha_enne": "4783909712157ef90ee345d7ab39b1df29953f062a4c7fca528c1812ec95abbd",
-   "ametite_sha_parast": "288e83238fc60b5359949d16d047bccd878a2c23f1c424009b20784cc471950c"
+   "ametite_sha_parast": "288e83238fc60b5359949d16d047bccd878a2c23f1c424009b20784cc471950c",
+   "muudatused": {
+    "read_enne": 338,
+    "read_parast": 333,
+    "read": -5,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 7,
+    "telefon_parast": 5,
+    "telefon": -2,
+    "link_enne": 156,
+    "link_parast": 155,
+    "link": -1,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "4a29754a5866916c",
@@ -1956,7 +3163,24 @@
    "koosseisu_sha_enne": "a817c48d54a36cd5ce967dfb53708ec7d66cb91f5603779181a8339dbd0c252e",
    "koosseisu_sha_parast": "b51ce90df277b85d8040dde10f8edeace843ce448d577653b069a9108241067f",
    "ametite_sha_enne": "0a75d6ff388f096e0f6760f5d8c2436c04204f9b0bc1b8cfeddbfbb4421794d8",
-   "ametite_sha_parast": "33b877bce39e12a9e76d24dd88e1d11f20b4a68151cbd690cff384fbde9fd85a"
+   "ametite_sha_parast": "33b877bce39e12a9e76d24dd88e1d11f20b4a68151cbd690cff384fbde9fd85a",
+   "muudatused": {
+    "read_enne": 492,
+    "read_parast": 496,
+    "read": 4,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 9,
+    "telefon_parast": 10,
+    "telefon": 1,
+    "link_enne": 183,
+    "link_parast": 184,
+    "link": 1,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "932d19ef097a7e7d",
@@ -1982,7 +3206,24 @@
    "koosseisu_sha_enne": "cbdaed5337c2ac5438990725223926ab4399771a3e2d8a32935b79a5b8a5e05f",
    "koosseisu_sha_parast": "cbdaed5337c2ac5438990725223926ab4399771a3e2d8a32935b79a5b8a5e05f",
    "ametite_sha_enne": "4e9a1ef6a17d3a303d71c2d6b6f12275b3b157c8c6f800dd339bdb246f829c7c",
-   "ametite_sha_parast": "810eb07b7930445b58d83679b13a3ff6123644a0d4920096bca3c7176fed4ce8"
+   "ametite_sha_parast": "810eb07b7930445b58d83679b13a3ff6123644a0d4920096bca3c7176fed4ce8",
+   "muudatused": {
+    "read_enne": 880,
+    "read_parast": 880,
+    "read": 0,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 265,
+    "telefon_parast": 222,
+    "telefon": -43,
+    "link_enne": 459,
+    "link_parast": 459,
+    "link": 0,
+    "pilt_enne": 2,
+    "pilt_parast": 2,
+    "pilt": 0
+   }
   },
   {
    "id": "5bb2684ab15f951b",
@@ -2008,7 +3249,24 @@
    "koosseisu_sha_enne": "2d60db764b0b2d931962e367e00bba70662c1be66f0ebb79033be6b416ba2146",
    "koosseisu_sha_parast": "82634d1983492d5fd0291715039eb88e15ffcdf1197171639e957fd66cdfb81d",
    "ametite_sha_enne": "c5a5958dde4e4eeb168812d7b96ca0fdab598e61b44ce4ae845874fa43c3db83",
-   "ametite_sha_parast": "aa1a87e5781789d4428c653d3b441d819d05d7b38c62e66178ee942369460c83"
+   "ametite_sha_parast": "aa1a87e5781789d4428c653d3b441d819d05d7b38c62e66178ee942369460c83",
+   "muudatused": {
+    "read_enne": 1260,
+    "read_parast": 1244,
+    "read": -16,
+    "epost_enne": 3,
+    "epost_parast": 3,
+    "epost": 0,
+    "telefon_enne": 373,
+    "telefon_parast": 367,
+    "telefon": -6,
+    "link_enne": 540,
+    "link_parast": 535,
+    "link": -5,
+    "pilt_enne": 7,
+    "pilt_parast": 7,
+    "pilt": 0
+   }
   },
   {
    "id": "62bfc6dd68371ebc",
@@ -2034,7 +3292,24 @@
    "koosseisu_sha_enne": "dc78183ed82594878777839a8fbdeab1a0ffe81092fc2429316cb2dcbe87ca0c",
    "koosseisu_sha_parast": "79849fc324427191e77cf29d3a74cf11f1098f59932642602b6d675d89cbd671",
    "ametite_sha_enne": "63dbc52a29bbad8ee10dccbe58e3e6c6bdf11d424c4984308685c0a45c8150ae",
-   "ametite_sha_parast": "b038ed3c0da3c1d182cc89efa75108cef745c8f253bb35e8d8634b0da1549492"
+   "ametite_sha_parast": "b038ed3c0da3c1d182cc89efa75108cef745c8f253bb35e8d8634b0da1549492",
+   "muudatused": {
+    "read_enne": 3516,
+    "read_parast": 3518,
+    "read": 2,
+    "epost_enne": 2,
+    "epost_parast": 2,
+    "epost": 0,
+    "telefon_enne": 896,
+    "telefon_parast": 929,
+    "telefon": 33,
+    "link_enne": 1702,
+    "link_parast": 1704,
+    "link": 2,
+    "pilt_enne": 2,
+    "pilt_parast": 2,
+    "pilt": 0
+   }
   },
   {
    "id": "92d611fd1238d6bc",
@@ -2060,7 +3335,24 @@
    "koosseisu_sha_enne": "210fcfa4c61f98c4e2e6638061ab14aed6de896af60017f93e89d6f6176e2c27",
    "koosseisu_sha_parast": "5711cf00f8aaf6a4c2ab9aea0ee45cc7288e8630084c01446afcd0a3b1c32961",
    "ametite_sha_enne": "2d2eba4306ee5716a1b8ae9db503b5f4cfe126e0fbce032b27beb59c73eb18b2",
-   "ametite_sha_parast": "67fed95c245f4160d3bc04bc4549aaf7c2e35881afcb9bbde28e50510dfde2d7"
+   "ametite_sha_parast": "67fed95c245f4160d3bc04bc4549aaf7c2e35881afcb9bbde28e50510dfde2d7",
+   "muudatused": {
+    "read_enne": 81,
+    "read_parast": 83,
+    "read": 2,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 53,
+    "telefon_parast": 54,
+    "telefon": 1,
+    "link_enne": 80,
+    "link_parast": 82,
+    "link": 2,
+    "pilt_enne": 0,
+    "pilt_parast": 0,
+    "pilt": 0
+   }
   },
   {
    "id": "665c7cce88bc4a02",
@@ -2086,7 +3378,24 @@
    "koosseisu_sha_enne": "2208b008c18dbdc70d08ff0566a5f09a472861e860f2dd6f26bf38af1a6b54b3",
    "koosseisu_sha_parast": "13e434f870cb4f222d3924e3972379b33e13b8a68b6ba3001d420769595a2b5b",
    "ametite_sha_enne": "1faf4d9657bcd66f93bb93527280959dbfffa2ad07a7665d3bf5dfbdd7eca57a",
-   "ametite_sha_parast": "3f88db69111e91973182a36b0827bbe864bea658237f7bb03482dd3725cc9005"
+   "ametite_sha_parast": "3f88db69111e91973182a36b0827bbe864bea658237f7bb03482dd3725cc9005",
+   "muudatused": {
+    "read_enne": 5611,
+    "read_parast": 5595,
+    "read": -16,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 1102,
+    "telefon_parast": 1135,
+    "telefon": 33,
+    "link_enne": 2020,
+    "link_parast": 2015,
+    "link": -5,
+    "pilt_enne": 6,
+    "pilt_parast": 6,
+    "pilt": 0
+   }
   },
   {
    "id": "2cd37549d7af8332",
@@ -2112,7 +3421,24 @@
    "koosseisu_sha_enne": "5937aace1ab0a1911891c8cd4cbd9777a28d437e4f4986749fa6af171fe0aad3",
    "koosseisu_sha_parast": "7a375daa63fa2ecacf609f1a757b142664e0fc0775af51e4694317ebbc1a0e1e",
    "ametite_sha_enne": "db5c8e9f5b96122ed3fc8df798cb8340e0a6c43481147aed7013f4f3f2500880",
-   "ametite_sha_parast": "891f530710aafaf967aa67d0240c18dc414cd6dd0fc66483a00fe87e1677c607"
+   "ametite_sha_parast": "891f530710aafaf967aa67d0240c18dc414cd6dd0fc66483a00fe87e1677c607",
+   "muudatused": {
+    "read_enne": 4037,
+    "read_parast": 4028,
+    "read": -9,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 977,
+    "telefon_parast": 975,
+    "telefon": -2,
+    "link_enne": 1312,
+    "link_parast": 1309,
+    "link": -3,
+    "pilt_enne": 4,
+    "pilt_parast": 4,
+    "pilt": 0
+   }
   },
   {
    "id": "d41d09ff8f04a883",
@@ -2138,7 +3464,24 @@
    "koosseisu_sha_enne": "ceb471397d3f49190f20768ec78888583cfbd96ee9bbcd633f9c900392ca8206",
    "koosseisu_sha_parast": "a7e521829fefee4e65b9656be7be9f46cf93c1669ebb3101f029cb62dd088928",
    "ametite_sha_enne": "c502fd4c9d10ac8ef2367427f5d351f7377ce34c2112f11c5763481300dd50c6",
-   "ametite_sha_parast": "4098fe1455ba79f39677f03423f9438520bb58be59f8d313f7a3d82e55063379"
+   "ametite_sha_parast": "4098fe1455ba79f39677f03423f9438520bb58be59f8d313f7a3d82e55063379",
+   "muudatused": {
+    "read_enne": 9546,
+    "read_parast": 9531,
+    "read": -15,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 1964,
+    "telefon_parast": 1913,
+    "telefon": -51,
+    "link_enne": 4427,
+    "link_parast": 4421,
+    "link": -6,
+    "pilt_enne": 2,
+    "pilt_parast": 2,
+    "pilt": 0
+   }
   },
   {
    "id": "5d459f029844cec9",
@@ -2164,7 +3507,24 @@
    "koosseisu_sha_enne": "74aa7f72d0ee2c15f401cc693e69a3cd2e059e4216854c9db6b6b0f414072d62",
    "koosseisu_sha_parast": "74aa7f72d0ee2c15f401cc693e69a3cd2e059e4216854c9db6b6b0f414072d62",
    "ametite_sha_enne": "152334f7fa73f031f36a1f59f81f86b73d6ebc30d7a15016071da137cd157434",
-   "ametite_sha_parast": "457e318e1d175f60ed2f5c8a4d9a8e640fd79e607e73d4fa5c7e3bdd7dace15f"
+   "ametite_sha_parast": "457e318e1d175f60ed2f5c8a4d9a8e640fd79e607e73d4fa5c7e3bdd7dace15f",
+   "muudatused": {
+    "read_enne": 248,
+    "read_parast": 249,
+    "read": 1,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 164,
+    "telefon_parast": 166,
+    "telefon": 2,
+    "link_enne": 195,
+    "link_parast": 195,
+    "link": 0,
+    "pilt_enne": 34,
+    "pilt_parast": 34,
+    "pilt": 0
+   }
   },
   {
    "id": "a403942e9485fd77",
@@ -2190,7 +3550,24 @@
    "koosseisu_sha_enne": "b2f19260ef30db47c6491cb4e748f22e4a8b978dba238d8419923712c0b4ef84",
    "koosseisu_sha_parast": "b91ea370ce01d930fa06a0718a863fbec0aed37f363d07cebfd8f498db21d36a",
    "ametite_sha_enne": "d8f4b9a704f877011918673ef5109cbc660c8e690dc8cdf00a2c5daf57103412",
-   "ametite_sha_parast": "6f3a15327ccb22acbb38efe82b4447cb432be44c72c9fb6b5a60f4ad3b8f0e9d"
+   "ametite_sha_parast": "6f3a15327ccb22acbb38efe82b4447cb432be44c72c9fb6b5a60f4ad3b8f0e9d",
+   "muudatused": {
+    "read_enne": 3901,
+    "read_parast": 3892,
+    "read": -9,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 901,
+    "telefon_parast": 896,
+    "telefon": -5,
+    "link_enne": 1698,
+    "link_parast": 1693,
+    "link": -5,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "12fb54e74673b736",
@@ -2216,7 +3593,24 @@
    "koosseisu_sha_enne": "b2a89aab239b6fed692b5c060d19828e34efc839a0ce0a943b278ce6a062364f",
    "koosseisu_sha_parast": "728b767383e9270db1277587f9af838059ef93587425abfa1b19a7a62b2a27b9",
    "ametite_sha_enne": "011a31a25fcf6052bcdf0bc30296285a66260e8172ca4c928ddc912a53676f20",
-   "ametite_sha_parast": "5159038c68b2bb34e35e8f30a636704b1edfff476706d23d11cc2d88a11794c4"
+   "ametite_sha_parast": "5159038c68b2bb34e35e8f30a636704b1edfff476706d23d11cc2d88a11794c4",
+   "muudatused": {
+    "read_enne": 2195,
+    "read_parast": 2202,
+    "read": 7,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 424,
+    "telefon_parast": 438,
+    "telefon": 14,
+    "link_enne": 445,
+    "link_parast": 446,
+    "link": 1,
+    "pilt_enne": 52,
+    "pilt_parast": 52,
+    "pilt": 0
+   }
   },
   {
    "id": "7fc1310713b7c279",
@@ -2242,7 +3636,24 @@
    "koosseisu_sha_enne": "03f0875749851f8503344c2bd27b58c3fbdc1529d336f8b5acb50c0cbd418eef",
    "koosseisu_sha_parast": "15f1ffc5e953ebf2fcc10321c783513c5e4701024aa805e2f31bdac6bea27639",
    "ametite_sha_enne": "9790dfc348c7ca1447d2d629acf872963dc5b499c05a84396e07c4483c0dfd77",
-   "ametite_sha_parast": "d3c11ce9b32c7db84f08d0538af19537c04c7205100bb1c9c0210e8848f00503"
+   "ametite_sha_parast": "d3c11ce9b32c7db84f08d0538af19537c04c7205100bb1c9c0210e8848f00503",
+   "muudatused": {
+    "read_enne": 1474,
+    "read_parast": 1474,
+    "read": 0,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 336,
+    "telefon_parast": 305,
+    "telefon": -31,
+    "link_enne": 714,
+    "link_parast": 714,
+    "link": 0,
+    "pilt_enne": 4,
+    "pilt_parast": 4,
+    "pilt": 0
+   }
   },
   {
    "id": "82702a928c4fe251",
@@ -2268,7 +3679,24 @@
    "koosseisu_sha_enne": "fccf6dca3b029c27da7f44bc808f5731fff1244735a9ac7f4bdc9a79b0952e7e",
    "koosseisu_sha_parast": "2d60db764b0b2d931962e367e00bba70662c1be66f0ebb79033be6b416ba2146",
    "ametite_sha_enne": "69a9b785ac01b8f900bc3c3517bf53dc91fbcb9f50f8ff8d5e7725f8cc145993",
-   "ametite_sha_parast": "c5a5958dde4e4eeb168812d7b96ca0fdab598e61b44ce4ae845874fa43c3db83"
+   "ametite_sha_parast": "c5a5958dde4e4eeb168812d7b96ca0fdab598e61b44ce4ae845874fa43c3db83",
+   "muudatused": {
+    "read_enne": 1276,
+    "read_parast": 1260,
+    "read": -16,
+    "epost_enne": 3,
+    "epost_parast": 3,
+    "epost": 0,
+    "telefon_enne": 346,
+    "telefon_parast": 333,
+    "telefon": -13,
+    "link_enne": 545,
+    "link_parast": 540,
+    "link": -5,
+    "pilt_enne": 7,
+    "pilt_parast": 7,
+    "pilt": 0
+   }
   },
   {
    "id": "3b92d7d904fe8fc8",
@@ -2294,7 +3722,24 @@
    "koosseisu_sha_enne": "6f59753e1b08ea80781955053decec8f899acb2e7ca680018b357e11b6571f0d",
    "koosseisu_sha_parast": "1d10ff06b9658b2d0babe1513f79d9e83003dbeda872ca14f0371865e8999f5d",
    "ametite_sha_enne": "93ea4f84cf6c9bbcc1402151753e44b84405a2aa552a4f384157bd48ff7df510",
-   "ametite_sha_parast": "9653c14f08f69efdf9f6ca2770d1771c56b12d306daf08d1d7de4389f20e1974"
+   "ametite_sha_parast": "9653c14f08f69efdf9f6ca2770d1771c56b12d306daf08d1d7de4389f20e1974",
+   "muudatused": {
+    "read_enne": 63,
+    "read_parast": 58,
+    "read": -5,
+    "epost_enne": 3,
+    "epost_parast": 1,
+    "epost": -2,
+    "telefon_enne": 221,
+    "telefon_parast": 219,
+    "telefon": -2,
+    "link_enne": 104,
+    "link_parast": 104,
+    "link": 0,
+    "pilt_enne": 28,
+    "pilt_parast": 28,
+    "pilt": 0
+   }
   },
   {
    "id": "a2120e70a7b08aad",
@@ -2320,7 +3765,24 @@
    "koosseisu_sha_enne": "5e65d49fbe7cb8ca18f6d7ffa7fff43f198518f4ee76ea196dcee33fa2829f33",
    "koosseisu_sha_parast": "429d6bc4a345a245a1e4d1530ddf120c4ca31b67426229ac1a9f3d25dcf5ed07",
    "ametite_sha_enne": "02c24c95a744d50f4c7765d3c5897c51d80dbf96851abb8c46a3e3b4c3197d9a",
-   "ametite_sha_parast": "916aa8ed752acd1e8b299eef3e2838ad1d6196c3a25d04b2b029ea2c6ddf86bf"
+   "ametite_sha_parast": "916aa8ed752acd1e8b299eef3e2838ad1d6196c3a25d04b2b029ea2c6ddf86bf",
+   "muudatused": {
+    "read_enne": 44,
+    "read_parast": 44,
+    "read": 0,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 244,
+    "telefon_parast": 233,
+    "telefon": -11,
+    "link_enne": 98,
+    "link_parast": 98,
+    "link": 0,
+    "pilt_enne": 21,
+    "pilt_parast": 21,
+    "pilt": 0
+   }
   },
   {
    "id": "23178c62856e98e9",
@@ -2346,7 +3808,24 @@
    "koosseisu_sha_enne": "c2a975b840e52f0b7f1a3d65380f7ffcad3092e5e4ebae636b501f3c80aa9817",
    "koosseisu_sha_parast": "2f693f62300b9f8a64bba04d6eb91175f615d67e1d23d7e32bd44e76b13ef224",
    "ametite_sha_enne": "488b727bffe1e9150ed5357172b890399f3d006e79174e903e14efddc42bf1e2",
-   "ametite_sha_parast": "e9fc8668d92a58ab55e37ed5c3290584f18ac2e429cdb05f2c9cacf4864efa11"
+   "ametite_sha_parast": "e9fc8668d92a58ab55e37ed5c3290584f18ac2e429cdb05f2c9cacf4864efa11",
+   "muudatused": {
+    "read_enne": 467,
+    "read_parast": 467,
+    "read": 0,
+    "epost_enne": 7,
+    "epost_parast": 8,
+    "epost": 1,
+    "telefon_enne": 233,
+    "telefon_parast": 227,
+    "telefon": -6,
+    "link_enne": 550,
+    "link_parast": 542,
+    "link": -8,
+    "pilt_enne": 147,
+    "pilt_parast": 145,
+    "pilt": -2
+   }
   },
   {
    "id": "e65f9cf6260bbc96",
@@ -2372,7 +3851,24 @@
    "koosseisu_sha_enne": "93be4a07bfadd29a2ca13c4c0f6930a9abf34107eee66e86d079ad58c7d9c756",
    "koosseisu_sha_parast": "d9c67904c4f4f0dc73649f255f97c5a632534f3ed1d1ba9a3bee8167917427af",
    "ametite_sha_enne": "6a140b8853f2765d1c5262fc325727294a64ba45ddb3360e6d6331dd6d6d8b45",
-   "ametite_sha_parast": "24af51997ed2cb3d3790d976a635a7cd2716ea7f4d6cd023a2ef26863d9a66ee"
+   "ametite_sha_parast": "24af51997ed2cb3d3790d976a635a7cd2716ea7f4d6cd023a2ef26863d9a66ee",
+   "muudatused": {
+    "read_enne": 3827,
+    "read_parast": 3812,
+    "read": -15,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 864,
+    "telefon_parast": 840,
+    "telefon": -24,
+    "link_enne": 1694,
+    "link_parast": 1688,
+    "link": -6,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "2b6ff759282fc2ea",
@@ -2398,7 +3894,24 @@
    "koosseisu_sha_enne": "3c1ab974f1b2588410bfe6307d036b4a87ec1e0e13bcf24f0ca7a40ccf26b8f8",
    "koosseisu_sha_parast": "985d808136fea9290493d60ca95a5f8cd5cd18baeeeb88b188a998ea3c6a6f01",
    "ametite_sha_enne": "42504b044883676b0cf5cc0389411f51614e794406000a66f4ea14765b009f43",
-   "ametite_sha_parast": "76dd899af9b462dd910307edf87bfdfcd65745e6eba2490d8cff1dcb52d23caa"
+   "ametite_sha_parast": "76dd899af9b462dd910307edf87bfdfcd65745e6eba2490d8cff1dcb52d23caa",
+   "muudatused": {
+    "read_enne": 461,
+    "read_parast": 462,
+    "read": 1,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 115,
+    "telefon_parast": 114,
+    "telefon": -1,
+    "link_enne": 280,
+    "link_parast": 280,
+    "link": 0,
+    "pilt_enne": 109,
+    "pilt_parast": 109,
+    "pilt": 0
+   }
   },
   {
    "id": "e4a1a327f3e0fdca",
@@ -2424,7 +3937,24 @@
    "koosseisu_sha_enne": "6b2893ccf6cca7aa715ddea627f8c006022fdbf3aa1e9f2556f5de4ca46103b4",
    "koosseisu_sha_parast": "7fc1e7deee9087cad8e5a176ffa014d29fb731f8ea301208c48c6781bf2ea085",
    "ametite_sha_enne": "6aa0ef67534cf29d651c738774fc9c7534f56b80d74ce2b08790a478f71c6000",
-   "ametite_sha_parast": "3dac7aee93bf9d7c4de8ea584323eacc0ae0abf7eacb308c85f01656c1bedf11"
+   "ametite_sha_parast": "3dac7aee93bf9d7c4de8ea584323eacc0ae0abf7eacb308c85f01656c1bedf11",
+   "muudatused": {
+    "read_enne": 462,
+    "read_parast": 461,
+    "read": -1,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 110,
+    "telefon_parast": 109,
+    "telefon": -1,
+    "link_enne": 280,
+    "link_parast": 280,
+    "link": 0,
+    "pilt_enne": 109,
+    "pilt_parast": 109,
+    "pilt": 0
+   }
   },
   {
    "id": "ce56dfdbca4d238a",
@@ -2450,7 +3980,24 @@
    "koosseisu_sha_enne": "547678f311f601b5b378957107a38d57f3a57aefde8fc37fe2171f4d2c22d44b",
    "koosseisu_sha_parast": "7493312a44cc956670893d1cc7f35538c3833cc509e3aa1b74781f71e908f42d",
    "ametite_sha_enne": "4ac18c620701ceb8ed3f4acad0da7a326530d36b51b97e36996186f920551df5",
-   "ametite_sha_parast": "37fd1f87e675a0e45407ecea44b19390aa71ecb70ca4d039e90bf11b8c7fc9bb"
+   "ametite_sha_parast": "37fd1f87e675a0e45407ecea44b19390aa71ecb70ca4d039e90bf11b8c7fc9bb",
+   "muudatused": {
+    "read_enne": 3693,
+    "read_parast": 3705,
+    "read": 12,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 788,
+    "telefon_parast": 776,
+    "telefon": -12,
+    "link_enne": 1704,
+    "link_parast": 1708,
+    "link": 4,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "a5cb2d69cc6699ec",
@@ -2476,7 +4023,24 @@
    "koosseisu_sha_enne": "f423855ec0f02a885b3aa6403af4ac3683c3107ed4b477b1d5adc9f1f49e2dba",
    "koosseisu_sha_parast": "8848b19c1d5b39380e0ff4f9732d4a926828e3552083d6423a1e1c35b4cc4eb9",
    "ametite_sha_enne": "16dec10cecd2a708c14a718fbcf39dd4f1d77f7c59b77fcbf29be087e7d7c8f2",
-   "ametite_sha_parast": "616990661409d076b6c57dd127a12bf55a924439757c358f6884b7dcec878356"
+   "ametite_sha_parast": "616990661409d076b6c57dd127a12bf55a924439757c358f6884b7dcec878356",
+   "muudatused": {
+    "read_enne": 528,
+    "read_parast": 534,
+    "read": 6,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 123,
+    "telefon_parast": 132,
+    "telefon": 9,
+    "link_enne": 205,
+    "link_parast": 206,
+    "link": 1,
+    "pilt_enne": 103,
+    "pilt_parast": 103,
+    "pilt": 0
+   }
   },
   {
    "id": "e31b8ad412bd63f6",
@@ -2502,7 +4066,24 @@
    "koosseisu_sha_enne": "61a1957b9eb301fba6b3c75161dacb8090dd6ff347a12bed33881c256d19a0b6",
    "koosseisu_sha_parast": "61a1957b9eb301fba6b3c75161dacb8090dd6ff347a12bed33881c256d19a0b6",
    "ametite_sha_enne": "834d7d453ed4aa0e61a5de6ff846af7283d01d20d565bf80940be210a68efedb",
-   "ametite_sha_parast": "66c7b9be1cf17c3e3d57d00864c2e5b54e0b7949fee5f6ec745d0320ac1d99f5"
+   "ametite_sha_parast": "66c7b9be1cf17c3e3d57d00864c2e5b54e0b7949fee5f6ec745d0320ac1d99f5",
+   "muudatused": {
+    "read_enne": 3912,
+    "read_parast": 3909,
+    "read": -3,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 946,
+    "telefon_parast": 939,
+    "telefon": -7,
+    "link_enne": 1698,
+    "link_parast": 1699,
+    "link": 1,
+    "pilt_enne": 2,
+    "pilt_parast": 2,
+    "pilt": 0
+   }
   },
   {
    "id": "2cb72e2a7b633950",
@@ -2528,7 +4109,24 @@
    "koosseisu_sha_enne": "5600b823a34eba79017226d2a4e8a8739bd88c9316f12d42cc4c52a1f9079166",
    "koosseisu_sha_parast": "5600b823a34eba79017226d2a4e8a8739bd88c9316f12d42cc4c52a1f9079166",
    "ametite_sha_enne": "07a96616ee4336f4dad76d4361a009499d3c23e9b8d578552d7e6cab69801775",
-   "ametite_sha_parast": "01c406271462d58801e95c6fb09428867022e2cdda3b089225de89bf38fdaa9f"
+   "ametite_sha_parast": "01c406271462d58801e95c6fb09428867022e2cdda3b089225de89bf38fdaa9f",
+   "muudatused": {
+    "read_enne": 2514,
+    "read_parast": 2515,
+    "read": 1,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 514,
+    "telefon_parast": 523,
+    "telefon": 9,
+    "link_enne": 1166,
+    "link_parast": 1167,
+    "link": 1,
+    "pilt_enne": 5,
+    "pilt_parast": 5,
+    "pilt": 0
+   }
   },
   {
    "id": "97f2e1ce8f702893",
@@ -2554,7 +4152,24 @@
    "koosseisu_sha_enne": "165f17fdb33e5e84138aa5df3d5e1d3012feccb5ac523506df105966940cde88",
    "koosseisu_sha_parast": "76907156aa257d3277345c0ac9aab9eea53da2bd8a4c83673af1a15936d6e569",
    "ametite_sha_enne": "5b22aad36e7ffb1243826d02a969bc0cb7015cb62722f7f11f6f2473000622d5",
-   "ametite_sha_parast": "fce184b5e597505ee70331e63c6142881f2856ecf2e616b9fe007d0fbd7c4f0f"
+   "ametite_sha_parast": "fce184b5e597505ee70331e63c6142881f2856ecf2e616b9fe007d0fbd7c4f0f",
+   "muudatused": {
+    "read_enne": 2564,
+    "read_parast": 2571,
+    "read": 7,
+    "epost_enne": 9,
+    "epost_parast": 9,
+    "epost": 0,
+    "telefon_enne": 589,
+    "telefon_parast": 575,
+    "telefon": -14,
+    "link_enne": 1351,
+    "link_parast": 1355,
+    "link": 4,
+    "pilt_enne": 3,
+    "pilt_parast": 3,
+    "pilt": 0
+   }
   },
   {
    "id": "e35460d8c84d89db",
@@ -2580,7 +4195,24 @@
    "koosseisu_sha_enne": "721ccb5618e96cedcd53bce3f84456ba43d59c4d5839538f998b7c0f71389feb",
    "koosseisu_sha_parast": "7acca4f14ba77d022bbfbe7a9e4a69d134e1eff4289b4c86e5e30dd65e181bb5",
    "ametite_sha_enne": "3de521de5331c4b39c7d9ef61739ad05c06a122db7a4fbfe96a8b5a9524754a1",
-   "ametite_sha_parast": "1e960a6bc6151bd132f86898fc861e75953cf54ce60c0ede7a83fbfa8736a4fd"
+   "ametite_sha_parast": "1e960a6bc6151bd132f86898fc861e75953cf54ce60c0ede7a83fbfa8736a4fd",
+   "muudatused": {
+    "read_enne": 887,
+    "read_parast": 886,
+    "read": -1,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 289,
+    "telefon_parast": 283,
+    "telefon": -6,
+    "link_enne": 468,
+    "link_parast": 467,
+    "link": -1,
+    "pilt_enne": 316,
+    "pilt_parast": 316,
+    "pilt": 0
+   }
   },
   {
    "id": "b06e611e128a82fd",
@@ -2606,7 +4238,24 @@
    "koosseisu_sha_enne": "1c5e713ffb1063eb22372e1e60bc3ea82daddd31b7d7bc7cfa1333f46bcf2ea4",
    "koosseisu_sha_parast": "1c5e713ffb1063eb22372e1e60bc3ea82daddd31b7d7bc7cfa1333f46bcf2ea4",
    "ametite_sha_enne": "10eca431f1462b3e9132e1fbd332284de85211ca6c01918dd17403a7cc461f26",
-   "ametite_sha_parast": "b1b241f40b3b5e588ee949f3e3530163c3f0c8dab4d2eeef387724b8a266c88c"
+   "ametite_sha_parast": "b1b241f40b3b5e588ee949f3e3530163c3f0c8dab4d2eeef387724b8a266c88c",
+   "muudatused": {
+    "read_enne": 304,
+    "read_parast": 307,
+    "read": 3,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 63,
+    "telefon_parast": 61,
+    "telefon": -2,
+    "link_enne": 39,
+    "link_parast": 39,
+    "link": 0,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "862ba2d43cb2064a",
@@ -2632,7 +4281,24 @@
    "koosseisu_sha_enne": "d9ba3cef9f894db4a938c9c03ffeec355d2acc6f41658c1f2872434a6f4f4509",
    "koosseisu_sha_parast": "9531f0e2186907657dd0bccab88ae7f42f6fdf37d11a3f78d07ef8e4597a8e9d",
    "ametite_sha_enne": "d10f6e775f002806a83a80893b0ff0a80bcdf60ce46e5442e6d376666e099032",
-   "ametite_sha_parast": "abb70efc83e14a4fc752555fcc54398c59302d37499f0a07de111046ea12fba7"
+   "ametite_sha_parast": "abb70efc83e14a4fc752555fcc54398c59302d37499f0a07de111046ea12fba7",
+   "muudatused": {
+    "read_enne": 6169,
+    "read_parast": 6177,
+    "read": 8,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 3435,
+    "telefon_parast": 3476,
+    "telefon": 41,
+    "link_enne": 4266,
+    "link_parast": 4272,
+    "link": 6,
+    "pilt_enne": 1164,
+    "pilt_parast": 1166,
+    "pilt": 2
+   }
   },
   {
    "id": "143fc2aa0c43610d",
@@ -2658,7 +4324,24 @@
    "koosseisu_sha_enne": "ffc35c6825925365cec5f50e79e202ef0276f824c55bc92994698d74d76e0cf0",
    "koosseisu_sha_parast": "06e8cf0e82dd8f1fe3dd360e09a07b5ceab70fabe6d12352f1dc948ded25e283",
    "ametite_sha_enne": "ca7a2ada0e4148f88be672d47303f498d2652f5a1695951b99d53b21e18d8819",
-   "ametite_sha_parast": "d13cddaa67650a88ed27a91b20d32cc947552ad24cd3fe8f87e0e492bc3f56df"
+   "ametite_sha_parast": "d13cddaa67650a88ed27a91b20d32cc947552ad24cd3fe8f87e0e492bc3f56df",
+   "muudatused": {
+    "read_enne": 1194,
+    "read_parast": 1189,
+    "read": -5,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 272,
+    "telefon_parast": 280,
+    "telefon": 8,
+    "link_enne": 598,
+    "link_parast": 595,
+    "link": -3,
+    "pilt_enne": 1,
+    "pilt_parast": 1,
+    "pilt": 0
+   }
   },
   {
    "id": "17de1de9a9631744",
@@ -2684,7 +4367,24 @@
    "koosseisu_sha_enne": "2f95647292893c971ec1fe56569343b7b7b6432e8957974d36adb4e43b0dbaca",
    "koosseisu_sha_parast": "7fbe44de16954b4d72d9fdc7acc43e4f31b09d44d58dc2a8b778bc76f8de8429",
    "ametite_sha_enne": "20d0fb49ebe9224ca71bd0d2a06ea89eb0b42219be4af82108de8fcfd27bcbe1",
-   "ametite_sha_parast": "e3072665c24e7c95042df6e9db173d92108fc9238bddf6ca8c45a02893c96086"
+   "ametite_sha_parast": "e3072665c24e7c95042df6e9db173d92108fc9238bddf6ca8c45a02893c96086",
+   "muudatused": {
+    "read_enne": 1488,
+    "read_parast": 1474,
+    "read": -14,
+    "epost_enne": 1,
+    "epost_parast": 1,
+    "epost": 0,
+    "telefon_enne": 327,
+    "telefon_parast": 336,
+    "telefon": 9,
+    "link_enne": 719,
+    "link_parast": 714,
+    "link": -5,
+    "pilt_enne": 4,
+    "pilt_parast": 4,
+    "pilt": 0
+   }
   },
   {
    "id": "711189b0c01e0c2e",
@@ -2710,7 +4410,24 @@
    "koosseisu_sha_enne": "237bf3b5373cbb80e572bee6c39c1bb15d46ecf099b9bc7f430d1a305b45a567",
    "koosseisu_sha_parast": "79eb8d8f205022e2f76a189185982cb7cb99c2bb6142b9301517d9ce7e82bc52",
    "ametite_sha_enne": "a0fcaf464e07e1b6e57a80d03d2bbbefa4a62fefd988924ab13cdf2c89a00a93",
-   "ametite_sha_parast": "78561e7738f60a7c35d2465ed2d716338ae34a2ece37e9266ba6a07babeb61ff"
+   "ametite_sha_parast": "78561e7738f60a7c35d2465ed2d716338ae34a2ece37e9266ba6a07babeb61ff",
+   "muudatused": {
+    "read_enne": 1115,
+    "read_parast": 1121,
+    "read": 6,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 309,
+    "telefon_parast": 291,
+    "telefon": -18,
+    "link_enne": 590,
+    "link_parast": 590,
+    "link": 0,
+    "pilt_enne": 9,
+    "pilt_parast": 9,
+    "pilt": 0
+   }
   },
   {
    "id": "2e89e0cb37f50e7a",
@@ -2736,7 +4453,24 @@
    "koosseisu_sha_enne": "defbeb17a6c54c9b00dcbfd951cdb6041fee7f1385391f423a9a9384a2cd5253",
    "koosseisu_sha_parast": "0a600c5e7bd32748257544c8ec3ff076a6a7cd0423cf13621373b55961ecc407",
    "ametite_sha_enne": "50068e25b395ac45dd873856d25a59e921f93aa82640029beaa84b053d6763ce",
-   "ametite_sha_parast": "3d0e6e49f4954db93ad1038de711687f7729d615eb860f7a3b300f934c278ec1"
+   "ametite_sha_parast": "3d0e6e49f4954db93ad1038de711687f7729d615eb860f7a3b300f934c278ec1",
+   "muudatused": {
+    "read_enne": 130,
+    "read_parast": 126,
+    "read": -4,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 58,
+    "telefon_parast": 67,
+    "telefon": 9,
+    "link_enne": 53,
+    "link_parast": 52,
+    "link": -1,
+    "pilt_enne": 18,
+    "pilt_parast": 17,
+    "pilt": -1
+   }
   },
   {
    "id": "9a978c6395370ec4",
@@ -2762,7 +4496,24 @@
    "koosseisu_sha_enne": "46161ff3a150f9a8b1bf9651caa9b0d59da178605cb3c5455ad938de1412168e",
    "koosseisu_sha_parast": "63129053a6646429669ce95d86fbd2838826236f401e5d63b29f60e005bc4ec4",
    "ametite_sha_enne": "725879191961d3d1970d2948c3c22145d7eced70231f81979d7abfd564fa7b09",
-   "ametite_sha_parast": "78af47e21eedc898bb877b133f374b6d6f1f670c9ad0d9205476ccdd8f53b900"
+   "ametite_sha_parast": "78af47e21eedc898bb877b133f374b6d6f1f670c9ad0d9205476ccdd8f53b900",
+   "muudatused": {
+    "read_enne": 579,
+    "read_parast": 581,
+    "read": 2,
+    "epost_enne": 0,
+    "epost_parast": 0,
+    "epost": 0,
+    "telefon_enne": 165,
+    "telefon_parast": 154,
+    "telefon": -11,
+    "link_enne": 355,
+    "link_parast": 357,
+    "link": 2,
+    "pilt_enne": 45,
+    "pilt_parast": 45,
+    "pilt": 0
+   }
   }
  ],
  "hoiatused": {
@@ -3107,5 +4858,5 @@
  },
  "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
  "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
- "generated_at_utc": "2026-12-21T09:48:48Z"
+ "generated_at_utc": "2026-12-21T10:21:00Z"
 }

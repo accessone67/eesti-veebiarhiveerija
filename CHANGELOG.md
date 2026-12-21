@@ -10,6 +10,11 @@ standardit.
 
 ### Muudetud
 
+- **Kõik 105 ajaloolist isikkooseisu muudatust said lehe struktuurse vahe**
+  (`backfill_structure.py` – read, e-postid, telefonid, lingid, pildid, ainult
+  arvud). Uued muudatused saavad selle automaatselt.
+- **`OIGUSLIK-ANALUUS.md` sai dokumendi muudatuste logi** (ptk 11) – millal ja
+  milliseid peatükke täiendati (viimati 21.12.2026: ptk 5.7 ja ptk 8 p 11).
 - **`STATUS.md` poolitatud** – fail oli 499 KB (98% sellest oli üks 825-leheline
   tabel) ja GitHubi 512 KB renderduspiiri lähedal. Nüüd on `STATUS.md` ~15 KB
   juhtpaneel ja iga valdkonna täielik nimekiri eraldi failis

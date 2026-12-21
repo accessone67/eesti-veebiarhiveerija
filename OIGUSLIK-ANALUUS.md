@@ -641,6 +641,21 @@ hinnangu vajadusel tuleb konsulteerida litsentseeritud õigusnõustajaga.
 
 ---
 
-_Fail: `OIGUSLIK-ANALUUS.md` · Koostatud 09.12.2026, täiendatud 10.12.2026 ja
-16.12.2026 (k-anonüümsus ja julgeolekuüksuste väikeüksuste välistamine) ·
+## 11. Dokumendi muudatuste logi
+
+| Kuupäev | Muudatus | Kus |
+|---|---|---|
+| 09.12.2026 | Esmane vastavushinnang (AvTS, isikuandmed, autoriõigus) | kogu dokument |
+| 10.12.2026 | Täiendused (üksikasjad dokumendis; eraldi muudatuste loetelu puudub) | – |
+| 16.12.2026 | k-anonüümsus (`K_ANONYMITY = 5`) ja julgeoleku-/jõustruktuuride väikeüksuste välistamine (`SECURITY_MIN_ROSTER = 15`) – commit 3c97114 (17.12.2026) | ptk 5.2, ptk 8 p 10 |
+| 21.12.2026 | **Lehe struktuurne vahe** – ainult loendurid (read, e-postid, telefonid, lingid, pildid), tekstiline diff teadlikult rakendamata | ptk 5.7, ptk 8 p 11, kokkuvõtte p 4 |
+| 21.12.2026 | Täpsustus: projekti minimaalsuse põhimõte kehtib ka struktuurse vahe kohta | kokkuvõtte p 4 |
+
+Uue muudatuse lisandumisel tuleb lisada rida siia tabelisse **ja** uuendada
+vastavat peatükki, et dokument püsiks ajakohane (ptk 8 p 8).
+
+---
+
+_Fail: `OIGUSLIK-ANALUUS.md` · Koostatud 09.12.2026, täiendatud 10.12.2026,
+16.12.2026 ja 21.12.2026 (lehe struktuurne vahe – ptk 5.7 ja ptk 8 p 11) ·
 Autor: Tambet Paide ([@accessone67](https://github.com/accessone67)) · Seotud käsiraamatu leht: `wiki/Oiguslik-alus-AvTS.md`_
