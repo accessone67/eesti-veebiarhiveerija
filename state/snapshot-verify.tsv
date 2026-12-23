@@ -1,28 +1,32 @@
 # url<TAB>wayback_ts<TAB>checked_iso<TAB>status<TAB>detail
 # status: OK | DELETED | ERROR. Ainult viited ja olekud – lehe sisu ei salvestata.
-https://agri.ee/kontakt	20261217070801	2026-12-19T06:37:32Z	OK	
-https://airport.ee/kontaktid/	20261217061241	2026-12-19T06:37:32Z	OK	
-https://ajaloomuuseum.ee/kontakt	20261217025809	2026-12-19T06:37:32Z	OK	
-https://annestiil.delfi.ee/	20261217092741	2026-12-19T06:37:32Z	OK	
-https://antsla.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261217071122	2026-12-19T06:37:32Z	OK	
-https://arvamus.delfi.ee/	20261217093646	2026-12-19T06:37:32Z	OK	
-https://concert.ee/kontakt/	20261217061136	2026-12-19T06:37:32Z	OK	
-https://diplomaatia.ee/	20261217093939	2026-12-19T06:37:32Z	OK	
-https://edasi.org/	20261217092705	2026-12-19T06:37:32Z	OK	
-https://eestikirik.ee/	20261217092234	2026-12-19T06:37:32Z	OK	
-https://eestinaine.delfi.ee/	20261217092430	2026-12-19T13:00:12Z	OK	
-https://eestiraadio.err.ee/vikerraadio	20261217094655	2026-12-19T13:00:12Z	OK	
+https://advokatuur.ee/et/advokatuurist/kontakt	20261221054025	2026-12-23T23:41:45Z	OK	
+https://agri.ee/kontakt	20261221091643	2026-12-23T23:41:45Z	OK	
+https://airport.ee/kontaktid/	20261221072727	2026-12-23T23:41:45Z	OK	
+https://ajaloomuuseum.ee/kontakt	20261221080128	2026-12-23T23:41:45Z	OK	
+https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/	20261221080405	2026-12-23T23:41:45Z	OK	
+https://annestiil.delfi.ee/	20261220204913	2026-12-23T23:41:45Z	OK	
+https://antsla.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261221090335	2026-12-23T23:41:45Z	ERROR	CDX päring ebaõnnestus
+https://arvamus.delfi.ee/	20261220205402	2026-12-23T23:41:45Z	OK	
+https://concert.ee/kontakt/	20261221092709	2026-12-23T23:41:45Z	ERROR	CDX päring ebaõnnestus
+https://diplomaatia.ee/	20261220205052	2026-12-23T23:41:45Z	OK	
+https://eamt.ee/uldinfo/kontaktid/	20261221065352	2026-12-23T23:41:45Z	OK	
+https://edasi.org/	20261220202900	2026-12-23T23:41:45Z	ERROR	CDX päring ebaõnnestus
+https://eestikirik.ee/	20261220203315	2026-12-23T23:41:45Z	OK	
+https://eestinaine.delfi.ee/	20261220204000	2026-12-23T23:41:45Z	OK	
+https://eestiraadio.err.ee/vikerraadio	20261220204620	2026-12-23T23:41:45Z	OK	
 https://eki.ee/kontakt/	20261217065421	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://ekspress.delfi.ee/	20261217092644	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://erso.ee/kontakt/	20261217052610	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://estinst.ee/kontakt/	20261217061323	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://estonianworld.com/	20261219163435	2026-12-20T20:55:02Z	OK	
+https://ekspress.delfi.ee/	20261220200920	2026-12-23T23:41:45Z	OK	
+https://erso.ee/kontakt/	20261221085238	2026-12-23T23:41:45Z	ERROR	CDX päring ebaõnnestus
+https://esm.ee/muuseumist/kontakt/	20261221074726	2026-12-23T23:41:45Z	ERROR	CDX päring ebaõnnestus
+https://estinst.ee/kontakt/	20261221084940	2026-12-23T23:41:45Z	OK	
+https://estonianworld.com/	20261219163435	2026-12-23T23:41:45Z	OK	
 https://evm.ee/kontakt	20261217084025	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://filmi.ee/tegijale/instituut/noukogu/	20261217042820	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://fiu.ee/kontakt	20261220044531	2026-12-21T10:06:30Z	OK	
-https://geenius.delfi.ee/	20261217092613	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://haademeeste.ee/kontakt	20261217061837	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://haapsalu.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261217084606	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://filmi.ee/tegijale/instituut/noukogu/	20261221090524	2026-12-23T23:41:45Z	OK	
+https://fiu.ee/kontakt	20261220044531	2026-12-23T23:41:45Z	OK	
+https://geenius.delfi.ee/	20261220202430	2026-12-23T23:41:45Z	OK	
+https://haademeeste.ee/kontakt	20261221083052	2026-12-23T23:41:45Z	OK	
+https://haapsalu.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261221091550	2026-12-23T23:41:45Z	OK	
 https://harjuelu.ee/	20261217094928	2026-12-19T13:00:12Z	OK	
 https://harno.ee/kontakt	20261217090703	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://hiiuleht.ee/	20261217093759	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
