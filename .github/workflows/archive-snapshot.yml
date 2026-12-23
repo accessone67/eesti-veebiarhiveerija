@@ -110,7 +110,12 @@ jobs:
         run: python3 build_api.py
 
       - name: Committi ja pushi arhiveerimise tulemused
-        if: (success() || failure()) && steps.checkout.outcome == 'success' && inputs.dry_run != true
+        # `cancelled()` on siin oluline: kui 350-minutiline timeout katkestab
+        # archive'i jobi enne commit'i, tuleb senine olek (state/, exports/,
+        # STATUS.md) ikkagi ära committida – muidu kaob terve jooksu töö ja
+        # järgmine jooks teeb sama töö uuesti, sattudes lõputusse
+        # katkestuste-tsüklisse (nii juhtus 2026-12-21..23, 12 jooksu järjest).
+        if: (success() || failure() || cancelled()) && steps.checkout.outcome == 'success' && inputs.dry_run != true
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
