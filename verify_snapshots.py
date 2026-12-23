@@ -241,6 +241,12 @@ def main() -> int:
         else:
             errors += 1
 
+        # Salvesta vahemälu aeg-ajalt, et `timeout` (SIGTERM) või katkestus ei
+        # kaotaks kogu senist kontrolli edenemist – muidu kontrollitakse iga
+        # jooksuga ikka samu URL-e ja verify ei jõua kunagi lõpuni.
+        if checked % 25 == 0:
+            save_cache(args.out, cache)
+
         time.sleep(args.delay)
 
     # Prügikoristus: eemalda vahemälust URL-id, mida enam archive-last.tsv-s pole.

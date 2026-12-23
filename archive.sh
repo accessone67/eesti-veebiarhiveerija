@@ -61,7 +61,13 @@
 #   STATUS_MAX_WAIT         – maks. ooteaeg, kuni snapshot on valmis (vaikimisi: 180)
 #   MAX_FAILURES            – mitu kordset ebaõnnestumist enne väljakommenteerimist
 #                             (vaikimisi: 6)
-#   MAX_RUNTIME             – pehme ajapiirang sekundites (vaikimisi: 20000 ≈ 5 h 33 min)
+#   MAX_RUNTIME             – pehme ajapiirang sekundites (vaikimisi: 18000 = 5 h).
+#                             NB! GitHub Actions jobi kõva limiit on 350 min
+#                             (5 h 50 min). Loop võib MAX_RUNTIME'ist veidi üle
+#                             joosta (aeglane poll-ring) ja lõpus tuleb veel
+#                             verify_snapshots + write_status + töövoo järelsammud,
+#                             seega hoitakse ~50 min puhvrit, et job EI jääks
+#                             350 min piiri peale ja ei katkeks enne commit'i.
 #   SNAPSHOT_MIN_INTERVAL   – valikuline miinimumpaus sekundites sama lehe kahe
 #                             snapshoti vahel (vaikimisi: 0 = väljas). Ööpäevane
 #                             tsükkel on ankurdatud UTC kalendripäevale: leht on
@@ -173,7 +179,7 @@ CONNECT_TIMEOUT="${CONNECT_TIMEOUT:-30}"
 STATUS_POLL_INTERVAL="${STATUS_POLL_INTERVAL:-10}"
 STATUS_MAX_WAIT="${STATUS_MAX_WAIT:-180}"
 MAX_FAILURES="${MAX_FAILURES:-6}"
-MAX_RUNTIME="${MAX_RUNTIME:-20000}"
+MAX_RUNTIME="${MAX_RUNTIME:-18000}"
 SNAPSHOT_MIN_INTERVAL="${SNAPSHOT_MIN_INTERVAL:-0}"
 FRESH_WINDOW="${FRESH_WINDOW:-86400}"
 CIRCUIT_BREAKER_LIMIT="${CIRCUIT_BREAKER_LIMIT:-10}"
@@ -242,7 +248,10 @@ ARHIIV_DIR="${ARHIIV_DIR:-arhiiv}"
 # arhiveerimise tulemust ega lõpeta jooksu punaseks.
 VERIFY_SNAPSHOTS="${VERIFY_SNAPSHOTS:-1}"              # 1 = kontrolli snapshotide olemasolu
 VERIFY_FILE="${VERIFY_FILE:-state/snapshot-verify.tsv}"  # kontrolli tulemuste vahemälu
-VERIFY_TIMEOUT="${VERIFY_TIMEOUT:-1200}"               # max sekundit checkerile (0 = piiramatu)
+VERIFY_TIMEOUT="${VERIFY_TIMEOUT:-480}"               # max sekundit checkerile (0 = piiramatu)
+# NB! verify_snapshots on best-effort ja võib kulutada minutite kaupa (CDX
+# päringud aeguvad). 480 s (8 min) hoiab, et see ei sööks kogu 350 min jobi
+# lõppu järelejäänud puhvrit ega lükkaks jobi üle kõva piiri enne commit'i.
 # Ajakava tõeallikas. Cron .github/workflows/archive-snapshot.yml PEAB kattuma:
 #   minute = SCHEDULE_MINUTE_UTC, hour = SCHEDULE_HOURS_UTC
 # Minut EI ole teadlikult 0: GitHub dokumenteerib täistunni alguse GitHub Actionsi
