@@ -62,12 +62,13 @@
 #   MAX_FAILURES            – mitu kordset ebaõnnestumist enne väljakommenteerimist
 #                             (vaikimisi: 6)
 #   MAX_RUNTIME             – pehme ajapiirang sekundites (vaikimisi: 18000 = 5 h).
-#                             NB! GitHub Actions jobi kõva limiit on 350 min
-#                             (5 h 50 min). Loop võib MAX_RUNTIME'ist veidi üle
+#                             NB! GitHub Actions jobi kõva limiit on 330 min
+#                             (5 h 30 min). Loop võib MAX_RUNTIME'ist veidi üle
 #                             joosta (aeglane poll-ring) ja lõpus tuleb veel
-#                             verify_snapshots + write_status + töövoo järelsammud,
-#                             seega hoitakse ~50 min puhvrit, et job EI jääks
-#                             350 min piiri peale ja ei katkeks enne commit'i.
+#                             write_status + töövoo järelsammud; snapshotide
+#                             kontroll (verify_snapshots) on eraldi jobis.
+#                             Seega hoitakse ~30 min puhvrit, et job EI jääks
+#                             330 min piiri peale ja ei katkeks enne commit'i.
 #   SNAPSHOT_MIN_INTERVAL   – valikuline miinimumpaus sekundites sama lehe kahe
 #                             snapshoti vahel (vaikimisi: 0 = väljas). Ööpäevane
 #                             tsükkel on ankurdatud UTC kalendripäevale: leht on
@@ -180,6 +181,7 @@ STATUS_POLL_INTERVAL="${STATUS_POLL_INTERVAL:-10}"
 STATUS_MAX_WAIT="${STATUS_MAX_WAIT:-180}"
 MAX_FAILURES="${MAX_FAILURES:-6}"
 MAX_RUNTIME="${MAX_RUNTIME:-18000}"
+CHECKPOINT_INTERVAL="${CHECKPOINT_INTERVAL:-1800}"   # oleku kontrollpunkti intervall (s)
 SNAPSHOT_MIN_INTERVAL="${SNAPSHOT_MIN_INTERVAL:-0}"
 FRESH_WINDOW="${FRESH_WINDOW:-86400}"
 CIRCUIT_BREAKER_LIMIT="${CIRCUIT_BREAKER_LIMIT:-10}"
@@ -244,14 +246,11 @@ DEAD_RETRY_PROB="${DEAD_RETRY_PROB:-25}"
 STATUS_FILE="${STATUS_FILE:-STATUS.md}"
 # Valdkondade täielikud nimekirjad eraldi failidena (STATUS.md jääb juhtpaneeliks).
 ARHIIV_DIR="${ARHIIV_DIR:-arhiiv}"
-# Snapshotide olemasolu kontroll (verify_snapshots.py). Best-effort: ei mõjuta
-# arhiveerimise tulemust ega lõpeta jooksu punaseks.
-VERIFY_SNAPSHOTS="${VERIFY_SNAPSHOTS:-1}"              # 1 = kontrolli snapshotide olemasolu
+# Snapshotide olemasolu kontroll (verify_snapshots.py) jookseb ERALDI töövoo
+# jobis (verify-snapshots), mitte siin – nii ei saa selle aeglus (Waybacki CDX
+# päringud) edasi lükata write_status'i ega commit'i. Siin hoitakse ainult selle
+# tulemuste vahemälu teed, mida write_status loeb.
 VERIFY_FILE="${VERIFY_FILE:-state/snapshot-verify.tsv}"  # kontrolli tulemuste vahemälu
-VERIFY_TIMEOUT="${VERIFY_TIMEOUT:-480}"               # max sekundit checkerile (0 = piiramatu)
-# NB! verify_snapshots on best-effort ja võib kulutada minutite kaupa (CDX
-# päringud aeguvad). 480 s (8 min) hoiab, et see ei sööks kogu 350 min jobi
-# lõppu järelejäänud puhvrit ega lükkaks jobi üle kõva piiri enne commit'i.
 # Ajakava tõeallikas. Cron .github/workflows/archive-snapshot.yml PEAB kattuma:
 #   minute = SCHEDULE_MINUTE_UTC, hour = SCHEDULE_HOURS_UTC
 # Minut EI ole teadlikult 0: GitHub dokumenteerib täistunni alguse GitHub Actionsi
@@ -1903,32 +1902,10 @@ load_roster_changes() {
 }
 
 # -----------------------------------------------------------------------------
-# Snapshotide olemasolu kontroll (verify_snapshots.py).
+# Snapshotide olemasolu kontroll (verify_snapshots.py) jookseb ERALDI töövoo
+# jobis (verify-snapshots). Siin ainult loetakse selle tulemust, et STATUS.md
+# saaks kustutatud koopiad välja tuua (best-effort, ühe tsükli hilinemisega).
 # -----------------------------------------------------------------------------
-# Kontrollib, kas archive.sh tehtud Waybacki hetktõmmised on endiselt indeksis
-# (ei ole sealt kustutatud). Tulemus on best-effort: ebaõnnestumine ei peata
-# jooksu ega muuda arhiveerimise tulemust. Käivitatakse enne write_status'i,
-# et STATUS.md saaks kustutatud koopiad välja tuua.
-run_snapshot_verify() {
-  (( VERIFY_SNAPSHOTS == 1 )) || return 0
-  [[ -f verify_snapshots.py ]] || {
-    echo "  ! verify_snapshots.py puudub – jätan snapshotide olemasolu kontrolli vahele."
-    return 0
-  }
-  echo ""
-  echo "Kontrollin snapshotide olemasolu Waybackis (best-effort)…"
-  local tout="${VERIFY_TIMEOUT:-1200}"
-  if [[ "${tout}" =~ ^[0-9]+$ ]] && (( tout > 0 )); then
-    timeout "${tout}" python3 verify_snapshots.py \
-      || echo "  ! Snapshotide kontroll katkes või ebaõnnestus (best-effort)."
-  else
-    python3 verify_snapshots.py \
-      || echo "  ! Snapshotide kontroll ebaõnnestus (best-effort)."
-  fi
-}
-
-# Laeb verify_snapshots.py tulemuse; kustutatud koopiad jäävad kaardistusse
-# SNAP_VERIFY_DELETED[url]="wayback_ts<TAB>checked_iso".
 load_snapshot_verify() {
   SNAP_VERIFY_DELETED=()
   [[ -f "${VERIFY_FILE}" ]] || return 0
@@ -3050,6 +3027,7 @@ if (( REPORT_ONLY == 0 )); then
 RUN_STATUS="Täielik"
 next_idx=0
 last_submit=0
+last_checkpoint=$SECONDS
 i=0
 
 # Paralleelne arhiveerimine: libisev aken lendu jäänud SPN2 töödega.
@@ -3136,6 +3114,22 @@ while :; do
   # --- Lõpp? ---
   if (( next_idx >= TOTAL_URLS && ${#POOL_ID[@]} == 0 )); then
     break
+  fi
+
+  # --- Kontrollpunkt ---
+  # Salvesta senine edenemine aeg-ajalt kettale. Kui jooksu katkestatakse
+  # ootamatult (runneri crash, GitHubi infra, käsitsi cancel), on kaotsi ainult
+  # töö pärast viimast kontrollpunkti – mitte kogu 5-tunnine jooks. Lõplik
+  # (autoriteetne) olek kirjutatakse nagunii jooksu lõpus uuesti.
+  # DRY_RUN (ilma DRY_RUN_WRITE'ita) EI tohi faile kirjutada.
+  if (( DRY_RUN == 0 || DRY_RUN_WRITE == 1 )) \
+     && (( SECONDS - last_checkpoint >= CHECKPOINT_INTERVAL )); then
+    write_state
+    write_dead
+    write_last
+    write_url_stats
+    write_events
+    last_checkpoint=$SECONDS
   fi
 
   # Väike paus, et mitte busy-loopida.
@@ -3304,7 +3298,11 @@ else
   write_csv
   write_xml
   write_json
-  run_snapshot_verify
+  # Snapshotide olemasolu kontroll on teadlikult ERALDI jobis
+  # (verify-snapshots), et selle aeglus ei saaks kunagi edasi lükata
+  # write_status'i ega commit'i. write_status loeb selle varasema tulemuse
+  # (state/snapshot-verify.tsv) ja kuvab "kustutatud koopiad" ühe tsükli
+  # hilinemisega – see on best-effort teave, mitte kriitiline.
   write_status
 fi
 

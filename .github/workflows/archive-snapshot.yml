@@ -64,7 +64,7 @@ jobs:
   #    350-minutilist eelarvet ega katkestaks arhiveerimistulemuste commit'imist.
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 350   # GitHubi maksimum – suur nimekiri jookseb mitu tundi
+    timeout-minutes: 330   # jookseb ~312 min; 330 annab puhvri ja kiire "fail fast"
     permissions:
       contents: write
       issues: write
@@ -94,19 +94,19 @@ jobs:
         run: bash archive.sh
 
       - name: Koosta katvuse aruanne
-        if: inputs.dry_run != true
+        if: (success() || cancelled()) && inputs.dry_run != true
         run: python3 coverage_report.py
 
       - name: Kontrolli domeenide DNS-i
-        if: inputs.dry_run != true
+        if: (success() || cancelled()) && inputs.dry_run != true
         run: python3 dns_check.py
 
       - name: Jälgi nimekirja muudatusi (master.txt / community.txt)
-        if: inputs.dry_run != true
+        if: (success() || cancelled()) && inputs.dry_run != true
         run: python3 watchlist_log.py
 
       - name: Ehita avalik andme-API (index.json, asutused.json, link-rot.json)
-        if: inputs.dry_run != true
+        if: (success() || cancelled()) && inputs.dry_run != true
         run: python3 build_api.py
 
       - name: Committi ja pushi arhiveerimise tulemused
@@ -300,7 +300,9 @@ jobs:
         run: timeout 15000 python3 detect_isikkooseis.py --workers 1 --delay 4.0 --max-runtime 14400
 
       - name: Committi ja pushi isikkooseisu muudatused
-        if: (success() || failure()) && steps.checkout.outcome == 'success'
+        # `cancelled()` kaetud samal põhjusel mis archive jobis: kui detect
+        # katkestatakse, tuleb osalised tulemused siiski ära committida.
+        if: (success() || failure() || cancelled()) && steps.checkout.outcome == 'success'
         env:
           DETECT_OUTCOME: ${{ steps.detect.outcome }}
         run: |
@@ -312,26 +314,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # Ainult isikkooseisu väljundfailid – arhiveerimise faile haldab archive job.
-          existing=()
-          for f in ISIKKOOSEIS-MUUDATUSED.md \
-                   state/roster-baseline.tsv \
-                   state/roster-timeline.tsv \
-                   state/roster-cdx-cache.tsv \
-                   exports/roster-muudatused.json \
-                   exports/roster-muudatused.xml \
-                   exports/roster-muudatused.csv \
-                   exports/feed.json \
-                   exports/koosseis-ajajoon.json; do
-            [[ -f "${f}" ]] && existing+=("${f}")
-          done
-
-          if (( ${#existing[@]} == 0 )); then
-            echo "Isikkooseisu faile pole – pushi ei tehta."
-            exit 0
-          fi
-
-          git add -- "${existing[@]}"
+          # Lisa KÕIK tuvastuse väljundid (`git add -A`), sh valdkondlikud
+          # RSS-vood exports/roster-<valdkond>.xml. Varasem loendipõhine
+          # `git add` unustas need välja ja jättis töökataloogi mustaks →
+          # `git rebase` ebaõnnestus "unstaged changes" tõttu. `git add -A`
+          # on ka tulevikukindel: uued väljundfailid committitakse automaatselt.
+          git add -A
 
           if git diff --cached --quiet; then
             echo "Isikkooseisu muudatusi pole – pushi ei tehta."
@@ -413,4 +401,67 @@ jobs:
                   [[ -z "${n}" ]] && continue
                   gh issue close "${n}" --comment "Isikkooseisu tuvastus toimib taas."
                 done
+          fi
+
+  # 3) Snapshotide olemasolu kontroll – ERALDI job, et selle aeglus (Waybacki
+  #    CDX päringud võivad olla väga aeglased) ei saaks kunagi edasi lükata
+  #    arhiveerimise write_status'i ega commit'i. Best-effort: ebaõnnestumine
+  #    ei lõhu töövoogu (continue-on-error) ja vahemälu salvestatakse
+  #    jooksvalt, nii et timeout ei kaota kogu kontrolli edenemist.
+  verify-snapshots:
+    needs: archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    permissions:
+      contents: write
+    if: inputs.dry_run != true
+    steps:
+      - name: Lae repositoorium alla (värskeim seis)
+        id: checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 20
+
+      - name: Kontrolli snapshotide olemasolu Waybackis
+        # `timeout 900` = 15 min ülempiir; `||` teeb sellest hoiatuse, et
+        # osaline (jooksvalt salvestatud) tulemus saaks ikka committida.
+        run: timeout 900 python3 verify_snapshots.py || echo "::warning::Snapshotide kontroll katkes (best-effort)."
+
+      - name: Committi kontrolli tulemus
+        if: steps.checkout.outcome == 'success'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add state/snapshot-verify.tsv
+          if git diff --cached --quiet; then
+            echo "Kontrolli tulemus ei muutunud – pushi ei tehta."
+            exit 0
+          fi
+
+          git commit -m "chore: uuenda snapshotide olemasolu kontrolli [$(date -u +%Y-%m-%dT%H:%M:%SZ)]"
+
+          pushed=0
+          for i in 1 2 3; do
+            if ! git fetch origin "${{ github.ref_name }}" --depth=20; then
+              echo "::error::git fetch ebaõnnestus (katse ${i})."
+              exit 1
+            fi
+            if ! git rebase -X theirs "origin/${{ github.ref_name }}"; then
+              echo "::error::git rebase konflikt – tühistan ja lõpetan."
+              git rebase --abort
+              exit 1
+            fi
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              pushed=1
+              break
+            fi
+          done
+
+          if (( pushed != 1 )); then
+            echo "::error::git push ebaõnnestus pärast 3 katset."
+            exit 1
           fi
