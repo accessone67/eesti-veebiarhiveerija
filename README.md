@@ -32,14 +32,15 @@ käsitsi haldamist pole vaja.
 
 > [!IMPORTANT]
 > **Kavandatav küberturvalisuse ja IT ministeerium (seis: detsember 2026).**
-> Minule teadaolevalt on 2026. aasta detsembri seisuga Eesti Vabariigis kavandamisel
-> uue, spetsiifiliselt küberturvalisuse ja infotehnoloogia valdkonnale keskenduva
-> ministeeriumi loomine. Käesolev märge **ei kujuta endast kinnitatud ametlikku
-> fakti**, vaid fikseerib minu teadmiste seisu 2026. aasta detsembri seisuga
-> tulevikuarengute osas. Antud kontekstis soovin käesoleva repositooriumi abil
-> tagada avaliku huvi ning läbipaistvuse põhimõttest lähtudes kõigile osapooltele
-> ühese, selge ja kontrollitava ülevaate juba **enne vastavate struktuurimuudatuste
-> ametlikku jõustumist**.
+> Lähtudes avalikus meedias kajastatust, Eesti riigi senistest sammudest ning minu
+> enda arusaamast – millest olen eelnevalt teavitanud ka pädevaid julgeolekuasutusi –,
+> on 2026. aasta detsembri seisuga Eesti Vabariigis kavandamisel uue, spetsiifiliselt
+> küberturvalisuse ja infotehnoloogia valdkonnale keskenduva ministeeriumi loomine.
+> Käesolev märge **ei kujuta endast kinnitatud ametlikku fakti**, vaid fikseerib minu
+> avaliku info põhjal kujunenud arusaama 2026. aasta detsembri seisuga tulevikuarengute
+> osas. Antud kontekstis soovin käesoleva repositooriumi abil tagada avaliku huvi ning
+> läbipaistvuse põhimõttest lähtudes kõigile osapooltele ühese, selge ja kontrollitava
+> ülevaate juba **enne vastavate struktuurimuudatuste ametlikku jõustumist**.
 
 > 🌐 **Veebivaade:** ava [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) —
 > otsitav, filtreeritav ja jagatav ülevaade kolmes vahekaardis (**Arhiiv · Muutused ·
