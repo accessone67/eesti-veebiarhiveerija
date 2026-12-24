@@ -36,6 +36,7 @@ https://ivol.ee/organisatsioon/kontakt/	20261217090803	2026-12-19T06:37:32Z	ERRO
 https://jarvateataja.postimees.ee/	20261220204254	2026-12-24T15:54:50Z	OK	
 https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261217085310	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://joelahtme.ee/kontakt	20261217090630	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://jogevahaigla.ee/kontaktid/	20261223164400	2026-12-24T22:21:33Z	OK	
 https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/	20261217090832	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://kaitseliit.ee/et/kontakt/	20261218150916	2026-12-19T16:59:25Z	OK	
 https://kanal2.ee/et	20261220204702	2026-12-24T15:54:50Z	OK	
@@ -73,7 +74,7 @@ https://metrosert.ee/kontakt/	20261217041209	2026-12-19T06:37:32Z	ERROR	CDX pär
 https://mil.ee/kontakt/	20261217042618	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://muhu.ee/vald-uudised-ja-kontakt/kontakt/kontaktid/	20261223154515	2026-12-24T15:54:50Z	ERROR	CDX päring ebaõnnestus
 https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/	20261217053721	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://mustvee.ee/kontaktid/	20261209122348	2026-12-24T15:54:50Z	ERROR	CDX päring ebaõnnestus
+https://mustvee.ee/kontaktid/	20261209122348	2026-12-24T22:21:33Z	OK	
 https://news.err.ee/	20261220202309	2026-12-24T15:54:50Z	ERROR	CDX päring ebaõnnestus
 https://nvv.ee/kontakt	20261217051632	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://objektiiv.ee/	20261220205200	2026-12-24T15:54:50Z	ERROR	CDX päring ebaõnnestus
@@ -124,7 +125,7 @@ https://transpordiamet.ee/kontakt	20261219000502	2026-12-20T07:25:33Z	OK
 https://ttja.ee/kontakt	20261220024147	2026-12-21T10:06:30Z	OK	
 https://ut.ee/et/kontakt	20261217062850	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://uueduudised.ee/	20261219162848	2026-12-24T15:54:50Z	OK	
-https://v-maarja.ee/kontakt	20261217062317	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://v-maarja.ee/kontakt	20261223170432	2026-12-24T22:21:33Z	OK	
 https://vald.hiiumaa.ee/kontakt	20261217053805	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://valga.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261217032302	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://valgahaigla.ee/kontakt/	20261217063313	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -165,6 +166,7 @@ https://www.emta.ee/kontakt	20261217071522	2026-12-19T06:37:32Z	OK
 https://www.energia.ee/ettevottest/kontaktid	20261218221343	2026-12-20T20:55:02Z	DELETED	snapshotit pole indeksis ajavahemikus 20261215221343–20261221221343
 https://www.epa.ee/kontakt	20261218173322	2026-12-19T18:09:31Z	OK	
 https://www.err.ee/	20261220201418	2026-12-24T15:54:50Z	ERROR	CDX päring ebaõnnestus
+https://www.evr.ee/et/kontakt/uldkontaktid	20261223163253	2026-12-24T22:21:33Z	OK	
 https://www.fi.ee/et/finantsinspektsioon/kontaktid	20261217085600	2026-12-19T06:37:32Z	OK	
 https://www.fin.ee/kontakt	20261223104547	2026-12-24T15:54:50Z	OK	
 https://www.haljala.ee/kontakt	20261217053445	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -230,6 +232,7 @@ https://www.politsei.ee/et/kontaktid/administratsioon/logistikabyroo/pohja_majan
 https://www.politsei.ee/et/kontaktid/administratsioon/logistikabyroo/pohja_majandustalitus/majahaldusgrupp	20261217043226	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/administratsioon/logistikabyroo/pohja_majandustalitus/transpordigrupp	20261217052945	2026-12-19T06:37:32Z	OK	
 https://www.politsei.ee/et/kontaktid/administratsioon/personalibyroo	20261217035624	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://www.politsei.ee/et/kontaktid/administratsioon/personalibyroo/laane_personalitalitus	20261223165309	2026-12-24T22:21:33Z	OK	
 https://www.politsei.ee/et/kontaktid/administratsioon/personalibyroo/louna_personalitalitus	20261217051650	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/administratsioon/personalibyroo/personaliarvestuse_ja_-analyysi_talitus	20261217052708	2026-12-19T06:37:32Z	OK	
 https://www.politsei.ee/et/kontaktid/administratsioon/personalibyroo/pohja_personalitalitus	20261217061805	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -265,6 +268,7 @@ https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond	20261
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/johvi_teenindus	20261218165553	2026-12-19T16:59:25Z	OK	
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/kohtla-jarve_piirkonnagrupp	20261217055647	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/lubadegrupp	20261218214700	2026-12-20T07:25:33Z	ERROR	CDX päring ebaõnnestus
+https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/menetlusgrupp_i	20261223171148	2026-12-24T22:21:33Z	OK	
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/patrullitalitus/patrulligrupp_i	20261217090951	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/patrullitalitus/patrulligrupp_iii	20261217042749	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/patrullitalitus/patrulligrupp_iv	20261217092109	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -274,6 +278,7 @@ https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/menet
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/menetlusgrupp_ii	20261217042240	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/patrullitalitus/patrulligrupp_i	20261217062346	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/patrullitalitus/patrulligrupp_ii	20261218175351	2026-12-19T18:09:31Z	ERROR	CDX päring ebaõnnestus
+https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/patrullitalitus/patrulligrupp_iii	20261223170853	2026-12-24T22:21:33Z	OK	
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/patrullitalitus/patrulligrupp_iv	20261217063027	2026-12-19T06:37:32Z	OK	
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/patrullitalitus/patrulligrupp_v	20261217031953	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/sillamae_piirkonnagrupp	20261219061622	2026-12-20T07:25:33Z	ERROR	CDX päring ebaõnnestus
@@ -299,7 +304,8 @@ https://www.politsei.ee/et/kontaktid/laane_prefektuur/kardla_politseijaoskond/me
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/kardla_politseijaoskond/piirkonna-_ja_menetlusgrupp	20261217064026	2026-12-19T06:37:32Z	OK	
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond	20261217084153	2026-12-19T06:37:32Z	OK	
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/paide_menetlusgrupp	20261217091247	2026-12-19T06:37:32Z	OK	
-https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/patrullitalitus/patrulligrupp_i	20261218152810	2026-12-19T18:09:31Z	OK	
+https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/paide_piirkonnagrupp	20261223174536	2026-12-24T22:21:33Z	OK	
+https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/patrullitalitus/patrulligrupp_i	20261223162620	2026-12-24T22:21:33Z	OK	
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/patrullitalitus/patrulligrupp_ii	20261217065115	2026-12-19T06:37:32Z	OK	
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp	20261217053805	2026-12-19T06:37:32Z	OK	
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/kuressaare_politseijaoskond	20261217065834	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -321,12 +327,13 @@ https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patr
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/polva_patrulligrupp_ii	20261218143900	2026-12-19T16:59:25Z	OK	
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/valga_patrulligrupp_i	20261219001923	2026-12-20T07:25:33Z	OK	
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/valga_patrulligrupp_ii	20261217043940	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/voru_patrulligrupp_ii	20261223165721	2026-12-24T22:21:33Z	OK	
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/polva_piirkonnagrupp	20261217052035	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/uurimisgrupp_i	20261217045832	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/uurimisgrupp_ii	20261217043328	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/uurimisgrupp_iii	20261218153903	2026-12-19T16:59:25Z	OK	
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/valga_piirkonnagrupp	20261217052846	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/voru_piirkonnagrupp	20261218171618	2026-12-19T18:09:31Z	OK	
+https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/voru_piirkonnagrupp	20261223165533	2026-12-24T22:21:33Z	OK	
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/operatiivbyroo/juhtimiskeskus	20261217063921	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/operatiivbyroo/juhtimiskeskus/teabegrupp_i	20261217064810	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/operatiivbyroo/juhtimiskeskus/teabegrupp_ii	20261218205137	2026-12-20T07:25:33Z	ERROR	CDX päring ebaõnnestus
@@ -358,6 +365,7 @@ https://www.politsei.ee/et/kontaktid/louna_prefektuur/viljandi_politseijaoskond/
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/viljandi_politseijaoskond/piirkonnagrupp	20261220032959	2026-12-21T10:06:30Z	OK	
 https://www.politsei.ee/et/kontaktid/piirivalveosakond	20261217084213	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/piirivalveosakond/kriisideks_valmisoleku_byroo	20261219003543	2026-12-20T07:25:33Z	OK	
+https://www.politsei.ee/et/kontaktid/piirivalveosakond/lennusalk/lennukite_eskadrill	20261223172151	2026-12-24T22:21:33Z	OK	
 https://www.politsei.ee/et/kontaktid/piirivalveosakond/lennusalk/lennutehniline_eskadrill	20261218161727	2026-12-19T16:59:25Z	OK	
 https://www.politsei.ee/et/kontaktid/piirivalveosakond/merebyroo	20261217041625	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/piirivalveosakond/merebyroo/sar_talitus	20261217071516	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -373,7 +381,7 @@ https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/menetlustalitus/varavastaste_syytegude_menetlusgrupp	20261217032706	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/patrullitalitus	20261217084755	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/patrullitalitus/patrulligrupp_v	20261217084055	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/patrullitalitus/patrulligrupp_vii	20261217035452	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/patrullitalitus/patrulligrupp_vii	20261223164606	2026-12-24T22:21:33Z	OK	
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/patrullitalitus/patrulligrupp_viii	20261218211913	2026-12-20T07:25:33Z	OK	
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/julgestusbyroo	20261217054810	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond	20261217090302	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -418,12 +426,11 @@ https://www.politsei.ee/et/kontaktid/strateegia-_ja_vastavuskontrollibyroo/vasta
 https://www.postimees.ee/	20261219073431	2026-12-20T20:55:02Z	OK	
 https://www.ra.ee/kontakt/	20261217054537	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid	20261217061940	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://www.rara.ee/kontakt/	20261210092053	2026-12-21T10:06:30Z	ERROR	CDX päring ebaõnnestus
+https://www.rara.ee/kontakt/	20261210092053	2026-12-24T22:21:33Z	OK	
 https://www.ravimiamet.ee/kontakt	20261217071112	2026-12-19T06:37:32Z	OK	
-https://www.regionaalhaigla.ee/kontaktid-ja-asukoht/uldkontakt-ja-rekvisiidid	20261217090556	2026-12-19T06:37:32Z	OK	
 https://www.rescue.ee/et/kontaktid/ida_paastekeskus	20261217060706	2026-12-19T06:37:32Z	OK	
 https://www.rescue.ee/et/kontaktid/ida_paastekeskus/ennetusbyroo	20261217084334	2026-12-19T06:37:32Z	OK	
-https://www.rescue.ee/et/kontaktid/ida_paastekeskus/ida-virumaa_paastepiirkond	20261217044723	2026-12-19T06:37:32Z	OK	
+https://www.rescue.ee/et/kontaktid/ida_paastekeskus/ida-virumaa_paastepiirkond	20261223170043	2026-12-24T22:21:33Z	OK	
 https://www.rescue.ee/et/kontaktid/ida_paastekeskus/ida-virumaa_paastepiirkond/komando	20261217035827	2026-12-19T06:37:32Z	OK	
 https://www.rescue.ee/et/kontaktid/ida_paastekeskus/ida-virumaa_paastepiirkond/komando/johvi_pk_3	20261217052813	2026-12-19T06:37:32Z	OK	
 https://www.rescue.ee/et/kontaktid/ida_paastekeskus/ida-virumaa_paastepiirkond/komando/kivioli_pk_2	20261217063241	2026-12-19T06:37:32Z	OK	
@@ -472,7 +479,8 @@ https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirk
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/paide_ja_tyri_yhendjuhtimine/paide_pk_2	20261217085229	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/paide_ja_tyri_yhendjuhtimine/tyri_pk_2	20261217050106	2026-12-19T06:37:32Z	OK	
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/rapla_ja_kohila_yhendjuhtimine	20261217085942	2026-12-19T06:37:32Z	OK	
-https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/rapla_ja_kohila_yhendjuhtimine/kohila_pk_2	20261217051800	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/rapla_ja_kohila_yhendjuhtimine/kohila_pk_2	20261223174747	2026-12-24T22:21:33Z	OK	
+https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/rapla_ja_kohila_yhendjuhtimine/rapla_pk_2	20261223174430	2026-12-24T22:21:33Z	OK	
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/saaremaa_paastepiirkond	20261217090201	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/saaremaa_paastepiirkond/komando/kihelkonna_pk_2	20261217063851	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/saaremaa_paastepiirkond/komando/ruhnu_pk_2	20261217062504	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -552,7 +560,7 @@ https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/ohutusjarelevalve_byroo/tu
 https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/paastetoo_byroo	20261217051730	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/paastetoo_byroo/valijuhtide_grupp	20261217083902	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.ria.ee/kontakt	20261217091456	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://www.riha.ee/	20261218164449	2026-12-19T18:09:31Z	ERROR	CDX päring ebaõnnestus
+https://www.riha.ee/	20261223172636	2026-12-24T22:21:33Z	OK	
 https://www.riigikogu.ee/riigikogu/riigikogu-kantselei/kontaktid/	20261218173009	2026-12-19T18:09:31Z	ERROR	CDX päring ebaõnnestus
 https://www.riigikontroll.ee/kontakt	20261217045059	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.riigiteataja.ee/tagasiside	20261217090734	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -568,7 +576,7 @@ https://www.smit.ee/et/kontaktid	20261218221544	2026-12-20T07:25:33Z	OK
 https://www.stat.ee/et/statistikaamet/kontakt	20261217063649	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.tai.ee/et/kontakt	20261217051006	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.tapa.ee/kontakt	20261218210858	2026-12-20T07:25:33Z	OK	
-https://www.tartumaa.ee/kontakt	20261217040926	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://www.tartumaa.ee/kontakt	20261223170553	2026-12-24T22:21:33Z	OK	
 https://www.tehik.ee/kontakt	20261217055922	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.telegram.ee/	20261217094957	2026-12-19T13:00:12Z	OK	
 https://www.tf.ee/et/organisatsiooni-struktuur	20261217055348	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -576,7 +584,7 @@ https://www.ti.ee/kontakt	20261218170723	2026-12-19T18:09:31Z	OK
 https://www.tlu.ee/kontakt	20261217033047	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.torivald.ee/kontakt	20261217070311	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.ttk.ee/et/kontaktileht	20261217085832	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://www.tv3.ee/	20261210091908	2026-12-21T10:06:30Z	ERROR	CDX päring ebaõnnestus
+https://www.tv3.ee/	20261210091908	2026-12-24T22:21:33Z	OK	
 https://www.tyri.ee/kontakt	20261217063721	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.ugala.ee/teatrist/kontakt/	20261217060333	2026-12-19T06:37:32Z	OK	
 https://www.viljandivald.ee/kontakt	20261218175434	2026-12-19T18:09:31Z	OK	
