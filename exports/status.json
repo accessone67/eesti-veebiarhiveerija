@@ -1,22 +1,22 @@
 {
   "repository": "accessone67/eesti-veebiarhiveerija",
-  "generated_at_utc": "2026-12-25T12:27:55Z",
-  "generated_at_eest": "25.12.2026 14:28 EET",
-  "next_check_eest": "25.12.2026 19:41 EET",
-  "run_status": "Osaline – ajapiirang",
+  "generated_at_utc": "2026-12-25T18:14:46Z",
+  "generated_at_eest": "25.12.2026 20:15 EET",
+  "next_check_eest": "26.12.2026 03:41 EET",
+  "run_status": "Täielik",
   "last_run": {
-    "duration_seconds": 18278,
-    "success": 264,
-    "failed": 9,
-    "queued": 6,
-    "processed": 279,
-    "success_percent": 94,
+    "duration_seconds": 17890,
+    "success": 489,
+    "failed": 21,
+    "queued": 0,
+    "processed": 510,
+    "success_percent": 95,
     "authenticated": true
   },
   "totals": {
     "first_run_utc": "2026-12-07T18:01:01Z",
     "total_runs": 39,
-    "total_snapshots": 9816,
+    "total_snapshots": 10209,
     "healthy_streak": 0
   },
   "watched_urls": 825
