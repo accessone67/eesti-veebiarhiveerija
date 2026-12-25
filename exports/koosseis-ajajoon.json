@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-25T00:05:35Z",
+ "generated_at_utc": "2026-12-25T07:22:57Z",
  "kirjeldus": "Isikkooseisu suurus ajas (isikute arv arhiveeritud hetktõmmise hetkel). Avaldatakse ainult k-anonüümsuse läve ületavad arvud, ilma nimede ja ametikohtadeta.",
  "asutused": [
   {
@@ -1039,6 +1039,10 @@
     [
      "2026-12-19T08:24:39Z",
      175
+    ],
+    [
+     "2026-12-24T08:45:08Z",
+     158
     ]
    ]
   },
@@ -1770,6 +1774,15 @@
    ]
   },
   {
+   "url": "https://www.politsei.ee/et/kontaktid/louna_prefektuur/viljandi_politseijaoskond/patrullitalitus/patrulligrupp_i",
+   "punktid": [
+    [
+     "2026-12-25T01:48:57Z",
+     17
+    ]
+   ]
+  },
+  {
    "url": "https://www.politsei.ee/et/kontaktid/louna_prefektuur/viljandi_politseijaoskond/patrullitalitus/patrulligrupp_ii",
    "punktid": [
     [
@@ -2066,6 +2079,10 @@
     [
      "2026-12-20T02:59:46Z",
      70
+    ],
+    [
+     "2026-12-24T12:16:10Z",
+     71
     ]
    ]
   },
@@ -2093,6 +2110,10 @@
     [
      "2026-12-20T05:42:15Z",
      200
+    ],
+    [
+     "2026-12-24T08:15:17Z",
+     199
     ]
    ]
   },

@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-25.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-153-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-24.12.2026-informational)
+![uuendatud](https://img.shields.io/badge/uuendatud-25.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-156-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-24.12.2026-informational)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,10 +9,10 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 25.12.2026 02:05 EET |
-| 📊 **Muudatusi kokku** | 153 |
+| 🕒 **Viimati uuendatud** | 25.12.2026 09:22 EET |
+| 📊 **Muudatusi kokku** | 156 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [JSON Feed](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
-| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (72) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (80) |
+| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (74) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (81) |
 | 📋 **Masinloetav register** | [JSON](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.json) · [CSV](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.csv) |
 | 🗂️ **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 🖥️ **Veebivaade** | [Otsitav vaade GitHub Pages'is](https://accessone67.github.io/eesti-veebiarhiveerija/) |
@@ -37,10 +37,10 @@
 
 | Näitaja | Väärtus |
 |---|---|
-| Muudatusi kokku | **153** |
-| Asutusi, mille isikkooseis muutus | 112 |
-| Koosseisumuutused / ametikohamuutused | 143 / 10 |
-| Teadaolev lisandus / lahkumine | +74 / −79 isikut |
+| Muudatusi kokku | **156** |
+| Asutusi, mille isikkooseis muutus | 115 |
+| Koosseisumuutused / ametikohamuutused | 146 / 10 |
+| Teadaolev lisandus / lahkumine | +74 / −80 isikut |
 | Viimane muutus | 24.12.2026 22:33 EET |
 
 ### 🏆 Kõige aktiivsemad asutused
@@ -60,9 +60,9 @@
 
 ### 📈 Aktiivsus nädalate kaupa
 
-`▄█▅`
+`▄█▆`
 
-_153 muutust 3 nädala jooksul (2026-W50 … 2026-W52). Iga märk = üks nädal, uusim paremal._
+_156 muutust 3 nädala jooksul (2026-W50 … 2026-W52). Iga märk = üks nädal, uusim paremal._
 
 ## 📜 Kogu ajalugu
 
@@ -70,12 +70,12 @@ _Kirjed on kronoloogilises järjekorras (sündmuse aeg Eesti aja järgi). Klõps
 
 | Kuu | Kirjeid | Lisandus | Lahkus | Avatav plokk |
 |---|---:|---:|---:|---|
-| **detsember 2026** | 153 | +74 | −79 | [ava](#kuu-2026-12) |
+| **detsember 2026** | 156 | +74 | −80 | [ava](#kuu-2026-12) |
 
 <a id="kuu-2026-12"></a>
 
 <details>
-<summary><b>detsember 2026</b> — 153 muutust · +74 / −79 isikut</summary>
+<summary><b>detsember 2026</b> — 156 muutust · +74 / −80 isikut</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
@@ -95,11 +95,14 @@ _Kirjed on kronoloogilises järjekorras (sündmuse aeg Eesti aja järgi). Klõps
 | <a name="b89b7fb2d16958b2"></a>24.12.2026 15:20 | [**Eesti Kirjandusmuuseum**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/eesti-kirjandusmuuseum) | 👥 koosseis | 📈 108 → 109 (+1) (lisandus 1, lahkus 0)<br><small>📄 +3 rida · ✉️ +1 · 🔗 +1</small> | [enne](https://web.archive.org/web/20261220172335/https://www.kirmus.ee/et/meist/tootajad) → [pärast](https://web.archive.org/web/20261224132017/https://www.kirmus.ee/et/meist/tootajad) | [Eesti Kirjandusmuuseum](https://www.kirmus.ee/et/meist/tootajad) |
 | <a name="f1a53942aa92f648"></a>24.12.2026 14:20 | [**Integratsiooni Sihtasutus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/integratsiooni-sihtasutus) | 👥 koosseis | 📈 70 → 73 (+3) | [enne](https://web.archive.org/web/20261220031949/https://www.integratsioon.ee/kontaktid) → [pärast](https://web.archive.org/web/20261224122014/https://www.integratsioon.ee/kontaktid) | [Integratsiooni Sihtasutus](https://www.integratsioon.ee/kontaktid) |
 | <a name="77d42ac56037817c"></a>24.12.2026 14:17 | [**AS Metrosert**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/as-metrosert) | 👥 koosseis | 📉 30 → 29 (−1) | [enne](https://web.archive.org/web/20261220191723/https://metrosert.ee/kontakt/) → [pärast](https://web.archive.org/web/20261224121712/https://metrosert.ee/kontakt/) | [AS Metrosert](https://metrosert.ee/kontakt/) |
+| <a name="78518f093be52244"></a>24.12.2026 14:16 | [**Riigi Info- ja Kommunikatsioonitehnoloogia Keskus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/riigi-info-ja-kommunikatsioonitehnoloogia-keskus) | 👥 koosseis | 📈 70 → 71 (+1) | [enne](https://web.archive.org/web/20261220025946/https://www.rit.ee/kontakt) → [pärast](https://web.archive.org/web/20261224121610/https://www.rit.ee/kontakt) | [Riigi Info- ja Kommunikatsioonitehnoloogia Keskus](https://www.rit.ee/kontakt) |
 | <a name="7bbc6f95ae9948e9"></a>24.12.2026 13:36 | [**Sillamäe Linnavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/sillamae-linnavalitsus) | 👥 koosseis | 📈 37 → 38 (+1) (lisandus 1, lahkus 0)<br><small>📄 +16 rida · ☎️ +3 · 🔗 +2</small> | [enne](https://web.archive.org/web/20261220180602/https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad) → [pärast](https://web.archive.org/web/20261224113620/https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad) | [Sillamäe Linnavalitsus](https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad) |
 | <a name="53199de8a800d468"></a>24.12.2026 13:34 | [**Lääne-Nigula Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/laane-nigula-vallavalitsus) | 👥 koosseis | 📉 56 → 55 (−1) | [enne](https://web.archive.org/web/20261220180521/https://www.laanenigula.ee/kontakt) → [pärast](https://web.archive.org/web/20261224113414/https://www.laanenigula.ee/kontakt) | [Lääne-Nigula Vallavalitsus](https://www.laanenigula.ee/kontakt) |
 | <a name="3a5847d392bb17f9"></a>24.12.2026 13:20 | [**Anija Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/anija-vallavalitsus) | 👥 koosseis | 📉 43 → 41 (−2) (lisandus 0, lahkus 2)<br><small>📄 −4 rida · 🔗 −2</small> | [enne](https://web.archive.org/web/20261220044714/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261224112036/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) | [Anija Vallavalitsus](https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
 | <a name="151535426b57525c"></a>24.12.2026 13:11 | [**Saue Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/saue-vallavalitsus) | 👥 koosseis | 📉 118 → 117 (−1) | [enne](https://web.archive.org/web/20261220164312/https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad) → [pärast](https://web.archive.org/web/20261224111103/https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad) | [Saue Vallavalitsus](https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad) |
 | <a name="8bb08a59d11bce2d"></a>24.12.2026 13:08 | [**Tallinna Tervishoiu Kõrgkool**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/tallinna-tervishoiu-korgkool) | 👥 koosseis | 📉 315 → 237 (−78) | [enne](https://web.archive.org/web/20261220182246/https://www.ttk.ee/et/kontaktileht) → [pärast](https://web.archive.org/web/20261224110842/https://www.ttk.ee/et/kontaktileht) | [Tallinna Tervishoiu Kõrgkool](https://www.ttk.ee/et/kontaktileht) |
+| <a name="09f8c8035d166f1f"></a>24.12.2026 10:45 | [**SA Viljandi Haigla**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/sa-viljandi-haigla) | 👥 koosseis | 📉 175 → 158 (−17) | [enne](https://web.archive.org/web/20261219082439/https://viljandihaigla.ee/kontaktid-ja-arveinfo/) → [pärast](https://web.archive.org/web/20261224084508/https://viljandihaigla.ee/kontaktid-ja-arveinfo/) | [SA Viljandi Haigla](https://viljandihaigla.ee/kontaktid-ja-arveinfo/) |
+| <a name="d231515bd8ad12a0"></a>24.12.2026 10:15 | [**Saaremaa Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/saaremaa-vallavalitsus) | 👥 koosseis | 📉 200 → 199 (−1) (lisandus 0, lahkus 1)<br><small>📄 −1 rida · ☎️ +14 · 🔗 −1</small> | [enne](https://web.archive.org/web/20261220054215/https://www.saaremaavald.ee/kontakt) → [pärast](https://web.archive.org/web/20261224081517/https://www.saaremaavald.ee/kontakt) | [Saaremaa Vallavalitsus](https://www.saaremaavald.ee/kontakt) |
 | <a name="8842450c0d89a826"></a>24.12.2026 10:08 | [**Mulgi Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/mulgi-vallavalitsus) | 👥 koosseis | 📈 32 → 33 (+1) (lisandus 1, lahkus 0)<br><small>📄 +1 rida · 🔗 +2</small> | [enne](https://web.archive.org/web/20261220132900/https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261224080848/https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) | [Mulgi Vallavalitsus](https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
 | <a name="67de3429697422bf"></a>24.12.2026 09:56 | [**Riigilaevastik**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/riigilaevastik) | 👥 koosseis | 📈 242 → 243 (+1) (lisandus 1, lahkus 0)<br><small>📄 +10 rida · ☎️ −23 · 🔗 +4</small> | [enne](https://web.archive.org/web/20261220123038/https://riigilaevastik.ee/kontakt) → [pärast](https://web.archive.org/web/20261224075642/https://riigilaevastik.ee/kontakt) | [Riigilaevastik](https://riigilaevastik.ee/kontakt) |
 | <a name="cb44bc4ca1a912a4"></a>24.12.2026 09:54 | [**Jõhvi Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/johvi-vallavalitsus) | 👥 koosseis | 📉 82 → 81 (−1) | [enne](https://web.archive.org/web/20261220164231/https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/) → [pärast](https://web.archive.org/web/20261224075433/https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/) | [Jõhvi Vallavalitsus](https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/) |
@@ -307,4 +310,4 @@ lisarea isikuks või jääb mõni muutus tuvastamata). Kui märkad viga:
 
 ---
 
-_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-25T00:05:35Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
+_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-25T07:22:57Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
