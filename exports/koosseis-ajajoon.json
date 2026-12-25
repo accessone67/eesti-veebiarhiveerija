@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-25T07:22:57Z",
+ "generated_at_utc": "2026-12-25T13:16:14Z",
  "kirjeldus": "Isikkooseisu suurus ajas (isikute arv arhiveeritud hetktõmmise hetkel). Avaldatakse ainult k-anonüümsuse läve ületavad arvud, ilma nimede ja ametikohtadeta.",
  "asutused": [
   {
@@ -74,6 +74,10 @@
     [
      "2026-12-20T03:41:54Z",
      353
+    ],
+    [
+     "2026-12-24T13:18:01Z",
+     352
     ]
    ]
   },
@@ -1132,6 +1136,10 @@
     [
      "2026-12-20T17:42:28Z",
      21
+    ],
+    [
+     "2026-12-24T11:45:13Z",
+     16
     ]
    ]
   },
@@ -1724,6 +1732,15 @@
    "punktid": [
     [
      "2026-12-23T23:34:05Z",
+     16
+    ]
+   ]
+  },
+  {
+   "url": "https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/menetlusgrupp_ii",
+   "punktid": [
+    [
+     "2026-12-24T12:08:44Z",
      16
     ]
    ]
