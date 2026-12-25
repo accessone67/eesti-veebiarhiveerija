@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-24T19:54:52Z",
+ "generated_at_utc": "2026-12-25T00:05:35Z",
  "kirjeldus": "Isikkooseisu suurus ajas (isikute arv arhiveeritud hetktõmmise hetkel). Avaldatakse ainult k-anonüümsuse läve ületavad arvud, ilma nimede ja ametikohtadeta.",
  "asutused": [
   {
@@ -26,6 +26,10 @@
     [
      "2026-12-20T04:47:14Z",
      43
+    ],
+    [
+     "2026-12-24T11:20:36Z",
+     41
     ]
    ]
   },
@@ -512,6 +516,10 @@
     [
      "2026-12-20T17:10:23Z",
      310
+    ],
+    [
+     "2026-12-24T06:03:00Z",
+     309
     ]
    ]
   },
@@ -521,6 +529,10 @@
     [
      "2026-12-20T19:17:23Z",
      30
+    ],
+    [
+     "2026-12-24T12:17:12Z",
+     29
     ]
    ]
   },
@@ -601,6 +613,10 @@
     [
      "2026-12-20T06:15:36Z",
      25
+    ],
+    [
+     "2026-12-24T15:24:01Z",
+     26
     ]
    ]
   },
@@ -712,6 +728,10 @@
     [
      "2026-12-20T02:20:36Z",
      69
+    ],
+    [
+     "2026-12-24T14:55:57Z",
+     68
     ]
    ]
   },
@@ -748,6 +768,10 @@
     [
      "2026-12-20T12:30:38Z",
      242
+    ],
+    [
+     "2026-12-24T07:56:42Z",
+     243
     ]
    ]
   },
@@ -1078,6 +1102,10 @@
     [
      "2026-12-20T05:12:03Z",
      41
+    ],
+    [
+     "2026-12-24T20:33:45Z",
+     40
     ]
    ]
   },
@@ -1340,6 +1368,10 @@
     [
      "2026-12-20T16:42:31Z",
      82
+    ],
+    [
+     "2026-12-24T07:54:33Z",
+     81
     ]
    ]
   },
@@ -1403,6 +1435,10 @@
     [
      "2026-12-20T17:23:35Z",
      124
+    ],
+    [
+     "2026-12-24T13:20:17Z",
+     109
     ]
    ]
   },
@@ -1725,11 +1761,29 @@
    ]
   },
   {
+   "url": "https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/tartu_piirkonnagrupp",
+   "punktid": [
+    [
+     "2026-12-24T11:28:24Z",
+     15
+    ]
+   ]
+  },
+  {
    "url": "https://www.politsei.ee/et/kontaktid/louna_prefektuur/viljandi_politseijaoskond/patrullitalitus/patrulligrupp_ii",
    "punktid": [
     [
      "2026-12-24T14:43:48Z",
      16
+    ]
+   ]
+  },
+  {
+   "url": "https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/ida-harju_piirkonnagrupp",
+   "punktid": [
+    [
+     "2026-12-24T20:39:13Z",
+     15
     ]
    ]
   },
@@ -1761,11 +1815,29 @@
    ]
   },
   {
+   "url": "https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/patrullitalitus/patrulligrupp_iii",
+   "punktid": [
+    [
+     "2026-12-24T04:10:24Z",
+     16
+    ]
+   ]
+  },
+  {
    "url": "https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond/menetlustalitus/tanavasyytegude_menetlusgrupp",
    "punktid": [
     [
      "2026-12-24T15:50:26Z",
      15
+    ]
+   ]
+  },
+  {
+   "url": "https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond/menetlustalitus/varavastaste_syytegude_menetlusgrupp",
+   "punktid": [
+    [
+     "2026-12-24T14:11:45Z",
+     16
     ]
    ]
   },
@@ -1793,6 +1865,15 @@
     [
      "2026-12-24T04:03:57Z",
      15
+    ]
+   ]
+  },
+  {
+   "url": "https://www.politsei.ee/et/kontaktid/pohja_prefektuur/teabebyroo/teenindustalitus/tammsaare_teenindus_i",
+   "punktid": [
+    [
+     "2026-12-24T05:31:06Z",
+     18
     ]
    ]
   },
@@ -1904,11 +1985,42 @@
    ]
   },
   {
+   "url": "https://www.rescue.ee/et/kontaktid/louna_paastekeskus/tartu-jogevamaa_paastepiirkond/komando/tartu_pk_3",
+   "punktid": [
+    [
+     "2026-12-24T05:37:41Z",
+     15
+    ]
+   ]
+  },
+  {
+   "url": "https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/harjumaa_paastepiirkond/komando/lillekyla_pk_3",
+   "punktid": [
+    [
+     "2026-12-24T05:05:54Z",
+     15
+    ]
+   ]
+  },
+  {
+   "url": "https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/harjumaa_paastepiirkond/komando/nomme_pk_3",
+   "punktid": [
+    [
+     "2026-12-24T04:02:44Z",
+     15
+    ]
+   ]
+  },
+  {
    "url": "https://www.ria.ee/kontakt",
    "punktid": [
     [
      "2026-12-20T18:43:13Z",
      189
+    ],
+    [
+     "2026-12-24T13:49:54Z",
+     190
     ]
    ]
   },
@@ -1999,6 +2111,10 @@
     [
      "2026-12-20T18:06:02Z",
      37
+    ],
+    [
+     "2026-12-24T11:36:20Z",
+     38
     ]
    ]
   },
@@ -2008,6 +2124,10 @@
     [
      "2026-12-20T02:24:16Z",
      99
+    ],
+    [
+     "2026-12-24T13:42:45Z",
+     98
     ]
    ]
   },
@@ -2044,6 +2164,10 @@
     [
      "2026-12-20T05:22:45Z",
      166
+    ],
+    [
+     "2026-12-24T04:31:04Z",
+     165
     ]
    ]
   },
@@ -2062,6 +2186,10 @@
     [
      "2026-12-20T02:03:27Z",
      8
+    ],
+    [
+     "2026-12-24T14:03:29Z",
+     6
     ]
    ]
   },
@@ -2089,6 +2217,10 @@
     [
      "2026-12-20T04:53:59Z",
      258
+    ],
+    [
+     "2026-12-24T05:27:23Z",
+     259
     ]
    ]
   },
@@ -2134,6 +2266,10 @@
     [
      "2026-12-20T18:22:46Z",
      315
+    ],
+    [
+     "2026-12-24T11:08:42Z",
+     237
     ]
    ]
   },

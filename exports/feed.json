@@ -14,6 +14,34 @@
   "icon": "https://accessone67.github.io/eesti-veebiarhiveerija/icon.svg",
   "items": [
     {
+      "id": "d2dcda6b21ee06dc",
+      "url": "https://wi.ee/instituudist/tuutaja/",
+      "title": "24.12.2026 · Võru Instituut: koosseis 41 → 40 (−1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>41 → 40</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220051203/https://wi.ee/instituudist/tuutaja/\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224203345/https://wi.ee/instituudist/tuutaja/\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://wi.ee/instituudist/tuutaja/\">Võru Instituut</a></li><li><strong>Valdkond:</strong> Riik - Hallatavad riigiasutused ja sihtasutused</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:37 EET · õnnestumine 100% (11/11)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224203345/https://wi.ee/instituudist/tuutaja/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://wi.ee/instituudist/tuutaja\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://wi.ee/instituudist/tuutaja\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 41 → 40 isikut.",
+      "date_published": "2026-12-24T20:33:45Z",
+      "date_modified": "2026-12-24T22:39:16Z",
+      "tags": [
+        "Riik - Hallatavad riigiasutused ja sihtasutused",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
+      "id": "0d249a97d9d49e0f",
+      "url": "https://nvv.ee/kontakt",
+      "title": "24.12.2026 · Nõo Vallavalitsus: koosseis 25 → 26 (+1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>25 → 26</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220061536/https://nvv.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224152401/https://nvv.ee/kontakt\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://nvv.ee/kontakt\">Nõo Vallavalitsus</a></li><li><strong>Valdkond:</strong> Maakonnad - Tartumaa - Vallad - Nõo vald - Vallavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 17:28 EET · õnnestumine 100% (14/14)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224152401/https://nvv.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://nvv.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://nvv.ee/kontakt\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 25 → 26 isikut.",
+      "date_published": "2026-12-24T15:24:01Z",
+      "date_modified": "2026-12-24T22:32:13Z",
+      "tags": [
+        "Maakonnad - Tartumaa - Vallad - Nõo vald - Vallavalitsus",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
       "id": "de3bc2126dd1d529",
       "url": "https://kutsekoda.ee/kontakt/",
       "title": "24.12.2026 · Kutsekoda: koosseis 50 → 44 (−6)",
@@ -56,6 +84,20 @@
       "language": "et"
     },
     {
+      "id": "fb5e0ca8aab2493e",
+      "url": "https://rakvere.ee/kontakt",
+      "title": "24.12.2026 · Rakvere Linnavalitsus: koosseis 69 → 68 (−1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>69 → 68</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220022036/https://rakvere.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224145557/https://rakvere.ee/kontakt\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://rakvere.ee/kontakt\">Rakvere Linnavalitsus</a></li><li><strong>Lehe struktuur (arvud):</strong> read −7 · telefon −22 · link −2</li><li><strong>Valdkond:</strong> Maakonnad - Lääne-Virumaa - Linnad - Rakvere - Linnavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 17:05 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224145557/https://rakvere.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://rakvere.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://rakvere.ee/kontakt\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 69 → 68 isikut, lisandus 0, lahkus 1.",
+      "date_published": "2026-12-24T14:55:57Z",
+      "date_modified": "2026-12-24T22:33:28Z",
+      "tags": [
+        "Maakonnad - Lääne-Virumaa - Linnad - Rakvere - Linnavalitsus",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
       "id": "8b7350ed1ba3be2b",
       "url": "https://saarehaigla.ee/kontakt/",
       "title": "24.12.2026 · Kuressaare Haigla SA: koosseis 89 → 88 (−1)",
@@ -65,6 +107,48 @@
       "date_modified": "2026-12-24T16:38:28Z",
       "tags": [
         "Maakonnad - Saaremaa - Vallad - Saaremaa vald - Haiglad",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
+      "id": "94a0be41288a460e",
+      "url": "https://www.tartuh.ee/kontakt/",
+      "title": "24.12.2026 · Tartu Tervishoiu Kõrgkool: koosseis 6 → 6",
+      "content_html": "<p>Isikkooseis muutus: <strong>6 → 6</strong> isikut, lisandus 1, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220020327/https://www.tartuh.ee/kontakt/\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224140329/https://www.tartuh.ee/kontakt/\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.tartuh.ee/kontakt/\">Tartu Tervishoiu Kõrgkool</a></li><li><strong>Lehe struktuur (arvud):</strong> read −3 · telefon +19 · link −10 · pilt −2</li><li><strong>Valdkond:</strong> Maakonnad - Tartumaa - Linnad - Tartu - Kõrgkoolid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 16:09 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224140329/https://www.tartuh.ee/kontakt/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.nooruse.ee/kontakt/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.nooruse.ee/kontakt/\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 6 → 6 isikut, lisandus 1, lahkus 1.",
+      "date_published": "2026-12-24T14:03:29Z",
+      "date_modified": "2026-12-24T23:57:02Z",
+      "tags": [
+        "Maakonnad - Tartumaa - Linnad - Tartu - Kõrgkoolid",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
+      "id": "286bf491468ffc5c",
+      "url": "https://www.ria.ee/kontakt",
+      "title": "24.12.2026 · Riigi Infosüsteemi Amet: koosseis 189 → 190 (+1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>189 → 190</strong> isikut, lisandus 1, lahkus 0.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220184313/https://www.ria.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224134954/https://www.ria.ee/kontakt\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.ria.ee/kontakt\">Riigi Infosüsteemi Amet</a></li><li><strong>Lehe struktuur (arvud):</strong> read +11 · telefon +2 · link +1</li><li><strong>Valdkond:</strong> Riik - Ametid ja inspektsioonid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 15:58 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224134954/https://www.ria.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.ria.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.ria.ee/kontakt\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 189 → 190 isikut, lisandus 1, lahkus 0.",
+      "date_published": "2026-12-24T13:49:54Z",
+      "date_modified": "2026-12-24T23:46:48Z",
+      "tags": [
+        "Riik - Ametid ja inspektsioonid",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
+      "id": "1b5cb64339e38199",
+      "url": "https://www.siseministeerium.ee/kontakt",
+      "title": "24.12.2026 · Siseministeerium: koosseis 99 → 98 (−1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>99 → 98</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220022416/https://www.siseministeerium.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224134245/https://www.siseministeerium.ee/kontakt\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.siseministeerium.ee/kontakt\">Siseministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read −15 · telefon −49 · link −6</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 15:46 EET · õnnestumine 92% (12/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224134245/https://www.siseministeerium.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.siseministeerium.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.siseministeerium.ee/kontakt\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 99 → 98 isikut, lisandus 0, lahkus 1.",
+      "date_published": "2026-12-24T13:42:45Z",
+      "date_modified": "2026-12-24T23:53:37Z",
+      "tags": [
+        "Riik - Ministeeriumid",
         "muutus:koosseis"
       ],
       "language": "et"
@@ -112,6 +196,20 @@
       "language": "et"
     },
     {
+      "id": "b89b7fb2d16958b2",
+      "url": "https://www.kirmus.ee/et/meist/tootajad",
+      "title": "24.12.2026 · Eesti Kirjandusmuuseum: koosseis 108 → 109 (+1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>108 → 109</strong> isikut, lisandus 1, lahkus 0.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220172335/https://www.kirmus.ee/et/meist/tootajad\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224132017/https://www.kirmus.ee/et/meist/tootajad\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.kirmus.ee/et/meist/tootajad\">Eesti Kirjandusmuuseum</a></li><li><strong>Lehe struktuur (arvud):</strong> read +3 · epost +1 · link +1</li><li><strong>Valdkond:</strong> Riik - Hallatavad riigiasutused ja sihtasutused</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 15:23 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224132017/https://www.kirmus.ee/et/meist/tootajad\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.kirmus.ee/et/meist/tootajad\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.kirmus.ee/et/meist/tootajad\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 108 → 109 isikut, lisandus 1, lahkus 0.",
+      "date_published": "2026-12-24T13:20:17Z",
+      "date_modified": "2026-12-24T22:44:12Z",
+      "tags": [
+        "Riik - Hallatavad riigiasutused ja sihtasutused",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
       "id": "f1a53942aa92f648",
       "url": "https://www.integratsioon.ee/kontaktid",
       "title": "24.12.2026 · Integratsiooni Sihtasutus: koosseis 70 → 73 (+3)",
@@ -121,6 +219,34 @@
       "date_modified": "2026-12-24T17:07:37Z",
       "tags": [
         "Riik - Hallatavad riigiasutused ja sihtasutused",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
+      "id": "77d42ac56037817c",
+      "url": "https://metrosert.ee/kontakt/",
+      "title": "24.12.2026 · AS Metrosert: koosseis 30 → 29 (−1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>30 → 29</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220191723/https://metrosert.ee/kontakt/\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224121712/https://metrosert.ee/kontakt/\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://metrosert.ee/kontakt/\">AS Metrosert</a></li><li><strong>Valdkond:</strong> Riik - Riigiosalusega äriühingud</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 14:25 EET · õnnestumine 100% (11/11)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224121712/https://metrosert.ee/kontakt/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://metrosert.ee/kontakt/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://metrosert.ee/kontakt/\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 30 → 29 isikut.",
+      "date_published": "2026-12-24T12:17:12Z",
+      "date_modified": "2026-12-24T22:30:39Z",
+      "tags": [
+        "Riik - Riigiosalusega äriühingud",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
+      "id": "7bbc6f95ae9948e9",
+      "url": "https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad",
+      "title": "24.12.2026 · Sillamäe Linnavalitsus: koosseis 37 → 38 (+1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>37 → 38</strong> isikut, lisandus 1, lahkus 0.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220180602/https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224113620/https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad\">Sillamäe Linnavalitsus</a></li><li><strong>Lehe struktuur (arvud):</strong> read +16 · telefon +3 · link +2</li><li><strong>Valdkond:</strong> Maakonnad - Ida-Virumaa - Linnad - Sillamäe - Linnavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 13:39 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224113620/https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 37 → 38 isikut, lisandus 1, lahkus 0.",
+      "date_published": "2026-12-24T11:36:20Z",
+      "date_modified": "2026-12-24T23:52:53Z",
+      "tags": [
+        "Maakonnad - Ida-Virumaa - Linnad - Sillamäe - Linnavalitsus",
         "muutus:koosseis"
       ],
       "language": "et"
@@ -140,6 +266,20 @@
       "language": "et"
     },
     {
+      "id": "3a5847d392bb17f9",
+      "url": "https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/",
+      "title": "24.12.2026 · Anija Vallavalitsus: koosseis 43 → 41 (−2)",
+      "content_html": "<p>Isikkooseis muutus: <strong>43 → 41</strong> isikut, lisandus 0, lahkus 2.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220044714/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224112036/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/\">Anija Vallavalitsus</a></li><li><strong>Lehe struktuur (arvud):</strong> read −4 · link −2</li><li><strong>Valdkond:</strong> Maakonnad - Harjumaa - Vallad - Anija vald - Vallavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 13:23 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224112036/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 43 → 41 isikut, lisandus 0, lahkus 2.",
+      "date_published": "2026-12-24T11:20:36Z",
+      "date_modified": "2026-12-24T22:22:05Z",
+      "tags": [
+        "Maakonnad - Harjumaa - Vallad - Anija vald - Vallavalitsus",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
       "id": "151535426b57525c",
       "url": "https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad",
       "title": "24.12.2026 · Saue Vallavalitsus: koosseis 118 → 117 (−1)",
@@ -154,6 +294,20 @@
       "language": "et"
     },
     {
+      "id": "8bb08a59d11bce2d",
+      "url": "https://www.ttk.ee/et/kontaktileht",
+      "title": "24.12.2026 · Tallinna Tervishoiu Kõrgkool: koosseis 315 → 237 (−78)",
+      "content_html": "<p>Isikkooseis muutus: <strong>315 → 237</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220182246/https://www.ttk.ee/et/kontaktileht\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224110842/https://www.ttk.ee/et/kontaktileht\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.ttk.ee/et/kontaktileht\">Tallinna Tervishoiu Kõrgkool</a></li><li><strong>Tuvastatud:</strong> 25.12.2026 02:01</li><li><strong>Valdkond:</strong> Maakonnad - Harjumaa - Linnad - Tallinn - Kõrgkoolid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 13:10 EET · õnnestumine 100% (11/11)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224110842/https://www.ttk.ee/et/kontaktileht\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.ttk.ee/et/kontaktileht\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.ttk.ee/et/kontaktileht\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 315 → 237 isikut.",
+      "date_published": "2026-12-24T11:08:42Z",
+      "date_modified": "2026-12-25T00:01:20Z",
+      "tags": [
+        "Maakonnad - Harjumaa - Linnad - Tallinn - Kõrgkoolid",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
       "id": "8842450c0d89a826",
       "url": "https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/",
       "title": "24.12.2026 · Mulgi Vallavalitsus: koosseis 32 → 33 (+1)",
@@ -163,6 +317,34 @@
       "date_modified": "2026-12-24T16:25:45Z",
       "tags": [
         "Maakonnad - Viljandimaa - Vallad - Mulgi vald - Vallavalitsus",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
+      "id": "67de3429697422bf",
+      "url": "https://riigilaevastik.ee/kontakt",
+      "title": "24.12.2026 · Riigilaevastik: koosseis 242 → 243 (+1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>242 → 243</strong> isikut, lisandus 1, lahkus 0.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220123038/https://riigilaevastik.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224075642/https://riigilaevastik.ee/kontakt\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://riigilaevastik.ee/kontakt\">Riigilaevastik</a></li><li><strong>Lehe struktuur (arvud):</strong> read +10 · telefon −23 · link +4</li><li><strong>Valdkond:</strong> Riik - Hallatavad riigiasutused ja sihtasutused</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 10:05 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224075642/https://riigilaevastik.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://riigilaevastik.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://riigilaevastik.ee/kontakt\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 242 → 243 isikut, lisandus 1, lahkus 0.",
+      "date_published": "2026-12-24T07:56:42Z",
+      "date_modified": "2026-12-24T22:33:53Z",
+      "tags": [
+        "Riik - Hallatavad riigiasutused ja sihtasutused",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
+      "id": "cb44bc4ca1a912a4",
+      "url": "https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/",
+      "title": "24.12.2026 · Jõhvi Vallavalitsus: koosseis 82 → 81 (−1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>82 → 81</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220164231/https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224075433/https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/\">Jõhvi Vallavalitsus</a></li><li><strong>Valdkond:</strong> Maakonnad - Ida-Virumaa - Vallad - Jõhvi vald - Vallavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 10:05 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224075433/https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 82 → 81 isikut.",
+      "date_published": "2026-12-24T07:54:33Z",
+      "date_modified": "2026-12-24T22:42:35Z",
+      "tags": [
+        "Maakonnad - Ida-Virumaa - Vallad - Jõhvi vald - Vallavalitsus",
         "muutus:koosseis"
       ],
       "language": "et"
@@ -294,6 +476,20 @@
       "language": "et"
     },
     {
+      "id": "025446a7cd008cca",
+      "url": "https://metk.agri.ee/kontakt",
+      "title": "24.12.2026 · Maaelu Teadmuskeskus: koosseis 310 → 309 (−1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>310 → 309</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220171023/https://metk.agri.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224060300/https://metk.agri.ee/kontakt\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://metk.agri.ee/kontakt\">Maaelu Teadmuskeskus</a></li><li><strong>Lehe struktuur (arvud):</strong> read −14 · telefon +46 · link −5</li><li><strong>Valdkond:</strong> Riik - Hallatavad riigiasutused ja sihtasutused</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 08:13 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224060300/https://metk.agri.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://metk.agri.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://metk.agri.ee/kontakt\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 310 → 309 isikut, lisandus 0, lahkus 1.",
+      "date_published": "2026-12-24T06:03:00Z",
+      "date_modified": "2026-12-24T22:30:22Z",
+      "tags": [
+        "Riik - Hallatavad riigiasutused ja sihtasutused",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
       "id": "bf25364903734ec8",
       "url": "https://opera.ee/et/kontakt/",
       "title": "24.12.2026 · Eesti Rahvusooper: koosseis 12 → 10 (−2)",
@@ -350,6 +546,20 @@
       "language": "et"
     },
     {
+      "id": "3887b1d22bf26008",
+      "url": "https://www.terviseamet.ee/kontakt",
+      "title": "24.12.2026 · Terviseamet: koosseis 258 → 259 (+1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>258 → 259</strong> isikut, lisandus 1, lahkus 0.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220045359/https://www.terviseamet.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224052723/https://www.terviseamet.ee/kontakt\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.terviseamet.ee/kontakt\">Terviseamet</a></li><li><strong>Lehe struktuur (arvud):</strong> read +10 · telefon +19 · link +4</li><li><strong>Valdkond:</strong> Riik - Ametid ja inspektsioonid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 07:29 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224052723/https://www.terviseamet.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.terviseamet.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.terviseamet.ee/kontakt\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 258 → 259 isikut, lisandus 1, lahkus 0.",
+      "date_published": "2026-12-24T05:27:23Z",
+      "date_modified": "2026-12-24T23:58:08Z",
+      "tags": [
+        "Riik - Ametid ja inspektsioonid",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
       "id": "d3d00b82db33fdda",
       "url": "https://pria.ee/teenistujad",
       "title": "24.12.2026 · Põllumajanduse Registrite ja Informatsiooni Amet: koosseis 298 → 297 (−1)",
@@ -359,6 +569,20 @@
       "date_modified": "2026-12-24T16:31:22Z",
       "tags": [
         "Riik - Ametid ja inspektsioonid",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
+      "id": "a85f648aecba123e",
+      "url": "https://www.tai.ee/et/kontakt",
+      "title": "24.12.2026 · Tervise Arengu Instituut: koosseis 166 → 165 (−1)",
+      "content_html": "<p>Isikkooseis muutus: <strong>166 → 165</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220052245/https://www.tai.ee/et/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261224043104/https://www.tai.ee/et/kontakt\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.tai.ee/et/kontakt\">Tervise Arengu Instituut</a></li><li><strong>Valdkond:</strong> Riik - Hallatavad riigiasutused ja sihtasutused</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 06:35 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224043104/https://www.tai.ee/et/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.tai.ee/et/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.tai.ee/et/kontakt\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 166 → 165 isikut.",
+      "date_published": "2026-12-24T04:31:04Z",
+      "date_modified": "2026-12-24T23:56:18Z",
+      "tags": [
+        "Riik - Hallatavad riigiasutused ja sihtasutused",
         "muutus:koosseis"
       ],
       "language": "et"
@@ -381,7 +605,7 @@
       "id": "303a3e14f3366c8b",
       "url": "https://mkm.ee/kontakt",
       "title": "24.12.2026 · Majandus- ja Kommunikatsiooniministeerium: koosseis 168 → 170 (+2)",
-      "content_html": "<p>Isikkooseis muutus: <strong>168 → 170</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220070054/https://mkm.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223231736/https://mkm.ee/kontakt\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://mkm.ee/kontakt\">Majandus- ja Kommunikatsiooniministeerium</a></li><li><strong>Tuvastatud:</strong> 24.12.2026 18:25</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 01:19 EET · õnnestumine 91% (11/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223231736/https://mkm.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://mkm.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://mkm.ee/kontakt\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>168 → 170</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220070054/https://mkm.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223231736/https://mkm.ee/kontakt\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://mkm.ee/kontakt\">Majandus- ja Kommunikatsiooniministeerium</a></li><li><strong>Tuvastatud:</strong> 24.12.2026 18:25</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 23:01 EET · õnnestumine 92% (12/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224205733/https://mkm.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://mkm.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://mkm.ee/kontakt\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 168 → 170 isikut.",
       "date_published": "2026-12-23T23:17:36Z",
       "date_modified": "2026-12-24T16:25:01Z",
@@ -395,7 +619,7 @@
       "id": "9e9826b817b8cd59",
       "url": "https://etag.ee/eesti-teadusagentuur/kontaktid/",
       "title": "24.12.2026 · Eesti Teadusagentuur: koosseis 105 → 82 (−23)",
-      "content_html": "<p>Isikkooseis muutus: <strong>105 → 82</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220024431/https://etag.ee/eesti-teadusagentuur/kontaktid/\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223221717/https://etag.ee/eesti-teadusagentuur/kontaktid/\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://etag.ee/eesti-teadusagentuur/kontaktid/\">Eesti Teadusagentuur</a></li><li><strong>Tuvastatud:</strong> 24.12.2026 18:02</li><li><strong>Valdkond:</strong> Riik - Hallatavad riigiasutused ja sihtasutused</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 00:27 EET · õnnestumine 100% (11/11)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223221717/https://etag.ee/eesti-teadusagentuur/kontaktid/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://etag.ee/eesti-teadusagentuur/kontaktid/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://etag.ee/eesti-teadusagentuur/kontaktid/\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>105 → 82</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220024431/https://etag.ee/eesti-teadusagentuur/kontaktid/\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223221717/https://etag.ee/eesti-teadusagentuur/kontaktid/\">pärast (24.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://etag.ee/eesti-teadusagentuur/kontaktid/\">Eesti Teadusagentuur</a></li><li><strong>Tuvastatud:</strong> 24.12.2026 18:02</li><li><strong>Valdkond:</strong> Riik - Hallatavad riigiasutused ja sihtasutused</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:22 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224201730/https://etag.ee/eesti-teadusagentuur/kontaktid/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://etag.ee/eesti-teadusagentuur/kontaktid/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://etag.ee/eesti-teadusagentuur/kontaktid/\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 105 → 82 isikut.",
       "date_published": "2026-12-23T22:17:17Z",
       "date_modified": "2026-12-24T16:02:41Z",
@@ -409,7 +633,7 @@
       "id": "0a068f42f8e553c9",
       "url": "https://www.pohja-sakala.ee/kontakt",
       "title": "23.12.2026 · Põhja-Sakala Vallavalitsus: koosseis 35 → 34 (−1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>35 → 34</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220190525/https://www.pohja-sakala.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223194604/https://www.pohja-sakala.ee/kontakt\">pärast (23.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.pohja-sakala.ee/kontakt\">Põhja-Sakala Vallavalitsus</a></li><li><strong>Lehe struktuur (arvud):</strong> read −21 · telefon −4 · link −5 · pilt −1</li><li><strong>Tuvastatud:</strong> 24.12.2026 19:26</li><li><strong>Valdkond:</strong> Maakonnad - Viljandimaa - Vallad - Põhja-Sakala vald - Vallavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 23.12.2026 21:53 EET · õnnestumine 100% (11/11)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223194604/https://www.pohja-sakala.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.pohja-sakala.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.pohja-sakala.ee/kontakt\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>35 → 34</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220190525/https://www.pohja-sakala.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223194604/https://www.pohja-sakala.ee/kontakt\">pärast (23.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.pohja-sakala.ee/kontakt\">Põhja-Sakala Vallavalitsus</a></li><li><strong>Lehe struktuur (arvud):</strong> read −21 · telefon −4 · link −5 · pilt −1</li><li><strong>Tuvastatud:</strong> 24.12.2026 19:26</li><li><strong>Valdkond:</strong> Maakonnad - Viljandimaa - Vallad - Põhja-Sakala vald - Vallavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 21:59 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224120458/https://www.pohja-sakala.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.pohja-sakala.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.pohja-sakala.ee/kontakt\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 35 → 34 isikut, lisandus 0, lahkus 1.",
       "date_published": "2026-12-23T19:46:04Z",
       "date_modified": "2026-12-24T17:26:10Z",
@@ -423,7 +647,7 @@
       "id": "88e4dd87aad6f962",
       "url": "https://www.ra.ee/kontakt/",
       "title": "23.12.2026 · Rahvusarhiiv: koosseis 299 → 243 (−56)",
-      "content_html": "<p>Isikkooseis muutus: <strong>299 → 243</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220063514/https://www.ra.ee/kontakt/\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223154305/https://www.ra.ee/kontakt/\">pärast (23.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.ra.ee/kontakt/\">Rahvusarhiiv</a></li><li><strong>Tuvastatud:</strong> 24.12.2026 21:20</li><li><strong>Valdkond:</strong> Riik - Hallatavad riigiasutused ja sihtasutused</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 00:06 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223154305/https://www.ra.ee/kontakt/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.ra.ee/kontakt/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.ra.ee/kontakt/\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>299 → 243</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220063514/https://www.ra.ee/kontakt/\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223154305/https://www.ra.ee/kontakt/\">pärast (23.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.ra.ee/kontakt/\">Rahvusarhiiv</a></li><li><strong>Tuvastatud:</strong> 24.12.2026 21:20</li><li><strong>Valdkond:</strong> Riik - Hallatavad riigiasutused ja sihtasutused</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:53 EET · õnnestumine 100% (13/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224204837/https://www.ra.ee/kontakt/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.ra.ee/kontakt/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.ra.ee/kontakt/\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 299 → 243 isikut.",
       "date_published": "2026-12-23T15:43:05Z",
       "date_modified": "2026-12-24T19:20:41Z",
@@ -437,7 +661,7 @@
       "id": "067922140ed95f14",
       "url": "https://maardu.ee/kontakt",
       "title": "23.12.2026 · Maardu Linnavalitsus: koosseis 51 → 52 (+1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>51 → 52</strong> isikut, lisandus 1, lahkus 0.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220025504/https://maardu.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223110322/https://maardu.ee/kontakt\">pärast (23.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://maardu.ee/kontakt\">Maardu Linnavalitsus</a></li><li><strong>Lehe struktuur (arvud):</strong> read +5 · telefon −4 · link +2 · pilt +1</li><li><strong>Tuvastatud:</strong> 24.12.2026 18:20</li><li><strong>Valdkond:</strong> Maakonnad - Harjumaa - Linnad - Maardu - Linnavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 00:17 EET · õnnestumine 100% (11/11)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223110322/https://maardu.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://maardu.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://maardu.ee/kontakt\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>51 → 52</strong> isikut, lisandus 1, lahkus 0.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220025504/https://maardu.ee/kontakt\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223110322/https://maardu.ee/kontakt\">pärast (23.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://maardu.ee/kontakt\">Maardu Linnavalitsus</a></li><li><strong>Lehe struktuur (arvud):</strong> read +5 · telefon −4 · link +2 · pilt +1</li><li><strong>Tuvastatud:</strong> 24.12.2026 18:20</li><li><strong>Valdkond:</strong> Maakonnad - Harjumaa - Linnad - Maardu - Linnavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:14 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224201032/https://maardu.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://maardu.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://maardu.ee/kontakt\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 51 → 52 isikut, lisandus 1, lahkus 0.",
       "date_published": "2026-12-23T11:03:22Z",
       "date_modified": "2026-12-24T16:20:22Z",
@@ -451,7 +675,7 @@
       "id": "3a1a20134c1bead5",
       "url": "https://www.112.ee/et/haeirekeskus",
       "title": "23.12.2026 · Häirekeskus: koosseis 38 → 37 (−1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>38 → 37</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220035221/https://www.112.ee/et/haeirekeskus\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223095901/https://www.112.ee/et/haeirekeskus\">pärast (23.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.112.ee/et/haeirekeskus\">Häirekeskus</a></li><li><strong>Lehe struktuur (arvud):</strong> read −4 · telefon −1</li><li><strong>Tuvastatud:</strong> 24.12.2026 18:52</li><li><strong>Valdkond:</strong> Riik - Jõustruktuurid ja staabid - Pääste ja kriisihaldus - Häirekeskus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 23.12.2026 23:46 EET · õnnestumine 91% (11/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223095901/https://www.112.ee/et/haeirekeskus\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.112.ee/et/haeirekeskus\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.112.ee/et/haeirekeskus\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>38 → 37</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261220035221/https://www.112.ee/et/haeirekeskus\">enne (20.12.2026)</a> → <a href=\"https://web.archive.org/web/20261223095901/https://www.112.ee/et/haeirekeskus\">pärast (23.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.112.ee/et/haeirekeskus\">Häirekeskus</a></li><li><strong>Lehe struktuur (arvud):</strong> read −4 · telefon −1</li><li><strong>Tuvastatud:</strong> 24.12.2026 18:52</li><li><strong>Valdkond:</strong> Riik - Jõustruktuurid ja staabid - Pääste ja kriisihaldus - Häirekeskus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:43 EET · õnnestumine 92% (12/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224204321/https://www.112.ee/et/haeirekeskus\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.112.ee/et/haeirekeskus\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.112.ee/et/haeirekeskus\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 38 → 37 isikut, lisandus 0, lahkus 1.",
       "date_published": "2026-12-23T09:59:01Z",
       "date_modified": "2026-12-24T16:52:30Z",
@@ -647,7 +871,7 @@
       "id": "28af8e5b473a757c",
       "url": "https://mkm.ee/kontakt",
       "title": "19.12.2026 · Majandus- ja Kommunikatsiooniministeerium: koosseis 169 → 168 (−1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>169 → 168</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261217034921/https://mkm.ee/kontakt\">enne (17.12.2026)</a> → <a href=\"https://web.archive.org/web/20261219063507/https://mkm.ee/kontakt\">pärast (19.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://mkm.ee/kontakt\">Majandus- ja Kommunikatsiooniministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read −15 · telefon +46 · link −6</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 01:19 EET · õnnestumine 91% (11/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223231736/https://mkm.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://mkm.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://mkm.ee/kontakt\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>169 → 168</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261217034921/https://mkm.ee/kontakt\">enne (17.12.2026)</a> → <a href=\"https://web.archive.org/web/20261219063507/https://mkm.ee/kontakt\">pärast (19.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://mkm.ee/kontakt\">Majandus- ja Kommunikatsiooniministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read −15 · telefon +46 · link −6</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 23:01 EET · õnnestumine 92% (12/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224205733/https://mkm.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://mkm.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://mkm.ee/kontakt\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 169 → 168 isikut, lisandus 0, lahkus 1.",
       "date_published": "2026-12-19T06:35:07Z",
       "date_modified": "2026-12-19T06:50:43Z",
@@ -1095,7 +1319,7 @@
       "id": "c0d8f9474c3305c6",
       "url": "https://www.justdigi.ee/kontakt",
       "title": "15.12.2026 · Justiits- ja Digiministeerium: koosseis 240 → 241 (+1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>240 → 241</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213213139/https://www.justdigi.ee/kontakt\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261215124211/https://www.justdigi.ee/kontakt\">pärast (15.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.justdigi.ee/kontakt\">Justiits- ja Digiministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read 0 · telefon +70</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 01:19 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223231115/https://www.justdigi.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.justdigi.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.justdigi.ee/kontakt\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>240 → 241</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213213139/https://www.justdigi.ee/kontakt\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261215124211/https://www.justdigi.ee/kontakt\">pärast (15.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.justdigi.ee/kontakt\">Justiits- ja Digiministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read 0 · telefon +70</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:22 EET · õnnestumine 100% (13/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224202127/https://www.justdigi.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.justdigi.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.justdigi.ee/kontakt\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 240 → 241 isikut.",
       "date_published": "2026-12-15T12:42:11Z",
       "date_modified": "2026-12-15T18:28:16Z",
@@ -1151,7 +1375,7 @@
       "id": "297957168aad497e",
       "url": "https://www.fin.ee/kontakt",
       "title": "15.12.2026 · Rahandusministeerium: koosseis 241 → 241",
-      "content_html": "<p>Isikkooseis muutus: <strong>241 → 241</strong> isikut, lisandus 1, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213064154/https://www.fin.ee/kontakt\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261215121635/https://www.fin.ee/kontakt\">pärast (15.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.fin.ee/kontakt\">Rahandusministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read +1 · telefon +42</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 00:17 EET · õnnestumine 100% (10/10)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223104547/https://www.fin.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.fin.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.fin.ee/kontakt\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>241 → 241</strong> isikut, lisandus 1, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213064154/https://www.fin.ee/kontakt\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261215121635/https://www.fin.ee/kontakt\">pärast (15.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.fin.ee/kontakt\">Rahandusministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read +1 · telefon +42</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:37 EET · õnnestumine 100% (11/11)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224203221/https://www.fin.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.fin.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.fin.ee/kontakt\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 241 → 241 isikut, lisandus 1, lahkus 1.",
       "date_published": "2026-12-15T12:16:35Z",
       "date_modified": "2026-12-15T18:27:16Z",
@@ -1179,7 +1403,7 @@
       "id": "6d9bf0b863cce237",
       "url": "https://www.sm.ee/kontakt",
       "title": "15.12.2026 · Sotsiaalministeerium: koosseis 199 → 198 (−1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>199 → 198</strong> isikut, lisandus 1, lahkus 2.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213072956/https://www.sm.ee/kontakt\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261215112428/https://www.sm.ee/kontakt\">pärast (15.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.sm.ee/kontakt\">Sotsiaalministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read 0 · telefon −2 · link −6</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 01:19 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223231315/https://www.sm.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.sm.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.sm.ee/kontakt\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>199 → 198</strong> isikut, lisandus 1, lahkus 2.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213072956/https://www.sm.ee/kontakt\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261215112428/https://www.sm.ee/kontakt\">pärast (15.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.sm.ee/kontakt\">Sotsiaalministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read 0 · telefon −2 · link −6</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:22 EET · õnnestumine 100% (13/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224201952/https://www.sm.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.sm.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.sm.ee/kontakt\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 199 → 198 isikut, lisandus 1, lahkus 2.",
       "date_published": "2026-12-15T11:24:28Z",
       "date_modified": "2026-12-15T17:32:23Z",
@@ -1263,7 +1487,7 @@
       "id": "f98d863f9bb0aec3",
       "url": "https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed",
       "title": "15.12.2026 · Prokuratuur: koosseis 318 → 317 (−1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>318 → 317</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261214021010/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">enne (14.12.2026)</a> → <a href=\"https://web.archive.org/web/20261215094135/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">pärast (15.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">Prokuratuur</a></li><li><strong>Lehe struktuur (arvud):</strong> read +4 · telefon −20 · link +2</li><li><strong>Valdkond:</strong> Riik - Jõustruktuurid ja staabid - Õiguskaitse ja justiits</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 00:37 EET · õnnestumine 100% (11/11)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223175108/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>318 → 317</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261214021010/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">enne (14.12.2026)</a> → <a href=\"https://web.archive.org/web/20261215094135/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">pärast (15.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">Prokuratuur</a></li><li><strong>Lehe struktuur (arvud):</strong> read +4 · telefon −20 · link +2</li><li><strong>Valdkond:</strong> Riik - Jõustruktuurid ja staabid - Õiguskaitse ja justiits</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:22 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224201818/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 318 → 317 isikut.",
       "date_published": "2026-12-15T09:41:35Z",
       "date_modified": "2026-12-15T16:33:46Z",
@@ -1361,7 +1585,7 @@
       "id": "ea5b083154ac1af8",
       "url": "https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/",
       "title": "14.12.2026 · Kastre Vallavalitsus: koosseis 40 → 41 (+1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>40 → 41</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213094726/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261214163403/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">pärast (14.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">Kastre Vallavalitsus</a></li><li><strong>Lehe struktuur (arvud):</strong> read +6 · telefon +7 · link +3 · pilt +1</li><li><strong>Valdkond:</strong> Maakonnad - Tartumaa - Vallad - Kastre vald - Vallavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 00:17 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223111639/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>40 → 41</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213094726/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261214163403/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">pärast (14.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">Kastre Vallavalitsus</a></li><li><strong>Lehe struktuur (arvud):</strong> read +6 · telefon +7 · link +3 · pilt +1</li><li><strong>Valdkond:</strong> Maakonnad - Tartumaa - Vallad - Kastre vald - Vallavalitsus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 23:01 EET · õnnestumine 100% (13/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224205822/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 40 → 41 isikut.",
       "date_published": "2026-12-14T16:34:03Z",
       "date_modified": "2026-12-14T17:56:52Z",
@@ -1403,7 +1627,7 @@
       "id": "a08630670812dc52",
       "url": "https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus",
       "title": "14.12.2026 · Tallinna Halduskohus: koosseis 47 → 46 (−1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>47 → 46</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213095336/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261214063235/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">pärast (14.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">Tallinna Halduskohus</a></li><li><strong>Lehe struktuur (arvud):</strong> read −5 · telefon −2 · link −1</li><li><strong>Valdkond:</strong> Maakonnad - Harjumaa - Linnad - Tallinn - Kohtud</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 01:19 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223231421/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>47 → 46</strong> isikut, lisandus 0, lahkus 1.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213095336/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261214063235/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">pärast (14.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">Tallinna Halduskohus</a></li><li><strong>Lehe struktuur (arvud):</strong> read −5 · telefon −2 · link −1</li><li><strong>Valdkond:</strong> Maakonnad - Harjumaa - Linnad - Tallinn - Kohtud</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:30 EET · õnnestumine 100% (13/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224202602/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 47 → 46 isikut, lisandus 0, lahkus 1.",
       "date_published": "2026-12-14T06:32:35Z",
       "date_modified": "2026-12-14T09:32:52Z",
@@ -1515,7 +1739,7 @@
       "id": "0a667b7b6e9190cd",
       "url": "https://www.justdigi.ee/kontakt",
       "title": "13.12.2026 · Justiits- ja Digiministeerium: koosseis 241 → 240 (−1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>241 → 240</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213083414/https://www.justdigi.ee/kontakt\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261213213139/https://www.justdigi.ee/kontakt\">pärast (13.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.justdigi.ee/kontakt\">Justiits- ja Digiministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read 0 · telefon −77</li><li><strong>Tuvastatud:</strong> 14.12.2026 19:56</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 01:19 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223231115/https://www.justdigi.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.justdigi.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.justdigi.ee/kontakt\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>241 → 240</strong> isikut.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261213083414/https://www.justdigi.ee/kontakt\">enne (13.12.2026)</a> → <a href=\"https://web.archive.org/web/20261213213139/https://www.justdigi.ee/kontakt\">pärast (13.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.justdigi.ee/kontakt\">Justiits- ja Digiministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read 0 · telefon −77</li><li><strong>Tuvastatud:</strong> 14.12.2026 19:56</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:22 EET · õnnestumine 100% (13/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224202127/https://www.justdigi.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.justdigi.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.justdigi.ee/kontakt\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 241 → 240 isikut.",
       "date_published": "2026-12-13T21:31:39Z",
       "date_modified": "2026-12-14T17:56:06Z",
@@ -1543,7 +1767,7 @@
       "id": "62bfc6dd68371ebc",
       "url": "https://www.justdigi.ee/kontakt",
       "title": "13.12.2026 · Justiits- ja Digiministeerium: koosseis 240 → 241 (+1)",
-      "content_html": "<p>Isikkooseis muutus: <strong>240 → 241</strong> isikut, lisandus 1, lahkus 0.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261212040051/https://www.justdigi.ee/kontakt\">enne (12.12.2026)</a> → <a href=\"https://web.archive.org/web/20261213083414/https://www.justdigi.ee/kontakt\">pärast (13.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.justdigi.ee/kontakt\">Justiits- ja Digiministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read +2 · telefon +33 · link +2</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 01:19 EET · õnnestumine 100% (12/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223231115/https://www.justdigi.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.justdigi.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.justdigi.ee/kontakt\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>240 → 241</strong> isikut, lisandus 1, lahkus 0.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261212040051/https://www.justdigi.ee/kontakt\">enne (12.12.2026)</a> → <a href=\"https://web.archive.org/web/20261213083414/https://www.justdigi.ee/kontakt\">pärast (13.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.justdigi.ee/kontakt\">Justiits- ja Digiministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read +2 · telefon +33 · link +2</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:22 EET · õnnestumine 100% (13/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224202127/https://www.justdigi.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.justdigi.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.justdigi.ee/kontakt\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 240 → 241 isikut, lisandus 1, lahkus 0.",
       "date_published": "2026-12-13T08:34:14Z",
       "date_modified": "2026-12-13T13:19:43Z",
@@ -1557,7 +1781,7 @@
       "id": "a2120e70a7b08aad",
       "url": "https://arvamus.delfi.ee/",
       "title": "12.12.2026 · Delfi Arvamus: koosseis 9 → 5 (−4)",
-      "content_html": "<p>Isikkooseis muutus: <strong>9 → 5</strong> isikut, lisandus 0, lahkus 4.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261212000538/https://arvamus.delfi.ee/\">enne (12.12.2026)</a> → <a href=\"https://web.archive.org/web/20261212162349/https://arvamus.delfi.ee/\">pärast (12.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://arvamus.delfi.ee/\">Delfi Arvamus</a></li><li><strong>Lehe struktuur (arvud):</strong> read 0 · telefon −11</li><li><strong>Valdkond:</strong> Riik - Meedia - Üleriigilised uudisteportaalid ja lehed</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Eelmine koopia · viimane koopia 20.12.2026 22:54 EET · õnnestumine 100% (10/10)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261220205402/https://arvamus.delfi.ee/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://arvamus.delfi.ee/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://arvamus.delfi.ee/\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>9 → 5</strong> isikut, lisandus 0, lahkus 4.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261212000538/https://arvamus.delfi.ee/\">enne (12.12.2026)</a> → <a href=\"https://web.archive.org/web/20261212162349/https://arvamus.delfi.ee/\">pärast (12.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://arvamus.delfi.ee/\">Delfi Arvamus</a></li><li><strong>Lehe struktuur (arvud):</strong> read 0 · telefon −11</li><li><strong>Valdkond:</strong> Riik - Meedia - Üleriigilised uudisteportaalid ja lehed</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 23:27 EET · õnnestumine 100% (11/11)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224212650/https://arvamus.delfi.ee/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://arvamus.delfi.ee/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://arvamus.delfi.ee/\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 9 → 5 isikut, lisandus 0, lahkus 4.",
       "date_published": "2026-12-12T16:23:49Z",
       "date_modified": "2026-12-12T18:02:07Z",
@@ -1571,7 +1795,7 @@
       "id": "23178c62856e98e9",
       "url": "https://hiiuleht.ee/",
       "title": "12.12.2026 · Hiiu Leht: koosseis 12 → 9 (−3)",
-      "content_html": "<p>Isikkooseis muutus: <strong>12 → 9</strong> isikut, lisandus 1, lahkus 4.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261210232614/https://hiiuleht.ee/\">enne (11.12.2026)</a> → <a href=\"https://web.archive.org/web/20261212160216/https://hiiuleht.ee/\">pärast (12.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://hiiuleht.ee/\">Hiiu Leht</a></li><li><strong>Lehe struktuur (arvud):</strong> read 0 · epost +1 · telefon −6 · link −8 · pilt −2</li><li><strong>Valdkond:</strong> Maakonnad - Hiiumaa - Meedia</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Eelmine koopia · viimane koopia 20.12.2026 22:22 EET · õnnestumine 100% (9/9)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261220202217/https://hiiuleht.ee/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://hiiuleht.ee/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://hiiuleht.ee/\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>12 → 9</strong> isikut, lisandus 1, lahkus 4.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261210232614/https://hiiuleht.ee/\">enne (11.12.2026)</a> → <a href=\"https://web.archive.org/web/20261212160216/https://hiiuleht.ee/\">pärast (12.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://hiiuleht.ee/\">Hiiu Leht</a></li><li><strong>Lehe struktuur (arvud):</strong> read 0 · epost +1 · telefon −6 · link −8 · pilt −2</li><li><strong>Valdkond:</strong> Maakonnad - Hiiumaa - Meedia</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 23:58 EET · õnnestumine 100% (10/10)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224215223/https://hiiuleht.ee/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://hiiuleht.ee/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://hiiuleht.ee/\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 12 → 9 isikut, lisandus 1, lahkus 4.",
       "date_published": "2026-12-12T16:02:16Z",
       "date_modified": "2026-12-12T18:42:15Z",
@@ -1585,7 +1809,7 @@
       "id": "3b92d7d904fe8fc8",
       "url": "https://annestiil.delfi.ee/",
       "title": "12.12.2026 · Anne & Stiil: koosseis 5 → 3 (−2)",
-      "content_html": "<p>Isikkooseis muutus: <strong>5 → 3</strong> isikut, lisandus 0, lahkus 2.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261209094308/https://annestiil.delfi.ee/\">enne (09.12.2026)</a> → <a href=\"https://web.archive.org/web/20261212155554/https://annestiil.delfi.ee/\">pärast (12.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://annestiil.delfi.ee/\">Anne &amp; Stiil</a></li><li><strong>Lehe struktuur (arvud):</strong> read −5 · epost −2 · telefon −2</li><li><strong>Valdkond:</strong> Riik - Meedia - Ajakirjad</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Eelmine koopia · viimane koopia 20.12.2026 22:54 EET · õnnestumine 100% (9/9)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261220204913/https://annestiil.delfi.ee/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://annestiil.delfi.ee/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://annestiil.delfi.ee/\">Ajalugu</a></p>",
+      "content_html": "<p>Isikkooseis muutus: <strong>5 → 3</strong> isikut, lisandus 0, lahkus 2.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261209094308/https://annestiil.delfi.ee/\">enne (09.12.2026)</a> → <a href=\"https://web.archive.org/web/20261212155554/https://annestiil.delfi.ee/\">pärast (12.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://annestiil.delfi.ee/\">Anne &amp; Stiil</a></li><li><strong>Lehe struktuur (arvud):</strong> read −5 · epost −2 · telefon −2</li><li><strong>Valdkond:</strong> Riik - Meedia - Ajakirjad</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 23:36 EET · õnnestumine 100% (10/10)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224213205/https://annestiil.delfi.ee/\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://annestiil.delfi.ee/\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://annestiil.delfi.ee/\">Ajalugu</a></p>",
       "summary": "Isikkooseis muutus: 5 → 3 isikut, lisandus 0, lahkus 2.",
       "date_published": "2026-12-12T15:55:54Z",
       "date_modified": "2026-12-12T18:00:56Z",
@@ -1753,7 +1977,7 @@
       "id": "b06e611e128a82fd",
       "url": "https://www.112.ee/et/haeirekeskus",
       "title": "09.12.2026 · Häirekeskus: ametikohad muutusid (38 isikut)",
-      "content_html": "<p>Ametikohad muutusid (isikuid: <strong>38</strong>, ametikohamuutus 1).</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261208063939/https://www.112.ee/et/haeirekeskus\">enne (08.12.2026)</a> → <a href=\"https://web.archive.org/web/20261209113828/https://www.112.ee/et/haeirekeskus\">pärast (09.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.112.ee/et/haeirekeskus\">Häirekeskus</a></li><li><strong>Lehe struktuur (arvud):</strong> read +3 · telefon −2</li><li><strong>Valdkond:</strong> Riik - Jõustruktuurid ja staabid - Pääste ja kriisihaldus - Häirekeskus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 23.12.2026 23:46 EET · õnnestumine 91% (11/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223095901/https://www.112.ee/et/haeirekeskus\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.112.ee/et/haeirekeskus\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.112.ee/et/haeirekeskus\">Ajalugu</a></p>",
+      "content_html": "<p>Ametikohad muutusid (isikuid: <strong>38</strong>, ametikohamuutus 1).</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261208063939/https://www.112.ee/et/haeirekeskus\">enne (08.12.2026)</a> → <a href=\"https://web.archive.org/web/20261209113828/https://www.112.ee/et/haeirekeskus\">pärast (09.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://www.112.ee/et/haeirekeskus\">Häirekeskus</a></li><li><strong>Lehe struktuur (arvud):</strong> read +3 · telefon −2</li><li><strong>Valdkond:</strong> Riik - Jõustruktuurid ja staabid - Pääste ja kriisihaldus - Häirekeskus</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 22:43 EET · õnnestumine 92% (12/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224204321/https://www.112.ee/et/haeirekeskus\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://www.112.ee/et/haeirekeskus\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://www.112.ee/et/haeirekeskus\">Ajalugu</a></p>",
       "summary": "Ametikohad muutusid (isikuid: 38, ametikohamuutus 1).",
       "date_published": "2026-12-09T11:38:28Z",
       "date_modified": "2026-12-09T22:33:01Z",
@@ -1795,7 +2019,7 @@
       "id": "2cb72e2a7b633950",
       "url": "https://mkm.ee/kontakt",
       "title": "09.12.2026 · Majandus ja Kommunikatsiooniministeerium: ametikohad muutusid (169 isikut)",
-      "content_html": "<p>Ametikohad muutusid (isikuid: <strong>169</strong>, ametikohamuutus 1).</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261208074927/https://mkm.ee/kontakt\">enne (08.12.2026)</a> → <a href=\"https://web.archive.org/web/20261209112607/https://mkm.ee/kontakt\">pärast (09.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://mkm.ee/kontakt\">Majandus ja Kommunikatsiooniministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read +1 · telefon +9 · link +1</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 01:19 EET · õnnestumine 91% (11/12)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261223231736/https://mkm.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://mkm.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://mkm.ee/kontakt\">Ajalugu</a></p>",
+      "content_html": "<p>Ametikohad muutusid (isikuid: <strong>169</strong>, ametikohamuutus 1).</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261208074927/https://mkm.ee/kontakt\">enne (08.12.2026)</a> → <a href=\"https://web.archive.org/web/20261209112607/https://mkm.ee/kontakt\">pärast (09.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://mkm.ee/kontakt\">Majandus ja Kommunikatsiooniministeerium</a></li><li><strong>Lehe struktuur (arvud):</strong> read +1 · telefon +9 · link +1</li><li><strong>Valdkond:</strong> Riik - Ministeeriumid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 24.12.2026 23:01 EET · õnnestumine 92% (12/13)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261224205733/https://mkm.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://mkm.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://mkm.ee/kontakt\">Ajalugu</a></p>",
       "summary": "Ametikohad muutusid (isikuid: 169, ametikohamuutus 1).",
       "date_published": "2026-12-09T11:26:07Z",
       "date_modified": "2026-12-09T22:33:01Z",
