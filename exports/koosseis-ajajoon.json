@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-26T01:20:19Z",
+ "generated_at_utc": "2026-12-26T09:09:07Z",
  "kirjeldus": "Isikkooseisu suurus ajas (isikute arv arhiveeritud hetktõmmise hetkel). Avaldatakse ainult k-anonüümsuse läve ületavad arvud, ilma nimede ja ametikohtadeta.",
  "asutused": [
   {
@@ -775,6 +775,10 @@
     ],
     [
      "2026-12-24T07:56:42Z",
+     243
+    ],
+    [
+     "2026-12-26T03:40:15Z",
      243
     ]
    ]
@@ -1777,6 +1781,10 @@
    "punktid": [
     [
      "2026-12-24T11:12:37Z",
+     15
+    ],
+    [
+     "2026-12-26T05:31:10Z",
      15
     ]
    ]
