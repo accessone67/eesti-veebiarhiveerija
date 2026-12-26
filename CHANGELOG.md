@@ -71,6 +71,14 @@ standardit.
 
 ### Lisatud
 
+- **`SISUKORD.md` – kõige algus: register kõigest, mida projekt genereerib.**
+  Ühtne koht, kust näha iga automaatse väljundi (STATUS.md,
+  ISIKKOOSEIS-MUUDATUSED.md, arhiiv/, nädala- ja kuukokkuvõtted, kõik
+  `exports/` API-failid, `state/` olekufailid, veebivaade ja selle vahekaardid,
+  töövood ja ajastus, skript → väljund kaart, privaatsusreeglid, käsiraamat).
+  README-s on sellele viide kohe alguses (märgis, „Kõik genereeritud failid ja
+  väljundid ühest kohast" rida kiirligipääsus ja esimene rida ülesehituse
+  tabelis).
 - **Veebivaade (`site/index.html`):**
   - **„📋 Kopeeri viide”** – muudatuse kirjel (ja asutuse aknas) nupp, mis
     kopeerib valmis Markdown-viite (asutus, kuupäev, arhiveeritud koopia +

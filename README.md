@@ -7,6 +7,7 @@
 [![SonarQube kvaliteedivärav](https://sonarcloud.io/api/project_badges/measure?project=accessone67_eesti-veebiarhiveerija&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=accessone67_eesti-veebiarhiveerija)
 
 [![Arhiivi seis](https://img.shields.io/badge/arhiivi_seis-STATUS.md-informational)](STATUS.md)
+[![Sisukord](https://img.shields.io/badge/sisukord-SISUKORD.md-informational)](SISUKORD.md)
 [![Arhiivi seis (dünaamiline)](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/badge.json)](STATUS.md)
 [![Isikkooseisu muudatused](https://img.shields.io/badge/isikkooseisu_muudatused-ISIKKOOSEIS--MUUDATUSED.md-informational)](ISIKKOOSEIS-MUUDATUSED.md)
 [![Ametlikud teavitused](https://img.shields.io/badge/ametlikud_teavitused-TEAVITUSED.md-informational)](TEAVITUSED.md)
@@ -22,6 +23,12 @@ kontakt- ja infolehti [Internet Archive'i Wayback Machine'i](https://web.archive
 ning jätab igast lehest muutumatu, ajatembeldatud koopia. Kogu süsteem jookseb
 täielikult **GitHub Actions'is** – eraldi serverit, kohalikku seadistust ega
 käsitsi haldamist pole vaja.
+
+> [!TIP]
+> **Kõik genereeritud failid ja väljundid ühest kohast:** [**SISUKORD.md**](SISUKORD.md)
+> – register, mis näitab, kus asub iga automaatselt uuenev fail ja vaade
+> (`STATUS.md`, `ISIKKOOSEIS-MUUDATUSED.md`, nädalakokkuvõtted, API-ekspordid,
+> veebivaade, töövood) ning kes neid uuendab.
 
 > [!IMPORTANT]
 > **Ametlikud teavitused asutustele.** Projekti seaduslikkuse läbipaistvuseks on
@@ -149,6 +156,7 @@ käsitsi haldamist pole vaja.
 
 ## Sisukord
 
+- [🗂️ SISUKORD.md – kõik genereeritud failid ja väljundid](SISUKORD.md)
 - [Kiirligipääs (kogukonnale ja ajakirjanikele)](#kiirligipääs-kogukonnale-ja-ajakirjanikele)
 - [Mis on Internet Archive?](#mis-on-internet-archive)
 - [Mida see projekt arhiveerib](#mida-see-projekt-arhiveerib)
@@ -166,6 +174,7 @@ käsitsi haldamist pole vaja.
 
 | Mida vajad? | Link |
 |---|---|
+| 🗂️ **Kõik genereeritud failid ja väljundid ühest kohast** | 👉 [**SISUKORD.md →**](SISUKORD.md) |
 | ⚖️ **Õiguslik alus (Avaliku teabe seadus)** | [**OIGUSLIK-ANALUUS.md**](OIGUSLIK-ANALUUS.md) |
 | 📜 **Ametlikud teavitused asutustele** | [**TEAVITUSED.md**](TEAVITUSED.md) |
 | 🔏 **Autorluse tõend** | [**AUTORLUS.md**](AUTORLUS.md) |
@@ -454,6 +463,7 @@ veel, et jooks ei tööta.
 
 | Fail / kataloog | Kirjeldus |
 |---|---|
+| [**`SISUKORD.md`**](SISUKORD.md) | **Kõige algus: register kõigest, mida projekt genereerib** – iga faili/vaate asukoht, sisu, uuendaja ja rütm (STATUS.md, ISIKKOOSEIS-MUUDATUSED.md, nädalakokkuvõtted, API-ekspordid, veebivaade, töövood). |
 | [**`STATUS.md`**](STATUS.md) | **Peamine tulemusleht (juhtpaneel, ~15 KB):** KPI read, „Tähelepanu”, viimase jooksu vahe, rikked, arhiivi ülevaade, jooksude tabel, metoodika ja sõnastik – genereeritakse automaatselt iga jooksu järel. |
 | [`arhiiv/`](arhiiv) | Valdkondade **täielikud lehtede nimekirjad** (üks fail valdkonna kohta, nt `arhiiv/eesti-avalik-veeb.md`) – hoiavad `STATUS.md`-i väikese ja GitHubis loetavana. |
 | [**`ISIKKOOSEIS-MUUDATUSED.md`**](ISIKKOOSEIS-MUUDATUSED.md) | Kumulatiivne isikkooseisu muudatuste logi (ainult viited Waybacki koopiatele ja originaallehtedele). |
