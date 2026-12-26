@@ -481,6 +481,7 @@
         <option value="" data-i18n="all_changes">Kõik muutused</option>
         <option value="koosseis" data-i18n="changes_roster">👥 Koosseis</option>
         <option value="ametikohad" data-i18n="changes_positions">📋 Ametikohad</option>
+        <option value="sündmus" data-i18n="changes_events">📅 Sündmused</option>
       </select>
       <label class="sr-only" for="searchMuutused">Otsi muudatustest</label>
       <input id="searchMuutused" type="search" placeholder="Otsi asutust…" autocomplete="off" spellcheck="false" data-i18n-ph="search_orgs">
@@ -488,6 +489,10 @@
       <input id="fAlates" type="date" title="Alates (kuupäev)" aria-label="Alates">
       <label class="sr-only" for="fKuni">Kuni</label>
       <input id="fKuni" type="date" title="Kuni (kuupäev)" aria-label="Kuni">
+      <div class="viewtoggle" role="group" aria-label="Vaate tüüp">
+        <button id="viewMuutusedPuu" type="button" aria-pressed="true" data-i18n="view_cards">☰ Kaardid</button>
+        <button id="viewMuutusedTabel" type="button" aria-pressed="false" data-i18n="view_table">▦ Tabel</button>
+      </div>
       <span class="spacer"></span>
       <button id="btnCsvMuutused" type="button" title="Laadi muudatused CSV-na alla">⬇ CSV</button>
       <button id="btnJsonMuutused" type="button" title="Laadi muudatused JSON-ina alla" data-i18n="json">⬇ JSON</button>
@@ -680,6 +685,8 @@
   var qualityData = null;      // state/site-quality.json
   var dnsDead = {};            // domeen -> viga (ei resolvi)
   var viewMode = "puu";        // "puu" | "tabel"
+  var muutusedView = "kaardid"; // "kaardid" | "tabel" (Muutused vahekaart)
+  var tableShowAll = false;   // arhiivi tabelivaade: näita kõiki (vaikimisi 200 rida)
   var sortState = { key: "nimetus", dir: 1 };
   var orgSort = { key: "muutusi", dir: -1 };
   var timelineByUrl = {};      // normUrl -> [[iso, isikute arv], ...]
@@ -690,7 +697,7 @@
     et: {
       tab_arhiiv: "Arhiiv", tab_muutused: "Muutused", tab_sundmused: "Sündmused",
       tab_asutused: "Asutused", tab_statistika: "Statistika",
-      view_tree: "🌳 Puu", view_table: "▦ Tabel", print: "🖨 Prindi",
+      view_tree: "🌳 Puu", view_table: "▦ Tabel", view_cards: "☰ Kaardid", print: "🖨 Prindi", show_more: "Näita rohkem",
       events_title: "Arhiivisündmused", orgs_title: "Asutused",
       sort_changes: "Muudatuste arv", sort_name: "Nimi (A–Ö)",
       sort_success: "Õnnestumine", sort_last_change: "Viimane muudatus",
@@ -698,9 +705,10 @@
       verify_link: "🔍 Kuidas ise kontrollida (räsid ja allkirjad)",
       events_none: "Sündmusi ei ole.", wl_added: "lisandus nimekirja", wl_removed: "eemaldati nimekirjast",
       dns_dead: "domeen ei resolvi", dns_dead_title: "Domeenid, mis ei resolvi",
-      copy_link: "Kopeeri link", copied: "Kopeeritud!", no_quality: "Kvaliteediandmed puuduvad (töövoog site-quality.yml ei ole veel jooksnud).",
+      copy_link: "Kopeeri link", copy_org_link: "Kopeeri asutuse link", copied: "Kopeeritud!", no_quality: "Kvaliteediandmed puuduvad (töövoog site-quality.yml ei ole veel jooksnud).",
       col_name: "Nimetus", col_group: "Valdkond", col_state: "Olek", col_when: "Viimane koopia",
       col_pct: "Õnnestumine", col_changes: "Muutusi", col_last: "Viimane muudatus",
+      col_kind: "Muutus", col_before: "Enne", col_after: "Pärast", col_change: "Suund",
       col_url: "Aadress", org_count: "asutust", events_count: "sündmust",
       short_open: "ava", short_search: "otsi", short_hint: "Otseteed: / otsi · ↓↑ liigu · Enter ava · Esc tühjenda",
       search_placeholder: "Otsi asutust, domeeni või aadressi…",
@@ -714,7 +722,7 @@
       changes_title: "Isikkooseisu muudatused", all_time: "Kogu ajalugu",
       last_24h: "Viimased 24 h", last_7d: "Viimased 7 päeva", last_30d: "Viimased 30 päeva",
       all_changes: "Kõik muutused", changes_roster: "👥 Koosseis",
-      changes_positions: "📋 Ametikohad", search_orgs: "Otsi asutust…",
+      changes_positions: "📋 Ametikohad", changes_events: "📅 Sündmused", search_orgs: "Otsi asutust…",
       stats_title: "Statistika", coverage_title: "Katvus valdkondade kaupa",
       domains_title: "Enim jälgitud domeenid", counties_title: "Maakondade ülevaade",
       heatmap_title: "Muudatuste aktiivsus (viimased 12 nädalat)",
@@ -756,7 +764,7 @@
     en: {
       tab_arhiiv: "Archive", tab_muutused: "Changes", tab_sundmused: "Events",
       tab_asutused: "Organisations", tab_statistika: "Statistics",
-      view_tree: "🌳 Tree", view_table: "▦ Table", print: "🖨 Print",
+      view_tree: "🌳 Tree", view_table: "▦ Table", view_cards: "☰ Cards", print: "🖨 Print", show_more: "Show more",
       events_title: "Archive events", orgs_title: "Organisations",
       sort_changes: "Change count", sort_name: "Name (A–Z)",
       sort_success: "Success rate", sort_last_change: "Last change",
@@ -764,9 +772,10 @@
       verify_link: "🔍 How to verify (hashes and signatures)",
       events_none: "No events.", wl_added: "added to watchlist", wl_removed: "removed from watchlist",
       dns_dead: "domain does not resolve", dns_dead_title: "Domains that do not resolve",
-      copy_link: "Copy link", copied: "Copied!", no_quality: "No quality data yet (site-quality.yml has not run).",
+      copy_link: "Copy link", copy_org_link: "Copy organisation link", copied: "Copied!", no_quality: "No quality data yet (site-quality.yml has not run).",
       col_name: "Name", col_group: "Category", col_state: "State", col_when: "Last copy",
       col_pct: "Success", col_changes: "Changes", col_last: "Last change",
+      col_kind: "Change", col_before: "Before", col_after: "After", col_change: "Delta",
       col_url: "URL", org_count: "organisations", events_count: "events",
       short_open: "open", short_search: "search", short_hint: "Shortcuts: / search · ↓↑ move · Enter open · Esc clear",
       search_placeholder: "Search organisation, domain or URL…",
@@ -780,7 +789,7 @@
       changes_title: "Staff register changes", all_time: "All time",
       last_24h: "Last 24 h", last_7d: "Last 7 days", last_30d: "Last 30 days",
       all_changes: "All changes", changes_roster: "👥 Staff count",
-      changes_positions: "📋 Positions", search_orgs: "Search organisation…",
+      changes_positions: "📋 Positions", changes_events: "📅 Events", search_orgs: "Search organisation…",
       stats_title: "Statistics", coverage_title: "Coverage by category",
       domains_title: "Most watched domains", counties_title: "Counties overview",
       heatmap_title: "Change activity (last 12 weeks)",
@@ -1479,6 +1488,50 @@
     if (orig) bits.push("[" + t("cite_original") + "](" + orig + ")");
     return bits.join(" — ");
   }
+  function renderChangesTable(list) {
+    if (!list.length) return "";
+    var q = (muutusedFilter.q || "").trim();
+    var rows = list.map(function (it) {
+      var d = itemDate(it);
+      var when = d ? d.toLocaleDateString("et-EE") : "–";
+      var name = it.asutus || it.title || "(tundmatu)";
+      var slug = slugify(name);
+      var nm = it.muutus === "sündmus"
+        ? hl(name, q)
+        : '<button type="button" class="linklike" data-org="' + esc(slug) + '">' + hl(name, q) + '</button>';
+      var kind = it.muutus === "koosseis" ? t("changes_roster")
+        : (it.muutus === "ametikohad" ? t("changes_positions")
+        : (it.muutus === "sündmus" ? t("changes_events") : esc(it.muutus || "")));
+      var links = "";
+      if (it.snapshot_enne_url) links += '<a href="' + esc(it.snapshot_enne_url) + '" target="_blank" rel="noopener">enne</a> · ';
+      if (it.snapshot_parast_url) links += '<a href="' + esc(it.snapshot_parast_url) + '" target="_blank" rel="noopener">pärast</a> · ';
+      if (it.link) links += '<a href="' + esc(it.link) + '" target="_blank" rel="noopener">link</a> · ';
+      if (it.final_url) links += '<a href="' + esc(it.final_url) + '" target="_blank" rel="noopener">originaal</a>';
+      links = links.replace(/ · $/, "");
+      var cite = it.muutus !== "sündmus"
+        ? ' <button type="button" class="copybtn" data-cite="' + esc(citationText(it)) + '" title="' + esc(t("cite")) + '">📋</button>' : "";
+      var cmp = (it.snapshot_enne_url || it.snapshot_parast_url)
+        ? ' <button type="button" class="copybtn" data-compare="1" data-enne="' + esc(it.snapshot_enne_url || "") +
+          '" data-parast="' + esc(it.snapshot_parast_url || "") + '" data-title="' + esc(name) + '" title="' + esc(t("compare_button")) + '">🖼</button>' : "";
+      return '<tr><td class="num">' + esc(when) + '</td><td>' + nm + '</td><td>' + kind + '</td>' +
+        '<td class="num">' + (it.isikuid_enne != null ? esc(it.isikuid_enne) : "–") + '</td>' +
+        '<td class="num">' + (it.isikuid_parast != null ? esc(it.isikuid_parast) : "–") + '</td>' +
+        '<td>' + deltaPill(it) + '</td>' +
+        '<td>' + links + cite + cmp + '</td></tr>';
+    }).join("");
+    return '<table class="data"><thead><tr>' +
+      '<th>' + esc(t("col_when")) + '</th><th>' + esc(t("col_name")) + '</th><th>' + esc(t("col_kind")) + '</th>' +
+      '<th class="num">' + esc(t("col_before")) + '</th><th class="num">' + esc(t("col_after")) + '</th>' +
+      '<th>' + esc(t("col_change")) + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+  function setMuutusedView(mode) {
+    muutusedView = (mode === "tabel") ? "tabel" : "kaardid";
+    var a = document.getElementById("viewMuutusedPuu");
+    var b = document.getElementById("viewMuutusedTabel");
+    if (a) a.setAttribute("aria-pressed", muutusedView === "kaardid" ? "true" : "false");
+    if (b) b.setAttribute("aria-pressed", muutusedView === "tabel" ? "true" : "false");
+    renderChanges();
+  }
   function renderChanges() {
     var body = document.getElementById("changesBody");
     document.getElementById("changesMeta").innerHTML =
@@ -1493,6 +1546,12 @@
     var res = changeList();
     var all = res.all;
     var filtered = res.filtered;
+
+    if (muutusedView === "tabel") {
+      body.innerHTML = renderChangesTable(filtered) ||
+        '<div class="empty">' + esc(t("no_results")) + '</div>';
+      return;
+    }
 
     var groups = {};
     filtered.forEach(function (it) {
@@ -1577,6 +1636,9 @@
       links.push('<a href="https://web.archive.org/web/*/' + esc(org.url) + '" target="_blank" rel="noopener">Kogu ajalugu (Wayback)</a>');
     }
     links.push('<a href="' + esc(org.url || "#") + '" target="_blank" rel="noopener">Originaalleht</a>');
+    // Püsilink asutuse aknale (#asutus/<slug>) + kopeerimisnupp
+    links.push('<button type="button" class="copybtn" data-copy="' + esc(pageUrl + "#asutus/" + slug) +
+      '" title="' + esc(t("copy_org_link")) + '">🔗 ' + esc(t("copy_org_link")) + '</button>');
 
     var rows = org.items.map(function (it) {
       var dd = itemDate(it);
@@ -1946,7 +2008,9 @@
         esc(c[1]) + '</th>';
     }).join("");
     var q = filters.q;
-    var rows = view.map(function (r) {
+    var TABLE_LIMIT = 200;
+    var list = tableShowAll ? view : view.slice(0, TABLE_LIMIT);
+    var rows = list.map(function (r) {
       var f = r.final_url || r.url || "";
       return '<tr><td><a href="' + esc(f) + '" target="_blank" rel="noopener">' + hl(r.nimetus || f, q) + '</a>' +
         (isRecentChange(f) ? ' <span class="rbadge" title="' + esc(t("roster_toggle")) + '">👥</span>' : "") +
@@ -1956,10 +2020,16 @@
         '<td class="num">' + esc(r.ajatempel_eesti || "–") + '</td>' +
         '<td class="num">' + esc((r.onnestumine_protsent != null ? r.onnestumine_protsent : "–")) + '%</td></tr>';
     }).join("");
+    var more = (!tableShowAll && view.length > TABLE_LIMIT)
+      ? '<p class="meta"><button type="button" id="btnShowAllTable" class="copybtn">' +
+        esc(t("show_more")) + ' (' + (view.length - list.length) + ')</button></p>'
+      : '';
     el.innerHTML = '<table class="data"><thead><tr>' + head + '</tr></thead><tbody>' +
       (rows || '<tr><td colspan="5"><div class="empty">' + esc(t("no_results")) + '</div></td></tr>') +
-      '</tbody></table>';
+      '</tbody></table>' + more;
     el.hidden = false;
+    var moreBtn = document.getElementById("btnShowAllTable");
+    if (moreBtn) moreBtn.addEventListener("click", function () { tableShowAll = true; renderTableView(); });
   }
   function setViewMode(mode) {
     viewMode = mode;
@@ -2408,6 +2478,7 @@
     var cols = [
       ["Dokumentatsioon", [
         ["README", repoUrl],
+        ["Sisukord (kõik väljundid)", repoUrl + "/blob/main/SISUKORD.md"],
         ["Käsiraamat (Wiki)", repoUrl + "/wiki"],
         ["Õiguslik alus", repoUrl + "/blob/main/OIGUSLIK-ANALUUS.md"],
         ["Teavitused asutustele", repoUrl + "/blob/main/TEAVITUSED.md"]
@@ -2499,6 +2570,10 @@
     document.getElementById("searchMuutused").addEventListener("input", function (e) { muutusedFilter.q = e.target.value; renderChanges(); syncUrl(); });
     document.getElementById("fAlates").addEventListener("change", function (e) { muutusedFilter.alates = e.target.value; renderChanges(); syncUrl(); });
     document.getElementById("fKuni").addEventListener("change", function (e) { muutusedFilter.kuni = e.target.value; renderChanges(); syncUrl(); });
+    var vmp = document.getElementById("viewMuutusedPuu");
+    if (vmp) vmp.addEventListener("click", function () { setMuutusedView("kaardid"); });
+    var vmt = document.getElementById("viewMuutusedTabel");
+    if (vmt) vmt.addEventListener("click", function () { setMuutusedView("tabel"); });
 
     document.getElementById("expandAll").addEventListener("click", function () { setAll(true); });
     document.getElementById("collapseAll").addEventListener("click", function () { setAll(false); });

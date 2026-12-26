@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/feed.schema.json",
+  "title": "Eesti veebiarhiiv – JSON Feed 1.1 (exports/feed.json)",
+  "type": "object",
+  "required": [
+    "version",
+    "title",
+    "home_page_url",
+    "feed_url",
+    "items"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "https://jsonfeed.org/version/1.1"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "home_page_url": {
+      "type": "string"
+    },
+    "feed_url": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "icon": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "url",
+          "title",
+          "content_html",
+          "date_published"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "content_html": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "date_published": {
+            "type": "string"
+          },
+          "date_modified": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "language": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

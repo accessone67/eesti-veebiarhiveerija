@@ -79,9 +79,9 @@ otsing ja filtrid (filter on URL-is → vaade on jagatav lingina).
 | Vahekaart | Mida seal teha saab |
 |---|---|
 | **Arhiiv** | Otsi asutust/domeeni/aadressi; filtrid: olek, valdkond, „👥 Muutunud (7 p)"; **Puu**- ja **Tabel**-vaade (veerust sorteerimine); „⬇ CSV" ja „⬇ JSON" eksport praegustest filtreeritud tulemustest; „🔗 Kopeeri vaate link"; „🖨 Prindi". |
-| **Muutused** | Isikkooseisu muudatused ajas; filtrid: ajavahemik (24 h / 7 p / 30 p / kogu ajalugu), **vaba kuupäevavahemik** („Alates" / „Kuni"), muutuse liik, otsing; „📋" kopeerib **Markdown-viite**; „🖼" avab **kõrvuti-võrdluse** (laadimisindikaator iga paneeli peal + eraldi „↻" uuestilaadimise nupud); „🔗" püsilink `#muudatus/<id>`; lingid RSS / RSS (riik) / RSS (maakonnad) / JSON Feed / CSV. |
+| **Muutused** | Isikkooseisu muudatused ajas; filtrid: ajavahemik (24 h / 7 p / 30 p / kogu ajalugu), **vaba kuupäevavahemik** („Alates" / „Kuni"), muutuse liik (koosseis / ametikohad / **sündmused**), otsing; **Kaardid / Tabel** vaade; „📋" kopeerib **Markdown-viite**; „🖼" avab **kõrvuti-võrdluse** (laadimisindikaator iga paneeli peal + eraldi „↻" uuestilaadimise nupud); „🔗" püsilink `#muudatus/<id>`; lingid RSS / RSS (riik) / RSS (maakonnad) / JSON Feed / CSV. |
 | **Sündmused** | Arhiivisündmused (ümbersuunamised, peatatud lingid, DNS), kirje pealkiri viib Waybacki ajalukku. |
-| **Asutused** | Sorteeritav register kõigist asutustest (muudatuste arv, õnnestumine, viimane muudatus); **kõik asutused on klikitavad** → asutuse aken (muutused, ajalugu, ajajoon, koopia-lingid). |
+| **Asutused** | Sorteeritav register kõigist asutustest (muudatuste arv, õnnestumine, viimane muudatus); **kõik asutused on klikitavad** → asutuse aken (muutused, ajalugu, ajajoon, koopia-lingid, „Kopeeri asutuse link"). |
 | **Statistika** | Katvus valdkondade kaupa, domeenid, maakonnad, jooksude ajalugu, muudatuste kuumakaart, arhiivi kasv, link rot, saidi kvaliteet. |
 
 Muud veebivaate võimalused: klaviatuur **otseteed** (`/` → aktiivse vahekaardi
@@ -120,15 +120,16 @@ autentimist ega API-võtit ei ole. Sama sisu on saadaval GitHub Pages'i alt:
 | [`exports/summary.json`](exports/summary.json) | Koondarvud | [`schemas/summary.schema.json`](schemas/summary.schema.json) |
 | [`exports/badge.json`](exports/badge.json) | shields.io „endpoint" märgis | [`schemas/badge.schema.json`](schemas/badge.schema.json) |
 | [`exports/dns-status.json`](exports/dns-status.json) | Domeenide DNS-seis | [`schemas/dns-status.schema.json`](schemas/dns-status.schema.json) |
-| [`exports/feed.json`](exports/feed.json) | JSON Feed 1.1 muudatustest | – |
+| [`exports/feed.json`](exports/feed.json) | JSON Feed 1.1 muudatustest | [`schemas/feed.schema.json`](schemas/feed.schema.json) |
 | [`exports/roster-muudatused.xml`](exports/roster-muudatused.xml) | RSS 2.0 voog isikkooseisu muudatustest | – |
 | [`exports/roster-muudatused.csv`](exports/roster-muudatused.csv) | Muudatuste register CSV-na | – |
 | [`exports/roster-riik.xml`](exports/roster-riik.xml) · [`exports/roster-maakonnad.xml`](exports/roster-maakonnad.xml) | Valdkondlikud RSS-voogud | – |
 | [`exports/events.xml`](exports/events.xml) | Sündmuste Atom-voog | – |
-| [`exports/watchlist.json`](exports/watchlist.json) | Nimekirja muudatused (lisandus/eemaldus) | – |
-| [`exports/koosseis-ajajoon.json`](exports/koosseis-ajajoon.json) | Isikute arv ajas | – |
+| [`exports/watchlist.json`](exports/watchlist.json) | Nimekirja muudatused (lisandus/eemaldus) | [`schemas/watchlist.schema.json`](schemas/watchlist.schema.json) |
+| [`exports/koosseis-ajajoon.json`](exports/koosseis-ajajoon.json) | Isikute arv ajas | [`schemas/koosseis-ajajoon.schema.json`](schemas/koosseis-ajajoon.schema.json) |
+| [`exports/changes-by-day.json`](exports/changes-by-day.json) | Muudatuste arv päevade kaupa | [`schemas/changes-by-day.schema.json`](schemas/changes-by-day.schema.json) |
 | [`exports/snapshots.csv`](exports/snapshots.csv) | Kõigi lehtede hetkeseis | – |
-| [`exports/coverage.json`](exports/coverage.json) | Katvus valdkondade kaupa | – |
+| [`exports/coverage.json`](exports/coverage.json) | Katvus valdkondade kaupa | [`schemas/coverage.schema.json`](schemas/coverage.schema.json) |
 
 Igas JSON-failis on väli `schema_version`; skeemidele vastavust kontrollib CI
 (`tests/test_schemas.py`). Veebivaates kuvatavate kirjete sisu (kirjeldused,

@@ -8,69 +8,25 @@ standardit.
 
 ## [Avaldamata]
 
-### Parandatud
-
-- **Ajakava järelevalve: `stale-run` Issue ei sulgunud automaatselt.** Sulgeva
-  sammu tingimus nõudis `active == '0'` (ühtegi käimasolevat/järjekorras jooksu),
-  kuid ajakava + väline ajastaja hoiavad jooksusid pidevalt (active 1–2) – seega
-  jäi hoiatus-Issue avatuks ka siis, kui andmed olid värsked ja viimane lõpetatud
-  jooks õnnestus. Tingimus on nüüd `data_stale == '0' && last_conclusion ==
-  'success'` (ilma `active` nõudeta), nii et Issue suletakse järgmisel
-  järelevalvejooksul automaatselt.
-- **Arhiveerimise loendurid (2026-12-26):** `archive.sh` taastamiskatse
-  (`RETRY_ONCE`) kutsus `record_result` uuesti ilma eelmise katse panust
-  tühistamata → sama URL loendati kaks korda. Tagajärg: `FAILED`/`QUEUED`
-  koondloendurid ja `URL_STATS` (eluea õnnestumine) topeltkasvasid ning
-  „viimase jooksu õnnestumine" ja STATUS.md KPI-d olid valed (nt 9 unikaalset
-  ebaõnnestunud lehte kuvati 18-na, PCT 91% vs tegelik ~96%). Lisatud
-  `url_stats_undo` ja retry tühistab eelmise katse nii loenduris kui
-  URL_STATS-is.
-- **Valdkondlikud RSS-voogud (www-alias):** `read_status_lookup` tagastab nüüd
-  ka `www.`-ta normaliseeritud URL-i aliase. Vana ajakirje URL, mis erineb
-  `snapshots.csv` omast (nt `https://fin.ee/kontakt` vs
-  `https://www.fin.ee/kontakt`), ei jäänud enam valdkondlikust voost välja
-  (varasemalt 84+76=160 kirjet 161-st, nüüd 161/161).
-- **Testide kõrvalmõju:** `tests/test_build_api.py` `test_main_writes_outputs`
-  ei andnud `--trend-state`/`--watchlist-log` temp-radasid, mistõttu test
-  kirjutas üle reaalse `state/archive-trend.tsv`. Nüüd kasutab temp-faile.
-- **Isikkooseisu tuvastus:**
-  - `roster_extract.py`: uus struktuuritasand **`tier_ametnik`** – politsei.ee ja
-    rescue.ee kontaktilehtede `/ametnik/<nimi.slug>` lingid (varem tuvastati
-    neil lehtedel 0–2 isikut, tegelikult 10–26). Masinloetavates allikates
-    lubatakse nüüd ka 4–5-osalisi nimesid (`clean_name(max_tokens=5)`).
-  - `roster_extract.py`: e-posti ankru tasand ei lisa enam nime külge osakonna/
-    programmi nime („Ave Perve Finants” → „Ave Perve”).
-  - `detect_isikkooseis.py`: RSS- ja JSON-voo kirje **põhilink viib Waybacki
-    arhiveeritud koopiale** (mitte originaallehele) – feed-lugeja eelvaatepäring
-    ei lähe originaalserveri vastu; originaal-link jääb kirjeldusse.
-- **Arhiveerimise töökindlus (GitHub Actions):**
-  - `archive.sh`: `MAX_RUNTIME` 20000 → **18000 s** (5 h), jobi limiit 330 min;
-    olek kirjutatakse **kontrollpunktina iga 30 min** (`CHECKPOINT_INTERVAL`).
-  - `verify_snapshots.py` tõsteti arhiveerimise kriitiliselt teelt eraldi töövoo
-    jobi **`verify-snapshots`** (best-effort, `continue-on-error`); vahemälu
-    salvestatakse jooksvalt iga 25 kontrolli järel.
-  - `archive` ja `detect-isikkooseis` commit-sammud käivituvad ka `cancelled()`
-    korral; detect commit kasutab `git add -A`, mis katab ka valdkondlikud
-    RSS-vood (`exports/roster-*.xml`).
-  - Pärast bot-commit'i käivitatakse **GitHub Pages deploy eraldi
-    `workflow_dispatch`-iga** (`gh workflow run pages.yml`), sest
-    `GITHUB_TOKEN`-iga push ei käivita uusi töövooge (varem ei uuenenud
-    veebivaade pärast 21.12).
-- **Veebivaade (`site/index.html`):** **Asutused** vahekaardil on klikitavad
-  kõik asutused (ka need, kellel isikkooseisu muudatusi pole – vaade avaneb
-  `asutused.json`-ist) ja **Sündmused** vahekaardil viib kirje pealkiri Waybacki
-  ajalukku (`parseAtom` loeb nüüd Atom `<link>`-i). Parandatud ka vahekaartide
-  ühendus: `wire()` registreeris varem ainult kolm vahekaarti, mistõttu
-  **Sündmused** ja **Asutused** nupud ei reageerinud klikile. Võrdlusaknas on
-  nüüd kummagi paneeli peal **laadimisindikaator** („Laen…”) ja **eraldi
-  uuestilaadimise nupud** („↻ Laadi „enne” uuesti” / „↻ Laadi „pärast” uuesti”) –
-  saab laadida ainult ühe paneeli, mitte mõlemat korraga.
-- **README:** lisatud märge kavandatava küberturvalisuse ja IT ministeeriumi
-  kohta (detsember 2026; ei kujuta endast kinnitatud ametlikku fakti).
-- **Testid:** +5 uut ühikutesti; kokku 338.
-
 ### Lisatud
 
+- **Dokumentatsiooni ja CI katvus:**
+  - `check_md.py` vaikefailid hõlmavad nüüd ka `SISUKORD.md`-d;
+  - uued testid `tests/test_docs.py` (SISUKORD katab kõik `exports/`, `state/` ja
+    töövood; README suhtelised lingid kehtivad) ja `tests/test_workflows.py`
+    (töövoogude loogika regressioonikontrollid);
+  - uued skeemid: `coverage.schema.json`, `koosseis-ajajoon.schema.json`,
+    `watchlist.schema.json`, `feed.schema.json`, `changes-by-day.schema.json`
+    (+ `tests/test_schemas.py`); skeemidele vastavust kontrollitakse nüüd
+    kõigil eksportidel;
+  - uus eksport `exports/changes-by-day.json` (muudatuste arv päevade kaupa);
+  - CI katvuse lävend **70%** (`coverage report --fail-under=70`);
+  - `site-quality.yml` nädalane cron (teisipäev 06:27 UTC);
+  - veebivaade: „Kopeeri asutuse link” asutuse aknas, „📅 Sündmused” filter
+    Muutuste vahekaardil, „☰ Kaardid / ▦ Tabel” vaatelüliti Muutuste
+    vahekaardil, SISUKORD link footeris;
+  - README: API `curl`-näited, skeemilingid, katkine `monthly-digest.md` link
+    eemaldatud; wiki: uued veebivaate võimalused + SISUKORD link.
 - **`SISUKORD.md` – kõige algus: register kõigest, mida projekt genereerib.**
   Ühtne koht, kust näha iga automaatse väljundi (STATUS.md,
   ISIKKOOSEIS-MUUDATUSED.md, arhiiv/, nädala- ja kuukokkuvõtted, kõik
@@ -100,46 +56,6 @@ standardit.
   kumulatiivsesse registrisse) – `wiki/Isikkooseisu-muudatuste-jalgimine.md`,
   `OIGUSLIK-ANALUUS.md` ptk 8 p 10 ja ptk 11.
 
-### Turvalisus
-
-- **`pr_url_check.py`: argument injection kaitse** (SonarCloud
-  `pythonsecurity:S8705`, High). Varem läks PR-i baasharu nimi (`--base`) ja
-  failinimed otse `git diff` käsule. SonarCloudi taint-analüüs ei loe
-  regulaaravaldisega valideerimist „puhastajaks”, seega muudeti disaini nii, et
-  **kasutaja sisend ei jõua üldse `subprocess`-i argumentideni**:
-  1. lubatud ref-nimed (`HEAD`, `main`, `master`, `origin/main`, `origin/master`)
-     on **konstandid** (`REF_LITERALS`) – käsule antakse tabelist saadud literaal,
-     mitte parameeter; tundmatu ref → tühi tulemus, käsku ei käivitata;
-  2. lubatud failinimed on samuti konstandid (`SAFE_FILES`: `master.txt`,
-     `community.txt`) ja kontrollitakse, et fail on kettal olemas;
-  3. `git diff` saab lisaks ainult `git rev-parse`/`merge-base` väljundit
-     (valideeritud hex-SHA, `SHA_RE`) pärast `--` eraldajat.
-  Rea `subprocess.run` juures on lisaks `# NOSONAR` koos põhjendusega (kaitse on
-  disaini tasemel). Lisatud 7 testi (sh päris git-hoidlaga).
-
-### Muudetud
-
-- **Kõik 105 ajaloolist isikkooseisu muudatust said lehe struktuurse vahe**
-  (`backfill_structure.py` – read, e-postid, telefonid, lingid, pildid, ainult
-  arvud). Uued muudatused saavad selle automaatselt.
-- **`OIGUSLIK-ANALUUS.md` sai dokumendi muudatuste logi** (ptk 11) – millal ja
-  milliseid peatükke täiendati (viimati 21.12.2026: ptk 5.7 ja ptk 8 p 11).
-- **`STATUS.md` poolitatud** – fail oli 499 KB (98% sellest oli üks 825-leheline
-  tabel) ja GitHubi 512 KB renderduspiiri lähedal. Nüüd on `STATUS.md` ~15 KB
-  juhtpaneel ja iga valdkonna täielik nimekiri eraldi failis
-  `arhiiv/<valdkond>.md`; tabeliveerust kärbiti „Võrdle muudatusi” ja „Ajalugu”
-  lingid (tuletatavad koopia-URL-ist, olemas veebivaates ja `snapshots.csv`-s).
-- **Nädalakokkuvõtte ajavöönd** – varem oli kõva `+02:00`, mis tegi suvel (EEST)
-  kõik kellaajad tunni võrra valeks; nüüd `zoneinfo("Europe/Tallinn")`.
-- **„Keskmine õnnestumine”** arvutatakse ainult õnnestunud jooksudest (0% jooksud
-  ehk Waybacki blokeeringud ei tiri enam keskmist 94% → 57%) ja tõrkejooksud
-  tuuakse eraldi hoiatusena välja.
-- **Nädala-/kuukokkuvõte** – võrdlus eelmise perioodiga („eelmisel korral 54,
-  +12”), top-muudatuste juures püsilingid veebivaatesse (`#muudatus/<id>`),
-  perioodi arhiiv `digests/<periood>.md` + indeks ja selgitav „Kuidas lugeda”.
-
-### Lisatud
-
 - **`STATUS.md` „🔄 Viimase jooksu vahe”** – mis taastus, mis katkes, mis lisandus
   (võrdlus eelmise aruande seisuga, `state/archive-status-prev.tsv`).
 - **`STATUS.md` KPI read, jooksude tabel (10 viimast, ⚠️ 0% jooksud), sõnastik ja
@@ -153,9 +69,6 @@ standardit.
   kehtivus, suhteliste linkide sihid, ISO-UTC ajatempel), jookseb `lint.yml`-is.
 - **Ajatemplid** – `ISIKKOOSEIS-MUUDATUSED.md`, nädala-/kuukokkuvõtted ja
   `digests/README.md` sisaldavad nüüd ISO-UTC genereerimisaega.
-
-
-### Lisatud
 
 - **Lehe struktuurne vahe (ainult arvud)** – iga isikkooseisu muudatuse juures
   näidatakse, mis lehel muutus: mitu tekstirida, e-posti aadressi, telefoninumbrit,
@@ -202,18 +115,6 @@ standardit.
   `arhiiv-YYYY-MM` koos `exports/monthly-digest.md` ja `exports.zip`-iga
   (ühtlasi meie enda andmete varukoopia).
 
-### Muudetud
-
-- **`detect_isikkooseis.py`**: CDX-päringute koondamine domeeni kaupa
-  (`matchType=domain`) – üks päring annab kõigi sama domeeni lehtede ajatemplid;
-  limiidi täitumisel langetakse ausalt üksikpäringute peale.
-- **`weekly_digest.py`** oskab ka kuukokkuvõtet (`--days 30`) ning lisab
-  nimekirja muudatused ja mitteresolvuvad domeenid.
-- **Skeemid**: lisandusid `badge`, `trend`, `dns-status` ja `summary` skeemid.
-
-
-### Lisatud
-
 - **Avalik andme-API** (`build_api.py` → `exports/index.json`, `exports/asutused.json`,
   `exports/link-rot.json`) koos JSON-skeemidega (`schemas/`, draft 2020-12) ja
   CI-s kontrollitava vastavusega (`tests/test_schemas.py`). `index.json` on
@@ -236,19 +137,6 @@ standardit.
 - **Link rot'i arhiiv** – `STATUS.md` peatatud linkide tabelis on nüüd veerg
   „Peatatud (Eesti)” ja masinloetav `exports/link-rot.json`.
 
-### Muudetud
-
-- `STATUS.md` „📌 Tähelepanu” plokk viitab eksplitsiitsetele ankrutele
-  (`#tahelepanu`, `#ei-vastanud`, `#kustutatud-koopiad`, `#peatatud`,
-  `#tehniline-info`), sisukord on täielikult töökindel.
-- `pages.yml` kopeerib saidi artefakti ka uued ekspordid (API-failid, ajajoon,
-  valdkondlikud RSS-voogud, nädalakokkuvõte) ja käivitub `state/roster-timeline.tsv`
-  muutumisel.
-- `lint.yml` / `test.yml` katvad nüüd ka `build_api.py` ja `weekly_digest.py`.
-
-
-### Lisatud
-
 - **Veebivaate (GitHub Pages) suurendus** – otsing (nimi/domeen/aadress) ja filtrid
   (olek, valdkond, „👥 muutunud 7 p”), URL-i salvestuv filtriseis (jagatavad lingid),
   asutuse vaate aken (`#asutus/<nimi>`), muutuste ajaline ja liigifilter, CSV-eksport
@@ -267,176 +155,6 @@ standardit.
 - **Tõrkejooksude hoiatus** – 0% õnnestumisega jooksud tuuakse STATUS.md-s ja saidil
   eraldi esile ning nende kohta avatakse automaatselt Issue sildiga
   `wayback-blocked` (seni näisid need „Täielik” jooksudena).
-
-### Parandatud
-
-- **Isikkooseisu muudatuste järjekord** – `ISIKKOOSEIS-MUUDATUSED.md` ja
-  `roster-muudatused.xml` järjestatakse nüüd sündmuse aja (`snapshot_parast_iso`)
-  järgi, mitte tuvastusaja järgi: varem olid osa kirjeid kuupäevatabelis vales kohas.
-- **RSS-i `pubDate`** on sündmuse aeg, mitte tuvastusaeg (tuvastus lisatakse
-  kirjeldusse ainult siis, kui see erineb päevast).
-- **RSS-i kanali metaandmed** – lisatud `pubDate`, `ttl`, `managingEditor`,
-  `copyright`, `generator`, `docs` ja kanalitasandi kategooriad; kirje pealkiri
-  sisaldab nüüd kuupäeva ja muutuse suurust (`20.12.2026 · Viljandi Linnavalitsus:
-  koosseis 76 → 75 (−1)`), kirjetel on teine kategooria (`muutus:koosseis` /
-  `muutus:ametikohad`) filtreerimiseks.
-- **STATUS.md** – olekute legend, valdkondade kiirviited ja ankrud, ISO-UTC
-  genereerimisaeg ning masinloetavate eksportide lingid kiirtööriistade tabelis.
-- **GitHub Actionsi minutid** – `sonarcloud.yml` ja `test.yml` ei käivitu enam
-  automaatsete andmecommitide peale (`paths-ignore`), mis säästab kuni 6
-  SonarCloudi analüüsi päevas.
-- **GitHub Pages deploy** käivitub nüüd ka ekspordifailide muutumisel (varem ainult
-  `site/**` muutumisel).
-
-
-### Turvalisus
-
-- **k-anonüümsus ja julgeoleku-/jõustruktuuride väikeüksuste välistamine**
-  isikkooseisu tuvastuses (`detect_isikkooseis.py`). Lahter avaldatakse nüüd
-  ainult siis, kui nii „enne" kui „pärast" sisaldavad vähemalt
-  `K_ANONYMITY = 5` isikut; julgeoleku-/jõustruktuuride alarühmad
-  (`Jõustruktuurid ja staabid`, `Politsei`, `Pääste`) jäetakse vaikimisi
-  võrdlusest ja avaldamisest välja kõrgema lävega `SECURITY_MIN_ROSTER = 15`.
-  See välistab kaudse isikute tuvastamise väikestes üksustes ja vähendab
-  operatiivse personaliinfo avalikuks tuleku riski. Dokumentatsioon on
-  ajakohastatud (README, OIGUSLIK-ANALUUS.md, wiki).
-
-### Muudetud
-
-- **Väline ajastaja (cron-job.org) käivitab tootmisajakava** – GitHubi
-  `schedule`-trigger on 2026. aastal teadaolevalt ebausaldusväärne (jooksud
-  hilinevad tunde või jäävad sootuks vahele). Seetõttu käivitab töövoo nüüd
-  täiendavalt väline ajastaja `workflow_dispatch` API kaudu (cron-job.org,
-  cron `41 1,9,17 * * *` UTC), mis ei sõltu GitHubi ajastaja koormusest.
-  GitHubi enda `schedule` jääb varuks; duplikaadid on ööpäevase ankru tõttu
-  kahjutud. Watchdogile on analoogne töö (`23 * * * *`). Seadistus on
-  dokumenteeritud README.md-s.
-- **Detect kasutab IPv4 ja ebaõnnestub timeout'iga kiiresti** –
-  `detect_isikkooseis.py` suunab nüüd kõik `web.archive.org` päringud **IPv4-le**
-  (nagu `curl -4`), sest GitHubi datacenter-IP-l on Waybacki IPv6-trakt tihti
-  katki/soft-bannitud (paistab "Connection refused" või timeout'ina, samal ajal
-  kui `curl -4` jõuab läbi). Lisaks loetakse **timeout** nüüd fail-fast veaks:
-  pärast esimese katse curl-fallback'i ei korrata urllib-päringut 4× (see
-  põletas varem kogu 4 h eelarve) – leht jäetakse järgmisse ööpäevatsüklisse.
-- **Isikkooseisu RSS on parandatud** – kirje `<link>` viib nüüd
-  **originaallehele** (mitte web.archive.org-le, nagu varem), `pubDate`/
-  `lastBuildDate` on Eesti ajavööndis (`+0200`/`+0300`), iga kirje saab
-  `<category>` sildi (alarühm, nt `Riik - Ministeeriumid`) ja kirjelduses on
-  **Valdkond** rida.
-- **STATUS.md näitab isikkooseisu muutusi** – `archive.sh` loeb
-  `exports/roster-muudatused.json`-ist muutunud lehed ja märgib need „Kogu
-  arhiiv" tabelis 👥 indikaatoriga (legend viitab ISIKKOOSEIS-MUUDATUSED.md-le).
-- **Suunaarvud ei näita enam eksitavaid nulle** – kui eelmise hetktõmmise
-  allalaadimine suuna (lisandus/lahkus) arvutamiseks on praegusega identne
-  (Wayback teenib samalt ajatemplilt nüüd teistsugust sisu), jäetakse suund
-  teadmata, mitte ei kuvata „lisandus 0, lahkus 0". Sama arvu piires toimuv
-  muutus kuvatakse selgesõnaliselt **„koosseis vahetus"**; ajaloolised
-  vastuolulised kanded normaliseeritakse laadimisel.
-- **Koondgrupid tuletatakse alarühmast** – `master.txt` ei kasutanud
-  sõnaselget `# === X ===` koondgrupi taset, mistõttu `STATUS.md` kuvas mõttetut
-  „Muud allikad" vahetaset ja `coverage.json` oli tühi. Nüüd tuletatakse
-  koondgrupp alarühma tee **esimesest ` - ` segmendist** (nt `Riik`, `Maakonnad`)
-  nii `archive.sh`-s kui `coverage_report.py`-s.
-- **`healthy_streak` ei nulli enam osalisi jookse** – „Osaline – ajapiirang"
-  (825+ URL-i ei mahu ühte jooksu) loetakse nüüd tervislikuks, kui tõrkeid ei
-  olnud; varem hoidis `QUEUED > 0` streak'i alatiseks nullis.
-- **Meedia/ignoreeritud lehed koristatakse baasist** – `read_all_watched_urls`
-  jätab nüüd vahele meediaväljaanded ja `IGNORED_DOMAINS`, nii et aegunud
-  baasikanded (nt meedia, mida enam ei kontrollita) eemaldatakse prügikoristusega.
-- **archive.today peegelduse töövoog** – uus `.github/workflows/mirror-archive-today.yml`
-  käivitab `mirror_archive_today.sh` `workflow_dispatch`-iga (limit/delay/failid
-  sisendid, logi artefaktina). Peegeldus on endiselt best-effort ega mõjuta
-  põhipipeline'i.
-- **`master.txt` struktuur korrastatud** – päästekeskused (Põhja/Lõuna/Ida/Lääne)
-  on nüüd maakondade all (`Maakonnad - [maakond] - Maakondlik - Pääste - ...`,
-  analoogselt politsei prefektuuridega; keskaparaat jääb `Riik` alla) ning
-  politsei prefektuuride/jaoskondade allüksused on hierarhiliselt grupeeritud
-  (büroo → talitus → grupp) URL-i teekonna järgi.
-- **GitHub Pagesi veebivaade täiendatud** – iga lehe juures 👥 märk, kui
-  isikkooseis on muutunud viimase **7 päeva** jooksul, ning puu rühma nimele
-  klõps avab/sulgeb nüüd rühma (mitte ei ava web.archive.org linki); rühma enda
-  leht kuvatakse rühma sees lehena.
-- **Eemaldatud kasutamata `rfc822()`** – asendati funktsiooniga `rfc822_local`
-  (RSS-i EET-ajas kuvamiseks).
-
-- **Ööpäevane arhiveerimistsükkel (kalendripäeva ankur)** – `archive.sh`
-  arhiveerib nüüd iga lehe ööpäevas täpselt ühe korra. Tsükkel on ankurdatud
-  UTC kalendripäevale (mitte libisevale 24 h aknale), nii et ükski leht ei jää
-  triivi tõttu vahele isegi siis, kui nimekiri jookseb läbi kauem kui ööpäev.
-  Jooks jätkab eelmise poolelijäänud tööst ("vanim-enne") ja lõpetab kohe, kui
-  kõik lehed on 100% läbi proovitud; töövoog käivitub **3× ööpäevas**
-  (`41 1,9,17 * * *`).
-- **Rohelised snapid püsivad rohelisena 24 h** – uus `FRESH_WINDOW`
-  (vaikimisi 86 400 s = 24 h). Aruanded ja GitHub Pagesi vaade loevad lehe
-  "värskelt salvestatuks" (roheliseks) seni, kuni viimane edukas koopia on
-  sellest aknast noorem – mitte ainult käesolevas jooksus tehtud. Nii ei lähe
-  esimese jooksu snapid teise jooksu järel enam kohe kollaseks, kui nimekiri
-  jaguneb mitme jooksu vahel.
-- **Isikkooseisu tuvastus on nüüd jätkuv ja tõrkekindlam** –
-  `detect_isikkooseis.py` jätab vahele lehed, mille praegune hetktõmmis on juba
-  baasis (`roster-baseline.tsv`), ja võtab järgmises jooksus sealt edasi.
-  `http_get` kordab ajutisi tõrkeid kasvava taganemisega ning `RateLimiter`
-  sai kaitselüliti: pärast mitut järjestikust tõrget (nt Waybacki
-  "Connection refused") tehakse pikem paus (vaikimisi 300 s), et mitte põletada
-  kogu jooksu eelarvet maas oleva serveri pihta.
-- **Isikkooseisu tuvastus kasutab API-võtit ja rahulikku päringutempot** –
-  Wayback Machine soft-banib liiga kiire anonüümse kliendi (see paistab
-  "Connection refused", error 111). Seetõttu saadab `detect_isikkooseis.py`
-  nüüd IA `LOW`-autentimispäise (`IA_ACCESS_KEY` / `IA_SECRET_KEY` – samad
-  võtmed, mida kasutab `archive.sh`) ja töövoog käivitab selle
-  `--workers 1 --delay 4.0` (≈15 päringut/min). Võtmete puudumisel või
-  aegumisel langeb skript automaatselt anonüümsele režiimile.
-- **Jooks ei lähe enam punaseks väikese jääkpartii pärast** – `archive.sh`
-  tervisekontroll (`exit 1`) käivitub nüüd ainult siis, kui KOGU aktiivne
-  nimekiri vajas arhiveerimist ja ükski snapshot ei õnnestunud ega jäänud
-  järjekorda. Kui vaid üksikud eelmiste jooksude jäägid ebaõnnestuvad ajutiselt
-  (nt Waybacki rate-limit), jääb jooks roheliseks ja need lehed proovitakse
-  järgmises jooksus uuesti. Lisaks logib `poll_capture_once` nüüd SPN2
-  `status: error` põhjuse, et sellised juhtumid oleksid logist diagnoositavad.
-- **Isikkooseisu tuvastus: curl-fallback, fail-fast ja nähtavad õnnestumised** –
-  kui urllib saab Waybackilt `Connection refused` (error 111), proovib
-  `detect_isikkooseis.py` nüüd sama päringut esimesel katsel **curl-iga** (sama
-  transport, mida kasutab `archive.sh`) ning logib, kui curl läbi saab. Kui ka
-  curl ebaõnnestub, **ei korrata katset ega jääda kaitselüliti pausile** –
-  `Connection refused` on IP-bloki sümptom, mitte hetkeline kõikumine, nii et
-  kasutud kordused põletasid varem kogu jooksu eelarve (üks jooks jõudis vaid
-  31/785 leheni). Lisaks prindib skript nüüd iga õnnestunud lehe kohta
-  `✓ <nimetus>`, sest varem olid logis näha ainult tõrked.
-- **Isikkooseisu tuvastust ei tehta meediaväljaannetele** – `snapshots.csv`
-  sai uue `alarühm` veeru ning `detect_isikkooseis.py` jätab vaikimisi vahele
-  lehed, mille alarühm sisaldab `Meedia` (uudised, tele/raadio, ajakirjad).
-  Meedia toimetus ei ole personalinimekiri, mida projekt jälgiks. Vajadusel
-  saab meedia taas sisse lülitada lipuga `--include-media`.
-- **Üks edukas tuvastusjooks lehe kohta ööpäevas (UTC kalendripäeva ankur)** –
-  `detect_isikkooseis.py` jätab nüüd vahele lehed, millel on juba **täna**
-  (UTC kalendripäev) üks edukas kontroll tehtud (baseline'i
-  `viimane_kontroll_iso`) – sama kalendripäeva ankur nagu `archive.sh`
-  arhiveerimistsüklis, mitte libisev 24 h aken. Lisaks kehtib sama hetktõmmise
-  idempotentsus. Nii ei laeta juba tehtud lehti uuesti alla, kui töövoog käib
-  päevas mitu korda.
-- **Isikkooseisu tuvastuse töökindlus ja vaadeldavus** –
-  `detect_isikkooseis.py` sai mitu täiendust: TLS-kätluse tõrked (nt
-  "handshake operation timed out") ebaõnnestuvad nüüd kiiresti nagu
-  `Connection refused`; HTTP 403 loetakse ajutiseks ja proovitakse uuesti;
-  korduskatse taganemisele lisati jitter; iga lehe katsele kehtib ajaeelarve
-  (vaikimisi 90 s); checkpoint salvestatakse nüüd ka aja järgi (iga 5 min,
-  mitte ainult iga 25 lehe järel); CDX-tulemused pannakse vahemällu
-  `state/roster-cdx-cache.tsv` (AINULT URL-id ja ajatemplid – isikuandmeid ei
-  salvestata); lõpus trükitakse ja kirjutatakse GITHUB_STEP_SUMMARY-sse
-  veatüüpide arvestus. Töövoog toetab nüüd ka valikulist `HTTPS_PROXY`/
-  `HTTP_PROXY` secretit, et Wayback päringud ei läheks GitHubi datacenter-IP-lt.
-- **Detect-jobi ajaeelarve 75 min → 300 min** – GitHubi 6 h limiit kehtib
-  job-ile, mitte tervele töövoole, seega detect ei pea olema eraldi töövoog, et
-  saada mitu tundi. `--max-runtime` tõsteti 4200 → 14400 s (4 h), nii et üks
-  detect-jooks jõuab ~700-leheküljelise nimekirja lõpuni (varem jäi 75 minuti
-  jooksul ~361 lehe peale pooleli).
-- **Isikkooseisu tuvastuse tervisehoiatused** – detect on töövoos
-  `continue-on-error`, mistõttu selle vaikne seiskumine võis jääda märkamatuks.
-  Nüüd kirjutab `detect_isikkooseis.py` GitHub Actions'i `::warning::`
-  annotatsiooni, kui tööd oli oodata aga ühtki lehte ei töödeldud, või kui üle
-  poole töödeldud lehtedest ebaõnnestus.
-
-### Lisatud
 
 - **Snapshotide olemasolu kontroll (kustutamise tuvastamine)** – uus
   `verify_snapshots.py` kontrollib pärast iga jooksu, kas `archive.sh` tehtud
@@ -587,6 +305,177 @@ standardit.
 
 ### Muudetud
 
+- **`archive.sh`:** eemaldatud kasutamata massiivid `R_FAIL`, `R_QUEUED`,
+  `R_RETRIES` (surnud kood).
+- **`CHANGELOG.md`:** `[Avaldamata]` ploki korduvad alapealkirjad koondatud
+  üheks plokiks kategooria kohta (Lisatud / Muudetud / Parandatud / Turvalisus).
+- **Kõik 105 ajaloolist isikkooseisu muudatust said lehe struktuurse vahe**
+  (`backfill_structure.py` – read, e-postid, telefonid, lingid, pildid, ainult
+  arvud). Uued muudatused saavad selle automaatselt.
+- **`OIGUSLIK-ANALUUS.md` sai dokumendi muudatuste logi** (ptk 11) – millal ja
+  milliseid peatükke täiendati (viimati 21.12.2026: ptk 5.7 ja ptk 8 p 11).
+- **`STATUS.md` poolitatud** – fail oli 499 KB (98% sellest oli üks 825-leheline
+  tabel) ja GitHubi 512 KB renderduspiiri lähedal. Nüüd on `STATUS.md` ~15 KB
+  juhtpaneel ja iga valdkonna täielik nimekiri eraldi failis
+  `arhiiv/<valdkond>.md`; tabeliveerust kärbiti „Võrdle muudatusi” ja „Ajalugu”
+  lingid (tuletatavad koopia-URL-ist, olemas veebivaates ja `snapshots.csv`-s).
+- **Nädalakokkuvõtte ajavöönd** – varem oli kõva `+02:00`, mis tegi suvel (EEST)
+  kõik kellaajad tunni võrra valeks; nüüd `zoneinfo("Europe/Tallinn")`.
+- **„Keskmine õnnestumine”** arvutatakse ainult õnnestunud jooksudest (0% jooksud
+  ehk Waybacki blokeeringud ei tiri enam keskmist 94% → 57%) ja tõrkejooksud
+  tuuakse eraldi hoiatusena välja.
+- **Nädala-/kuukokkuvõte** – võrdlus eelmise perioodiga („eelmisel korral 54,
+  +12”), top-muudatuste juures püsilingid veebivaatesse (`#muudatus/<id>`),
+  perioodi arhiiv `digests/<periood>.md` + indeks ja selgitav „Kuidas lugeda”.
+
+- **`detect_isikkooseis.py`**: CDX-päringute koondamine domeeni kaupa
+  (`matchType=domain`) – üks päring annab kõigi sama domeeni lehtede ajatemplid;
+  limiidi täitumisel langetakse ausalt üksikpäringute peale.
+- **`weekly_digest.py`** oskab ka kuukokkuvõtet (`--days 30`) ning lisab
+  nimekirja muudatused ja mitteresolvuvad domeenid.
+- **Skeemid**: lisandusid `badge`, `trend`, `dns-status` ja `summary` skeemid.
+
+- `STATUS.md` „📌 Tähelepanu” plokk viitab eksplitsiitsetele ankrutele
+  (`#tahelepanu`, `#ei-vastanud`, `#kustutatud-koopiad`, `#peatatud`,
+  `#tehniline-info`), sisukord on täielikult töökindel.
+- `pages.yml` kopeerib saidi artefakti ka uued ekspordid (API-failid, ajajoon,
+  valdkondlikud RSS-voogud, nädalakokkuvõte) ja käivitub `state/roster-timeline.tsv`
+  muutumisel.
+- `lint.yml` / `test.yml` katvad nüüd ka `build_api.py` ja `weekly_digest.py`.
+
+- **Väline ajastaja (cron-job.org) käivitab tootmisajakava** – GitHubi
+  `schedule`-trigger on 2026. aastal teadaolevalt ebausaldusväärne (jooksud
+  hilinevad tunde või jäävad sootuks vahele). Seetõttu käivitab töövoo nüüd
+  täiendavalt väline ajastaja `workflow_dispatch` API kaudu (cron-job.org,
+  cron `41 1,9,17 * * *` UTC), mis ei sõltu GitHubi ajastaja koormusest.
+  GitHubi enda `schedule` jääb varuks; duplikaadid on ööpäevase ankru tõttu
+  kahjutud. Watchdogile on analoogne töö (`23 * * * *`). Seadistus on
+  dokumenteeritud README.md-s.
+- **Detect kasutab IPv4 ja ebaõnnestub timeout'iga kiiresti** –
+  `detect_isikkooseis.py` suunab nüüd kõik `web.archive.org` päringud **IPv4-le**
+  (nagu `curl -4`), sest GitHubi datacenter-IP-l on Waybacki IPv6-trakt tihti
+  katki/soft-bannitud (paistab "Connection refused" või timeout'ina, samal ajal
+  kui `curl -4` jõuab läbi). Lisaks loetakse **timeout** nüüd fail-fast veaks:
+  pärast esimese katse curl-fallback'i ei korrata urllib-päringut 4× (see
+  põletas varem kogu 4 h eelarve) – leht jäetakse järgmisse ööpäevatsüklisse.
+- **Isikkooseisu RSS on parandatud** – kirje `<link>` viib nüüd
+  **originaallehele** (mitte web.archive.org-le, nagu varem), `pubDate`/
+  `lastBuildDate` on Eesti ajavööndis (`+0200`/`+0300`), iga kirje saab
+  `<category>` sildi (alarühm, nt `Riik - Ministeeriumid`) ja kirjelduses on
+  **Valdkond** rida.
+- **STATUS.md näitab isikkooseisu muutusi** – `archive.sh` loeb
+  `exports/roster-muudatused.json`-ist muutunud lehed ja märgib need „Kogu
+  arhiiv" tabelis 👥 indikaatoriga (legend viitab ISIKKOOSEIS-MUUDATUSED.md-le).
+- **Suunaarvud ei näita enam eksitavaid nulle** – kui eelmise hetktõmmise
+  allalaadimine suuna (lisandus/lahkus) arvutamiseks on praegusega identne
+  (Wayback teenib samalt ajatemplilt nüüd teistsugust sisu), jäetakse suund
+  teadmata, mitte ei kuvata „lisandus 0, lahkus 0". Sama arvu piires toimuv
+  muutus kuvatakse selgesõnaliselt **„koosseis vahetus"**; ajaloolised
+  vastuolulised kanded normaliseeritakse laadimisel.
+- **Koondgrupid tuletatakse alarühmast** – `master.txt` ei kasutanud
+  sõnaselget `# === X ===` koondgrupi taset, mistõttu `STATUS.md` kuvas mõttetut
+  „Muud allikad" vahetaset ja `coverage.json` oli tühi. Nüüd tuletatakse
+  koondgrupp alarühma tee **esimesest ` - ` segmendist** (nt `Riik`, `Maakonnad`)
+  nii `archive.sh`-s kui `coverage_report.py`-s.
+- **`healthy_streak` ei nulli enam osalisi jookse** – „Osaline – ajapiirang"
+  (825+ URL-i ei mahu ühte jooksu) loetakse nüüd tervislikuks, kui tõrkeid ei
+  olnud; varem hoidis `QUEUED > 0` streak'i alatiseks nullis.
+- **Meedia/ignoreeritud lehed koristatakse baasist** – `read_all_watched_urls`
+  jätab nüüd vahele meediaväljaanded ja `IGNORED_DOMAINS`, nii et aegunud
+  baasikanded (nt meedia, mida enam ei kontrollita) eemaldatakse prügikoristusega.
+- **archive.today peegelduse töövoog** – uus `.github/workflows/mirror-archive-today.yml`
+  käivitab `mirror_archive_today.sh` `workflow_dispatch`-iga (limit/delay/failid
+  sisendid, logi artefaktina). Peegeldus on endiselt best-effort ega mõjuta
+  põhipipeline'i.
+- **`master.txt` struktuur korrastatud** – päästekeskused (Põhja/Lõuna/Ida/Lääne)
+  on nüüd maakondade all (`Maakonnad - [maakond] - Maakondlik - Pääste - ...`,
+  analoogselt politsei prefektuuridega; keskaparaat jääb `Riik` alla) ning
+  politsei prefektuuride/jaoskondade allüksused on hierarhiliselt grupeeritud
+  (büroo → talitus → grupp) URL-i teekonna järgi.
+- **GitHub Pagesi veebivaade täiendatud** – iga lehe juures 👥 märk, kui
+  isikkooseis on muutunud viimase **7 päeva** jooksul, ning puu rühma nimele
+  klõps avab/sulgeb nüüd rühma (mitte ei ava web.archive.org linki); rühma enda
+  leht kuvatakse rühma sees lehena.
+- **Eemaldatud kasutamata `rfc822()`** – asendati funktsiooniga `rfc822_local`
+  (RSS-i EET-ajas kuvamiseks).
+
+- **Ööpäevane arhiveerimistsükkel (kalendripäeva ankur)** – `archive.sh`
+  arhiveerib nüüd iga lehe ööpäevas täpselt ühe korra. Tsükkel on ankurdatud
+  UTC kalendripäevale (mitte libisevale 24 h aknale), nii et ükski leht ei jää
+  triivi tõttu vahele isegi siis, kui nimekiri jookseb läbi kauem kui ööpäev.
+  Jooks jätkab eelmise poolelijäänud tööst ("vanim-enne") ja lõpetab kohe, kui
+  kõik lehed on 100% läbi proovitud; töövoog käivitub **3× ööpäevas**
+  (`41 1,9,17 * * *`).
+- **Rohelised snapid püsivad rohelisena 24 h** – uus `FRESH_WINDOW`
+  (vaikimisi 86 400 s = 24 h). Aruanded ja GitHub Pagesi vaade loevad lehe
+  "värskelt salvestatuks" (roheliseks) seni, kuni viimane edukas koopia on
+  sellest aknast noorem – mitte ainult käesolevas jooksus tehtud. Nii ei lähe
+  esimese jooksu snapid teise jooksu järel enam kohe kollaseks, kui nimekiri
+  jaguneb mitme jooksu vahel.
+- **Isikkooseisu tuvastus on nüüd jätkuv ja tõrkekindlam** –
+  `detect_isikkooseis.py` jätab vahele lehed, mille praegune hetktõmmis on juba
+  baasis (`roster-baseline.tsv`), ja võtab järgmises jooksus sealt edasi.
+  `http_get` kordab ajutisi tõrkeid kasvava taganemisega ning `RateLimiter`
+  sai kaitselüliti: pärast mitut järjestikust tõrget (nt Waybacki
+  "Connection refused") tehakse pikem paus (vaikimisi 300 s), et mitte põletada
+  kogu jooksu eelarvet maas oleva serveri pihta.
+- **Isikkooseisu tuvastus kasutab API-võtit ja rahulikku päringutempot** –
+  Wayback Machine soft-banib liiga kiire anonüümse kliendi (see paistab
+  "Connection refused", error 111). Seetõttu saadab `detect_isikkooseis.py`
+  nüüd IA `LOW`-autentimispäise (`IA_ACCESS_KEY` / `IA_SECRET_KEY` – samad
+  võtmed, mida kasutab `archive.sh`) ja töövoog käivitab selle
+  `--workers 1 --delay 4.0` (≈15 päringut/min). Võtmete puudumisel või
+  aegumisel langeb skript automaatselt anonüümsele režiimile.
+- **Jooks ei lähe enam punaseks väikese jääkpartii pärast** – `archive.sh`
+  tervisekontroll (`exit 1`) käivitub nüüd ainult siis, kui KOGU aktiivne
+  nimekiri vajas arhiveerimist ja ükski snapshot ei õnnestunud ega jäänud
+  järjekorda. Kui vaid üksikud eelmiste jooksude jäägid ebaõnnestuvad ajutiselt
+  (nt Waybacki rate-limit), jääb jooks roheliseks ja need lehed proovitakse
+  järgmises jooksus uuesti. Lisaks logib `poll_capture_once` nüüd SPN2
+  `status: error` põhjuse, et sellised juhtumid oleksid logist diagnoositavad.
+- **Isikkooseisu tuvastus: curl-fallback, fail-fast ja nähtavad õnnestumised** –
+  kui urllib saab Waybackilt `Connection refused` (error 111), proovib
+  `detect_isikkooseis.py` nüüd sama päringut esimesel katsel **curl-iga** (sama
+  transport, mida kasutab `archive.sh`) ning logib, kui curl läbi saab. Kui ka
+  curl ebaõnnestub, **ei korrata katset ega jääda kaitselüliti pausile** –
+  `Connection refused` on IP-bloki sümptom, mitte hetkeline kõikumine, nii et
+  kasutud kordused põletasid varem kogu jooksu eelarve (üks jooks jõudis vaid
+  31/785 leheni). Lisaks prindib skript nüüd iga õnnestunud lehe kohta
+  `✓ <nimetus>`, sest varem olid logis näha ainult tõrked.
+- **Isikkooseisu tuvastust ei tehta meediaväljaannetele** – `snapshots.csv`
+  sai uue `alarühm` veeru ning `detect_isikkooseis.py` jätab vaikimisi vahele
+  lehed, mille alarühm sisaldab `Meedia` (uudised, tele/raadio, ajakirjad).
+  Meedia toimetus ei ole personalinimekiri, mida projekt jälgiks. Vajadusel
+  saab meedia taas sisse lülitada lipuga `--include-media`.
+- **Üks edukas tuvastusjooks lehe kohta ööpäevas (UTC kalendripäeva ankur)** –
+  `detect_isikkooseis.py` jätab nüüd vahele lehed, millel on juba **täna**
+  (UTC kalendripäev) üks edukas kontroll tehtud (baseline'i
+  `viimane_kontroll_iso`) – sama kalendripäeva ankur nagu `archive.sh`
+  arhiveerimistsüklis, mitte libisev 24 h aken. Lisaks kehtib sama hetktõmmise
+  idempotentsus. Nii ei laeta juba tehtud lehti uuesti alla, kui töövoog käib
+  päevas mitu korda.
+- **Isikkooseisu tuvastuse töökindlus ja vaadeldavus** –
+  `detect_isikkooseis.py` sai mitu täiendust: TLS-kätluse tõrked (nt
+  "handshake operation timed out") ebaõnnestuvad nüüd kiiresti nagu
+  `Connection refused`; HTTP 403 loetakse ajutiseks ja proovitakse uuesti;
+  korduskatse taganemisele lisati jitter; iga lehe katsele kehtib ajaeelarve
+  (vaikimisi 90 s); checkpoint salvestatakse nüüd ka aja järgi (iga 5 min,
+  mitte ainult iga 25 lehe järel); CDX-tulemused pannakse vahemällu
+  `state/roster-cdx-cache.tsv` (AINULT URL-id ja ajatemplid – isikuandmeid ei
+  salvestata); lõpus trükitakse ja kirjutatakse GITHUB_STEP_SUMMARY-sse
+  veatüüpide arvestus. Töövoog toetab nüüd ka valikulist `HTTPS_PROXY`/
+  `HTTP_PROXY` secretit, et Wayback päringud ei läheks GitHubi datacenter-IP-lt.
+- **Detect-jobi ajaeelarve 75 min → 300 min** – GitHubi 6 h limiit kehtib
+  job-ile, mitte tervele töövoole, seega detect ei pea olema eraldi töövoog, et
+  saada mitu tundi. `--max-runtime` tõsteti 4200 → 14400 s (4 h), nii et üks
+  detect-jooks jõuab ~700-leheküljelise nimekirja lõpuni (varem jäi 75 minuti
+  jooksul ~361 lehe peale pooleli).
+- **Isikkooseisu tuvastuse tervisehoiatused** – detect on töövoos
+  `continue-on-error`, mistõttu selle vaikne seiskumine võis jääda märkamatuks.
+  Nüüd kirjutab `detect_isikkooseis.py` GitHub Actions'i `::warning::`
+  annotatsiooni, kui tööd oli oodata aga ühtki lehte ei töödeldud, või kui üle
+  poole töödeldud lehtedest ebaõnnestus.
+
 - **`master.txt` hierarhiline ümberstruktureerimine** – kogu nimekiri on nüüd
   kahe juurharu (`Riik` ja `Maakonnad`) all, sorteeritud riigi
   toimepidevuse/julgeoleku vaatest kahanevalt; politsei prefektuurid on
@@ -633,6 +522,83 @@ standardit.
   taastumisel.
 
 ### Parandatud
+
+- **Ajakava järelevalve: `stale-run` Issue ei sulgunud automaatselt.** Sulgeva
+  sammu tingimus nõudis `active == '0'` (ühtegi käimasolevat/järjekorras jooksu),
+  kuid ajakava + väline ajastaja hoiavad jooksusid pidevalt (active 1–2) – seega
+  jäi hoiatus-Issue avatuks ka siis, kui andmed olid värsked ja viimane lõpetatud
+  jooks õnnestus. Tingimus on nüüd `data_stale == '0' && last_conclusion ==
+  'success'` (ilma `active` nõudeta), nii et Issue suletakse järgmisel
+  järelevalvejooksul automaatselt.
+- **Arhiveerimise loendurid (2026-12-26):** `archive.sh` taastamiskatse
+  (`RETRY_ONCE`) kutsus `record_result` uuesti ilma eelmise katse panust
+  tühistamata → sama URL loendati kaks korda. Tagajärg: `FAILED`/`QUEUED`
+  koondloendurid ja `URL_STATS` (eluea õnnestumine) topeltkasvasid ning
+  „viimase jooksu õnnestumine" ja STATUS.md KPI-d olid valed (nt 9 unikaalset
+  ebaõnnestunud lehte kuvati 18-na, PCT 91% vs tegelik ~96%). Lisatud
+  `url_stats_undo` ja retry tühistab eelmise katse nii loenduris kui
+  URL_STATS-is.
+- **Valdkondlikud RSS-voogud (www-alias):** `read_status_lookup` tagastab nüüd
+  ka `www.`-ta normaliseeritud URL-i aliase. Vana ajakirje URL, mis erineb
+  `snapshots.csv` omast (nt `https://fin.ee/kontakt` vs
+  `https://www.fin.ee/kontakt`), ei jäänud enam valdkondlikust voost välja
+  (varasemalt 84+76=160 kirjet 161-st, nüüd 161/161).
+- **Testide kõrvalmõju:** `tests/test_build_api.py` `test_main_writes_outputs`
+  ei andnud `--trend-state`/`--watchlist-log` temp-radasid, mistõttu test
+  kirjutas üle reaalse `state/archive-trend.tsv`. Nüüd kasutab temp-faile.
+- **Isikkooseisu tuvastus:**
+  - `roster_extract.py`: uus struktuuritasand **`tier_ametnik`** – politsei.ee ja
+    rescue.ee kontaktilehtede `/ametnik/<nimi.slug>` lingid (varem tuvastati
+    neil lehtedel 0–2 isikut, tegelikult 10–26). Masinloetavates allikates
+    lubatakse nüüd ka 4–5-osalisi nimesid (`clean_name(max_tokens=5)`).
+  - `roster_extract.py`: e-posti ankru tasand ei lisa enam nime külge osakonna/
+    programmi nime („Ave Perve Finants” → „Ave Perve”).
+  - `detect_isikkooseis.py`: RSS- ja JSON-voo kirje **põhilink viib Waybacki
+    arhiveeritud koopiale** (mitte originaallehele) – feed-lugeja eelvaatepäring
+    ei lähe originaalserveri vastu; originaal-link jääb kirjeldusse.
+- **Arhiveerimise töökindlus (GitHub Actions):**
+  - `archive.sh`: `MAX_RUNTIME` 20000 → **18000 s** (5 h), jobi limiit 330 min;
+    olek kirjutatakse **kontrollpunktina iga 30 min** (`CHECKPOINT_INTERVAL`).
+  - `verify_snapshots.py` tõsteti arhiveerimise kriitiliselt teelt eraldi töövoo
+    jobi **`verify-snapshots`** (best-effort, `continue-on-error`); vahemälu
+    salvestatakse jooksvalt iga 25 kontrolli järel.
+  - `archive` ja `detect-isikkooseis` commit-sammud käivituvad ka `cancelled()`
+    korral; detect commit kasutab `git add -A`, mis katab ka valdkondlikud
+    RSS-vood (`exports/roster-*.xml`).
+  - Pärast bot-commit'i käivitatakse **GitHub Pages deploy eraldi
+    `workflow_dispatch`-iga** (`gh workflow run pages.yml`), sest
+    `GITHUB_TOKEN`-iga push ei käivita uusi töövooge (varem ei uuenenud
+    veebivaade pärast 21.12).
+- **Veebivaade (`site/index.html`):** **Asutused** vahekaardil on klikitavad
+  kõik asutused (ka need, kellel isikkooseisu muudatusi pole – vaade avaneb
+  `asutused.json`-ist) ja **Sündmused** vahekaardil viib kirje pealkiri Waybacki
+  ajalukku (`parseAtom` loeb nüüd Atom `<link>`-i). Parandatud ka vahekaartide
+  ühendus: `wire()` registreeris varem ainult kolm vahekaarti, mistõttu
+  **Sündmused** ja **Asutused** nupud ei reageerinud klikile. Võrdlusaknas on
+  nüüd kummagi paneeli peal **laadimisindikaator** („Laen…”) ja **eraldi
+  uuestilaadimise nupud** („↻ Laadi „enne” uuesti” / „↻ Laadi „pärast” uuesti”) –
+  saab laadida ainult ühe paneeli, mitte mõlemat korraga.
+- **README:** lisatud märge kavandatava küberturvalisuse ja IT ministeeriumi
+  kohta (detsember 2026; ei kujuta endast kinnitatud ametlikku fakti).
+- **Testid:** +5 uut ühikutesti; kokku 338.
+
+- **Isikkooseisu muudatuste järjekord** – `ISIKKOOSEIS-MUUDATUSED.md` ja
+  `roster-muudatused.xml` järjestatakse nüüd sündmuse aja (`snapshot_parast_iso`)
+  järgi, mitte tuvastusaja järgi: varem olid osa kirjeid kuupäevatabelis vales kohas.
+- **RSS-i `pubDate`** on sündmuse aeg, mitte tuvastusaeg (tuvastus lisatakse
+  kirjeldusse ainult siis, kui see erineb päevast).
+- **RSS-i kanali metaandmed** – lisatud `pubDate`, `ttl`, `managingEditor`,
+  `copyright`, `generator`, `docs` ja kanalitasandi kategooriad; kirje pealkiri
+  sisaldab nüüd kuupäeva ja muutuse suurust (`20.12.2026 · Viljandi Linnavalitsus:
+  koosseis 76 → 75 (−1)`), kirjetel on teine kategooria (`muutus:koosseis` /
+  `muutus:ametikohad`) filtreerimiseks.
+- **STATUS.md** – olekute legend, valdkondade kiirviited ja ankrud, ISO-UTC
+  genereerimisaeg ning masinloetavate eksportide lingid kiirtööriistade tabelis.
+- **GitHub Actionsi minutid** – `sonarcloud.yml` ja `test.yml` ei käivitu enam
+  automaatsete andmecommitide peale (`paths-ignore`), mis säästab kuni 6
+  SonarCloudi analüüsi päevas.
+- **GitHub Pages deploy** käivitub nüüd ka ekspordifailide muutumisel (varem ainult
+  `site/**` muutumisel).
 
 - **`archive.sh` HTML/XML eskeipimine** – `html_escape` ja `xml_escape` ei
   maskeerinud `<`, `>`, `"` ega `'` õigesti (bash'i `${var//&/&lt;}` tõlgendas
@@ -697,6 +663,33 @@ standardit.
   `upload-artifact` käivitub nüüd `failure()` **või** `cancelled()` korral,
   nii et 350-minutilise timeout'i (või käsitsi katkestamise) tõttu pooleli
   jäänud jooksu tulemused ei kao enam jäädavalt.
+
+### Turvalisus
+
+- **`pr_url_check.py`: argument injection kaitse** (SonarCloud
+  `pythonsecurity:S8705`, High). Varem läks PR-i baasharu nimi (`--base`) ja
+  failinimed otse `git diff` käsule. SonarCloudi taint-analüüs ei loe
+  regulaaravaldisega valideerimist „puhastajaks”, seega muudeti disaini nii, et
+  **kasutaja sisend ei jõua üldse `subprocess`-i argumentideni**:
+  1. lubatud ref-nimed (`HEAD`, `main`, `master`, `origin/main`, `origin/master`)
+     on **konstandid** (`REF_LITERALS`) – käsule antakse tabelist saadud literaal,
+     mitte parameeter; tundmatu ref → tühi tulemus, käsku ei käivitata;
+  2. lubatud failinimed on samuti konstandid (`SAFE_FILES`: `master.txt`,
+     `community.txt`) ja kontrollitakse, et fail on kettal olemas;
+  3. `git diff` saab lisaks ainult `git rev-parse`/`merge-base` väljundit
+     (valideeritud hex-SHA, `SHA_RE`) pärast `--` eraldajat.
+  Rea `subprocess.run` juures on lisaks `# NOSONAR` koos põhjendusega (kaitse on
+  disaini tasemel). Lisatud 7 testi (sh päris git-hoidlaga).
+
+- **k-anonüümsus ja julgeoleku-/jõustruktuuride väikeüksuste välistamine**
+  isikkooseisu tuvastuses (`detect_isikkooseis.py`). Lahter avaldatakse nüüd
+  ainult siis, kui nii „enne" kui „pärast" sisaldavad vähemalt
+  `K_ANONYMITY = 5` isikut; julgeoleku-/jõustruktuuride alarühmad
+  (`Jõustruktuurid ja staabid`, `Politsei`, `Pääste`) jäetakse vaikimisi
+  võrdlusest ja avaldamisest välja kõrgema lävega `SECURITY_MIN_ROSTER = 15`.
+  See välistab kaudse isikute tuvastamise väikestes üksustes ja vähendab
+  operatiivse personaliinfo avalikuks tuleku riski. Dokumentatsioon on
+  ajakohastatud (README, OIGUSLIK-ANALUUS.md, wiki).
 
 ## [1.1.0] - 2026-12-09
 

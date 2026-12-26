@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/changes-by-day.schema.json",
+  "title": "Eesti veebiarhiiv – muudatused päevade kaupa (exports/changes-by-day.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "kokku",
+    "paevad"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": [
+        "eesti-veebiarhiiv/changes-by-day"
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kokku": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "paevad": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "paev",
+          "muutusi"
+        ],
+        "properties": {
+          "paev": {
+            "type": "string"
+          },
+          "muutusi": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

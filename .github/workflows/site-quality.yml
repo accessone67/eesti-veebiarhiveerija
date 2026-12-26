@@ -9,6 +9,10 @@ name: Saidi kvaliteet (ligipääsetavus + Lighthouse)
 # laaditakse artefaktidena üles (lighthouse-report.html jt).
 
 on:
+  # Iga nädal (teisipäeviti 06:27 UTC): kvaliteediskoor ei vanane, kui saiti ei
+  # muudeta – muidu jääks `state/site-quality.json` kuudeks muutumatuks.
+  schedule:
+    - cron: '27 6 * * 2'
   push:
     branches: [main]
     paths:

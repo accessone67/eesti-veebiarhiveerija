@@ -54,6 +54,7 @@ jobs:
                    exports/roster-muudatused.json exports/roster-muudatused.xml \
                    exports/roster-muudatused.csv exports/feed.json exports/events.xml \
                    exports/index.json exports/asutused.json exports/link-rot.json \
+                   exports/changes-by-day.json \
                    exports/koosseis-ajajoon.json exports/weekly-digest.md \
                    exports/weekly-digest.md exports/badge.json exports/summary.json \
                    exports/trend.json exports/watchlist.json exports/dns-status.json \

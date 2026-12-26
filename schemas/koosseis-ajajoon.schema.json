@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/koosseis-ajajoon.schema.json",
+  "title": "Eesti veebiarhiiv – koosseisu ajajoon (exports/koosseis-ajajoon.json)",
+  "type": "object",
+  "required": [
+    "generated_at_utc",
+    "kirjeldus",
+    "asutused"
+  ],
+  "properties": {
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "kirjeldus": {
+      "type": "string"
+    },
+    "asutused": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "punktid"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "punktid": {
+            "type": "array",
+            "items": {
+              "type": "array"
+            }
+          }
+        }
+      }
+    }
+  }
+}

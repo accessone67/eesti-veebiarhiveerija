@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/coverage.schema.json",
+  "title": "Eesti veebiarhiiv – katvus (exports/coverage.json)",
+  "type": "object",
+  "required": [
+    "kokku",
+    "pohikategooriad",
+    "top_domeenid"
+  ],
+  "properties": {
+    "kokku": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pohikategooriad": {
+      "type": "object"
+    },
+    "top_domeenid": {
+      "type": "array",
+      "items": {
+        "type": "array"
+      }
+    }
+  }
+}

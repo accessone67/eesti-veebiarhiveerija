@@ -57,21 +57,23 @@ käsitsi haldamist pole vaja.
 >   „👥 muutunud (7 p)” lüliti. Filter on **URL-is** (`?q=politsei&olek=…`), seega
 >   on iga vaade jagatav lingina. Otsingutulemused tuuakse automaatselt nähtavale.
 > - **Asutuse vaade** – klõpsa muudatuste vahekaardil asutuse nimel ja näed selle
->   asutuse kõiki muutusi ja arhiiviseisu ühes aknas (püsiv link `#asutus/<nimi>`).
+>   asutuse kõiki muutusi ja arhiiviseisu ühes aknas (püsiv link `#asutus/<nimi>`,
+>   asutuse aknas ka „🔗 Kopeeri asutuse link” nupp).
 >   **Kõik asutused on klikitavad** ka **Asutused** vahekaardil (ka need, kellel
 >   isikkooseisu muudatusi pole – vaade avaneb asutused.json registrist).
 > - **Sündmused** – arhiivisündmused (ümbersuunamised, peatatud lingid, DNS-i
 >   kadumised) on klikitavad ja viivad Waybacki ajaloo vaatesse.
-> - **Muutuste vahekaart** – ajaline filter (24 h / 7 p / 30 p), muutuse liik
->   (👥 koosseis / 📋 ametikohad) ja otsing; iga kirje näitab suunda
->   (📈 kasv · 📉 kahanemine · 🔁 vahetus).
+> - **Muutuste vahekaart** – ajaline filter (24 h / 7 p / 30 p / kogu ajalugu / vaba
+>   kuupäevavahemik), muutuse liik (👥 koosseis / 📋 ametikohad / 📅 sündmused) ja
+>   otsing; iga kirje näitab suunda (📈 kasv · 📉 kahanemine · 🔁 vahetus);
+>   vaatelüliti **☰ Kaardid / ▦ Tabel**.
 > - **Statistika** – katvus valdkondade kaupa, enim jälgitud domeenid, maakondade
 >   ülevaade, jooksude ajalugu (0% õnnestunud jooksud on eraldi esile tõstetud).
 > - **Mugavus** – tume/hele režiim (järgib süsteemi eelistust, valik salvestatakse),
 >   CSV- ja **JSON-eksport** praegustest filtreeritud tulemustest („⬇ CSV” ·
 >   „⬇ JSON”), trükkimiseks kohandatud stiil, andmete värskuse indikaator (hoiatab,
 >   kui andmed on üle 36 h vanad), klaviatuuriga navigeeritav puu ja ekraanilugeja
->   sildid.
+>   sildid; suurte tabelite puhul „Näita rohkem” (vaikimisi 200 rida).
 > - **Kopeeri viide (Markdown)** – iga muudatuse juures nupp „📋”, mis kopeerib
 >   valmis viite (asutus, kuupäev, arhiveeritud koopia + originaalleht) – mõeldud
 >   ajakirjanikule artiklisse kopeerimiseks.
@@ -188,7 +190,7 @@ käsitsi haldamist pole vaja.
 | 🗂️ Valdkondlikud RSS-voogud | [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) · [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) |
 | 🗓️ **Nädala kokkuvõte** | [weekly-digest.md](exports/weekly-digest.md) · [kõigi perioodide arhiiv](digests/README.md) (`digests/2026-W52.md`, `digests/2026-12.md`, …) · [Issue'd](https://github.com/accessone67/eesti-veebiarhiveerija/issues?q=label%3Aweekly-digest) |
 | ⏸️ Peatatud lingid (link rot) | [link-rot.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/link-rot.json) |
-| 🗓️ **Kuukokkuvõte ja väljaanne** | [Väljaanded (Release'id)](https://github.com/accessone67/eesti-veebiarhiveerija/releases) · [monthly-digest.md](exports/monthly-digest.md) |
+| 🗓️ **Kuukokkuvõte ja väljaanne** | [Väljaanded (Release'id)](https://github.com/accessone67/eesti-veebiarhiveerija/releases) · `exports/monthly-digest.md` (tekib iga kuu 1. kuupäeval) |
 | 🔍 **Kuidas ise kontrollida** | [kontrolli.html](https://accessone67.github.io/eesti-veebiarhiveerija/kontrolli.html) · [verify_autorsus.sh](verify_autorsus.sh) |
 | 🌐 Domeenide DNS-seis | [dns-status.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/dns-status.json) |
 | 📈 Aegread (kasv, link rot, jooksud) | [trend.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/trend.json) |
@@ -213,17 +215,34 @@ veebivaatega): `https://accessone67.github.io/eesti-veebiarhiveerija/data/<fail>
 | [`exports/roster-muudatused.json`](exports/roster-muudatused.json) | Isikkooseisu muudatuste kumulatiivne register | [`schemas/roster-muudatused.schema.json`](schemas/roster-muudatused.schema.json) |
 | [`exports/status.json`](exports/status.json) | Arhiivi hetkeseis, viimane jooks, järgmine kontroll | [`schemas/status.schema.json`](schemas/status.schema.json) |
 | [`exports/link-rot.json`](exports/link-rot.json) | Peatatud lingid koos peatamise ajaga | [`schemas/link-rot.schema.json`](schemas/link-rot.schema.json) |
-| [`exports/feed.json`](exports/feed.json) | JSON Feed 1.1 muudatustest | – |
+| [`exports/feed.json`](exports/feed.json) | JSON Feed 1.1 muudatustest | [`schemas/feed.schema.json`](schemas/feed.schema.json) |
 | [`exports/roster-<valdkond>.xml`](exports/) | Valdkondlikud RSS-voogud (`roster-riik.xml`, `roster-maakonnad.xml`) | – |
-| [`exports/koosseis-ajajoon.json`](exports/koosseis-ajajoon.json) | Isikute arv ajas asutuse kohta (ainult k-anonüümsuse läve ületavad arvud) | – |
+| [`exports/koosseis-ajajoon.json`](exports/koosseis-ajajoon.json) | Isikute arv ajas asutuse kohta (ainult k-anonüümsuse läve ületavad arvud) | [`schemas/koosseis-ajajoon.schema.json`](schemas/koosseis-ajajoon.schema.json) |
+| [`exports/changes-by-day.json`](exports/changes-by-day.json) | Muudatuste arv päevade kaupa (kuumakaardi andmed API-le) | [`schemas/changes-by-day.schema.json`](schemas/changes-by-day.schema.json) |
 | [`exports/trend.json`](exports/trend.json) | Aegread: lehtede arv valdkondade kaupa, peatatud lingid, jooksude õnnestumine | [`schemas/trend.schema.json`](schemas/trend.schema.json) |
 | [`exports/summary.json`](exports/summary.json) | Koondarvud (märgiste ja noscript-vaate jaoks) | [`schemas/summary.schema.json`](schemas/summary.schema.json) |
 | [`exports/badge.json`](exports/badge.json) | shields.io „endpoint” märgis (uueneb ise iga jooksuga) | [`schemas/badge.schema.json`](schemas/badge.schema.json) |
 | [`exports/dns-status.json`](exports/dns-status.json) | Kas domeenid resolvivad (NXDOMAIN = kadunud domeen) | [`schemas/dns-status.schema.json`](schemas/dns-status.schema.json) |
-| [`exports/watchlist.json`](exports/watchlist.json) | Nimekirja muudatused: lisandus/eemaldus | – |
+| [`exports/watchlist.json`](exports/watchlist.json) | Nimekirja muudatused: lisandus/eemaldus | [`schemas/watchlist.schema.json`](schemas/watchlist.schema.json) |
 
 Igas JSON-failis on väli `schema_version` – tarbija saab formaadi muutumisel
 varakult reageerida. Skeemidele vastavust kontrollitakse CI-s (`tests/test_schemas.py`).
+
+Näited (ilma autentimiseta):
+
+```bash
+# Kõigi lehtede hetkeseis
+curl -s https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv | head
+
+# Arhiivi status ja järgmine kontroll
+curl -s https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/status.json | jq '{run_status, next_check_eest, last_run}'
+
+# Isikkooseisu muudatused (JSON)
+curl -s https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.json | jq '.items | length'
+
+# Sama GitHub Pages'i kaudu (sama-origin veebivaatega)
+curl -s https://accessone67.github.io/eesti-veebiarhiveerija/data/changes-by-day.json
+```
 
 ## Mis on Internet Archive?
 

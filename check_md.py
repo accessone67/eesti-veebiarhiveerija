@@ -105,7 +105,8 @@ def check_file(path: str, size_limit: int = DEFAULT_SIZE_LIMIT,
 
 
 def default_files() -> list[str]:
-    files = ["STATUS.md", "ISIKKOOSEIS-MUUDATUSED.md", "exports/weekly-digest.md"]
+    files = ["STATUS.md", "ISIKKOOSEIS-MUUDATUSED.md", "SISUKORD.md",
+             "exports/weekly-digest.md"]
     files += sorted(glob.glob("arhiiv/*.md"))
     files += sorted(glob.glob("digests/*.md"))
     spec = sorted(glob.glob("exports/monthly-digest.md"))

@@ -35,6 +35,11 @@ PAIRS = [
     ("trend.schema.json", "exports/trend.json"),
     ("dns-status.schema.json", "exports/dns-status.json"),
     ("summary.schema.json", "exports/summary.json"),
+    ("coverage.schema.json", "exports/coverage.json"),
+    ("koosseis-ajajoon.schema.json", "exports/koosseis-ajajoon.json"),
+    ("watchlist.schema.json", "exports/watchlist.json"),
+    ("feed.schema.json", "exports/feed.json"),
+    ("changes-by-day.schema.json", "exports/changes-by-day.json"),
 ]
 
 

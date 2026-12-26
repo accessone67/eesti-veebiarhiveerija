@@ -245,6 +245,30 @@ def append_daily_series(path: str, row: dict, day: str) -> list[dict]:
     return rows
 
 
+def build_changes_by_day(roster_path: str) -> dict:
+    """Muudatuste päevaagregaat (exports/changes-by-day.json) – kuumakaardi andmed."""
+    days: dict[str, int] = {}
+    if roster_path and os.path.isfile(roster_path):
+        try:
+            with open(roster_path, encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            data = {}
+        for it in data.get("items", []):
+            if it.get("staatus") != "muutus":
+                continue
+            iso = str(it.get("snapshot_parast_iso") or it.get("avastatud_utc") or "")
+            day = iso[:10]
+            if len(day) == 10 and day[4] == "-":
+                days[day] = days.get(day, 0) + 1
+    return {
+        "schema": "eesti-veebiarhiiv/changes-by-day",
+        "schema_version": SCHEMA_VERSION,
+        "kokku": sum(days.values()),
+        "paevad": [{"paev": k, "muutusi": v} for k, v in sorted(days.items())],
+    }
+
+
 def build_trend(rows: list[dict], runs: list[dict]) -> dict:
     """Aegread: lehtede arv valdkondade kaupa + peatatud lingid + jooksude õnnestumine."""
     paevad = [r["paev"] for r in rows]
@@ -580,10 +604,12 @@ def main() -> int:
     trend = build_trend(rows, read_run_series(args.runs))
 
     watchlist = build_watchlist(args.watchlist_log)
+    changes_by_day = build_changes_by_day(args.roster)
     for name, payload in (("index.json", index), ("asutused.json", asutused),
                           ("link-rot.json", link_rot), ("summary.json", summary),
                           ("badge.json", badge), ("trend.json", trend),
-                          ("watchlist.json", watchlist)):
+                          ("watchlist.json", watchlist),
+                          ("changes-by-day.json", changes_by_day)):
         path = os.path.join(args.out_dir, name)
         tmp = path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:

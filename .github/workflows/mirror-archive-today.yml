@@ -10,6 +10,10 @@ name: archive.today peegeldamine
 # ebaõnnestub, ei tohi see kunagi mõjutada Waybacki arhiveerimise tervist.
 
 on:
+  # Iga nädal (laupäev 03:17 UTC) piiratud, best-effort peegeldus – hoiab
+  # archive.today koopiad värskena; käsitsi dispatch saab endiselt kõik/rohkem.
+  schedule:
+    - cron: '17 3 * * 6'
   workflow_dispatch:
     inputs:
       limit:
@@ -45,8 +49,8 @@ jobs:
 
       - name: Peegelda URL-id archive.today-sse
         env:
-          MIRROR_LIMIT: ${{ inputs.limit }}
-          MIRROR_DELAY: ${{ inputs.delay }}
+          MIRROR_LIMIT: ${{ inputs.limit || '10' }}
+          MIRROR_DELAY: ${{ inputs.delay || '30' }}
           LINKS_FILES: ${{ inputs.files }}
         run: bash mirror_archive_today.sh
 

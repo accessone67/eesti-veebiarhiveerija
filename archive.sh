@@ -362,9 +362,6 @@ declare -A SNAP_VERIFY_DELETED=()  # url -> "wayback_ts<TAB>checked_iso" (Waybac
 declare -a ORDERED_URLS=()  # URL-id faili ilmumise järjekorras (deterministlik esitus)
 declare -A FAIL_SET=()      # url -> inimloetav põhjus (selle jooksu tõrked)
 declare -A QUEUE_SET=()     # url -> 1 (järjekorda jäänud)
-declare -a R_FAIL=()        # "file<TAB>url<TAB>põhjus"
-declare -a R_QUEUED=()      # "file<TAB>url"
-declare -a R_RETRIES=()     # "url<TAB>tulemus"
 declare -a COMMENT_OUT=()
 declare -a EVENTS=()        # "iso_utc<TAB>event<TAB>file<TAB>url<TAB>detail" (uusimad ees)
 declare -a HISTORY_ROWS=()  # jooksu ajalugu kronoloogilises järjekorras
@@ -1011,7 +1008,6 @@ record_result() {
       QUEUED=$((QUEUED + 1))
       CIRCUIT_FAILURES=0
       QUEUE_SET["${url}"]=1
-      R_QUEUED+=("${file}"$'\t'"${url}")
       RETRY_ONCE+=("${url}")
       ;;
     4)
@@ -1022,7 +1018,6 @@ record_result() {
       reason=$(human_reason)
       FAIL_SET["${url}"]="${reason}"
       url_stats_add "${url}" 0
-      R_FAIL+=("${file}"$'\t'"${url}"$'\t'"${reason}")
       ;;
     2)
       FAILED=$((FAILED + 1))
@@ -1030,7 +1025,6 @@ record_result() {
       reason=$(human_reason)
       FAIL_SET["${url}"]="${reason}"
       url_stats_add "${url}" 0
-      R_FAIL+=("${file}"$'\t'"${url}"$'\t'"${reason}")
       n="${FAILCOUNT[$url]:-0}"
       n=$((10#$n + 1))
       FAILCOUNT["${url}"]=$n
@@ -1047,7 +1041,6 @@ record_result() {
       reason=$(human_reason)
       FAIL_SET["${url}"]="${reason}"
       url_stats_add "${url}" 0
-      R_FAIL+=("${file}"$'\t'"${url}"$'\t'"${reason}")
       if (( G_COUNT == 1 )); then
         CIRCUIT_FAILURES=0
         n="${FAILCOUNT[$url]:-0}"
@@ -2866,11 +2859,9 @@ retry_dead_links() {
         # Taastatud link on nüüd taas aktiivne – kanna aktiivsete hulka, et
         # lõpp-puhastus ei kustutaks selle LAST_OK kirjet.
         ACTIVE_URLS["${url}"]="${f}"
-        R_RETRIES+=("${url}"$'\t'"taastatud")
         add_event "RECOVERED" "${f}" "${url}" "link töötab taas – taastatud automaatselt"
       else
         DEAD["${url}"]=$((now))
-        R_RETRIES+=("${url}"$'\t'"taastatud, kuid failis ei leitud kommentaari")
       fi
     else
       reason=$(clean_err "${G_ERR:-teadmata põhjus}")
@@ -2881,7 +2872,6 @@ retry_dead_links() {
         DEAD["${url}"]=$((now))
         STILL_DEAD=$((STILL_DEAD + 1))
       fi
-      R_RETRIES+=("${url}"$'\t'"ei tööta: ${reason}")
     fi
 
     smart_sleep "${DELAY}"

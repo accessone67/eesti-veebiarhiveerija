@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessone67.github.io/eesti-veebiarhiveerija/schemas/watchlist.schema.json",
+  "title": "Eesti veebiarhiiv – nimekirjade muudatused (exports/watchlist.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "kokku",
+    "sundmused"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": [
+        "eesti-veebiarhiiv/watchlist"
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kokku": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sundmused": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "iso",
+          "sundmus",
+          "url"
+        ],
+        "properties": {
+          "iso": {
+            "type": "string"
+          },
+          "sundmus": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "nimi": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

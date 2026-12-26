@@ -16,6 +16,18 @@ LibreOffice).
 > asutused (ka need, kellel muudatusi pole) ning **Sündmused** viivad Waybacki
 > ajalukku.
 
+## Veebivaate võimalused
+
+- **Otsing ja filtrid** — asutus, domeen või aadress; filter on URL-is, seega vaade on jagatav lingina.
+- **Muutused** — ajavahemik (24 h / 7 p / 30 p / kogu ajalugu), **vaba kuupäevavahemik** („Alates” / „Kuni”), muutuse liik (👥 koosseis / 📋 ametikohad / 📅 sündmused) ja otsing.
+- **„📋 Kopeeri viide”** — kopeerib valmis Markdown-viite (asutus, kuupäev, arhiveeritud koopia + originaalleht) artiklisse kopeerimiseks.
+- **„🖼 Võrdle kõrvuti”** — kaks Wayback Machine'i koopiat kõrvuti; kummagi paneeli peal **laadimisindikaator** ja **eraldi uuestilaadimise nupud** („↻ enne” / „↻ pärast”).
+- **„⬇ CSV” ja „⬇ JSON”** — praegustest filtreeritud tulemustest eksport (Arhiiv / Muutused / Asutused).
+- **„🔗 Kopeeri vaate link”** — jagatav link kehtivate filtritega; **„🔗 Kopeeri asutuse link”** asutuse aknas (`#asutus/<slug>`).
+- **Valdkondlikud RSS-lingid saidil** — „RSS (riik)” ja „RSS (maakonnad)”.
+- **Sündmused** ja **Asutused** — kirjed on klikitavad (sündmused → Waybacki ajalugu, asutused → asutuse aken).
+- **Otseteed ja mugavus** — `/` viib aktiivse vahekaardi otsingusse, `↓`/`↑` liigub tulemustes, `Esc` tühjendab filtrid; tume/hele režiim, `?lang=en`, PWA/offline.
+
 ## Töövoog 1 — Vaiksete muudatuste ja kustutamiste leidmine 2 minutiga
 
 1. **Ava reaalajas aruanne:** mine aadressile
