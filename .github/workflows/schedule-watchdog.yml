@@ -479,7 +479,12 @@ jobs:
           exit 1
 
       - name: Sulge hoiatus-Issue (andmed on värsked ja jooks õnnestus)
-        if: steps.age.outputs.data_stale == '0' && steps.age.outputs.active == '0' && steps.age.outputs.last_conclusion == 'success'
+        # NB! EI nõua `active == '0'`: kuna ajakava + väline ajastaja hoiavad
+        # jooksusid pidevalt (in_progress + pending = active 1-2), ei olnud
+        # active kunagi 0 ja hoiatus-Issue jäi igavesti avatuks, kuigi andmed
+        # olid värsked ja viimane lõpetatud jooks õnnestus. Piisab, kui andmed
+        # on värsked (`data_stale == '0'`) ja viimane lõpetatud jooks õnnestus.
+        if: steps.age.outputs.data_stale == '0' && steps.age.outputs.last_conclusion == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           LAST_FINISHED: ${{ steps.age.outputs.last_finished }}

@@ -10,6 +10,13 @@ standardit.
 
 ### Parandatud
 
+- **Ajakava järelevalve: `stale-run` Issue ei sulgunud automaatselt.** Sulgeva
+  sammu tingimus nõudis `active == '0'` (ühtegi käimasolevat/järjekorras jooksu),
+  kuid ajakava + väline ajastaja hoiavad jooksusid pidevalt (active 1–2) – seega
+  jäi hoiatus-Issue avatuks ka siis, kui andmed olid värsked ja viimane lõpetatud
+  jooks õnnestus. Tingimus on nüüd `data_stale == '0' && last_conclusion ==
+  'success'` (ilma `active` nõudeta), nii et Issue suletakse järgmisel
+  järelevalvejooksul automaatselt.
 - **Arhiveerimise loendurid (2026-12-26):** `archive.sh` taastamiskatse
   (`RETRY_ONCE`) kutsus `record_result` uuesti ilma eelmise katse panust
   tühistamata → sama URL loendati kaks korda. Tagajärg: `FAILED`/`QUEUED`
