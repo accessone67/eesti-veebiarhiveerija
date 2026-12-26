@@ -1,5 +1,4 @@
 # iso_utc<TAB>status<TAB>dur_sec<TAB>success<TAB>total<TAB>pct<TAB>auth
-2026-12-12T17:59:58Z	Täielik	964	0	18	0	1
 2026-12-12T19:36:24Z	Täielik	1038	0	18	0	1
 2026-12-12T20:27:10Z	Täielik	983	0	18	0	1
 2026-12-13T22:09:17Z	Osaline – ajapiirang	20002	383	407	94	1
@@ -27,5 +26,6 @@
 2026-12-23T23:41:27Z	Osaline – ajapiirang	18220	331	367	90	1
 2026-12-24T09:00:36Z	Osaline – ajapiirang	18571	335	345	97	1
 2026-12-24T15:53:42Z	Osaline – ajapiirang	18079	323	333	96	1
-2026-12-25T05:07:43Z	Osaline – ajapiirang	18094	326	336	97	1
-2026-12-25T18:14:46Z	Täielik	17890	489	510	95	1
+2026-12-24T22:20:13Z	Täielik	8700	158	176	89	1
+2026-12-25T12:27:55Z	Osaline – ajapiirang	18278	264	279	94	1
+2026-12-26T00:36:15Z	Osaline – ajapiirang	18170	419	427	98	1
