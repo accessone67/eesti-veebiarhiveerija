@@ -61,13 +61,14 @@ jobs:
   # 1) Arhiveerimine – põhitöö (dedupe + Waybacki hetktõmmised + commit/push).
   #    Isikkooseisu tuvastus on siit TEADLIKULT välja tõstetud omaette jobi,
   #    et tuvastuse aeglane võrk / ebaõnnestumised ei tarbiks selle jobi
-  #    350-minutilist eelarvet ega katkestaks arhiveerimistulemuste commit'imist.
+  #    330-minutilist eelarvet ega katkestaks arhiveerimistulemuste commit'imist.
   archive:
     runs-on: ubuntu-latest
     timeout-minutes: 330   # jookseb ~312 min; 330 annab puhvri ja kiire "fail fast"
     permissions:
       contents: write
       issues: write
+      actions: write        # gh workflow run pages.yml (GitHub Pages deploy)
     steps:
       - name: Lae repositoorium alla
         id: checkout
@@ -110,7 +111,7 @@ jobs:
         run: python3 build_api.py
 
       - name: Committi ja pushi arhiveerimise tulemused
-        # `cancelled()` on siin oluline: kui 350-minutiline timeout katkestab
+        # `cancelled()` on siin oluline: kui 330-minutiline timeout katkestab
         # archive'i jobi enne commit'i, tuleb senine olek (state/, exports/,
         # STATUS.md) ikkagi ära committida – muidu kaob terve jooksu töö ja
         # järgmine jooks teeb sama töö uuesti, sattudes lõputusse
@@ -181,8 +182,23 @@ jobs:
             exit 1
           fi
 
+      - name: Käivita GitHub Pages uuendus
+        # NB! github-actions[bot] commit'id (GITHUB_TOKEN) EI käivita push'i
+        # peale uusi töövooge (GitHubi rekursioonikaitse). Seetõttu tuleb Pages
+        # deploy (pages.yml) siit ERALDI workflow_dispatch'iga käivitada –
+        # muidu jääb veebivaade vanaks (nii juhtus 21.–24.12).
+        if: (success() || failure() || cancelled()) && steps.checkout.outcome == 'success' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh workflow run pages.yml --ref "${{ github.ref_name }}"; then
+            echo "GitHub Pages deploy käivitatud."
+          else
+            echo "::warning::Pages deploy käivitamine ebaõnnestus (pages.yml)."
+          fi
+
       - name: Varunda artefaktid (ebaõnnestunud/katkestatud jooks)
-        # `cancelled()` katab ka juhu, kus 350-minutiline timeout katkestab jobi
+        # `cancelled()` katab ka juhu, kus 330-minutiline timeout katkestab jobi
         # enne commit'i/push'i – muidu jääksid selle jooksu tulemused lihtsalt kaotsi.
         if: (failure() || cancelled()) && steps.checkout.outcome == 'success'
         uses: actions/upload-artifact@v7
@@ -243,6 +259,7 @@ jobs:
     permissions:
       contents: write
       issues: write
+      actions: write        # gh workflow run pages.yml (GitHub Pages deploy)
     if: inputs.dry_run != true
     steps:
       - name: Lae repositoorium alla (värskeim seis)
@@ -355,6 +372,21 @@ jobs:
           if (( pushed != 1 )); then
             echo "::error::git push ebaõnnestus pärast 3 katset."
             exit 1
+          fi
+
+      - name: Käivita GitHub Pages uuendus
+        # Detect committib isikkooseisu väljundid (exports/roster-*.json/xml,
+        # state/roster-timeline.tsv) – ka need peavad veebivaatesse jõudma.
+        # `gh workflow run` on vajalik, sest GITHUB_TOKEN-iga tehtud push ei
+        # käivita uusi töövooge (GitHubi rekursioonikaitse).
+        if: (success() || failure() || cancelled()) && steps.checkout.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh workflow run pages.yml --ref "${{ github.ref_name }}"; then
+            echo "GitHub Pages deploy käivitatud."
+          else
+            echo "::warning::Pages deploy käivitamine ebaõnnestus (pages.yml)."
           fi
 
       - name: Varunda isikkooseisu artefaktid (ebaõnnestunud/katkestatud jooks)

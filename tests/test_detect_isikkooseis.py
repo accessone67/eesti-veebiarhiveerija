@@ -549,6 +549,12 @@ class RenderTest(unittest.TestCase):
         self.assertIn("<channel>", rss)
         self.assertIn("<item>", rss)
         self.assertIn("Riigikohus", rss)
+        # Põhilink = Waybacki koopia (mitte originaalleht), et lugeja
+        # eelvaatepäring ei läheks originaalserveri vastu.
+        self.assertIn(
+            "<link>https://web.archive.org/web/20260102000000/https://naide.ee</link>", rss)
+        # Originaal-link on kirjelduses endiselt alles.
+        self.assertIn("Originaal:", rss)
 
     def test_render_rss_no_items(self):
         rss = detect.render_rss({"items": [], "hoiatused": {}}, "https://naide.ee/feed", "https://github.com/x/y")
@@ -611,7 +617,9 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(len(feed["items"]), 1)
         it = feed["items"][0]
         self.assertEqual(it["id"], "abc123")
-        self.assertEqual(it["url"], "https://naide.ee")
+        # Põhilink = Waybacki arhiveeritud koopia (mitte originaalleht), et
+        # feed-lugeja eelvaatepäring ei läheks originaalserveri vastu.
+        self.assertEqual(it["url"], "https://web.archive.org/web/20260102000000/https://naide.ee")
         self.assertIn("Riigikohus", it["title"])
         self.assertEqual(it["date_published"], "2026-01-02T00:00:00Z")
 

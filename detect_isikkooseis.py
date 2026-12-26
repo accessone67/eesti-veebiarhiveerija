@@ -1879,6 +1879,7 @@ def _item_pub_dt(it: dict, fallback: datetime) -> datetime:
 
 def _item_title(it: dict) -> str:
     """Lugejas kuvatav pealkiri: kuupäev · asutus: muutus koos suunaga."""
+
     dt = _item_pub_dt(it, datetime.now(timezone.utc))
     date_str = estonian_time(dt).strftime("%d.%m.%Y")
     if it.get("muutus") == "koosseis":
@@ -1886,6 +1887,20 @@ def _item_title(it: dict) -> str:
     else:
         what = "ametikohad muutusid (%d isikut)" % int(it.get("isikuid_parast") or 0)
     return "%s · %s: %s" % (date_str, it.get("asutus") or it.get("nimetus") or "?", what)
+
+
+def _item_link(it: dict, status: dict | None) -> str:
+    """Kirje põhilink: Waybacki arhiveeritud koopia (MITTE originaalleht).
+
+    RSS/JSON-lugejad teevad lingi lehele lisa-päringu (nt og:image eelvaade),
+    seega ei tohi põhilink olla originaalserver – Waybacki lehe varad on
+    archive.orgi hostitud ja originaali vastu päringut ei teki. Originaal-link
+    on kirjelduses („Originaal: …") endiselt alles.
+    """
+    return (it.get("snapshot_parast_url")
+            or it.get("snapshot_enne_url")
+            or (status or {}).get("ava_url")
+            or it.get("final_url") or "")
 
 
 def _item_tags(it: dict, valdkond: str) -> list[str]:
@@ -2048,10 +2063,13 @@ def render_rss(history: dict, feed_url: str, repo_url: str,
         lines += [
             "    <item>",
             "      <title>%s</title>" % xml_escape(_item_title(it)),
-            # Kirje põhilink viib ORIGINAALLEHELE (asutuse leht), mitte Waybacki
-            # ümbrisele – nii avaneb RSS-lugejas asjakohane sisu, mitte
-            # web.archive.org leht. Waybacki koopiad on kirjelduses eraldi.
-            "      <link>%s</link>" % xml_escape(it.get("final_url") or ""),
+            # Kirje põhilink viib Waybacki arhiveeritud koopiale, MITTE
+            # originaallehele. Põhjus: RSS-lugejad teevad lingi lehele
+            # lisa-päringu (nt og:image eelvaatepilt) – originaalserverit ei
+            # tohi koormata ja WayBacki lehe varad on archive.orgi hostitud,
+            # seega ei teki päringut originaali vastu. Originaal-link on
+            # kirjelduses ("Originaal: …") endiselt olemas.
+            "      <link>%s</link>" % xml_escape(_item_link(it, status)),
             "      <guid isPermaLink=\"false\">%s</guid>" % xml_escape(it.get("id") or ""),
         ]
         # Valdkondlik liigitus (nt 'Riik - Ministeeriumid') + muutuse liik RSS-i
@@ -2095,7 +2113,10 @@ def render_json_feed(history: dict, feed_url: str, repo_url: str,
         pub = _item_pub_dt(it, now)
         out_items.append({
             "id": it.get("id") or "",
-            "url": it.get("final_url") or "",
+            # Põhilink = Waybacki arhiveeritud koopia (nagu RSS-is), mitte
+            # originaalleht – JSON Feed lugejad teevad lingi lehele samuti
+            # eelvaatepildi päringu. Originaal on content_html-is alles.
+            "url": _item_link(it, status),
             "title": _item_title(it),
             "content_html": body_html,
             # Lühikokkuvõte (üherealine) hoiab feedi kompaktse; täis-HTML on

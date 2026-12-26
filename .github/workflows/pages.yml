@@ -12,6 +12,8 @@ on:
       - 'exports/**'
       - 'master.txt'
       - 'community.txt'
+      - 'ISIKKOOSEIS-MUUDATUSED.md'
+      - 'STATUS.md'
       - 'state/archive-history.tsv'
       - 'state/roster-timeline.tsv'
       - '.github/workflows/pages.yml'

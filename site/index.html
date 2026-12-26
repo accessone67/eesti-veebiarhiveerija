@@ -690,6 +690,7 @@
       org_changes: "muutusi registris", org_last_copy: "viimane koopia",
       org_success: "õnnestumine", org_series: "Koosseisu ajajoon",
       org_series_none: "Ajajoon koguneb (esimene punkt lisatud hiljuti).",
+      org_no_changes: "Selle asutuse isikkooseisus ei ole muudatusi tuvastatud.",
       theme_title: "Hele/tume režiim", err_load: "Andmete laadimine ebaõnnestus"
     },
     en: {
@@ -749,6 +750,7 @@
       org_changes: "changes in register", org_last_copy: "last copy",
       org_success: "success rate", org_series: "Staff count timeline",
       org_series_none: "Timeline is filling up (first point added recently).",
+      org_no_changes: "No staff roster changes detected for this organisation.",
       theme_title: "Light/dark mode", err_load: "Failed to load data"
     }
   };
@@ -914,10 +916,12 @@
     try {
       var doc = new DOMParser().parseFromString(xmlText, "text/xml");
       doc.querySelectorAll("entry").forEach(function (en) {
+        var linkEl = en.querySelector("link");
         items.push({
           title: (en.querySelector("title") || {}).textContent || "",
           pubDate: (en.querySelector("updated") || {}).textContent || "",
-          desc: (en.querySelector("content") || en.querySelector("summary") || {}).textContent || ""
+          desc: (en.querySelector("content") || en.querySelector("summary") || {}).textContent || "",
+          link: linkEl ? (linkEl.getAttribute("href") || "") : ""
         });
       });
     } catch (e) {}
@@ -1450,6 +1454,16 @@
     var org = orgIndex[slug];
     var modal = document.getElementById("orgModal");
     if (!org) {
+      // Asutus, millel isikkooseisu muudatusi pole, orgIndex-is ei ole –
+      // otsi asutused.json registrist (kõik jälgitavad lehed), et vaade
+      // ikkagi avaneks (varem oli selline asutus mitteklikitav).
+      var match = null;
+      asutusedData.forEach(function (o) {
+        if (!match && slugify(o.nimi || "") === slug) match = o;
+      });
+      if (match) org = { name: match.nimi || "", items: [], url: match.url || "" };
+    }
+    if (!org) {
       modal.hidden = true;
       return;
     }
@@ -1497,7 +1511,7 @@
     }
 
     document.getElementById("orgBody").innerHTML =
-      seriesHtml + '<p>' + links.join(' · ') + '</p>' + (rows || '<div class="empty">' + esc(t("no_results")) + '</div>');
+      seriesHtml + '<p>' + links.join(' · ') + '</p>' + (rows || '<div class="empty">' + esc(t("org_no_changes")) + '</div>');
     modal.hidden = false;
     document.getElementById("orgClose").focus();
   }
@@ -1895,7 +1909,9 @@
       html += evs.slice(0, 60).map(function (e) {
         var d = new Date(e.pubDate || "");
         var when = isNaN(d.getTime()) ? "" : d.toLocaleString(LANG === "et" ? "et-EE" : "en-GB");
-        return '<div class="change-item"><div class="ct">' + esc(e.title || "?") + '</div>' +
+        var titleHtml = esc(e.title || "?");
+        if (e.link) titleHtml = '<a href="' + esc(e.link) + '" target="_blank" rel="noopener">' + titleHtml + '</a>';
+        return '<div class="change-item"><div class="ct">' + titleHtml + '</div>' +
           (when ? '<div class="cd">' + esc(when) + '</div>' : "") +
           '<div class="cb">' + (e.desc || "") + '</div></div>';
       }).join("");
