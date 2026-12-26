@@ -154,6 +154,10 @@
     flex: 1 1 240px; min-width: 180px; padding: 8px 12px; font-size: .92rem;
     border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink);
   }
+  .toolbar input[type="date"] {
+    padding: 8px 10px; font-size: .86rem; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--ink);
+  }
   .toolbar select, .toolbar button {
     padding: 8px 10px; font-size: .86rem; border: 1px solid var(--line); border-radius: 8px;
     background: var(--surface); color: var(--ink); cursor: pointer;
@@ -449,6 +453,8 @@
         <button id="viewTabel" type="button" aria-pressed="false" data-i18n="view_table">▦ Tabel</button>
       </div>
       <button id="btnCsv" type="button" title="Laadi filtreeritud tulemused CSV-na alla" data-i18n="csv">⬇ CSV</button>
+      <button id="btnJson" type="button" title="Laadi filtreeritud tulemused JSON-ina alla" data-i18n="json">⬇ JSON</button>
+      <button id="btnShare" type="button" data-share="1" title="Kopeeri selle vaate link" data-i18n="share_view">🔗 Kopeeri vaate link</button>
       <button id="btnPrint" type="button" title="Prindi see vaade" data-i18n="print">🖨 Prindi</button>
     </div>
     <div class="summary" id="summary" role="status" aria-live="polite"></div>
@@ -478,8 +484,14 @@
       </select>
       <label class="sr-only" for="searchMuutused">Otsi muudatustest</label>
       <input id="searchMuutused" type="search" placeholder="Otsi asutust…" autocomplete="off" spellcheck="false" data-i18n-ph="search_orgs">
+      <label class="sr-only" for="fAlates">Alates</label>
+      <input id="fAlates" type="date" title="Alates (kuupäev)" aria-label="Alates">
+      <label class="sr-only" for="fKuni">Kuni</label>
+      <input id="fKuni" type="date" title="Kuni (kuupäev)" aria-label="Kuni">
       <span class="spacer"></span>
       <button id="btnCsvMuutused" type="button" title="Laadi muudatused CSV-na alla">⬇ CSV</button>
+      <button id="btnJsonMuutused" type="button" title="Laadi muudatused JSON-ina alla" data-i18n="json">⬇ JSON</button>
+      <button id="btnShareMuutused" type="button" data-share="1" title="Kopeeri selle vaate link" data-i18n="share_view">🔗 Kopeeri vaate link</button>
     </div>
     <div class="meta" id="changesMeta"></div>
     <div id="changesBody"></div>
@@ -505,6 +517,8 @@
       </select>
       <span class="spacer"></span>
       <button id="btnCsvAsutused" type="button" data-i18n="csv">⬇ CSV</button>
+      <button id="btnJsonAsutused" type="button" title="Laadi asutused JSON-ina alla" data-i18n="json">⬇ JSON</button>
+      <button id="btnShareAsutused" type="button" data-share="1" title="Kopeeri selle vaate link" data-i18n="share_view">🔗 Kopeeri vaate link</button>
     </div>
     <div class="meta" id="asutusedMeta"></div>
     <div id="asutusedBody"></div>
@@ -692,7 +706,10 @@
       search_placeholder: "Otsi asutust, domeeni või aadressi…",
       all_states: "Kõik olekud", state_fresh: "🟢 Värskelt salvestatud",
       state_stale: "🟡 Eelmine koopia", state_fail: "🔴 Ajutine tõrge",
-      all_categories: "Kõik valdkonnad", roster_toggle: "👥 Muutunud (7 p)", csv: "⬇ CSV",
+      all_categories: "Kõik valdkonnad", roster_toggle: "👥 Muutunud (7 p)", csv: "⬇ CSV", json: "⬇ JSON",
+      share_view: "🔗 Kopeeri vaate link", cite: "Kopeeri viide (Markdown)", cite_source: "Eesti avaliku veebi arhiiv",
+      date_from: "Alates", date_to: "Kuni",
+      cite_archive: "arhiveeritud koopia", cite_original: "originaalleht",
       expand_all: "Laienda kõik", collapse_all: "Sulge kõik",
       changes_title: "Isikkooseisu muudatused", all_time: "Kogu ajalugu",
       last_24h: "Viimased 24 h", last_7d: "Viimased 7 päeva", last_30d: "Viimased 30 päeva",
@@ -755,7 +772,10 @@
       search_placeholder: "Search organisation, domain or URL…",
       all_states: "All states", state_fresh: "🟢 Freshly saved",
       state_stale: "🟡 Previous copy", state_fail: "🔴 Temporary failure",
-      all_categories: "All categories", roster_toggle: "👥 Changed (7 d)", csv: "⬇ CSV",
+      all_categories: "All categories", roster_toggle: "👥 Changed (7 d)", csv: "⬇ CSV", json: "⬇ JSON",
+      share_view: "🔗 Copy view link", cite: "Copy citation (Markdown)", cite_source: "Estonian public web archive",
+      date_from: "From", date_to: "To",
+      cite_archive: "archived copy", cite_original: "original page",
       expand_all: "Expand all", collapse_all: "Collapse all",
       changes_title: "Staff register changes", all_time: "All time",
       last_24h: "Last 24 h", last_7d: "Last 7 days", last_30d: "Last 30 days",
@@ -818,7 +838,7 @@
     var lt = document.getElementById("langToggle");
     if (lt) lt.textContent = (LANG === "et") ? "ET" : "EN";
   }
-  var muutusedFilter = { aeg: "", liik: "", q: "" };
+  var muutusedFilter = { aeg: "", liik: "", q: "", alates: "", kuni: "" };
   var orgIndex = {};
 
   // ---------- abifunktsioonid ----------
@@ -1431,17 +1451,33 @@
     var now = Date.now();
     var q = (muutusedFilter.q || "").trim().toLowerCase();
     var maxDays = muutusedFilter.aeg ? +muutusedFilter.aeg : 0;
+    var alates = muutusedFilter.alates ? new Date(muutusedFilter.alates + "T00:00:00") : null;
+    var kuni = muutusedFilter.kuni ? new Date(muutusedFilter.kuni + "T23:59:59") : null;
     var all = rosterItems.concat(eventsItems.map(function (e) {
       return { asutus: e.title || "Sündmus", muutus: "sündmus", title: e.title, desc: e.desc, pubDate: e.pubDate };
     }));
     var filtered = all.filter(function (it) {
       var d = itemDate(it);
       if (maxDays && d && (now - d.getTime()) > maxDays * 86400000) return false;
+      if (alates && (!d || d < alates)) return false;
+      if (kuni && (!d || d > kuni)) return false;
       if (muutusedFilter.liik && (it.muutus || "") !== muutusedFilter.liik) return false;
       if (q && (String(it.asutus || it.title || "") + " " + (it.final_url || it.link || "")).toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
     return { all: all, filtered: filtered };
+  }
+  // Markdown-viide ajakirjanikule (kopeeritakse lõikelauda).
+  function citationText(it) {
+    var name = it.asutus || it.nimetus || it.title || "";
+    var d = itemDate(it);
+    var date = d ? d.toLocaleDateString("et-EE") : "";
+    var wb = it.snapshot_parast_url || it.snapshot_enne_url || it.link || "";
+    var orig = it.final_url || it.url || "";
+    var bits = ["**" + name + "**", t("cite_source") + (date ? " (" + date + ")" : "")];
+    if (wb) bits.push("[" + t("cite_archive") + "](" + wb + ")");
+    if (orig) bits.push("[" + t("cite_original") + "](" + orig + ")");
+    return bits.join(" — ");
   }
   function renderChanges() {
     var body = document.getElementById("changesBody");
@@ -1449,6 +1485,8 @@
       esc(t("changes_count")) + ': <b>' + rosterItems.length + '</b> · ' +
       '<a href="' + repoUrl + '/blob/main/ISIKKOOSEIS-MUUDATUSED.md" target="_blank" rel="noopener">Kumulatiivne logi</a> · ' +
       '<a href="' + rawBase + 'exports/roster-muudatused.xml" target="_blank" rel="noopener">RSS</a> · ' +
+      '<a href="' + rawBase + 'exports/roster-riik.xml" target="_blank" rel="noopener">RSS (riik)</a> · ' +
+      '<a href="' + rawBase + 'exports/roster-maakonnad.xml" target="_blank" rel="noopener">RSS (maakonnad)</a> · ' +
       '<a href="' + rawBase + 'exports/feed.json" target="_blank" rel="noopener">JSON Feed</a> · ' +
       '<a href="' + rawBase + 'exports/roster-muudatused.csv" target="_blank" rel="noopener">CSV</a>';
 
@@ -1479,15 +1517,17 @@
         var name = it.asutus || it.title || "(tundmatu)";
         var slug = slugify(name);
         var head = it.muutus === "sündmus"
-          ? '<span>' + esc(name) + '</span>'
-          : '<button type="button" class="linklike" data-org="' + esc(slug) + '">' + esc(name) + '</button>' + deltaPill(it);
+          ? '<span>' + hl(name, muutusedFilter.q) + '</span>'
+          : '<button type="button" class="linklike" data-org="' + esc(slug) + '">' + hl(name, muutusedFilter.q) + '</button>' + deltaPill(it);
         var shareUrl = pageUrl + (pageUrl.indexOf("?") === -1 ? "?" : "&") + "lang=" + LANG + "#muudatus/" + (it.id || "");
         var copyBtn = it.id ? ' <button type="button" class="copybtn" data-copy="' + esc(shareUrl) + '" title="' +
           esc(t("copy_link")) + '">🔗</button>' : "";
         var cmpBtn = (it.snapshot_enne_url || it.snapshot_parast_url) ? ' <button type="button" class="copybtn" data-compare="1" data-enne="' +
           esc(it.snapshot_enne_url || "") + '" data-parast="' + esc(it.snapshot_parast_url || "") +
           '" data-title="' + esc(name) + '" title="' + esc(t("compare_button")) + '">🖼</button>' : "";
-        html += '<div class="change-item" id="' + esc(it.id || "") + '"><div class="ct">' + head + copyBtn + cmpBtn + '</div>' +
+        var citeBtn = it.muutus !== "sündmus" ? ' <button type="button" class="copybtn" data-cite="' + esc(citationText(it)) +
+          '" title="' + esc(t("cite")) + '" aria-label="' + esc(t("cite")) + '">📋</button>' : "";
+        html += '<div class="change-item" id="' + esc(it.id || "") + '"><div class="ct">' + head + copyBtn + cmpBtn + citeBtn + '</div>' +
           (when ? '<div class="cd">' + esc(when) + (d ? ' · ' + esc(relTime(d.toISOString())) : '') + '</div>' : '') +
           '<div class="cb">' + changeBodyHtml(it) + '</div></div>';
       });
@@ -1531,13 +1571,20 @@
     if (rec && rec.ava_koopia_url) links.push('<a href="' + esc(rec.ava_koopia_url) + '" target="_blank" rel="noopener">Ava viimane koopia</a>');
     if (rec && rec.vordle_url) links.push('<a href="' + esc(rec.vordle_url) + '" target="_blank" rel="noopener">Võrdle muudatusi</a>');
     if (rec && rec.ajalugu_url) links.push('<a href="' + esc(rec.ajalugu_url) + '" target="_blank" rel="noopener">Kogu ajalugu</a>');
+    // Kui rec puudub või ajalugu-URL puudub (nt asutused.json registrist avatud
+    // asutus), anna ikkagi otselink Waybacki ajalukku.
+    if (!(rec && rec.ajalugu_url) && org.url) {
+      links.push('<a href="https://web.archive.org/web/*/' + esc(org.url) + '" target="_blank" rel="noopener">Kogu ajalugu (Wayback)</a>');
+    }
     links.push('<a href="' + esc(org.url || "#") + '" target="_blank" rel="noopener">Originaalleht</a>');
 
     var rows = org.items.map(function (it) {
       var dd = itemDate(it);
       var when = dd ? dd.toLocaleDateString("et-EE") : "";
+      var cite = it.muutus !== "sündmus"
+        ? ' <button type="button" class="copybtn" data-cite="' + esc(citationText(it)) + '" title="' + esc(t("cite")) + '">📋</button>' : "";
       return '<div class="change-item"><div class="ct">' + deltaPill(it) +
-        '<span style="color:var(--muted);font-weight:400">' + esc(when) + '</span></div>' +
+        '<span style="color:var(--muted);font-weight:400">' + esc(when) + '</span>' + cite + '</div>' +
         '<div class="cb">' + changeBodyHtml(it) + '</div></div>';
     }).join("");
 
@@ -2229,6 +2276,35 @@
     downloadCsv("isikkooseisu-muudatused.csv", rows);
   }
 
+  // ---------- JSON-eksport ----------
+  function downloadJson(filename, data) {
+    var blob = new Blob([JSON.stringify(data, null, 2) + "\n"],
+      { type: "application/json;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+  function exportArchiveJson() {
+    downloadJson("eesti-veebiarhiiv-filtreeritud.json", view.map(function (r) {
+      return {
+        nimetus: r.nimetus, url: r.url, final_url: r.final_url,
+        valdkond: (r.group && r.group.top) || r.kategooria, alarühm: r.alarühm,
+        olek: r.olek, ajatempel_eesti: r.ajatempel_eesti,
+        onnestumine_protsent: r.onnestumine_protsent, ava_koopia_url: r.ava_koopia_url,
+        isikkooseis_muutus_7p: isRecentChange(r.final_url || r.url)
+      };
+    }));
+  }
+  function exportChangesJson() {
+    downloadJson("isikkooseisu-muudatused.json", changeList().filtered);
+  }
+  function exportAsutusedJson() {
+    downloadJson("eesti-veebiarhiiv-asutused.json", asutusedData);
+  }
+
   // ---------- vahekaardid ----------
   function setSection(s, opts) {
     section = s;
@@ -2265,6 +2341,8 @@
     if (filters.rosterOnly) p.set("muutunud", "1");
     if (muutusedFilter.aeg) p.set("aeg", muutusedFilter.aeg);
     if (muutusedFilter.liik) p.set("liik", muutusedFilter.liik);
+    if (muutusedFilter.alates) p.set("alates", muutusedFilter.alates);
+    if (muutusedFilter.kuni) p.set("kuni", muutusedFilter.kuni);
     var qs = p.toString();
     var hash = "#" + section;
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + hash);
@@ -2277,6 +2355,8 @@
     if (p.get("muutunud") === "1") { filters.rosterOnly = true; document.getElementById("fRoster").setAttribute("aria-pressed", "true"); }
     if (p.get("aeg")) { muutusedFilter.aeg = p.get("aeg"); document.getElementById("fAjavahemik").value = muutusedFilter.aeg; }
     if (p.get("liik")) { muutusedFilter.liik = p.get("liik"); document.getElementById("fMuutuseLiik").value = muutusedFilter.liik; }
+    if (p.get("alates")) { muutusedFilter.alates = p.get("alates"); document.getElementById("fAlates").value = muutusedFilter.alates; }
+    if (p.get("kuni")) { muutusedFilter.kuni = p.get("kuni"); document.getElementById("fKuni").value = muutusedFilter.kuni; }
 
     var h = location.hash.replace(/^#/, "");
     if (h.indexOf("asutus/") === 0) {
@@ -2336,6 +2416,8 @@
         ["Snapshots CSV", rawBase + "exports/snapshots.csv"],
         ["Muudatuste RSS", rawBase + "exports/events.xml"],
         ["Isikkooseisu RSS", rawBase + "exports/roster-muudatused.xml"],
+        ["Isikkooseisu RSS (riik)", rawBase + "exports/roster-riik.xml"],
+        ["Isikkooseisu RSS (maakonnad)", rawBase + "exports/roster-maakonnad.xml"],
         ["Isikkooseisu JSON Feed", rawBase + "exports/feed.json"],
         ["Muudatused CSV", rawBase + "exports/roster-muudatused.csv"],
         ["Katvus JSON", rawBase + "exports/coverage.json"]
@@ -2408,11 +2490,15 @@
       afterFilterChange();
     });
     document.getElementById("btnCsv").addEventListener("click", exportArchiveCsv);
+    document.getElementById("btnJson").addEventListener("click", exportArchiveJson);
     document.getElementById("btnCsvMuutused").addEventListener("click", exportChangesCsv);
+    document.getElementById("btnJsonMuutused").addEventListener("click", exportChangesJson);
 
-    document.getElementById("fAjavahemik").addEventListener("change", function (e) { muutusedFilter.aeg = e.target.value; renderChanges(); });
-    document.getElementById("fMuutuseLiik").addEventListener("change", function (e) { muutusedFilter.liik = e.target.value; renderChanges(); });
-    document.getElementById("searchMuutused").addEventListener("input", function (e) { muutusedFilter.q = e.target.value; renderChanges(); });
+    document.getElementById("fAjavahemik").addEventListener("change", function (e) { muutusedFilter.aeg = e.target.value; renderChanges(); syncUrl(); });
+    document.getElementById("fMuutuseLiik").addEventListener("change", function (e) { muutusedFilter.liik = e.target.value; renderChanges(); syncUrl(); });
+    document.getElementById("searchMuutused").addEventListener("input", function (e) { muutusedFilter.q = e.target.value; renderChanges(); syncUrl(); });
+    document.getElementById("fAlates").addEventListener("change", function (e) { muutusedFilter.alates = e.target.value; renderChanges(); syncUrl(); });
+    document.getElementById("fKuni").addEventListener("change", function (e) { muutusedFilter.kuni = e.target.value; renderChanges(); syncUrl(); });
 
     document.getElementById("expandAll").addEventListener("click", function () { setAll(true); });
     document.getElementById("collapseAll").addEventListener("click", function () { setAll(false); });
@@ -2448,6 +2534,7 @@
       renderAsutused();
     });
     document.getElementById("btnCsvAsutused").addEventListener("click", exportAsutusedCsv);
+    document.getElementById("btnJsonAsutused").addEventListener("click", exportAsutusedJson);
     document.getElementById("asutusedBody").addEventListener("click", function (e) {
       var th = e.target.closest ? e.target.closest("th[data-osort]") : null;
       if (th) {
@@ -2461,11 +2548,15 @@
       if (btn) openOrg(btn.getAttribute("data-org"));
     });
 
-    // Lõikelaud (kopeeri link) – delegeeritud
+    // Lõikelaud (kopeeri link / viide / vaate link) – delegeeritud
     document.addEventListener("click", function (e) {
-      var btn = e.target.closest ? e.target.closest("[data-copy]") : null;
-      if (!btn) return;
-      copyText(btn.getAttribute("data-copy"), btn);
+      if (!e.target.closest) return;
+      var btn = e.target.closest("[data-copy]");
+      if (btn) { copyText(btn.getAttribute("data-copy"), btn); return; }
+      var cite = e.target.closest("[data-cite]");
+      if (cite) { copyText(cite.getAttribute("data-cite"), cite); return; }
+      var share = e.target.closest("[data-share]");
+      if (share) { copyText(location.href, share); return; }
     });
 
     // Kiirklahvid: "/" otsingusse, ↓/↑ liikumine tulemustes, Esc tühjendab
@@ -2474,8 +2565,11 @@
       var typing = tag === "input" || tag === "textarea" || tag === "select";
       if (e.key === "/" && !typing) {
         e.preventDefault();
-        setSection("arhiiv", { silent: true });
-        var si = document.getElementById("search");
+        // "/" viib aktiivse vahekaardi otsinguvälja (Muutused/Asutused oma otsing).
+        var sid = section === "muutused" ? "searchMuutused"
+          : (section === "asutused" ? "searchAsutused" : "search");
+        if (section !== "muutused" && section !== "asutused") setSection("arhiiv", { silent: true });
+        var si = document.getElementById(sid);
         si.focus(); si.select();
         return;
       }

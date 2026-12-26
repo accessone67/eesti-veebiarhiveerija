@@ -61,9 +61,20 @@ käsitsi haldamist pole vaja.
 > - **Statistika** – katvus valdkondade kaupa, enim jälgitud domeenid, maakondade
 >   ülevaade, jooksude ajalugu (0% õnnestunud jooksud on eraldi esile tõstetud).
 > - **Mugavus** – tume/hele režiim (järgib süsteemi eelistust, valik salvestatakse),
->   CSV-eksport praegustest filtreeritud tulemustest, trükkimiseks kohandatud stiil,
->   andmete värskuse indikaator (hoiatab, kui andmed on üle 36 h vanad),
->   klaviatuuriga navigeeritav puu ja ekraanilugeja sildid.
+>   CSV- ja **JSON-eksport** praegustest filtreeritud tulemustest („⬇ CSV” ·
+>   „⬇ JSON”), trükkimiseks kohandatud stiil, andmete värskuse indikaator (hoiatab,
+>   kui andmed on üle 36 h vanad), klaviatuuriga navigeeritav puu ja ekraanilugeja
+>   sildid.
+> - **Kopeeri viide (Markdown)** – iga muudatuse juures nupp „📋”, mis kopeerib
+>   valmis viite (asutus, kuupäev, arhiveeritud koopia + originaalleht) – mõeldud
+>   ajakirjanikule artiklisse kopeerimiseks.
+> - **Kopeeri vaate link** – „🔗 Kopeeri vaate link” nupp igal vahekaardil
+>   (kopeerib kehtivate filtritega URL-i, vaade on jagatav).
+> - **Vaba kuupäevavahemik** – Muutused vahekaardil lisaks kiirvalikutele
+>   (24 h / 7 p / 30 p / kogu ajalugu) ka „Alates” ja „Kuni” kuupäevaväljad.
+> - **Valdkondlikud RSS-voogud saidil** – Muutused vahekaardi päises ja jaluses
+>   lingid „RSS (riik)” ja „RSS (maakonnad)”
+>   (`exports/roster-riik.xml`, `exports/roster-maakonnad.xml`).
 > - **Andmed tulevad saidi enda artefaktist** (`site/data/`, kopeeritakse deploy
 >   käigus) – kiire, sama-origin, ei sõltu `raw.githubusercontent.com`-ist; kui
 >   kohalik koopia puudub, langetakse automaatselt raw-lingile. Kui `index.json`
@@ -96,8 +107,9 @@ käsitsi haldamist pole vaja.
 >   otsingufiltrid kehtivad mõlemale.
 > - **Arhiivi kasv ajas** – graafik (jälgitavad lehed + peatatud lingid päevade
 >   kaupa, `exports/trend.json`) ja saidi kvaliteediskoor (Lighthouse + axe).
-> - **Otseteed ja jagamine** – `/` otsingusse, `↓`/`↑` tulemustes, `Esc` tühjendab;
->   muudatusel „🔗” nupp, mis kopeerib püsilingi (`#muudatus/<id>`); „🖨 Prindi”.
+> - **Otseteed ja jagamine** – `/` viib aktiivse vahekaardi otsinguvälja, `↓`/`↑`
+>   tulemustes, `Esc` tühjendab; muudatusel „🔗” nupp, mis kopeerib püsilingi
+>   (`#muudatus/<id>`); „🖨 Prindi”. Otsingutulemused on esile tõstetud (`<mark>`).
 > - **Kontrollileht** – `kontrolli.html`: kuidas ise räsi ja allkirju kontrollida
 >   (SHA-256 kalkulaator jookseb brauseris).
 > - **Ilma JavaScriptita** – `<noscript>` plokk päris arvudega (genereeritakse

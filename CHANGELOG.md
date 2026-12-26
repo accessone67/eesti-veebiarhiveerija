@@ -62,6 +62,29 @@ standardit.
   kohta (detsember 2026; ei kujuta endast kinnitatud ametlikku fakti).
 - **Testid:** +5 uut ühikutesti; kokku 338.
 
+### Lisatud
+
+- **Veebivaade (`site/index.html`):**
+  - **„📋 Kopeeri viide”** – muudatuse kirjel (ja asutuse aknas) nupp, mis
+    kopeerib valmis Markdown-viite (asutus, kuupäev, arhiveeritud koopia +
+    originaalleht) artiklisse kopeerimiseks.
+  - **„⬇ JSON” eksport** – Arhiiv/Muutused/Asutused vahekaartidel lisaks CSV-le
+    ka JSON-faili allalaadimine praegustest filtreeritud tulemustest.
+  - **Vaba kuupäevavahemik** – Muutused vahekaardil „Alates” ja „Kuni”
+    kuupäevaväljad (lisaks 24 h / 7 p / 30 p / kogu ajalugu kiirvalikutele).
+  - **Valdkondlikud RSS-voogud saidil** – lingid „RSS (riik)” ja „RSS
+    (maakonnad)” Muutused vahekaardi päises ja jaluses.
+  - **„🔗 Kopeeri vaate link”** – igal vahekaardil nupp, mis kopeerib kehtivate
+    filtritega URL-i (muutuste filtrite muutmisel uuendatakse nüüd ka URL).
+  - **Asutuse aken** – kui rec puudub, antakse ikkagi otselink „Kogu ajalugu
+    (Wayback)”.
+  - Otseteed: `/` viib **aktiivse** vahekaardi otsinguvälja; otsingutabamused on
+    Muutused vahekaardil samuti esile tõstetud (`<mark>`).
+- **Dokumentatsioon:** k-anonüümsuse/julgeoleku künniste ajaline märkus
+  (kehtivad alates 17.12.2026; vähesed varasemad ajaloolised kirjed jäävad
+  kumulatiivsesse registrisse) – `wiki/Isikkooseisu-muudatuste-jalgimine.md`,
+  `OIGUSLIK-ANALUUS.md` ptk 8 p 10 ja ptk 11.
+
 ### Turvalisus
 
 - **`pr_url_check.py`: argument injection kaitse** (SonarCloud

@@ -600,6 +600,11 @@ läbipaistvust:
     jäetakse vaikimisi võrdlusest ja avaldamisest välja kõrgema lävega
     `SECURITY_MIN_ROSTER = 15`. See välistab kaudse tuvastamise väikestes
     üksustes ja vähendab operatiivse personaliinfo avalikuks tuleku riski.
+    **Ajaline märkus:** reeglid lisati 17.12.2026 (commit `3c97114`). Registris
+    on veel vähesed enne seda kuupäeva tuvastatud ajaloolised kirjed (u 5 kirjet
+    alla `K_ANONYMITY` ja 3 julgeoleku-väikeüksust alla `SECURITY_MIN_ROSTER`),
+    mis on loodud tolleaegse loogikaga ega ole kumulatiivsest registrist
+    kustutatud; kõik 17.12.2026-järgsed kirjed järgivad künniseid.
 11. **Struktuurne vahe ilma tekstita (rakendatud).** Veebivaate kõrvuti-võrdluses
     ja muudatuste kirjetes näidatakse lehe kohta **ainult loendureid** – mitu
     tekstirida, e-posti aadressi, telefoninumbrit, linki ja pilti lisandus või
@@ -654,6 +659,7 @@ hinnangu vajadusel tuleb konsulteerida litsentseeritud õigusnõustajaga.
 | 21.12.2026 | **Lehe struktuurne vahe** – ainult loendurid (read, e-postid, telefonid, lingid, pildid), tekstiline diff teadlikult rakendamata | ptk 5.7, ptk 8 p 11, kokkuvõtte p 4 |
 | 21.12.2026 | Täpsustus: projekti minimaalsuse põhimõte kehtib ka struktuurse vahe kohta | kokkuvõtte p 4 |
 | 26.12.2026 | RSS- ja JSON-voo kirje põhilink viib Waybacki arhiveeritud koopiale (mitte originaallehele) – feed-lugeja eelvaatepäring ei lähe originaalserveri vastu; originaal-link jääb kirjeldusse | ptk 3.3 |
+| 26.12.2026 | Täpsustus: k-anonüümsuse ja julgeolekuüksuste künnised kehtivad alates 17.12.2026; vähesed varasemad ajaloolised kirjed jäävad registrisse (kumulatiivne) | ptk 8 p 10 |
 
 Uue muudatuse lisandumisel tuleb lisada rida siia tabelisse **ja** uuendada
 vastavat peatükki, et dokument püsiks ajakohane (ptk 8 p 8).
