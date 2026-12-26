@@ -314,12 +314,12 @@ https://esm.ee/muuseumist/kontakt/ # Eesti Spordi- ja Olümpiamuuseum
 https://tervisemuuseum.ee/meist/asutuse-andmed/ # Eesti Tervisemuuseum
 https://estinst.ee/kontakt/ # Eesti Instituut
 https://www.kultuurileht.ee/kontakt/ # Kultuurileht
-https://wi.ee/instituudist/tuutaja # Võru Instituut
+https://wi.ee/instituudist/tuutaja/ # Võru Instituut
 https://www.tf.ee/et/organisatsiooni-struktuur # Tervise Fond
 # Riik - Riigiosalusega äriühingud
 https://www.elering.ee/kontakt # Elering AS
-https://www.espa.ee/ # AS Eesti Varude Keskus
-https://www.energia.ee/ettevottest/kontaktid # Eesti Energia AS
+https://varudekeskus.ee/eesti-varude-keskus/kontakt-ja-uudised/ettevotte-ja-tootajate-kontaktandmed # AS Eesti Varude Keskus
+https://www.enefit.com/et/kontaktid # Eesti Energia AS
 https://levira.com/et-ee/contact-us # AS Levira
 https://www.eans.ee/vota-meiega-uhendust # Lennuliiklusteeninduse AS (EANS)
 https://www.ts.ee/uldkontakt/ # AS Tallinna Sadam
@@ -684,7 +684,7 @@ https://www.kliinikum.ee/haiglast/kontaktid/ # Tartu Ülikooli Kliinikum
 # Maakonnad - Tartumaa - Linnad - Tartu - Kõrgkoolid
 https://kvak.ee/kontakt/ # Kaitseväe Akadeemia
 https://lennuakadeemia.ee/kontakt/tootajad/juhtkond # Eesti Lennuakadeemia
-https://www.nooruse.ee/kontakt/ # Tartu Tervishoiu Kõrgkool
+https://www.tartuh.ee/kontakt/ # Tartu Tervishoiu Kõrgkool
 https://pallasart.ee/main-page/kontakt/ # Kõrgem Kunstikool Pallas
 # Maakonnad - Tartumaa - Linnad - Tartu - Meedia
 https://tartuteataja.ee/ # Tartu Teataja
