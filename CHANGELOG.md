@@ -36,7 +36,12 @@ standardit.
 - **Veebivaade (`site/index.html`):** **Asutused** vahekaardil on klikitavad
   kõik asutused (ka need, kellel isikkooseisu muudatusi pole – vaade avaneb
   `asutused.json`-ist) ja **Sündmused** vahekaardil viib kirje pealkiri Waybacki
-  ajalukku (`parseAtom` loeb nüüd Atom `<link>`-i).
+  ajalukku (`parseAtom` loeb nüüd Atom `<link>`-i). Parandatud ka vahekaartide
+  ühendus: `wire()` registreeris varem ainult kolm vahekaarti, mistõttu
+  **Sündmused** ja **Asutused** nupud ei reageerinud klikile. Võrdlusaknas on
+  nüüd kummagi paneeli peal **laadimisindikaator** („Laen…”) ja **eraldi
+  uuestilaadimise nupud** („↻ Laadi „enne” uuesti” / „↻ Laadi „pärast” uuesti”) –
+  saab laadida ainult ühe paneeli, mitte mõlemat korraga.
 - **README:** lisatud märge kavandatava küberturvalisuse ja IT ministeeriumi
   kohta (detsember 2026; ei kujuta endast kinnitatud ametlikku fakti).
 - **Testid:** +5 uut ühikutesti; kokku 338.

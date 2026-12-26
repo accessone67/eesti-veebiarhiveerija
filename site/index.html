@@ -296,7 +296,23 @@
   .compare-grid figure { margin: 0; }
   .compare-grid figcaption { font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
   .compare-grid iframe { width: 100%; height: 460px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
-  @media (max-width: 760px) { .compare-grid { grid-template-columns: 1fr; } .compare-grid iframe { height: 320px; } }
+  /* Laadimisindikaator iga paneeli peal – kaetakse, kui iframe on laaditud. */
+  .compare-pane { position: relative; }
+  .compare-loading {
+    position: absolute; top: 0; left: 0; right: 0; height: 100%; max-height: 460px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    color: var(--muted); font-size: .88rem;
+  }
+  .compare-loading[hidden] { display: none; }
+  .compare-tools .spacer { flex: 1 1 auto; }
+  .spinner {
+    width: 16px; height: 16px; flex: none; border-radius: 50%;
+    border: 2px solid var(--line); border-top-color: var(--accent);
+    animation: spin .75s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 760px) { .compare-grid { grid-template-columns: 1fr; } .compare-grid iframe { height: 320px; } .compare-loading { max-height: 320px; } }
 
   /* ---------- soovitusvorm ---------- */
   .suggest { margin: 6px 0 12px; }
@@ -564,16 +580,31 @@
     <div class="compare-tools">
       <button id="compareSync" type="button" aria-pressed="true" title="Kerib mõlemat lehte korraga">🔗 Sünkroonitud kerimine</button>
       <span class="meta" id="compareSyncHint"></span>
+      <span class="spacer"></span>
+      <button id="compareReloadEnne" type="button" data-i18n="compare_reload_before" title="Laadi ainult „enne” paneel uuesti">↻ Laadi „enne” uuesti</button>
+      <button id="compareReloadParast" type="button" data-i18n="compare_reload_after" title="Laadi ainult „pärast” paneel uuesti">↻ Laadi „pärast” uuesti</button>
     </div>
     <div class="compare-scroll" id="compareScroll">
       <div class="compare-grid">
         <figure>
           <figcaption id="compareEnneLabel">enne</figcaption>
-          <iframe id="compareEnne" title="Enne" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <div class="compare-pane">
+            <iframe id="compareEnne" title="Enne" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div class="compare-loading" id="compareEnneLoading" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span data-i18n="compare_loading">Laen…</span>
+            </div>
+          </div>
         </figure>
         <figure>
           <figcaption id="compareParastLabel">pärast</figcaption>
-          <iframe id="compareParast" title="Pärast" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <div class="compare-pane">
+            <iframe id="compareParast" title="Pärast" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div class="compare-loading" id="compareParastLoading" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span data-i18n="compare_loading">Laen…</span>
+            </div>
+          </div>
         </figure>
       </div>
     </div>
@@ -671,6 +702,9 @@
       compare_sync: "Sünkroonitud kerimine",
       sync_on_hint: "Mõlemad lehed liiguvad koos (ühine kerimisriba). Klõpsa nupul, kui tahad lehti eraldi kerida.",
       sync_off_hint: "Lehed kerivad eraldi (igal paneelil oma kerimisriba).",
+      compare_loading: "Laen…",
+      compare_reload_before: "↻ Laadi „enne” uuesti",
+      compare_reload_after: "↻ Laadi „pärast” uuesti",
       suggest_label: "Soovita uut lehte arhiveerimiseks", suggest_name: "Asutuse nimi",
       suggest_button: "➕ Ava soovitusvorm",
       loading: "Laadin andmeid…", fresh_ok: "Andmed on värsked",
@@ -731,6 +765,9 @@
       compare_sync: "Synced scrolling",
       sync_on_hint: "Both pages scroll together (one shared scrollbar). Click the button to scroll them separately.",
       sync_off_hint: "Pages scroll separately (each pane has its own scrollbar).",
+      compare_loading: "Loading…",
+      compare_reload_before: "↻ Reload “before”",
+      compare_reload_after: "↻ Reload “after”",
       suggest_label: "Suggest a new page for archiving", suggest_name: "Organisation name",
       suggest_button: "➕ Open suggestion form",
       loading: "Loading data…", fresh_ok: "Data is fresh",
@@ -1636,6 +1673,31 @@
   // ühine väliskonteiner kerib mõlemat paneeli korraga. Välja lülitatuna on
   // igal paneelil oma kerimisriba nagu varem. Vaikimisi ON.
   var compareSync = true;
+  var compareUrls = { enne: "", parast: "" };
+  var compareLoadTimer = { enne: 0, parast: 0 };
+
+  // Näita/peida ühe paneeli laadimisindikaatorit. 30 s turvavõrk: kui iframe'i
+  // load-sündmus ei tule (nt blokeeritud), ei jää vaade igavesti "Laen…" seisu.
+  function setCompareLoading(which, on) {
+    var lid = which === "enne" ? "compareEnneLoading" : "compareParastLoading";
+    var el = document.getElementById(lid);
+    if (el) el.hidden = !on;
+    if (compareLoadTimer[which]) { clearTimeout(compareLoadTimer[which]); compareLoadTimer[which] = 0; }
+    if (on) {
+      compareLoadTimer[which] = setTimeout(function () { setCompareLoading(which, false); }, 30000);
+    }
+  }
+
+  // Laadi AINULT üks paneel uuesti (ristorigin'i iframe'i sisu ei saa JS-ist
+  // reload'ida; sama src uuesti määramine paneb iframe'i uuesti laadima).
+  function reloadComparePane(which) {
+    var id = which === "enne" ? "compareEnne" : "compareParast";
+    var f = document.getElementById(id);
+    var url = compareUrls[which];
+    if (!f || !url) return;
+    setCompareLoading(which, true);
+    f.src = url;
+  }
   function setCompareSync(on, persist) {
     compareSync = !!on;
     var box = document.getElementById("compareScroll");
@@ -1659,8 +1721,12 @@
     document.getElementById("compareTitle").textContent = title || t("compare_title");
     document.getElementById("compareEnneLabel").textContent = t("compare_before");
     document.getElementById("compareParastLabel").textContent = t("compare_after");
+    compareUrls.enne = enne || "";
+    compareUrls.parast = parast || "";
     var fe = document.getElementById("compareEnne");
     var fp = document.getElementById("compareParast");
+    setCompareLoading("enne", !!enne);
+    setCompareLoading("parast", !!parast);
     fe.src = enne || "about:blank";
     fp.src = parast || "about:blank";
     var links = [];
@@ -1677,6 +1743,8 @@
     var modal = document.getElementById("compareModal");
     if (!modal || modal.hidden) return;
     modal.hidden = true;
+    setCompareLoading("enne", false);
+    setCompareLoading("parast", false);
     document.getElementById("compareEnne").src = "about:blank";
     document.getElementById("compareParast").src = "about:blank";
   }
@@ -2297,6 +2365,20 @@
         setSection(secs[next]);
       });
     });
+
+    // Võrdlusakna paneelid: peida laadimisindikaator, kui iframe on laaditud;
+    // kaks eraldi reload-nuppu (enne / pärast) – mitte mõlemad korraga.
+    ["compareEnne", "compareParast"].forEach(function (id) {
+      var f = document.getElementById(id);
+      if (!f) return;
+      f.addEventListener("load", function () {
+        setCompareLoading(id === "compareEnne" ? "enne" : "parast", false);
+      });
+    });
+    var rbe = document.getElementById("compareReloadEnne");
+    if (rbe) rbe.addEventListener("click", function () { reloadComparePane("enne"); });
+    var rbp = document.getElementById("compareReloadParast");
+    if (rbp) rbp.addEventListener("click", function () { reloadComparePane("parast"); });
 
     var search = document.getElementById("search");
     var timer = null;
