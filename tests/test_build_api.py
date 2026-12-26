@@ -113,9 +113,14 @@ class MainTest(unittest.TestCase):
                          "21.12.2026 05:11 EET,100\n")
             out_dir = os.path.join(d, "out")
             old = sys.argv
+            # NB! --trend-state ja --watchlist-log peavad olema temp-kataloogis:
+            # muidu kirjutab test_main_writes_outputs üle reaalse
+            # state/archive-trend.tsv (jätab töökataloogi mustaks).
             sys.argv = ["build_api.py", "--snapshots", snap, "--roster",
                         os.path.join(d, "puudub.json"), "--timeline",
-                        os.path.join(d, "puudub.json"), "--out-dir", out_dir]
+                        os.path.join(d, "puudub.json"), "--out-dir", out_dir,
+                        "--trend-state", os.path.join(d, "archive-trend.tsv"),
+                        "--watchlist-log", os.path.join(d, "watchlist-log.tsv")]
             try:
                 self.assertEqual(build_api.main(), 0)
             finally:

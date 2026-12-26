@@ -10,6 +10,22 @@ standardit.
 
 ### Parandatud
 
+- **Arhiveerimise loendurid (2026-12-26):** `archive.sh` taastamiskatse
+  (`RETRY_ONCE`) kutsus `record_result` uuesti ilma eelmise katse panust
+  tühistamata → sama URL loendati kaks korda. Tagajärg: `FAILED`/`QUEUED`
+  koondloendurid ja `URL_STATS` (eluea õnnestumine) topeltkasvasid ning
+  „viimase jooksu õnnestumine" ja STATUS.md KPI-d olid valed (nt 9 unikaalset
+  ebaõnnestunud lehte kuvati 18-na, PCT 91% vs tegelik ~96%). Lisatud
+  `url_stats_undo` ja retry tühistab eelmise katse nii loenduris kui
+  URL_STATS-is.
+- **Valdkondlikud RSS-voogud (www-alias):** `read_status_lookup` tagastab nüüd
+  ka `www.`-ta normaliseeritud URL-i aliase. Vana ajakirje URL, mis erineb
+  `snapshots.csv` omast (nt `https://fin.ee/kontakt` vs
+  `https://www.fin.ee/kontakt`), ei jäänud enam valdkondlikust voost välja
+  (varasemalt 84+76=160 kirjet 161-st, nüüd 161/161).
+- **Testide kõrvalmõju:** `tests/test_build_api.py` `test_main_writes_outputs`
+  ei andnud `--trend-state`/`--watchlist-log` temp-radasid, mistõttu test
+  kirjutas üle reaalse `state/archive-trend.tsv`. Nüüd kasutab temp-faile.
 - **Isikkooseisu tuvastus:**
   - `roster_extract.py`: uus struktuuritasand **`tier_ametnik`** – politsei.ee ja
     rescue.ee kontaktilehtede `/ametnik/<nimi.slug>` lingid (varem tuvastati

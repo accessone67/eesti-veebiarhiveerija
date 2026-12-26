@@ -201,6 +201,24 @@ class UrlStatsTest(ArchiveFnTest):
             'printf "%s" "${URL_STATS[https://naide.ee]}"')
         self.assertEqual(r.stdout, "2\t1")
 
+    def test_undo_removes_one_attempt(self):
+        # Taastamiskatse (retry) ei tohi sama URL-i kahte katsena loendada:
+        # esimene (ebaõnnestunud) katse võetakse enne korduskatse tulemust tagasi.
+        r = self.run_fn(
+            'declare -A URL_STATS=(); '
+            'url_stats_add "https://naide.ee" 0; '
+            'url_stats_undo "https://naide.ee"; '
+            'url_stats_add "https://naide.ee" 1; '
+            'printf "%s" "${URL_STATS[https://naide.ee]}"')
+        self.assertEqual(r.stdout, "1\t1")
+
+    def test_undo_does_not_go_negative(self):
+        r = self.run_fn(
+            'declare -A URL_STATS=(); '
+            'url_stats_undo "https://naide.ee"; '
+            'printf "%s" "${URL_STATS[https://naide.ee]:-}"')
+        self.assertEqual(r.stdout.strip(), "")
+
 
 class CommentTest(ArchiveFnTest):
     def test_comment_and_uncomment_roundtrip(self):

@@ -1101,6 +1101,14 @@ def read_status_lookup(csv_path: str) -> dict[str, dict]:
                 "kategooria": (row.get("kategooria") or "").strip(),
                 "alarühm": (row.get("alarühm") or "").strip(),
             }
+    # Normaliseeritud alias ilma www-ta: vanem ajakirje URL võib erineda
+    # snapshots.csv omast (nt https://fin.ee/kontakt vs
+    # https://www.fin.ee/kontakt). Ilma aliaseta ei leia `_valdkond_of`
+    # liigitust ja kirje jääb valdkondlikest RSS-voogudest välja.
+    for key in list(out):
+        alt = re.sub(r"^(https?://)www\.", r"\1", key)
+        if alt != key and alt not in out:
+            out[alt] = out[key]
     return out
 
 

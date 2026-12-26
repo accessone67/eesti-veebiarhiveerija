@@ -399,6 +399,34 @@ class CsvReadTest(unittest.TestCase):
             self.assertEqual(lookup["https://a.ee/kontakt"]["olek"], "Värskelt salvestatud")
             self.assertEqual(lookup["https://a.ee/kontakt"]["onnestumine"], "100")
 
+    def test_read_status_lookup_www_alias(self):
+        """Vana ajakirje URL ilma www-ta leiab liigituse ka www-ga kirjest."""
+        with tempfile.TemporaryDirectory() as d:
+            p = self._write_csv(d, (
+                "nimekiri,kategooria,nimetus,url,final_url,ava_koopia_url,olek,"
+                "ajatempel_eesti,vordle_muudatusi_url,ajalugu_url,onnestumine,alarühm\n"
+                "master.txt,Eesti avalik veeb,Asutus A,https://www.fin.ee/kontakt,"
+                "https://www.fin.ee/kontakt,https://web.archive.org/web/20260101120000/"
+                "https://www.fin.ee/kontakt,Värskelt salvestatud,01.01.2026 14:00 EET,,,100,"
+                "Riik - Ministeeriumid\n"))
+            lookup = detect.read_status_lookup(p)
+            # Otsene võti ja normaliseeritud (ilma www-ta) alias viitavad samale kirjele
+            self.assertEqual(lookup["https://www.fin.ee/kontakt"]["alarühm"],
+                             "Riik - Ministeeriumid")
+            self.assertEqual(lookup["https://fin.ee/kontakt"]["alarühm"],
+                             "Riik - Ministeeriumid")
+            # Valdkondlikusse voogu peab kirje jõudma ka ilma www-ta final_url-iga
+            hist = {"items": [{
+                "staatus": "muutus", "asutus": "Asutus A",
+                "final_url": "https://fin.ee/kontakt", "url": "https://fin.ee/kontakt",
+                "id": "x", "isikuid_enne": 10, "isikuid_parast": 11,
+            }]}
+            feeds = detect.render_valdkond_feeds(
+                hist, "https://x/exports/roster-muudatused.xml",
+                "https://github.com/x/y", status_lookup=lookup)
+            self.assertIn("roster-riik.xml", feeds)
+            self.assertEqual(len(feeds["roster-riik.xml"]["kirjed"]), 1)
+
 
 # ---------------------------------------------------------------------------
 # 24 h vahelejätmine (üks edukas jooks lehe kohta päevas)

@@ -582,6 +582,21 @@ url_stats_add() {
   URL_STATS["${url}"]="${attempts}"$'\t'"${successes}"
 }
 
+# Võtab tagasi ühe katse (URL_STATS attempts - 1). Kasutatakse taastamiskatses
+# (RETRY_ONCE): esimene, ajutiselt ebaõnnestunud katse on juba loendatud, ja
+# korduskatse ei tohi sama URL-i kahte katsena kirja panna.
+url_stats_undo() {
+  local url="$1" rec attempts successes
+  rec="${URL_STATS[$url]:-}"
+  [[ -n "${rec}" ]] || return 0
+  attempts="${rec%%$'\t'*}"
+  successes="${rec#*$'\t'}"
+  [[ "${attempts}" =~ ^[0-9]+$ ]] || attempts=0
+  [[ "${successes}" =~ ^[0-9]+$ ]] || successes=0
+  (( attempts > 0 )) && attempts=$((10#$attempts - 1))
+  URL_STATS["${url}"]="${attempts}"$'\t'"${successes}"
+}
+
 # Kas lehe viimane edukas koopia on "värske" (roheline) – st tehtud viimase
 # FRESH_WINDOW sekundi jooksul (vaikimisi 86400 = 24 h). Kasutab LAST_OK
 # ajatemplit, MITTE ainult käesoleva jooksu RUN_OK-t: nii jäävad kõik päeva
@@ -3151,6 +3166,16 @@ if (( ${#RETRY_ONCE[@]} > 0 )); then
     fi
     [[ -n "${ACTIVE_URLS[$url]:-}" ]] || continue
     file="${ACTIVE_URLS[$url]}"
+    # Tühista eelmise (ajutiselt ebaõnnestunud / järjekorda jäänud) katse panus
+    # koondloenduritesse ja URL_STATS-i, et korduskatse ei loendaks sama URL-i
+    # kaks korda (varem FAILED/QUEUED ja attempts topeltkasvasid).
+    if [[ -n "${FAIL_SET[$url]:-}" ]]; then
+      FAILED=$((FAILED - 1))
+      url_stats_undo "${url}"
+    fi
+    if [[ -n "${QUEUE_SET[$url]:-}" ]]; then
+      QUEUED=$((QUEUED - 1))
+    fi
     unset "FAIL_SET[$url]" "QUEUE_SET[$url]"
     echo "==> Taastamine: ${url}"
     archive_url "${url}"
