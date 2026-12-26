@@ -273,7 +273,7 @@ https://ut.ee/et/kontakt # Tartu Ülikool
 https://taltech.ee/kontaktid # Tallinna Tehnikaülikool
 https://www.tlu.ee/kontakt # Tallinna Ülikool
 https://www.emu.ee/kontaktid # Eesti Maaülikool
-https://kbfi.ee/keaf/tootajad/ # Keemilise ja Bioloogilise Füüsika Instituut
+https://www.kbfi.ee/keaf/tootajad/ # Keemilise ja Bioloogilise Füüsika Instituut
 https://advokatuur.ee/et/advokatuurist/kontakt # Eesti Advokatuur
 https://www.notar.ee/notarite-koda/meie-inimesed/ # Notarite Koda
 https://www.audiitorkogu.ee/est/tootajad # Audiitorkogu
