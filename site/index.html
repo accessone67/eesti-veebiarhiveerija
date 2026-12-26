@@ -2277,8 +2277,14 @@
 
   // ---------- sündmused ----------
   function wire() {
-    var tabs = ["tabArhiiv", "tabMuutused", "tabStatistika"];
-    var secs = { tabArhiiv: "arhiiv", tabMuutused: "muutused", tabStatistika: "statistika" };
+    // NB! Kõik viis vahekaarti peavad siin loetletud olema – varem olid ainult
+    // kolm (Arhiiv/Muutused/Statistika) ja Sündmused/Asutused nupud ei
+    // reageerinud klikile (jõudsid kohale vaid #-lingi kaudu).
+    var tabs = ["tabArhiiv", "tabMuutused", "tabSundmused", "tabAsutused", "tabStatistika"];
+    var secs = {
+      tabArhiiv: "arhiiv", tabMuutused: "muutused", tabSundmused: "sundmused",
+      tabAsutused: "asutused", tabStatistika: "statistika"
+    };
     tabs.forEach(function (id, i) {
       var el = document.getElementById(id);
       el.addEventListener("click", function () { setSection(secs[id]); });
