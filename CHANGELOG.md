@@ -315,6 +315,11 @@ standardit.
 
 ### Muudetud
 
+- **Dokumentatsiooni ajakohastus (2026-12-26):** testide arv 367 (README,
+  CONTRIBUTING, SISUKORD), `watchdog.py` kirjeldus, `site-quality.yml` ja
+  `mirror-archive-today.yml` nädalased cron'id, `snapshots.csv` viis uut
+  `struktuur_*` veergu (wiki veergude kirjeldus, 20 veergu) ja
+  `OIGUSLIK-ANALUUS.md` ptk 5.7 + ptk 11 kirje nende kohta.
 - **`archive.sh`:** eemaldatud kasutamata massiivid `R_FAIL`, `R_QUEUED`,
   `R_RETRIES` (surnud kood).
 - **`CHANGELOG.md`:** `[Avaldamata]` ploki korduvad alapealkirjad koondatud

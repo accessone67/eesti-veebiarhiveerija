@@ -65,7 +65,7 @@ joosta.
 | `exports/watchlist.json` | Nimekirjade (`master.txt` / `community.txt`) muudatuste logi. | `build_api.py` | iga jooks |
 | `exports/badge.json` | shields.io dünaamiline märgis (uueneb ise iga jooksuga). | `build_api.py` | iga jooks |
 | `exports/koosseis-ajajoon.json` | Isikute arv ajas asutuse kohta (ainult k-anonüümsuse läve ületavad arvud). | `detect_isikkooseis.py` | iga jooks |
-| `state/site-quality.json` | Saidi kvaliteediskoor (Lighthouse + axe-core). | `site-quality.yml` | sait muutusel |
+| `state/site-quality.json` | Saidi kvaliteediskoor (Lighthouse + axe-core). | `site-quality.yml` | sait muutusel + nädalane cron |
 
 ---
 
@@ -174,13 +174,13 @@ ei salvestata).
 | **Kuukokkuvõte ja väljaanne** | [`monthly-release.yml`](.github/workflows/monthly-release.yml) | `41 6 1 * *` (1. kuupäev) | `exports/monthly-digest.md`, `digests/<YYYY-MM>.md`, GitHub Release + `exports.zip`. |
 | **Ajajoone tagantjärele täitmine** | [`backfill-timeline.yml`](.github/workflows/backfill-timeline.yml) | `17 4 * * 0` (pühapäev) | Täidab ajaloolised koosseisu ajajoone punktid (`state/roster-timeline.tsv`). |
 | **GitHub Pages** | [`pages.yml`](.github/workflows/pages.yml) | push (paths) + `workflow_dispatch` | `build_api.py --prerender site/index.html`, kopeerib ekspordid `site/data/`, avaldab saidi. |
-| **Saidi kvaliteet** | [`site-quality.yml`](.github/workflows/site-quality.yml) | push/PR `site/**` | axe-core + Lighthouse → `state/site-quality.json`. |
+| **Saidi kvaliteet** | [`site-quality.yml`](.github/workflows/site-quality.yml) | push/PR `site/**` + nädalane cron (teisipäev 06:27) | axe-core + Lighthouse → `state/site-quality.json`. |
 | **Lint ja kontroll** | [`lint.yml`](.github/workflows/lint.yml) | push/PR | bash -n, ShellCheck, ruff, mypy, `check_md.py`, cron'i ühtsus, YAML, nimekirjad, wiki, dedupe, suitsutest. |
-| **Testid** | [`test.yml`](.github/workflows/test.yml) | push/PR | 341 ühiktesti + katvus. |
+| **Testid** | [`test.yml`](.github/workflows/test.yml) | push/PR | 367 ühiktesti + katvus (lävend 70%). |
 | **SonarCloud** | [`sonarcloud.yml`](.github/workflows/sonarcloud.yml) | push (koodimuudatused) | Staatiline analüüs. |
 | **Wiki sünkroonimine** | [`wiki-sync.yml`](.github/workflows/wiki-sync.yml) | push `wiki/**` | Kopeerib `wiki/*.md` GitHub Wiki'sse. |
 | **PR-i URL-i kontroll** | [`pr-url-check.yml`](.github/workflows/pr-url-check.yml) | PR | Kontrollib uusi URL-e (vorming, duplikaadid). |
-| **archive.today peegeldamine** | [`mirror-archive-today.yml`](.github/workflows/mirror-archive-today.yml) | käsitsi (`workflow_dispatch`) | Peegeldab lehed archive.today'sse. |
+| **archive.today peegeldamine** | [`mirror-archive-today.yml`](.github/workflows/mirror-archive-today.yml) | käsitsi (`workflow_dispatch`) + nädalane piiratud cron (laupäev 03:17, limit 10) | Peegeldab lehed archive.today'sse. |
 | **Dependabot automaatne liitmine** | [`dependabot-auto-merge.yml`](.github/workflows/dependabot-auto-merge.yml) | Dependaboti PR-id | Automaatne liitmine. |
 
 Ajastus on **ankurdatud UTC-le**: iga leht teeb ühe eduka kontrolli ööpäevas,

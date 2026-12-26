@@ -443,6 +443,12 @@ salvestata, ei edastata ega kuvata.
   tasemele (ptk 5.2): struktuurne vahe on selle kõrval lisainfo *lehe* kohta,
   mitte *isikute* kohta.
 
+- **`exports/snapshots.csv` struktuuriveerud (ainult arvud):** samad loendurid
+  (`struktuur_read`, `struktuur_epost`, `struktuur_telefon`, `struktuur_link`,
+  `struktuur_pilt`) lisatakse iga lehe kohta ka avalikku snapshots.csv-sse.
+  Ka seal on tegu üksnes arvudega – lehe sisu, nimesid ega aadresse ei
+  salvestata (andmed on autoriõiguslikult vabad faktid, isikuandmeid ei ole).
+
 **Täielik tekstiline diff** (muutunud lõikude või piltide kuvamine) **ei ole
 rakendatud.** See vajaks eraldi õiguslikku hinnangut: meediaväljaannete puhul
 oleks tegu reprodutseerimisega, mis ei mahu AutÕS § 19 tsiteerimiserandisse, ja
@@ -660,6 +666,7 @@ hinnangu vajadusel tuleb konsulteerida litsentseeritud õigusnõustajaga.
 | 21.12.2026 | Täpsustus: projekti minimaalsuse põhimõte kehtib ka struktuurse vahe kohta | kokkuvõtte p 4 |
 | 26.12.2026 | RSS- ja JSON-voo kirje põhilink viib Waybacki arhiveeritud koopiale (mitte originaallehele) – feed-lugeja eelvaatepäring ei lähe originaalserveri vastu; originaal-link jääb kirjeldusse | ptk 3.3 |
 | 26.12.2026 | Täpsustus: k-anonüümsuse ja julgeolekuüksuste künnised kehtivad alates 17.12.2026; vähesed varasemad ajaloolised kirjed jäävad registrisse (kumulatiivne) | ptk 8 p 10 |
+| 26.12.2026 | `exports/snapshots.csv` struktuuriveerud (`struktuur_read` … `struktuur_pilt`) – ainult arvud, privaatselt/autoriõiguslikult ohutu | ptk 5.7 |
 
 Uue muudatuse lisandumisel tuleb lisada rida siia tabelisse **ja** uuendada
 vastavat peatükki, et dokument püsiks ajakohane (ptk 8 p 8).

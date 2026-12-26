@@ -19,7 +19,7 @@ kodanikukontrollis kasutada.
 
 ## snapshots.csv veergude kirjeldus
 
-Exceli tabelis on 15 veergu. Siin on igaühe selgitus ja näidisväärtus.
+Exceli tabelis on 20 veergu. Siin on igaühe selgitus ja näidisväärtus.
 
 | Veerg | Selgitus | Näidisväärtus |
 |---|---|---|
@@ -38,6 +38,15 @@ Exceli tabelis on 15 veergu. Siin on igaühe selgitus ja näidisväärtus.
 | `ajalugu_url` | Link kõigile selle lehe salvestatud hetkedele. | `https://web.archive.org/web/*/https://www.riigikohus.ee/et/kontaktid` |
 | `onnestumine_protsent` | Lehe ajalooline õnnestumise määr protsentides (õnnestunud arhiveerimiskatsed / katsed). Tühi, kui katseid veel pole. | `100` |
 | `onnestumine` | Sama määr loetaval kujul: protsent ja sulgudes `õnnestunud/katsed`. | `100% (3/3)` |
+| `struktuur_read` | Lehe nähtavate tekstiridade arv (ainult arv – lehe sisu ei kopeerita). | `42` |
+| `struktuur_epost` | Lehel leiduvate unikaalsete e-posti aadresside arv. | `3` |
+| `struktuur_telefon` | Lehel leiduvate unikaalsete telefoninumbrite arv. | `2` |
+| `struktuur_link` | Lehel olevate linkide arv. | `17` |
+| `struktuur_pilt` | Lehel olevate piltide arv. | `4` |
+
+_NB! Viimased viis veergu (`struktuur_*`) on ainult loendurid ja lisatakse
+`state/roster-structure.tsv`-i põhjal (täitub isikkooseisu tuvastuse jooksul);
+need võivad esimestel jooksudel olla tühjad._
 
 ## Kuus uuriva ajakirjanduse ja kodanikukontrolli kasutusjuhtu
 
