@@ -8,10 +8,13 @@ LibreOffice).
 
 > 🌐 **Kiireim viis alustada:** ava veebivaade
 > [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) –
-> kolmes vahekaardis (**Arhiiv · Muutused · Statistika**): otsi ja filtreeri lehti,
-> sirvi neid alagruppide kaupa, vaata vahekaardilt **Muutused** viimaseid
-> isikkooseisu muutusi ning laadi vaade alla CSV-na (**⬇ CSV**). Puu vaates on
-> 👥 märk lehtedel, mille isikkooseis on muutunud viimase **7 päeva** jooksul.
+> **viies vahekaardis** (**Arhiiv · Muutused · Sündmused · Asutused · Statistika**):
+> otsi ja filtreeri lehti, sirvi neid alagruppide kaupa, vaata vahekaardilt
+> **Muutused** viimaseid isikkooseisu muutusi ning laadi vaade alla CSV-na
+> (**⬇ CSV**). Puu vaates on 👥 märk lehtedel, mille isikkooseis on muutunud
+> viimase **7 päeva** jooksul. Vahekaardil **Asutused** on klikitavad kõik
+> asutused (ka need, kellel muudatusi pole) ning **Sündmused** viivad Waybacki
+> ajalukku.
 
 ## Töövoog 1 — Vaiksete muudatuste ja kustutamiste leidmine 2 minutiga
 

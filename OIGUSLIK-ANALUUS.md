@@ -136,7 +136,10 @@ loo ega avalda.
    (lisandus / lahkus / ametikohamuutus) ning viiteid Waybacki koopiatele ja
    originaallehele. Nimesid ega ametikohti ei salvestata ka suunaarvude
    arvutamisel – need arvutatakse mälus kahe nimekirja vahena ja väljundisse
-   kirjutatakse ainult arvud.
+   kirjutatakse ainult arvud. **RSS- ja JSON-voo kirje põhilink viib Waybacki
+   arhiveeritud koopiale** (mitte originaallehele), et feed-lugeja
+   eelvaatepäring (nt og:image) ei läheks originaalserveri vastu; originaal-link
+   on kirjelduses („Originaal: …") endiselt olemas.
 6. Kvaliteediväravad: tühjad lehed, alla k-anonüümsuse läve (`K_ANONYMITY=5`)
    jäävad lahtrid (nii „enne" kui „pärast"), julgeoleku-/jõustruktuuride
    väikeüksused (alla `SECURITY_MIN_ROSTER=15`) ning üle 50% hüpped ei jõua
@@ -650,6 +653,7 @@ hinnangu vajadusel tuleb konsulteerida litsentseeritud õigusnõustajaga.
 | 16.12.2026 | k-anonüümsus (`K_ANONYMITY = 5`) ja julgeoleku-/jõustruktuuride väikeüksuste välistamine (`SECURITY_MIN_ROSTER = 15`) – commit 3c97114 (17.12.2026) | ptk 5.2, ptk 8 p 10 |
 | 21.12.2026 | **Lehe struktuurne vahe** – ainult loendurid (read, e-postid, telefonid, lingid, pildid), tekstiline diff teadlikult rakendamata | ptk 5.7, ptk 8 p 11, kokkuvõtte p 4 |
 | 21.12.2026 | Täpsustus: projekti minimaalsuse põhimõte kehtib ka struktuurse vahe kohta | kokkuvõtte p 4 |
+| 26.12.2026 | RSS- ja JSON-voo kirje põhilink viib Waybacki arhiveeritud koopiale (mitte originaallehele) – feed-lugeja eelvaatepäring ei lähe originaalserveri vastu; originaal-link jääb kirjeldusse | ptk 3.3 |
 
 Uue muudatuse lisandumisel tuleb lisada rida siia tabelisse **ja** uuendada
 vastavat peatükki, et dokument püsiks ajakohane (ptk 8 p 8).
@@ -657,5 +661,6 @@ vastavat peatükki, et dokument püsiks ajakohane (ptk 8 p 8).
 ---
 
 _Fail: `OIGUSLIK-ANALUUS.md` · Koostatud 09.12.2026, täiendatud 10.12.2026,
-16.12.2026 ja 21.12.2026 (lehe struktuurne vahe – ptk 5.7 ja ptk 8 p 11) ·
+16.12.2026, 21.12.2026 (lehe struktuurne vahe – ptk 5.7 ja ptk 8 p 11) ja
+26.12.2026 (RSS/JSON-i põhilink Waybacki koopiale – ptk 3.3) ·
 Autor: Tambet Paide ([@accessone67](https://github.com/accessone67)) · Seotud käsiraamatu leht: `wiki/Oiguslik-alus-AvTS.md`_

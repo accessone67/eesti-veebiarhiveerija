@@ -8,6 +8,39 @@ standardit.
 
 ## [Avaldamata]
 
+### Parandatud
+
+- **Isikkooseisu tuvastus:**
+  - `roster_extract.py`: uus struktuuritasand **`tier_ametnik`** – politsei.ee ja
+    rescue.ee kontaktilehtede `/ametnik/<nimi.slug>` lingid (varem tuvastati
+    neil lehtedel 0–2 isikut, tegelikult 10–26). Masinloetavates allikates
+    lubatakse nüüd ka 4–5-osalisi nimesid (`clean_name(max_tokens=5)`).
+  - `roster_extract.py`: e-posti ankru tasand ei lisa enam nime külge osakonna/
+    programmi nime („Ave Perve Finants” → „Ave Perve”).
+  - `detect_isikkooseis.py`: RSS- ja JSON-voo kirje **põhilink viib Waybacki
+    arhiveeritud koopiale** (mitte originaallehele) – feed-lugeja eelvaatepäring
+    ei lähe originaalserveri vastu; originaal-link jääb kirjeldusse.
+- **Arhiveerimise töökindlus (GitHub Actions):**
+  - `archive.sh`: `MAX_RUNTIME` 20000 → **18000 s** (5 h), jobi limiit 330 min;
+    olek kirjutatakse **kontrollpunktina iga 30 min** (`CHECKPOINT_INTERVAL`).
+  - `verify_snapshots.py` tõsteti arhiveerimise kriitiliselt teelt eraldi töövoo
+    jobi **`verify-snapshots`** (best-effort, `continue-on-error`); vahemälu
+    salvestatakse jooksvalt iga 25 kontrolli järel.
+  - `archive` ja `detect-isikkooseis` commit-sammud käivituvad ka `cancelled()`
+    korral; detect commit kasutab `git add -A`, mis katab ka valdkondlikud
+    RSS-vood (`exports/roster-*.xml`).
+  - Pärast bot-commit'i käivitatakse **GitHub Pages deploy eraldi
+    `workflow_dispatch`-iga** (`gh workflow run pages.yml`), sest
+    `GITHUB_TOKEN`-iga push ei käivita uusi töövooge (varem ei uuenenud
+    veebivaade pärast 21.12).
+- **Veebivaade (`site/index.html`):** **Asutused** vahekaardil on klikitavad
+  kõik asutused (ka need, kellel isikkooseisu muudatusi pole – vaade avaneb
+  `asutused.json`-ist) ja **Sündmused** vahekaardil viib kirje pealkiri Waybacki
+  ajalukku (`parseAtom` loeb nüüd Atom `<link>`-i).
+- **README:** lisatud märge kavandatava küberturvalisuse ja IT ministeeriumi
+  kohta (detsember 2026; ei kujuta endast kinnitatud ametlikku fakti).
+- **Testid:** +5 uut ühikutesti; kokku 338.
+
 ### Turvalisus
 
 - **`pr_url_check.py`: argument injection kaitse** (SonarCloud

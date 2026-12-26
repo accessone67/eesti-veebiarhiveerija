@@ -21,6 +21,10 @@ struktuurimuutused).
 3. Võrdlus toimub **ainult Wayback Machine'i hetktõmmistelt** – originaallehti ei
    külastata. Lehe isikkooseisust arvutatakse **sõrmejälg** (rüsi), mida
    võrreldakse; nimesid ega ametikohti süsteem **gitti ei salvesta**.
+   Isikkooseisu ekstraktib `roster_extract.py` nelja tasandi liiduna: struktuur
+   (`data-employee-name`, JSON, `/ametnik/<nimi.slug>` lingid nt
+   politsei.ee/rescue.ee lehtedel), tabel (`<tr>` read), heuristika (tekstiread
+   ±3 kontekstiga) ja e-posti ankur (`eesnimi.perekonnanimi@domeen`).
 4. Kui sõrmejälg muutus, kirjutatakse sellest kumulatiivne märge koos
    **Wayback Machine'i viitega** ja **originaallehe lingiga**.
 
@@ -74,7 +78,7 @@ läheks.
 | 🧮 **Asutuste koond + ajajoon** | [asutused.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/asutused.json) · [koosseis-ajajoon.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/koosseis-ajajoon.json) | Asutuse olek, muutuste arv ja isikute arv ajas (ainult k-anonüümsuse läve ületavad arvud). |
 | 🔍 **Kuidas ise kontrollida** | [kontrolli.html](https://accessone67.github.io/eesti-veebiarhiveerija/kontrolli.html) | Räsi ja allkirjade kontrollimise juhend + SHA-256 kalkulaator brauseris. |
 | 📑 **Muudatuste register (CSV)** | [roster-muudatused.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.csv) | Ava Excelis või Google Sheetsis ja tee oma analüüs. |
-| 🌐 **Veebivaade** | [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) | Puu vaates on 👥 märk lehtedel, mille isikkooseis on muutunud viimase **7 päeva** jooksul. **Muutused** vahekaardil saad valida ajavahemikku (24 h / 7 p / 30 p), muutuse liiki (👥 koosseis / 📋 ametikohad), otsida asutuse nime järgi ja klõpsata asutusel, et näha kõiki selle asutuse muutusi ühes aknas. |
+| 🌐 **Veebivaade** | [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) | Puu vaates on 👥 märk lehtedel, mille isikkooseis on muutunud viimase **7 päeva** jooksul. **Muutused** vahekaardil saad valida ajavahemikku (24 h / 7 p / 30 p), muutuse liiki (👥 koosseis / 📋 ametikohad), otsida asutuse nime järgi ja klõpsata asutusel, et näha kõiki selle asutuse muutusi ühes aknas. **Asutused** vahekaardil on klikitavad kõik asutused (ka need, kellel muudatusi pole) ja **Sündmused** vahekaardil viib kirje pealkiri Waybacki ajalukku. |
 | 📊 **Alusandmed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) | Kõikide lehtede hetkeseis ja viited koopiatele. |
 
 ## Kuidas RSS-voogu tellida?
@@ -106,8 +110,10 @@ Iga voo kirje sisaldab:
 - asutuse nime ja muutuse tüüpi (koosseis või ametikohad),
 - **muutuse suunda arvudena**: kui mitu isikut *lisandus* või *lahkus* ning kui
   mitmel isikul *ametikoht muutus* (nimesid seejuures ei avaldata),
-- linki **Wayback Machine'i arhiveeritud koopiale** (enne ja pärast),
-- linki **originaallehele**,
+- **põhilink viib Wayback Machine'i arhiveeritud koopiale** (nii ei tee
+  feed-lugeja eelvaatepildi päringut originaalserveri vastu), lisaks lingid
+  arhiveeritud koopiatele (enne ja pärast),
+- linki **originaallehele** (kirjelduses, „Originaal: …"),
 - isikute arvu muutust (enne → pärast).
 
 ## Kuidas muutust kontrollida ja artiklis viidata?

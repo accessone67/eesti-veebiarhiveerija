@@ -43,14 +43,18 @@ käsitsi haldamist pole vaja.
 > ülevaate juba **enne vastavate struktuurimuudatuste ametlikku jõustumist**.
 
 > 🌐 **Veebivaade:** ava [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) —
-> otsitav, filtreeritav ja jagatav ülevaade kolmes vahekaardis (**Arhiiv · Muutused ·
-> Statistika**):
+> otsitav, filtreeritav ja jagatav ülevaade **viies vahekaardis** (**Arhiiv ·
+> Muutused · Sündmused · Asutused · Statistika**):
 >
 > - **Otsing ja filtrid** – nimi, domeen või aadress; olek (🟢/🟡/🔴), valdkond ja
 >   „👥 muutunud (7 p)” lüliti. Filter on **URL-is** (`?q=politsei&olek=…`), seega
 >   on iga vaade jagatav lingina. Otsingutulemused tuuakse automaatselt nähtavale.
 > - **Asutuse vaade** – klõpsa muudatuste vahekaardil asutuse nimel ja näed selle
 >   asutuse kõiki muutusi ja arhiiviseisu ühes aknas (püsiv link `#asutus/<nimi>`).
+>   **Kõik asutused on klikitavad** ka **Asutused** vahekaardil (ka need, kellel
+>   isikkooseisu muudatusi pole – vaade avaneb asutused.json registrist).
+> - **Sündmused** – arhiivisündmused (ümbersuunamised, peatatud lingid, DNS-i
+>   kadumised) on klikitavad ja viivad Waybacki ajaloo vaatesse.
 > - **Muutuste vahekaart** – ajaline filter (24 h / 7 p / 30 p), muutuse liik
 >   (👥 koosseis / 📋 ametikohad) ja otsing; iga kirje näitab suunda
 >   (📈 kasv · 📉 kahanemine · 🔁 vahetus).
@@ -114,10 +118,11 @@ käsitsi haldamist pole vaja.
    tööst ("vanim-enne") ja lõpetab kohe, kui kõik lehed on 100% läbi proovitud.
 3. Tulemus kirjutatakse avalikku seisulehte [`STATUS.md`](STATUS.md) ja
    masinloetavatesse ekspordifailidesse ([`exports/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/exports)).
-4. Pärast iga jooksu kontrollib [`verify_snapshots.py`](verify_snapshots.py), et
-   kõik tehtud snapshotid on Wayback Machine'is endiselt olemas; kustutatud
-   koopiad tuuakse `STATUS.md`-s eraldi välja (sektsioon „🚫 Waybackist
-   kustutatud koopiad").
+4. Eraldi töövoo job **`verify-snapshots`** kontrollib hiljem
+   [`verify_snapshots.py`](verify_snapshots.py)-ga, et kõik tehtud snapshotid on
+   Wayback Machine'is endiselt olemas; kustutatud koopiad tuuakse `STATUS.md`-s
+   eraldi välja (sektsioon „🚫 Waybackist kustutatud koopiad", ühe tsükli
+   hilinemisega – kontroll on best-effort ega blokeeri arhiveerimise commit'i).
 
 > [!IMPORTANT]
 > **Vaata tulemust: [`STATUS.md`](STATUS.md)** – see on projekti peamine, iga
@@ -245,6 +250,11 @@ Lisaks lehtede arhiveerimisele tuvastab projekt automaatselt, kui mõne asutuse
   külastata;
 - isikkooseisust arvutatakse sõrmejälg (räsi) ja gitti salvestatakse **ainult
   räsid, arvud ja viited** – nimesid ega ametikohti ei salvestata;
+- isikkooseisu ekstraktib [`roster_extract.py`](roster_extract.py) nelja tasandi
+  liiduna: **struktuur** (`data-employee-name`, JSON-props, kontaktiread ja
+  `/ametnik/<nimi.slug>` lingid, nt politsei.ee/rescue.ee), **tabel** (`<tr>`
+  read), **heuristika** (tekstiread ±3 kontekstiga) ja **e-posti ankur**
+  (`eesnimi.perekonnanimi@domeen`);
 - iga muudatuse juurde lisandub **lehe struktuurne vahe** – ainult loendurid
   (mitu tekstirida, e-posti aadressi, telefoninumbrit, linki ja pilti lisandus või
   kadus). Lehe sisu, nimesid ega aadresse ei salvestata ega kuvata
@@ -252,7 +262,11 @@ Lisaks lehtede arhiveerimisele tuvastab projekt automaatselt, kui mõne asutuse
 - muutus jääb kirja kumulatiivsesse
   [`ISIKKOOSEIS-MUUDATUSED.md`](ISIKKOOSEIS-MUUDATUSED.md)-sse ja
   [RSS-voo](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml)
-  kaudu saab sellest automaatselt teada;
+  (ning [JSON Feedi](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json))
+  kaudu saab sellest automaatselt teada. Kirje **põhilink viib Waybacki
+  arhiveeritud koopiale** (mitte originaallehele) – nii ei tee feed-lugeja
+  eelvaatepildi päringut originaalserveri vastu; originaal-link on kirjelduses
+  („Originaal: …") endiselt olemas;
 - tuvastus kasutab Internet Archive'i **API-võtit** (`IA_ACCESS_KEY` /
   `IA_SECRET_KEY`, samad mis arhiveerimisel) ja **rahulikku päringutempot**
   (≈15 päringut/min), et mitte ületada Wayback Machine'i limiiti ega saada
@@ -402,8 +416,11 @@ veel, et jooks ei tööta.
   `REDIRECT_CHANGED` (ümbersuunamine muutus), `COMMENTED_OUT` (link peatati),
   `RECOVERED` (link taastus), `AUTH_EXPIRED` / `AUTH_RECOVERED` ja
   `CIRCUIT_BREAKER` sündmused.
-- **Ajaeelarve** – pehme ajapiirang **`MAX_RUNTIME`** (vaikimisi 20 000 s ≈ 5 h 33 min)
-  hoiab jooksu GitHub Actions'i eelarves.
+- **Ajaeelarve** – pehme ajapiirang **`MAX_RUNTIME`** (vaikimisi 18 000 s = 5 h)
+  hoiab jooksu GitHub Actions'i eelarves (jobi kõva limiit on **330 min**; puhver
+  ~30 min). Loop kirjutab oleku kettale **kontrollpunktina iga 30 min**
+  (`CHECKPOINT_INTERVAL`), nii et ootamatu katkestus kaotab max 30 min, mitte
+  kogu jooksu.
 - **Kaitselüliti** – liiga palju järjestikuseid taristuvigu peatab jooksu
   puhtalt, et vältida mõttetut API koormust.
 - **Adaptiivne viivitus** – viivitus suureneb rate-limit'i (HTTP 429) korral
@@ -430,12 +447,12 @@ veel, et jooks ei tööta.
 | [`wiki/`](https://github.com/accessone67/eesti-veebiarhiveerija/wiki) | Käsiraamatu lähtelehed – sünkroonitakse automaatselt GitHub Wiki-sse. |
 | [`site/`](site) | GitHub Pages'i veebivaade: `index.html` (viis vahekaarti), `kontrolli.html` (räsi-/allkirjakontroll), `sw.js` + `manifest.webmanifest` (PWA), `sitemap.xml`, `robots.txt`, `icon.svg`. |
 | [`state/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/state) | Masinloetavad olekufailid (jooksu ajalugu, sündmused, loendurid, isikkooseisu aegread `roster-timeline.tsv`). |
-| [`.github/workflows/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/workflows) | Töövood: [`archive-snapshot.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml) (arhiveerimine), [`schedule-watchdog.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/schedule-watchdog.yml) (ajakava järelevalve), [`dead-links-alert.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/dead-links-alert.yml) (surnud linkide hoiatus), [`mirror-archive-today.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/mirror-archive-today.yml) (archive.today peegeldus), `lint.yml` (bash/python + ShellCheck + ruff + mypy), `test.yml` (220 testi + katvus), `sonarcloud.yml`, `wiki-sync.yml`, `pages.yml`, `weekly-digest.yml` (nädalakokkuvõte + Issue), `site-quality.yml` (axe-core + Lighthouse → `state/site-quality.json`), `backfill-timeline.yml` (ajajoone täitmine), `pr-url-check.yml` (PR-i URL-i kontroll), `monthly-release.yml` (kuukokkuvõte + Release), `dependabot-auto-merge.yml`. |
+| [`.github/workflows/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/workflows) | Töövood: [`archive-snapshot.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml) (arhiveerimine), [`schedule-watchdog.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/schedule-watchdog.yml) (ajakava järelevalve), [`dead-links-alert.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/dead-links-alert.yml) (surnud linkide hoiatus), [`mirror-archive-today.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/mirror-archive-today.yml) (archive.today peegeldus), `lint.yml` (bash/python + ShellCheck + ruff + mypy), `test.yml` (338 testi + katvus), `sonarcloud.yml`, `wiki-sync.yml`, `pages.yml`, `weekly-digest.yml` (nädalakokkuvõte + Issue), `site-quality.yml` (axe-core + Lighthouse → `state/site-quality.json`), `backfill-timeline.yml` (ajajoone täitmine), `pr-url-check.yml` (PR-i URL-i kontroll), `monthly-release.yml` (kuukokkuvõte + Release), `dependabot-auto-merge.yml`. **`archive-snapshot.yml` koosneb kolmest jobist:** `archive` (arhiveerimine), `detect-isikkooseis` (isikkooseisu tuvastus) ja `verify-snapshots` (koopiate olemasolu kontroll, best-effort). Kuna `github-actions[bot]`-i commit'id `GITHUB_TOKEN`-iga ei käivita uusi töövooge, käivitavad `archive` ja `detect-isikkooseis` pärast commit'i **`pages.yml` deploy eraldi `workflow_dispatch`-iga** (`gh workflow run pages.yml`). |
 | [`.github/ISSUE_TEMPLATE/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/ISSUE_TEMPLATE) | Vormid: uue lehe soovitamine (`lisa-url.yml`) ja eemaldamistaotlus (`eemaldamistaotlus.yml`). |
 | [`archive.sh`](archive.sh) | Peamine arhiveerimisskript. |
 | [`detect_isikkooseis.py`](detect_isikkooseis.py) | Isikkooseisu muutuste tuvastamine Waybacki hetktõmmistelt (käivitatakse arhiveerimisjooksu järel). |
-| [`verify_snapshots.py`](verify_snapshots.py) | Kontrollib, kas tehtud Waybacki snapshotid on endiselt olemas; tulemus `state/snapshot-verify.tsv` → `STATUS.md` sektsioon „🚫 Waybackist kustutatud koopiad". |
-| [`roster_extract.py`](roster_extract.py) | Isikkooseisu sõrmejälje ekstraktor (`detect_isikkooseis.py` sõltuvus). |
+| [`verify_snapshots.py`](verify_snapshots.py) | Kontrollib, kas tehtud Waybacki snapshotid on endiselt olemas; tulemus `state/snapshot-verify.tsv` → `STATUS.md` sektsioon „🚫 Waybackist kustutatud koopiad". Jookseb eraldi töövoo jobis **`verify-snapshots`** (best-effort, ei blokeeri arhiveerimist). |
+| [`roster_extract.py`](roster_extract.py) | Isikkooseisu sõrmejälje ekstraktor (`detect_isikkooseis.py` sõltuvus) – struktuur (`data-employee-name`, JSON, `/ametnik/` lingid), tabel, heuristika ja e-posti ankur. |
 | [`dedupe.sh`](dedupe.sh) | Duplikaatide kontroll ja eemaldamine. |
 | [`mirror_archive_today.sh`](mirror_archive_today.sh) | Valikuline best-effort peegeldus archive.today-sse (mitteametlik sisestuspunkt; käivitatav käsitsi või töövooga `mirror-archive-today.yml`). |
 | [`coverage_report.py`](coverage_report.py) | Katvuse aruanne: URL-id valdkondade/koondgruppide kaupa (`exports/coverage.json`) – käivitub automaatselt arhiveerimisjooksus. |
@@ -448,7 +465,7 @@ veel, et jooks ei tööta.
 | [`backfill_structure.py`](backfill_structure.py) | Täidab vanemate muudatuste **lehe struktuurse vahe** (read, e-postid, telefonid, lingid, pildid – ainult arvud). |
 | [`pr_url_check.py`](pr_url_check.py) | Kontrollib PR-is lisatud URL-e (vastab? duplikaat? Wayback?) – `pr-url-check.yml` kommenteerib tulemuse PR-i. |
 | [`schemas/`](schemas) | JSON-skeemid ekspordifailidele (draft 2020-12). |
-| [`tests/`](tests) | Ühiktestid (287+ testi: `archive.sh`, `detect_isikkooseis.py`, `roster_extract.py`, `verify_snapshots.py`, `coverage_report.py`, `build_api.py`, `weekly_digest.py`, `dns_check.py`, `watchlist_log.py`, `backfill_timeline.py`, `pr_url_check.py`, skeemid, `site/index.html`, `dedupe.sh`) – CI töövoog `test.yml`. |
+| [`tests/`](tests) | Ühiktestid (**338 testi**: `archive.sh`, `detect_isikkooseis.py`, `roster_extract.py`, `verify_snapshots.py`, `coverage_report.py`, `build_api.py`, `weekly_digest.py`, `dns_check.py`, `watchlist_log.py`, `backfill_timeline.py`, `pr_url_check.py`, skeemid, `site/index.html`, `dedupe.sh`) – CI töövoog `test.yml`. |
 | [`TEAVITUSED.md`](TEAVITUSED.md) | Vabatahtlike teavituste logi – kellele ja millal on projekti olemasolust teavitatud (ainult originaalrepositooriumi autori tegevuse kohta). |
 | [`AUTORLUS.md`](AUTORLUS.md) | Autorluse tõend – GPG-allkirjastatav deklaratsioon autorlusest. |
 | [`verify_autorsus.sh`](verify_autorsus.sh) | Autorluse tõendi kontrollskript (GPG-allkiri + commit'ide allkirjad). |
@@ -513,7 +530,8 @@ keskkonnamuutujad (kõik valikulised):
 | `PARALLEL` | `10` | Samaaegsete SPN2 capture-tööde arv (1 = järjestikune). |
 | `PRIORITY_LAST_CATEGORIES` | `Meedia` | Kategooriad (tühikuga eraldatult), mida töödeldakse viimastena. |
 | `DELAY` | `5` (autenditud) / `30` (anonüümne) | Paus sekundites esituste vahel. |
-| `MAX_RUNTIME` | `20000` | Pehme ajapiirang sekundites (≈ 5 h 33 min). |
+| `MAX_RUNTIME` | `18000` | Pehme ajapiirang sekundites (5 h). Jobi kõva limiit on 330 min. |
+| `CHECKPOINT_INTERVAL` | `1800` | Olekufailide kontrollpunkti intervall sekundites (ootamatu katkestuse kaitse). |
 | `MAX_FAILURES` | `6` | Kordsete ebaõnnestumiste arv enne väljakommenteerimist. |
 | `DEAD_RETRY_AFTER` | `604800` | Minimaalne vanus sekundites enne surnud lingi taaskatset (7 p). |
 | `DEAD_RETRY_PROB` | `25` | Tõenäosus protsentides, et surnud linki jooksus uuesti proovitakse. |

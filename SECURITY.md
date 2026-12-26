@@ -46,8 +46,10 @@ Vastan nii kiiresti kui võimalik ja kinnitan paranduse enne avalikustamist.
   cron-job.org seadistuses – mitte gitis.
 - **Minimaalsed õigused** – arhiveerimistöövoog kasutab ainult
   `contents: write` (automaatne uuendus: `STATUS.md`, `state/`, `exports/` ja
-  nimekirjad) ning `issues: write` (automaatsed teavitused: HTTP 401 ja
-  isikkooseisu tuvastuse ebaõnnestumine). Teised
+  nimekirjad), `issues: write` (automaatsed teavitused: HTTP 401 ja
+  isikkooseisu tuvastuse ebaõnnestumine) ning `actions: write` (GitHub Pages
+  deploy käivitamine `gh workflow run pages.yml`-iga – vajalik, sest
+  `GITHUB_TOKEN`-iga push ei käivita uusi töövooge). Teised
   töövood piiravad õigused oma töö minimaalselt vajalikuni.
 - **Kogukonna sisend on piiratud** – välised panused lisatakse üksnes
   `community.txt` andmefaili ning pull requestid vaadatakse enne merge'imist üle.

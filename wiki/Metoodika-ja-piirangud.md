@@ -44,12 +44,16 @@ kas mõne asutuse **isikkooseis** (kontaktide/personali nimekiri) on muutunud:
   ei külastata;
 - isikkooseisust arvutatakse **sõrmejälg** (räsi; võimalusel HMAC-võtmega) ja
   gitti salvestatakse ainult räsi, isikute arv ja viide – nimesid, ametikohti
-  ega kontaktandmeid ei salvestata;
+  ega kontaktandmeid ei salvestata; ekstraktib `roster_extract.py` nelja tasandi
+  liiduna (struktuur `data-employee-name`/JSON/`/ametnik/` lingid, tabel,
+  heuristika, e-posti ankur);
 - muutus jääb kirja kumulatiivsesse
   [ISIKKOOSEIS-MUUDATUSED.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/ISIKKOOSEIS-MUUDATUSED.md)-sse
   ja RSS-voo
   [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml)
-  kaudu saab sellest automaatselt teada;
+  kaudu saab sellest automaatselt teada; RSS/JSON-voo kirje **põhilink viib
+  Waybacki arhiveeritud koopiale** (mitte originaallehele), et feed-lugeja
+  eelvaatepäring ei läheks originaalserveri vastu (originaal-link on kirjelduses);
 - Wayback Machine'i päringud tehakse Internet Archive'i **API-võtmega** ja
   **rahuliku tempoga** (≈15 päringut/min), et mitte ületada Wayback Machine'i
   limiiti; võtme puudumisel või aegumisel jätkub töö automaatselt anonüümselt.
