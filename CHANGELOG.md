@@ -10,6 +10,16 @@ standardit.
 
 ### Lisatud
 
+- **Ajakava järelevalve loogika eraldi skriptis:** inline-Python tõsteti
+  `schedule-watchdog.yml`-st faili `watchdog.py` (`age` ja `banner`
+  alamkäsud). Lisatud `tests/test_watchdog.py` (8 testi: andmete värskus,
+  aktiivsed jooksud, tõrke tuvastus, hoiatusriba kirjutamine/puhastamine).
+- **`snapshots.csv` struktuursed loendurid:** `detect_isikkooseis.py`
+  salvestab iga laetud lehe kohta arvud `state/roster-structure.tsv`-i
+  (read/epost/telefon/link/pilt) ja `archive.sh` `write_csv` lisab need
+  `snapshots.csv` veergudena (`struktuur_read` … `struktuur_pilt`).
+- **Globaalne otsing veebivaates:** päise otsingväli otsib korraga lehti ja
+  isikkooseisu muudatusi; klikk suunab õigele vahekaardile ja rakendab filtri.
 - **Dokumentatsiooni ja CI katvus:**
   - `check_md.py` vaikefailid hõlmavad nüüd ka `SISUKORD.md`-d;
   - uued testid `tests/test_docs.py` (SISUKORD katab kõik `exports/`, `state/` ja

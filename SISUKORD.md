@@ -51,7 +51,7 @@ joosta.
 | [**exports/weekly-digest.md**](exports/weekly-digest.md) | Viimase nädala kokkuvõte (muudatused, saldo, jooksude seis, hoiatused). | `weekly_digest.py` | esmaspäeviti 06:07 UTC |
 | [**digests/README.md**](digests/README.md) | Kokkuvõtete arhiiv: iga nädal (`digests/2026-W52.md`) ja kuu (`digests/2026-12.md`) eraldi failina + `digests/index.json`. | `weekly_digest.py` | iga kokkuvõtte järel |
 | `exports/monthly-digest.md` | Kuukokkuvõte (30 päeva). | `weekly_digest.py` | 1. kuupäev 06:41 UTC |
-| [**exports/snapshots.csv**](exports/snapshots.csv) | Kõigi lehtede hetkeseis tabelina: olek, ajatemplid, Waybacki viited (ava/võrdle/ajalugu), õnnestumise %. | `archive.sh` | iga jooks |
+| [**exports/snapshots.csv**](exports/snapshots.csv) | Kõigi lehtede hetkeseis tabelina: olek, ajatemplid, Waybacki viited (ava/võrdle/ajalugu), õnnestumise % ja lehe struktuursed loendurid (`struktuur_read`, `struktuur_epost`, `struktuur_telefon`, `struktuur_link`, `struktuur_pilt`). | `archive.sh` | iga jooks |
 | [exports/events.xml](exports/events.xml) | Arhiivisündmused (ümbersuunamised, peatatud lingid, DNS), Atom-voog. | `archive.sh` | iga jooks |
 | [exports/status.json](exports/status.json) | Hetkeseis masinloetavalt: viimane jooks, järgmine kontroll (`next_check_eest`), koondarvud. | `archive.sh` | iga jooks |
 | `exports/summary.json` | Koondarvud (märgiste ja noscript-vaate jaoks). | `build_api.py` | iga jooks |
@@ -84,7 +84,7 @@ otsing ja filtrid (filter on URL-is → vaade on jagatav lingina).
 | **Asutused** | Sorteeritav register kõigist asutustest (muudatuste arv, õnnestumine, viimane muudatus); **kõik asutused on klikitavad** → asutuse aken (muutused, ajalugu, ajajoon, koopia-lingid, „Kopeeri asutuse link"). |
 | **Statistika** | Katvus valdkondade kaupa, domeenid, maakonnad, jooksude ajalugu, muudatuste kuumakaart, arhiivi kasv, link rot, saidi kvaliteet. |
 
-Muud veebivaate võimalused: klaviatuur **otseteed** (`/` → aktiivse vahekaardi
+Muud veebivaate võimalused: **globaalne otsing** päises (otsib korraga lehti ja isikkooseisu muudatusi), klaviatuur **otseteed** (`/` → aktiivse vahekaardi
 otsing, `↓`/`↑` tulemustes, `Esc` tühjendab filtrid), **tume/hele režiim**,
 **kaks keelt** (`?lang=en`), **PWA / offline** (`manifest.webmanifest` + `sw.js`),
 koosseisu **sparkline**-ajajoon asutuse aknas, otsingutabamuste esiletõstmine,
@@ -155,6 +155,7 @@ ei salvestata).
 | `state/roster-baseline.tsv` | Isikkooseisu sõrmejäljed (räsi + arv + viide) iga lehe kohta. |
 | `state/roster-timeline.tsv` | Asutuse isikute arv ajas (k-anonüümsuse läve ületavad arvud). |
 | `state/roster-cdx-cache.tsv` | Waybacki CDX vahemälu (URL + ajatempel). |
+| `state/roster-structure.tsv` | Lehe struktuursed loendurid URL-i kohta (read, epost, telefon, link, pilt) `snapshots.csv` struktuuriveergude jaoks. |
 | `state/snapshot-verify.tsv` | Koopiate olemasolu kontrolli tulemused (OK / DELETED / ERROR). |
 | `state/watchlist-log.tsv` · `state/watchlist-state.tsv` | Nimekirjade muudatuste logi ja olek. |
 | `state/weekly-digest-state.json` | Eelmise nädala numbrid võrdluseks. |
@@ -206,6 +207,7 @@ kolm jooksu ööpäevas katavad kogu nimekirja. Ajastus ja `archive.sh`
 | [`dedupe.sh`](dedupe.sh) | Nimekirjade duplikaatide kontroll/eemaldus. | `master.txt`, `community.txt` |
 | [`verify_autorsus.sh`](verify_autorsus.sh) | Kontrollib autorluse deklaratsiooni allkirja. | kontrolli väljund |
 | [`pr_url_check.py`](pr_url_check.py) | PR-i URL-i kontroll. | kontrolli väljund (CI) |
+| [`watchdog.py`](watchdog.py) | Ajakava järelevalve arvutus ja `STATUS.md` hoiatusriba (schedule-watchdog.yml). | väljund `GITHUB_OUTPUT`-i + `STATUS.md` hoiatusriba |
 
 ---
 

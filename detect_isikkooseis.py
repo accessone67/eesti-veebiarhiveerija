@@ -1168,6 +1168,65 @@ def read_local_entries(current_dir: str, previous_dir: str | None, csv_path: str
 # puhul kõrgema), salvestatakse AINULT URL + ajatempel + isikute ARV. Nimesid
 # ega ametikohti ei salvestata. Nii tekib aegrida, millest saab hiljem näidata
 # trendi (nt „koosseis on kolme kuuga kasvanud +7”) ja joonistada graafikuid.
+# -----------------------------------------------------------------------------
+# Lehe struktuursed loendurid (state/roster-structure.tsv)
+# -----------------------------------------------------------------------------
+# Iga lehe kohta, mille hetktõmmis selles jooksus alla laaditi, salvestatakse
+# AINULT arvud (read, epost, telefon, link, pilt – vt roster_extract.page_structure).
+# Neid näitab archive.sh snapshots.csv-s (struktuur_* veerud) ja need on
+# autoriõiguslikult/privaatselt ohutud (ainult loendurid).
+STRUCTURE_HEADER = "# final_url\twayback_ts\tread\tepost\ttelefon\tlink\tpilt"
+_STRUCTURE: dict[str, dict] = {}
+
+
+def load_structure(path: str) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    if not path or not os.path.exists(path):
+        return out
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for raw in fh:
+                line = raw.rstrip("\n")
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) < 7:
+                    continue
+                url = parts[0].strip()
+                if not url.startswith("http"):
+                    continue
+                try:
+                    out[url] = {
+                        "wayback_ts": parts[1].strip(),
+                        "read": int(parts[2]),
+                        "epost": int(parts[3]),
+                        "telefon": int(parts[4]),
+                        "link": int(parts[5]),
+                        "pilt": int(parts[6]),
+                    }
+                except ValueError:
+                    continue
+    except OSError:
+        return {}
+    return out
+
+
+def save_structure(path: str, data: dict[str, dict] | None = None) -> None:
+    data = _STRUCTURE if data is None else data
+    _ensure_parent(path)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(STRUCTURE_HEADER + "\n")
+        for url in sorted(data):
+            e = data[url]
+            fh.write("%s\t%s\t%d\t%d\t%d\t%d\t%d\n" % (
+                url, e.get("wayback_ts", ""),
+                int(e.get("read", 0) or 0), int(e.get("epost", 0) or 0),
+                int(e.get("telefon", 0) or 0), int(e.get("link", 0) or 0),
+                int(e.get("pilt", 0) or 0)))
+    os.replace(tmp, path)
+
+
 TIMELINE_HEADER = "# final_url\twayback_ts\tisikute_arv"
 TIMELINE_MAX_POINTS = 200          # vanimad punktid lõigatakse – fail ei kasva lõputult
 _TIMELINE: dict[str, list[tuple[str, int]]] = {}
@@ -2287,6 +2346,8 @@ def main() -> int:
                     help="koosseisu ajajoone olek (URL, ajatempel, isikute arv)")
     ap.add_argument("--timeline-json", default="exports/koosseis-ajajoon.json",
                     help="ajajoone avalik JSON")
+    ap.add_argument("--structure", default="state/roster-structure.tsv",
+                    help="lehe struktuursete loendurite olek (URL, ajatempel, read/epost/telefon/link/pilt)")
     ap.add_argument("--valdkond-feeds", action="store_true", default=True,
                     help="genereeri ka valdkondlikud RSS-voogud (exports/roster-<valdkond>.xml)")
     ap.add_argument("--category", default=DEFAULT_CATEGORY)
@@ -2330,6 +2391,8 @@ def main() -> int:
     # (esimene käivitus), külva baasist, et aegrida algaks kohe andmetega.
     global _TIMELINE
     _TIMELINE = load_timeline(args.timeline)
+    global _STRUCTURE
+    _STRUCTURE = load_structure(args.structure)
     status_lookup = read_status_lookup(args.snapshots_csv)
     if not _TIMELINE:
         seeded = seed_timeline_from_baseline(baseline, status_lookup)
@@ -2432,6 +2495,19 @@ def main() -> int:
         key = entry["final_url"]
         if cur is None:
             return False, True
+
+        # Lehe struktuursed loendurid (ainult arvud) – salvesta iga laetud
+        # lehe kohta, et snapshots.csv saaks näidata read/epost/telefon/link/pilt.
+        _st = cur.get("struktuur") or {}
+        if _st:
+            _STRUCTURE[key] = {
+                "wayback_ts": str(entry.get("wayback_ts") or ""),
+                "read": int(_st.get("read") or 0),
+                "epost": int(_st.get("epost") or 0),
+                "telefon": int(_st.get("telefon") or 0),
+                "link": int(_st.get("link") or 0),
+                "pilt": int(_st.get("pilt") or 0),
+            }
 
         if prev is None:
             # Võrdlusbaasi pole – loo baas, muutust ei emiteeri.
@@ -2635,6 +2711,9 @@ def main() -> int:
                 del baseline[u]
             if stale:
                 print("Baseline'i prügikoristus: eemaldatud %d vananenud rida." % len(stale))
+            st_stale = [u for u in _STRUCTURE if u not in watched]
+            for u in st_stale:
+                del _STRUCTURE[u]
             # Sama koristus ka hoiatuskirjetele, et needki lõputult ei koguneks.
             h_stale = [u for u in history.get("hoiatused", {}) if u not in watched]
             for u in h_stale:
@@ -2676,6 +2755,7 @@ def main() -> int:
             render_csv(history, status_lookup=status_lookup))
         # Koosseisu ajajoon: olek (TSV) + avalik JSON.
         save_timeline(args.timeline)
+        save_structure(args.structure)
         _atomic_write_text(
             args.timeline_json,
             render_timeline_json(_TIMELINE, history["generated_at_utc"]))

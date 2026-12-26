@@ -135,6 +135,27 @@
   }
   .iconbtn:hover { background: var(--bg); }
 
+  /* ---------- globaalne otsing (päises) ---------- */
+  .gsearch { position: relative; flex: 0 1 240px; min-width: 160px; }
+  .gsearch input {
+    width: 100%; padding: 7px 10px; font-size: .86rem; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--bg); color: var(--ink);
+  }
+  .gresults {
+    position: absolute; top: calc(100% + 4px); right: 0; width: min(360px, 92vw); z-index: 40;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25); padding: 6px; max-height: 60vh; overflow-y: auto;
+  }
+  .gresults .ghead { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--muted); padding: 6px 8px 2px; }
+  .gresults .gitem {
+    display: block; width: 100%; text-align: left; border: 0; background: none;
+    color: var(--ink); padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: .86rem;
+  }
+  .gresults .gitem:hover, .gresults .gitem:focus { background: var(--bg); }
+  .gresults .gitem .host { color: var(--muted); font-size: .76rem; margin-left: 6px; }
+  .gresults .gnone { padding: 8px; color: var(--muted); font-size: .84rem; }
+
   main { padding: 16px 0 32px; }
 
   /* ---------- värskuse riba ---------- */
@@ -425,6 +446,11 @@
       <button id="tabAsutused" class="tab" role="tab" aria-selected="false" aria-controls="asutusedSec" tabindex="-1" data-i18n="tab_asutused">Asutused</button>
       <button id="tabStatistika" class="tab" role="tab" aria-selected="false" aria-controls="statistikaSec" tabindex="-1" data-i18n="tab_statistika">Statistika</button>
     </nav>
+    <div class="gsearch" id="gsearch">
+      <label class="sr-only" for="globalSearch">Otsi kõigest</label>
+      <input id="globalSearch" type="search" placeholder="Otsi kõigest…" autocomplete="off" spellcheck="false" data-i18n-ph="global_search_ph">
+      <div id="globalResults" class="gresults" hidden></div>
+    </div>
     <button id="langToggle" class="iconbtn" type="button" aria-label="Switch language / Vaheta keelt" title="Eesti / English">ET</button>
     <button id="themeToggle" class="iconbtn" type="button" aria-label="Vaheta hele ja tumeda režiimi vahel" title="Hele/tume režiim">🌗</button>
   </div>
@@ -712,6 +738,8 @@
       col_url: "Aadress", org_count: "asutust", events_count: "sündmust",
       short_open: "ava", short_search: "otsi", short_hint: "Otseteed: / otsi · ↓↑ liigu · Enter ava · Esc tühjenda",
       search_placeholder: "Otsi asutust, domeeni või aadressi…",
+      global_search_ph: "Otsi kõigest…", global_pages: "Lehed", global_changes: "Muudatused",
+      global_none: "Vasteid ei leitud", global_hint: "Otsi lehti ja isikkooseisu muudatusi",
       all_states: "Kõik olekud", state_fresh: "🟢 Värskelt salvestatud",
       state_stale: "🟡 Eelmine koopia", state_fail: "🔴 Ajutine tõrge",
       all_categories: "Kõik valdkonnad", roster_toggle: "👥 Muutunud (7 p)", csv: "⬇ CSV", json: "⬇ JSON",
@@ -779,6 +807,8 @@
       col_url: "URL", org_count: "organisations", events_count: "events",
       short_open: "open", short_search: "search", short_hint: "Shortcuts: / search · ↓↑ move · Enter open · Esc clear",
       search_placeholder: "Search organisation, domain or URL…",
+      global_search_ph: "Search everything…", global_pages: "Pages", global_changes: "Changes",
+      global_none: "No matches", global_hint: "Search pages and roster changes",
       all_states: "All states", state_fresh: "🟢 Freshly saved",
       state_stale: "🟡 Previous copy", state_fail: "🔴 Temporary failure",
       all_categories: "All categories", roster_toggle: "👥 Changed (7 d)", csv: "⬇ CSV", json: "⬇ JSON",
@@ -2506,6 +2536,89 @@
   }
 
   // ---------- sündmused ----------
+  // ---------- globaalne otsing (lehed + isikkooseisu muudatused) ----------
+  function renderGlobalSearch() {
+    var inp = document.getElementById("globalSearch");
+    var box = document.getElementById("globalResults");
+    if (!inp || !box) return;
+    var q = (inp.value || "").trim().toLowerCase();
+    if (q.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
+    var pageHits = [];
+    for (var i = 0; i < records.length && pageHits.length < 5; i++) {
+      var r = records[i];
+      var hay = ((r.nimetus || "") + " " + (r.url || "") + " " + (r.final_url || "")).toLowerCase();
+      if (hay.indexOf(q) !== -1) pageHits.push(r);
+    }
+    var chgHits = [];
+    for (var j = 0; j < rosterItems.length && chgHits.length < 5; j++) {
+      var it = rosterItems[j];
+      var h2 = ((it.asutus || "") + " " + (it.final_url || "")).toLowerCase();
+      if (h2.indexOf(q) !== -1) chgHits.push(it);
+    }
+    var html = "";
+    if (pageHits.length) {
+      html += '<div class="ghead">' + esc(t("global_pages")) + ' (' + pageHits.length + ')</div>';
+      pageHits.forEach(function (r) {
+        var f = r.final_url || r.url || "";
+        html += '<button type="button" class="gitem" data-gpage="' + esc(r.nimetus || f) + '">' +
+          hl(r.nimetus || f, q) + '<span class="host">' + esc(hostOf(f)) + '</span></button>';
+      });
+    }
+    if (chgHits.length) {
+      html += '<div class="ghead">' + esc(t("global_changes")) + ' (' + chgHits.length + ')</div>';
+      chgHits.forEach(function (it) {
+        var d = itemDate(it);
+        html += '<button type="button" class="gitem" data-gchange="' + esc(it.asutus || "") + '">' +
+          hl(it.asutus || "", q) + '<span class="host">' + esc(d ? d.toLocaleDateString("et-EE") : "") +
+          '</span></button>';
+      });
+    }
+    if (!html) html = '<div class="gnone">' + esc(t("global_none")) + '</div>';
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+
+  function wireGlobalSearch() {
+    var inp = document.getElementById("globalSearch");
+    var box = document.getElementById("globalResults");
+    if (!inp || !box) return;
+    var timer = null;
+    inp.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(renderGlobalSearch, 150);
+    });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { box.hidden = true; inp.value = ""; }
+    });
+    // Klikk tulemusele: vii vastavale vahekaardile ja rakenda filter.
+    box.addEventListener("click", function (e) {
+      var pg = e.target.closest ? e.target.closest("[data-gpage]") : null;
+      if (pg) {
+        var name = pg.getAttribute("data-gpage");
+        setSection("arhiiv", { silent: true });
+        document.getElementById("search").value = name;
+        filters.q = name;
+        afterFilterChange();
+        box.hidden = true;
+        return;
+      }
+      var ch = e.target.closest ? e.target.closest("[data-gchange]") : null;
+      if (ch) {
+        var nm = ch.getAttribute("data-gchange");
+        setSection("muutused", { silent: true });
+        document.getElementById("searchMuutused").value = nm;
+        muutusedFilter.q = nm;
+        renderChanges();
+        syncUrl();
+        box.hidden = true;
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target === inp || (e.target.closest && e.target.closest("#gsearch"))) return;
+      box.hidden = true;
+    });
+  }
+
   function wire() {
     // NB! Kõik viis vahekaarti peavad siin loetletud olema – varem olid ainult
     // kolm (Arhiiv/Muutused/Statistika) ja Sündmused/Asutused nupud ei
@@ -2541,6 +2654,8 @@
     if (rbe) rbe.addEventListener("click", function () { reloadComparePane("enne"); });
     var rbp = document.getElementById("compareReloadParast");
     if (rbp) rbp.addEventListener("click", function () { reloadComparePane("parast"); });
+
+    wireGlobalSearch();
 
     var search = document.getElementById("search");
     var timer = null;

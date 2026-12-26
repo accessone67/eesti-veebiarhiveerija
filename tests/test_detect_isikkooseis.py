@@ -274,6 +274,21 @@ class PersistenceTest(unittest.TestCase):
             loaded = detect.load_cdx_cache(p)
             self.assertEqual(loaded["https://naide.ee"], ("20260101120000", "https://naide.ee/"))
 
+    def test_structure_roundtrip(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "structure.tsv")
+            detect.save_structure(p, {"https://naide.ee/kontakt": {
+                "wayback_ts": "20260101120000", "read": 42, "epost": 3,
+                "telefon": 2, "link": 17, "pilt": 4}})
+            loaded = detect.load_structure(p)
+            e = loaded["https://naide.ee/kontakt"]
+            self.assertEqual(e["wayback_ts"], "20260101120000")
+            self.assertEqual(e["read"], 42)
+            self.assertEqual(e["epost"], 3)
+            self.assertEqual(e["telefon"], 2)
+            self.assertEqual(e["link"], 17)
+            self.assertEqual(e["pilt"], 4)
+
     def test_history_roundtrip(self):
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "history.json")
@@ -1132,6 +1147,7 @@ class MainLocalTest(unittest.TestCase):
             csvfile = os.path.join(d, "muudatused.csv")
             timeline = os.path.join(d, "timeline.tsv")
             timeline_json = os.path.join(d, "timeline.json")
+            structure = os.path.join(d, "structure.tsv")
             argv = [
                 "detect_isikkooseis.py",
                 "--local-current", cur,
@@ -1145,6 +1161,7 @@ class MainLocalTest(unittest.TestCase):
                 "--csv", csvfile,
                 "--timeline", timeline,
                 "--timeline-json", timeline_json,
+                "--structure", structure,
                 "--workers", "1",
             ]
             with mock.patch("sys.argv", argv):

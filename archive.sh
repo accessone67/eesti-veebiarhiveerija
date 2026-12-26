@@ -1638,11 +1638,25 @@ write_csv() {
   local tmp rows u file cat sub name final wayback unix redirect olek ee ut
   local ava changes history rec rest
   local srec attempts successes pct ok_fraktsioon
+  local st_read st_epost st_tel st_link st_pilt
+  local -A S_READ=() S_EPOST=() S_TEL=() S_LINK=() S_PILT=()
+  local _sf="${STRUCTURE_FILE:-state/roster-structure.tsv}"
+  if [[ -f "${_sf}" ]]; then
+    local _su _sts _sr _se _st _sl _sp
+    while IFS=$'\t' read -r _su _sts _sr _se _st _sl _sp; do
+      [[ -z "${_su}" || "${_su}" == \#* ]] && continue
+      S_READ["${_su}"]="${_sr:-}"
+      S_EPOST["${_su}"]="${_se:-}"
+      S_TEL["${_su}"]="${_st:-}"
+      S_LINK["${_su}"]="${_sl:-}"
+      S_PILT["${_su}"]="${_sp:-}"
+    done < "${_sf}"
+  fi
   tmp="$(mktemp "$(dirname "${CSV_FILE}")/.csv.XXXXXX")"
   rows="$(mktemp "$(dirname "${CSV_FILE}")/.csvrows.XXXXXX")"
 
   printf '\xEF\xBB\xBF' > "${tmp}"
-  csv_row "nimekiri" "kategooria" "alarühm" "nimetus" "url" "final_url" "umbersuunamine" "olek" "ajatempel_eesti" "ajatempel_utc" "ava_koopia_url" "vordle_muudatusi_url" "ajalugu_url" "onnestumine_protsent" "onnestumine" >> "${tmp}"
+  csv_row "nimekiri" "kategooria" "alarühm" "nimetus" "url" "final_url" "umbersuunamine" "olek" "ajatempel_eesti" "ajatempel_utc" "ava_koopia_url" "vordle_muudatusi_url" "ajalugu_url" "onnestumine_protsent" "onnestumine" "struktuur_read" "struktuur_epost" "struktuur_telefon" "struktuur_link" "struktuur_pilt" >> "${tmp}"
 
   : > "${rows}"
   for u in "${!ACTIVE_URLS[@]}"; do
@@ -1700,7 +1714,18 @@ write_csv() {
       fi
     fi
 
-    csv_row "${file}" "${cat}" "${sub}" "${name}" "${u}" "${final}" "${redirect}" "${olek}" "${ee}" "${ut}" "${ava}" "${changes}" "${history}" "${pct}" "${ok_fraktsioon}" >> "${rows}"
+    # Struktuursed loendurid (ainult arvud) detect_isikkooseis.py olekust.
+    st_read=""; st_epost=""; st_tel=""; st_link=""; st_pilt=""
+    if [[ -n "${S_READ[${final}]:-}" ]]; then
+      st_read="${S_READ[${final}]}"; st_epost="${S_EPOST[${final}]:-}"
+      st_tel="${S_TEL[${final}]:-}"; st_link="${S_LINK[${final}]:-}"
+      st_pilt="${S_PILT[${final}]:-}"
+    elif [[ -n "${S_READ[${u}]:-}" ]]; then
+      st_read="${S_READ[${u}]}"; st_epost="${S_EPOST[${u}]:-}"
+      st_tel="${S_TEL[${u}]:-}"; st_link="${S_LINK[${u}]:-}"
+      st_pilt="${S_PILT[${u}]:-}"
+    fi
+    csv_row "${file}" "${cat}" "${sub}" "${name}" "${u}" "${final}" "${redirect}" "${olek}" "${ee}" "${ut}" "${ava}" "${changes}" "${history}" "${pct}" "${ok_fraktsioon}" "${st_read}" "${st_epost}" "${st_tel}" "${st_link}" "${st_pilt}" >> "${rows}"
   done
 
   LC_ALL=C sort "${rows}" >> "${tmp}"

@@ -74,6 +74,8 @@ käsitsi haldamist pole vaja.
 >   „⬇ JSON”), trükkimiseks kohandatud stiil, andmete värskuse indikaator (hoiatab,
 >   kui andmed on üle 36 h vanad), klaviatuuriga navigeeritav puu ja ekraanilugeja
 >   sildid; suurte tabelite puhul „Näita rohkem” (vaikimisi 200 rida).
+> - **Globaalne otsing** – päises olev otsingväli otsib korraga lehti ja
+>   isikkooseisu muudatusi (tulemustele klõpsates suunab õigele vahekaardile).
 > - **Kopeeri viide (Markdown)** – iga muudatuse juures nupp „📋”, mis kopeerib
 >   valmis viite (asutus, kuupäev, arhiveeritud koopia + originaalleht) – mõeldud
 >   ajakirjanikule artiklisse kopeerimiseks.
@@ -224,6 +226,7 @@ veebivaatega): `https://accessone67.github.io/eesti-veebiarhiveerija/data/<fail>
 | [`exports/badge.json`](exports/badge.json) | shields.io „endpoint” märgis (uueneb ise iga jooksuga) | [`schemas/badge.schema.json`](schemas/badge.schema.json) |
 | [`exports/dns-status.json`](exports/dns-status.json) | Kas domeenid resolvivad (NXDOMAIN = kadunud domeen) | [`schemas/dns-status.schema.json`](schemas/dns-status.schema.json) |
 | [`exports/watchlist.json`](exports/watchlist.json) | Nimekirja muudatused: lisandus/eemaldus | [`schemas/watchlist.schema.json`](schemas/watchlist.schema.json) |
+| [`exports/snapshots.csv`](exports/snapshots.csv) | Kõigi lehtede hetkeseis: olek, ajatemplid, Waybacki viited, õnnestumise % ja **struktuursed loendurid** (`struktuur_read`, `struktuur_epost`, `struktuur_telefon`, `struktuur_link`, `struktuur_pilt`) | – |
 
 Igas JSON-failis on väli `schema_version` – tarbija saab formaadi muutumisel
 varakult reageerida. Skeemidele vastavust kontrollitakse CI-s (`tests/test_schemas.py`).

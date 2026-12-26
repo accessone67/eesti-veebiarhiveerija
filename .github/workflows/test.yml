@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           pip install --quiet coverage
-          python3 -m coverage run --source=detect_isikkooseis,roster_extract,coverage_report,verify_snapshots,build_api,weekly_digest,dns_check,watchlist_log,check_md,backfill_timeline,backfill_structure,pr_url_check \
+          python3 -m coverage run --source=detect_isikkooseis,roster_extract,coverage_report,verify_snapshots,build_api,weekly_digest,dns_check,watchlist_log,check_md,backfill_timeline,backfill_structure,pr_url_check,watchdog \
             -m unittest discover -s tests
           # Lävend 70%: praegune katvus ~79% (2026-12-26), annab regressioonidele piiri
           python3 -m coverage report -m --fail-under=70

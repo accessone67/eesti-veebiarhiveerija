@@ -412,6 +412,29 @@ class WriteCsvOlekTest(ArchiveFnTest):
             self.assertIn("Värskelt salvestatud", line_a)
             self.assertIn("Eelmine koopia", line_b)
 
+    def test_structure_columns_from_state(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = os.path.join(d, "snapshots.csv")
+            stf = os.path.join(d, "roster-structure.tsv")
+            with open(stf, "w", encoding="utf-8") as fh:
+                fh.write("# final_url\twayback_ts\tread\tepost\ttelefon\tlink\tpilt\n")
+                fh.write("https://a.ee\t20260101120000\t42\t3\t2\t17\t4\n")
+            r = self.run_fn(
+                'declare -A ACTIVE_URLS=(); declare -A URL_CATEGORY=(); '
+                'declare -A URL_LABEL=(); declare -A URL_STATS=(); '
+                'declare -A LAST_OK=(); declare -A RUN_OK=(); '
+                'declare -A QUEUE_SET=(); declare -A FAIL_SET=(); '
+                'FRESH_WINDOW=86400; CSV_FILE="${C}"; STRUCTURE_FILE="${S}"; '
+                'now=$(date -u +%s); '
+                'ACTIVE_URLS["https://a.ee"]="master.txt"; '
+                'URL_CATEGORY["https://a.ee"]="Test"; '
+                'LAST_OK["https://a.ee"]="$((now-3600))\t20260101120000\thttps://a.ee"; '
+                'write_csv; cat "${C}";', {"C": c, "S": stf})
+            lines = r.stdout.splitlines()
+            self.assertIn("struktuur_read", lines[0])
+            row = next(l for l in lines if "https://a.ee" in l and "Värskelt" in l)
+            self.assertTrue(row.endswith("42,3,2,17,4"), row)
+
 
 class AddEventTest(ArchiveFnTest):
     def test_add_event_newest_first(self):

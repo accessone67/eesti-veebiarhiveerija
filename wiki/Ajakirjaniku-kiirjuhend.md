@@ -19,6 +19,7 @@ LibreOffice).
 ## Veebivaate võimalused
 
 - **Otsing ja filtrid** — asutus, domeen või aadress; filter on URL-is, seega vaade on jagatav lingina.
+- **Globaalne otsing** — päises olev otsingväli otsib korraga lehti ja isikkooseisu muudatusi.
 - **Muutused** — ajavahemik (24 h / 7 p / 30 p / kogu ajalugu), **vaba kuupäevavahemik** („Alates” / „Kuni”), muutuse liik (👥 koosseis / 📋 ametikohad / 📅 sündmused) ja otsing.
 - **„📋 Kopeeri viide”** — kopeerib valmis Markdown-viite (asutus, kuupäev, arhiveeritud koopia + originaalleht) artiklisse kopeerimiseks.
 - **„🖼 Võrdle kõrvuti”** — kaks Wayback Machine'i koopiat kõrvuti; kummagi paneeli peal **laadimisindikaator** ja **eraldi uuestilaadimise nupud** („↻ enne” / „↻ pärast”).
