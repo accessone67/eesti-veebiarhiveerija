@@ -10,9 +10,19 @@ on:
     paths-ignore:
       - 'STATUS.md'
       - 'ISIKKOOSEIS-MUUDATUSED.md'
+      - 'SISUKORD.md'
       - 'exports/**'
       - 'state/**'
       - 'site/data/**'
+      # Dokumentatsiooni- ja andmefailid ei muuda analüüsitavat lähtekoodi:
+      - '*.md'
+      - 'wiki/**'
+      - 'digests/**'
+      - 'arhiiv/**'
+      - 'master.txt'
+      - 'community.txt'
+      - 'CITATION.cff'
+      - 'LICENSE'
   pull_request:
     types: [opened, synchronize, reopened]
   workflow_dispatch:
