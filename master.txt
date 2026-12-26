@@ -772,7 +772,7 @@ https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/patru
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/patrullitalitus/patrulligrupp_iv # Patrulligrupp IV
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/patrullitalitus/patrulligrupp_v # Patrulligrupp V
 # Maakonnad - Ida-Virumaa - Linnad - Narva - Haiglad
-https://narvahaigla.ee/et/kontaktid # SA Narva Haigla
+https://narvahaigla.ee/et/kontaktid.html # SA Narva Haigla
 # Maakonnad - Ida-Virumaa - Linnad - Kohtla-Järve - Linnavalitsus
 https://kohtla-jarve.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/ # Kohtla-Järve Linnavalitsus
 # Maakonnad - Ida-Virumaa - Linnad - Kohtla-Järve - Politsei
