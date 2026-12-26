@@ -1,10 +1,10 @@
 {
  "schema": "eesti-veebiarhiiv/site-quality",
  "schema_version": 1,
- "generated_at_utc": "2026-12-26T11:50:14Z",
+ "generated_at_utc": "2026-12-26T11:55:32Z",
  "kategooriad": {
   "performance": {
-   "score": 70
+   "score": 86
   },
   "accessibility": {
    "score": 100
