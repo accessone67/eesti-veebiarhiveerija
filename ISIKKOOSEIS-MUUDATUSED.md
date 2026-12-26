@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-26.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-161-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-757-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-26.12.2026-informational)
+![uuendatud](https://img.shields.io/badge/uuendatud-26.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-161-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-758-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-26.12.2026-informational)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,7 +9,7 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 26.12.2026 20:15 EET |
+| 🕒 **Viimati uuendatud** | 26.12.2026 23:26 EET |
 | 📊 **Muudatusi kokku** | 161 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [JSON Feed](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
 | 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (76) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (85) |
@@ -315,4 +315,4 @@ lisarea isikuks või jääb mõni muutus tuvastamata). Kui märkad viga:
 
 ---
 
-_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-26T18:15:11Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
+_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-26T21:26:25Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
