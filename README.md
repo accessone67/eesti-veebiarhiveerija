@@ -71,8 +71,9 @@ käsitsi haldamist pole vaja.
 > - **Enne/pärast kõrvuti** – muudatuste kirjel nupp „🖼 Võrdle kõrvuti”, mis avab
 >   kaks Wayback Machine'i koopiat kõrvuti (iframe'id) ja otselingid uude vahelehte.
 >   Kummalgi paneelil on **laadimisindikaator** („Laen…”) ja **eraldi
->   uuestilaadimise nupud** („↻ Laadi „enne” uuesti” / „↻ Laadi „pärast”
->   uuesti”) – saab laadida ainult ühe paneeli, mitte mõlemat korraga.
+>   uuestilaadimise nupp** oma paneeli päises („↻ Laadi „enne” uuesti” vasakul,
+>   „↻ Laadi „pärast” uuesti” paremal) – saab laadida ainult ühe paneeli, mitte
+>   mõlemat korraga.
 > - **Lehe struktuurne vahe** – iga muudatuse juures näidatakse **ainult arve**
 >   („📄 +3 rida · ✉️ +1 · ☎️ −1 · 🔗 +2 · 🖼 0”): lehe teksti, nimesid ega
 >   aadresse ei kuvata. Vt ka `OIGUSLIK-ANALUUS.md` ptk 5.7.
