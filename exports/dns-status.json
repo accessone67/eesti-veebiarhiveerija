@@ -1,7 +1,7 @@
 {
  "schema": "eesti-veebiarhiiv/dns",
  "schema_version": 1,
- "generated_at_utc": "2026-12-26T16:59:52Z",
+ "generated_at_utc": "2026-12-26T17:43:31Z",
  "kontrollitud": 323,
  "ei_resolvi": 0,
  "domeenid": [
@@ -615,7 +615,7 @@
    "domeen": "kbfi.ee",
    "ok": true,
    "viga": "",
-   "url": "https://kbfi.ee/keaf/tootajad/"
+   "url": "https://www.kbfi.ee/keaf/tootajad/"
   },
   {
    "domeen": "keeleamet.ee",
@@ -1029,7 +1029,7 @@
    "domeen": "narvahaigla.ee",
    "ok": true,
    "viga": "",
-   "url": "https://narvahaigla.ee/et/kontaktid"
+   "url": "https://narvahaigla.ee/et/kontaktid.html"
   },
   {
    "domeen": "neti.ee",
