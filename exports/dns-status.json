@@ -1,7 +1,7 @@
 {
  "schema": "eesti-veebiarhiiv/dns",
  "schema_version": 1,
- "generated_at_utc": "2026-12-26T18:10:08Z",
+ "generated_at_utc": "2026-12-26T21:23:00Z",
  "kontrollitud": 323,
  "ei_resolvi": 0,
  "domeenid": [
@@ -294,10 +294,10 @@
    "url": "https://www.endla.ee/inimesed/administratsioon"
   },
   {
-   "domeen": "energia.ee",
+   "domeen": "enefit.com",
    "ok": true,
    "viga": "",
-   "url": "https://www.energia.ee/ettevottest/kontaktid"
+   "url": "https://www.enefit.com/et/kontaktid"
   },
   {
    "domeen": "epa.ee",
@@ -334,12 +334,6 @@
    "ok": true,
    "viga": "",
    "url": "https://esm.ee/muuseumist/kontakt/"
-  },
-  {
-   "domeen": "espa.ee",
-   "ok": true,
-   "viga": "",
-   "url": "https://www.espa.ee/"
   },
   {
    "domeen": "estinst.ee",
@@ -1044,12 +1038,6 @@
    "url": "https://news.err.ee/"
   },
   {
-   "domeen": "nooruse.ee",
-   "ok": true,
-   "viga": "",
-   "url": "https://www.nooruse.ee/kontakt/"
-  },
-  {
    "domeen": "notar.ee",
    "ok": true,
    "viga": "",
@@ -1632,6 +1620,12 @@
    "url": "https://tartu.postimees.ee/"
   },
   {
+   "domeen": "tartuh.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://www.tartuh.ee/kontakt/"
+  },
+  {
    "domeen": "tartumaa.ee",
    "ok": true,
    "viga": "",
@@ -1830,6 +1824,12 @@
    "url": "https://vanglateenistus.ee/asutus-uudised-ja-kontaktid/kontakt/vanglate-osakond"
   },
   {
+   "domeen": "varudekeskus.ee",
+   "ok": true,
+   "viga": "",
+   "url": "https://varudekeskus.ee/eesti-varude-keskus/kontakt-ja-uudised/ettevotte-ja-tootajate-kontaktandmed"
+  },
+  {
    "domeen": "viimsi.ee",
    "ok": true,
    "viga": "",
@@ -1935,7 +1935,7 @@
    "domeen": "wi.ee",
    "ok": true,
    "viga": "",
-   "url": "https://wi.ee/instituudist/tuutaja"
+   "url": "https://wi.ee/instituudist/tuutaja/"
   },
   {
    "domeen": "xn--jgeva-dua.ee",

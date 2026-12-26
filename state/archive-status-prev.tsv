@@ -52,6 +52,7 @@ https://www.politsei.ee/et/kontaktid/arendusosakond/ennetuse_ja_syyteomenetluse_
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/teenindustalitus/e-menetlusgrupp	ok
 https://esm.ee/muuseumist/kontakt/	ok
 https://valitsus.ee/peaminister-ministrid/peaminister/peaministri-buroo	ok
+https://varudekeskus.ee/eesti-varude-keskus/kontakt-ja-uudised/ettevotte-ja-tootajate-kontaktandmed	ok
 https://www.ti.ee/kontakt	ok
 https://www.imelineteadus.ee/	ok
 https://lyganuse.ee/vald-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/	ok
@@ -305,12 +306,12 @@ https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/patru
 https://www.tootukassa.ee/et/kontaktid/juhatus-ja-noukogu	ok
 https://airport.ee/kontaktid/	ok
 https://www.vorumaateataja.ee/	ok
+https://www.tartuh.ee/kontakt/	ok
 https://meedialiit.ee/liikmed/	ok
 https://eestinaine.delfi.ee/	ok
 https://www.arenduskeskused.ee/meeskond/	ok
 https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/harjumaa_paastepiirkond	ok
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/ennetusbyroo	ok
-https://www.energia.ee/ettevottest/kontaktid	ok
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/narva_politseijaoskond/patrullitalitus/patrulligrupp_ii	ok
 https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed	ok
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/paastetoo_byroo/valijuhtide_grupp	ok
@@ -395,6 +396,7 @@ https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/men
 https://www.politsei.ee/et/kontaktid/administratsioon/personalibyroo/koolitus-_ja_arendustalitus	ok
 https://www.rapina.ee/kontakt/	ok
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/hiiu-laanemaa_paastepiirkond/komando/kardla_pk_2	ok
+https://wi.ee/instituudist/tuutaja/	ok
 https://rakverevald.ee/vald-kontakt-ja-uudised/kontakt-ja-info/kontakt/	ok
 https://president.ee/kontakt	ok
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/patrullitalitus/patrulligrupp_vi	ok
@@ -551,7 +553,7 @@ https://rus.delfi.ee/	ok
 https://www.politsei.ee/et/kontaktid/piirivalveosakond/lennusalk	ok
 https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad	ok
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/voru-polvamaa_paastepiirkond/rapina_ja_varska_yhendjuhtimine	ok
-https://vol.ee/kontakt/	fail
+https://vol.ee/kontakt/	ok
 https://www.kuusalu.ee/kontakt	ok
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/jogeva_piirkonnagrupp	ok
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/teenindustalitus	ok
@@ -631,7 +633,6 @@ https://pallasart.ee/main-page/kontakt/	ok
 https://www.eesti.ee/eraisik/et/kontaktid	ok
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/kardla_politseijaoskond/merepaaste-_ja_patrulligrupp_ii	ok
 https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad	ok
-https://www.espa.ee/	ok
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/tartu-jogevamaa_paastepiirkond/alatskivi_ja_mustvee_yhendjuhtimine/alatskivi_pk_2	ok
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond/menetlustalitus/yldsyytegude_menetlusgrupp	ok
 https://www.rmit.ee/kontakt	ok
@@ -665,7 +666,6 @@ https://www.politsei.ee/et/kontaktid/arendusosakond/identiteedi_ja_staatuste_byr
 https://www.tapa.ee/kontakt	ok
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/kriisibyroo	ok
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenetlustalitus/ajutise_viibimise_ja_tootamise_grupp	ok
-https://wi.ee/instituudist/tuutaja	ok
 https://mustvee.ee/kontaktid/	warn
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond/patrullitalitus/patrulligrupp_viii	ok
 https://riigilaevastik.ee/kontakt	ok
@@ -692,6 +692,7 @@ https://www.keskhaigla.ee/haiglast/uldkontaktid	ok
 https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/ohutusjarelevalve_byroo/tuleohutuskontrolli_tiim	ok
 https://www.politsei.ee/et/kontaktid/administratsioon/logistikabyroo/pohja_majandustalitus/maismaasoidukite_grupp	ok
 https://kihnu.ee/juhtimine/vallavalitsus/kontaktid/	ok
+https://www.enefit.com/et/kontaktid	ok
 https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/harjumaa_paastepiirkond/muuga_ja_jyri_yhendjuhtimine/muuga_pk_3	ok
 https://maakodu.delfi.ee/	ok
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/viljandi-valgamaa_paastepiirkond/komando/vohma_pk_2	ok
@@ -707,7 +708,6 @@ https://www.ekei.ee/et/ekei-kui-organisatsioon/kontaktandmed	ok
 https://www.politsei.ee/et/kontaktid/administratsioon/personalibyroo/personaliarvestuse_ja_-analyysi_talitus	ok
 https://saarteliinid.ee/kontakt/	ok
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/parnumaa_piirkonnagrupp	ok
-https://www.nooruse.ee/kontakt/	ok
 https://advokatuur.ee/et/advokatuurist/kontakt	ok
 https://www.rescue.ee/et/kontaktid/paasteamet/halduse_valdkond/haldusosakond/logistika_talitus/laogrupp	ok
 https://www.tehik.ee/kontakt	ok
