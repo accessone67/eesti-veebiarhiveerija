@@ -1,6 +1,6 @@
 # Eesti avalik veeb — täielik nimekiri
 
-> Osa arhiivi ülevaatest: [STATUS.md](../STATUS.md) · genereeritud `2026-12-27T13:22:24Z`
+> Osa arhiivi ülevaatest: [STATUS.md](../STATUS.md) · genereeritud `2026-12-27T16:53:55Z`
 
 **Olekute legend:** 🟢 värskelt salvestatud · 🟡 varasem koopia (selles jooksus ei uuendatud) · ⏳ ootel järgmist jooksu · 🔴 viimasel katsel ei vastanud · ↪️ aadress on ümbersuunatud
 
@@ -15,7 +15,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
 | 🟢 värske | [**Riigikogu Kantselei**](https://www.riigikogu.ee/riigikogu/riigikogu-kantselei/kontaktid/) | 27.12.2026 04:17 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227021357/https://www.riigikogu.ee/riigikogu/riigikogu-kantselei/kontaktid/) |
-| 🟢 värske | [**Vabariigi Presidendi Kantselei**](https://president.ee/kontakt) 👥 | 27.12.2026 05:27 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227032612/https://president.ee/kontakt) |
+| 🟢 värske | [**Vabariigi Presidendi Kantselei**](https://president.ee/kontakt) | 27.12.2026 05:27 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227032612/https://president.ee/kontakt) |
 | 🟢 värske | [**Riigikohus**](https://www.riigikohus.ee/et/kontakt/kontaktid) | 27.12.2026 06:48 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227044530/https://www.riigikohus.ee/et/kontakt/kontaktid) |
 | 🟢 värske | [**Õiguskantsler**](https://www.oiguskantsler.ee/meist/ametkond) | 27.12.2026 05:35 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227033250/https://www.oiguskantsler.ee/meist/ametkond) |
 | 🟢 värske | [**Riigikontroll**](https://www.riigikontroll.ee/kontakt) | 27.12.2026 04:09 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227020732/https://www.riigikontroll.ee/kontakt) |
@@ -38,16 +38,16 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
 | 🟢 värske | [**Kaitseministeerium**](https://kaitseministeerium.ee/kontakt) | 27.12.2026 04:51 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227024747/https://kaitseministeerium.ee/kontakt) |
-| 🟢 värske | [**Siseministeerium**](https://www.siseministeerium.ee/kontakt) 👥 | 27.12.2026 14:05 EET | **93%** _(15/16)_ | [Ava koopia](https://web.archive.org/web/20261227095529/https://www.siseministeerium.ee/kontakt) |
-| 🟢 värske | [**Rahandusministeerium**](https://www.fin.ee/kontakt) 👥 | 27.12.2026 06:08 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227040704/https://www.fin.ee/kontakt) |
-| 🟢 värske | [**Justiits- ja Digiministeerium**](https://www.justdigi.ee/kontakt) 👥 | 27.12.2026 06:13 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227041247/https://www.justdigi.ee/kontakt) |
-| 🟢 värske | [**Välisministeerium**](https://vm.ee/kontakt) 👥 | 27.12.2026 14:34 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227095940/https://vm.ee/kontakt) |
-| 🟢 värske | [**Kliimaministeerium**](https://kliimaministeerium.ee/kontakt) 👥 | 27.12.2026 06:22 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227042022/https://kliimaministeerium.ee/kontakt) |
-| 🟢 värske | [**Sotsiaalministeerium**](https://www.sm.ee/kontakt) 👥 | 27.12.2026 04:51 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227024722/https://www.sm.ee/kontakt) |
-| 🟢 värske | [**Majandus- ja Kommunikatsiooniministeerium**](https://mkm.ee/kontakt) 👥 | 27.12.2026 04:34 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227023152/https://mkm.ee/kontakt) |
-| 🟢 värske | [**Regionaal- ja Põllumajandusministeerium**](https://agri.ee/kontakt) 👥 | 27.12.2026 08:15 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227061431/https://agri.ee/kontakt) |
-| 🟢 värske | [**Haridus- ja Teadusministeerium**](https://www.hm.ee/kontakt) 👥 | 27.12.2026 05:04 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227030247/https://www.hm.ee/kontakt) |
-| 🟢 värske | [**Kultuuriministeerium**](https://www.kul.ee/kontakt) 👥 | 27.12.2026 14:21 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227101022/https://www.kul.ee/kontakt) |
+| 🟢 värske | [**Siseministeerium**](https://www.siseministeerium.ee/kontakt) | 27.12.2026 14:05 EET | **93%** _(15/16)_ | [Ava koopia](https://web.archive.org/web/20261227095529/https://www.siseministeerium.ee/kontakt) |
+| 🟢 värske | [**Rahandusministeerium**](https://www.fin.ee/kontakt) | 27.12.2026 06:08 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227040704/https://www.fin.ee/kontakt) |
+| 🟢 värske | [**Justiits- ja Digiministeerium**](https://www.justdigi.ee/kontakt) | 27.12.2026 06:13 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227041247/https://www.justdigi.ee/kontakt) |
+| 🟢 värske | [**Välisministeerium**](https://vm.ee/kontakt) | 27.12.2026 14:34 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227095940/https://vm.ee/kontakt) |
+| 🟢 värske | [**Kliimaministeerium**](https://kliimaministeerium.ee/kontakt) | 27.12.2026 06:22 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227042022/https://kliimaministeerium.ee/kontakt) |
+| 🟢 värske | [**Sotsiaalministeerium**](https://www.sm.ee/kontakt) | 27.12.2026 04:51 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227024722/https://www.sm.ee/kontakt) |
+| 🟢 värske | [**Majandus- ja Kommunikatsiooniministeerium**](https://mkm.ee/kontakt) | 27.12.2026 04:34 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227023152/https://mkm.ee/kontakt) |
+| 🟢 värske | [**Regionaal- ja Põllumajandusministeerium**](https://agri.ee/kontakt) | 27.12.2026 08:15 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227061431/https://agri.ee/kontakt) |
+| 🟢 värske | [**Haridus- ja Teadusministeerium**](https://www.hm.ee/kontakt) | 27.12.2026 05:04 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227030247/https://www.hm.ee/kontakt) |
+| 🟢 värske | [**Kultuuriministeerium**](https://www.kul.ee/kontakt) | 27.12.2026 14:21 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227101022/https://www.kul.ee/kontakt) |
 
 #### Riik - Jõustruktuurid ja staabid - Riigikaitse ja luure
 
@@ -56,7 +56,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | 🟢 värske | [**Kaitsevägi**](https://mil.ee/kontakt/) | 27.12.2026 07:01 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227045821/https://mil.ee/kontakt/) |
 | 🟢 värske | [**Kaitsepolitseiamet**](https://kapo.ee/et/content/kontaktid/) | 27.12.2026 07:48 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227054729/https://kapo.ee/et/content/kontaktid/) |
 | 🟢 värske | [**Välisluureamet**](https://valisluureamet.ee/) | 27.12.2026 06:08 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227040429/https://valisluureamet.ee/) |
-| 🟢 värske | [**Kaitseliit**](https://kaitseliit.ee/et/kontakt/) 👥 | 27.12.2026 08:43 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227063949/https://kaitseliit.ee/et/kontakt/) |
+| 🟢 värske | [**Kaitseliit**](https://kaitseliit.ee/et/kontakt/) | 27.12.2026 08:43 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227063949/https://kaitseliit.ee/et/kontakt/) |
 | 🟢 värske | [**Riigi Kaitseinvesteeringute Keskus**](https://www.kaitseinvesteeringud.ee/organisatsioon/kontaktid/) | 27.12.2026 07:36 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227053540/https://www.kaitseinvesteeringud.ee/organisatsioon/kontaktid/) |
 | 🟢 värske | [**Kaitseressursside Amet**](https://kra.ee/ametist/kontaktid/) | 27.12.2026 04:56 EET | **87%** _(14/16)_ | [Ava koopia](https://web.archive.org/web/20261227025305/https://kra.ee/ametist/kontaktid/) |
 
@@ -292,7 +292,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Häirekeskus**](https://www.112.ee/et/haeirekeskus) 👥 | 27.12.2026 04:05 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227020257/https://www.112.ee/et/haeirekeskus) |
+| 🟢 värske | [**Häirekeskus**](https://www.112.ee/et/haeirekeskus) | 27.12.2026 04:05 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227020257/https://www.112.ee/et/haeirekeskus) |
 
 #### Riik - Jõustruktuurid ja staabid - Pääste ja kriisihaldus - Päästeamet
 
@@ -418,7 +418,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Prokuratuur**](https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed) 👥 | 27.12.2026 04:43 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227023902/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed) |
+| 🟢 värske | [**Prokuratuur**](https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed) | 27.12.2026 04:43 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227023902/https://www.prokuratuur.ee/kontaktid/kontakt/tootajate-kontaktandmed) |
 | 🟢 värske | [**Rahapesu Andmebüroo**](https://fiu.ee/kontakt) | 27.12.2026 04:30 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227022612/https://fiu.ee/kontakt) |
 | 🟢 värske | [**Vanglateenistus**](https://vanglateenistus.ee/asutus-uudised-ja-kontaktid/kontakt/vanglate-osakond) | 27.12.2026 04:51 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227025009/https://vanglateenistus.ee/asutus-uudised-ja-kontaktid/kontakt/vanglate-osakond) |
 | 🟢 värske | [**Eesti Kohtuekspertiisi Instituut**](https://www.ekei.ee/et/ekei-kui-organisatsioon/kontaktandmed) | 27.12.2026 14:43 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227093029/https://www.ekei.ee/et/ekei-kui-organisatsioon/kontaktandmed) |
@@ -427,26 +427,26 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Maksu- ja Tolliamet**](https://www.emta.ee/kontakt) 👥 | 27.12.2026 04:14 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227021019/https://www.emta.ee/kontakt) |
-| 🟢 värske | [**Riigi Infosüsteemi Amet**](https://www.ria.ee/kontakt) 👥 | 27.12.2026 07:53 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227055015/https://www.ria.ee/kontakt) |
+| 🟢 värske | [**Maksu- ja Tolliamet**](https://www.emta.ee/kontakt) | 27.12.2026 04:14 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227021019/https://www.emta.ee/kontakt) |
+| 🟢 värske | [**Riigi Infosüsteemi Amet**](https://www.ria.ee/kontakt) | 27.12.2026 07:53 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227055015/https://www.ria.ee/kontakt) |
 | 🟢 värske | [**Finantsinspektsioon**](https://www.fi.ee/et/finantsinspektsioon/kontaktid) | 27.12.2026 07:44 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227054401/https://www.fi.ee/et/finantsinspektsioon/kontaktid) |
-| 🟢 värske | [**Terviseamet**](https://www.terviseamet.ee/kontakt) 👥 | 27.12.2026 05:22 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227031852/https://www.terviseamet.ee/kontakt) |
-| 🟢 värske | [**Tarbijakaitse ja Tehnilise Järelevalve Amet**](https://ttja.ee/kontakt) 👥 | 27.12.2026 05:56 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227035303/https://ttja.ee/kontakt) |
-| 🟢 värske | [**Transpordiamet**](https://transpordiamet.ee/kontakt) 👥 | 27.12.2026 07:36 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227053428/https://transpordiamet.ee/kontakt) |
+| 🟢 värske | [**Terviseamet**](https://www.terviseamet.ee/kontakt) | 27.12.2026 05:22 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227031852/https://www.terviseamet.ee/kontakt) |
+| 🟢 värske | [**Tarbijakaitse ja Tehnilise Järelevalve Amet**](https://ttja.ee/kontakt) | 27.12.2026 05:56 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227035303/https://ttja.ee/kontakt) |
+| 🟢 värske | [**Transpordiamet**](https://transpordiamet.ee/kontakt) | 27.12.2026 07:36 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227053428/https://transpordiamet.ee/kontakt) |
 | 🟢 värske | [**Sotsiaalkindlustusamet**](https://sotsiaalkindlustusamet.ee/kontakt) | 27.12.2026 06:35 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227043222/https://sotsiaalkindlustusamet.ee/kontakt) |
-| 🟢 värske | [**Ravimiamet**](https://www.ravimiamet.ee/kontakt) 👥 | 27.12.2026 07:10 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050944/https://www.ravimiamet.ee/kontakt) |
-| 🟢 värske | [**Konkurentsiamet**](https://www.konkurentsiamet.ee/kontakt) 👥 | 27.12.2026 07:22 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227052029/https://www.konkurentsiamet.ee/kontakt) |
-| 🟢 värske | [**Andmekaitse Inspektsioon**](https://www.aki.ee/kontakt) 👥 | 27.12.2026 08:43 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227063920/https://www.aki.ee/kontakt) |
+| 🟢 värske | [**Ravimiamet**](https://www.ravimiamet.ee/kontakt) | 27.12.2026 07:10 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050944/https://www.ravimiamet.ee/kontakt) |
+| 🟢 värske | [**Konkurentsiamet**](https://www.konkurentsiamet.ee/kontakt) | 27.12.2026 07:22 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227052029/https://www.konkurentsiamet.ee/kontakt) |
+| 🟢 värske | [**Andmekaitse Inspektsioon**](https://www.aki.ee/kontakt) | 27.12.2026 08:43 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227063920/https://www.aki.ee/kontakt) |
 | 🟢 värske | [**Tööinspektsioon**](https://www.ti.ee/kontakt) | 27.12.2026 05:56 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227035237/https://www.ti.ee/kontakt) |
 | 🟢 värske | [**Statistikaamet**](https://www.stat.ee/et/statistikaamet/kontakt) | 27.12.2026 14:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227093155/https://www.stat.ee/et/statistikaamet/kontakt) |
-| 🟢 värske | [**Põllumajandus- ja Toiduamet**](https://pta.agri.ee/kontakt) 👥 | 27.12.2026 06:08 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227040613/https://pta.agri.ee/kontakt) |
-| 🟢 värske | [**Maa- ja Ruumiamet**](https://maaruum.ee/kontakt) 👥 | 27.12.2026 05:56 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227035220/https://maaruum.ee/kontakt) |
-| 🟢 värske | [**Keskkonnaamet**](https://keskkonnaamet.ee/kontakt) 👥 | 27.12.2026 14:39 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227094926/https://keskkonnaamet.ee/kontakt) |
-| 🟢 värske | [**Keskkonnaagentuur**](https://keskkonnaagentuur.ee/kontakt) 👥 | 27.12.2026 08:15 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227061458/https://keskkonnaagentuur.ee/kontakt) |
-| 🟢 värske | [**Põllumajanduse Registrite ja Informatsiooni Amet**](https://pria.ee/teenistujad) 👥 | 27.12.2026 06:48 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227044621/https://pria.ee/teenistujad) |
-| 🟢 värske | [**Haridus- ja Noorteamet**](https://harno.ee/kontakt) 👥 | 27.12.2026 14:09 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227095200/https://harno.ee/kontakt) |
+| 🟢 värske | [**Põllumajandus- ja Toiduamet**](https://pta.agri.ee/kontakt) | 27.12.2026 06:08 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227040613/https://pta.agri.ee/kontakt) |
+| 🟢 värske | [**Maa- ja Ruumiamet**](https://maaruum.ee/kontakt) | 27.12.2026 05:56 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227035220/https://maaruum.ee/kontakt) |
+| 🟢 värske | [**Keskkonnaamet**](https://keskkonnaamet.ee/kontakt) | 27.12.2026 14:39 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227094926/https://keskkonnaamet.ee/kontakt) |
+| 🟢 värske | [**Keskkonnaagentuur**](https://keskkonnaagentuur.ee/kontakt) | 27.12.2026 08:15 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227061458/https://keskkonnaagentuur.ee/kontakt) |
+| 🟢 värske | [**Põllumajanduse Registrite ja Informatsiooni Amet**](https://pria.ee/teenistujad) | 27.12.2026 06:48 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227044621/https://pria.ee/teenistujad) |
+| 🟢 värske | [**Haridus- ja Noorteamet**](https://harno.ee/kontakt) | 27.12.2026 14:09 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227095200/https://harno.ee/kontakt) |
 | 🟢 värske | [**Patendiamet**](https://www.epa.ee/kontakt) | 27.12.2026 06:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227042816/https://www.epa.ee/kontakt) |
-| 🟢 värske | [**Muinsuskaitseamet**](https://www.muinsuskaitseamet.ee/kontakt) 👥 | 27.12.2026 04:47 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227024622/https://www.muinsuskaitseamet.ee/kontakt) |
+| 🟢 värske | [**Muinsuskaitseamet**](https://www.muinsuskaitseamet.ee/kontakt) | 27.12.2026 04:47 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227024622/https://www.muinsuskaitseamet.ee/kontakt) |
 | 🟢 värske | [**Keeleamet**](https://www.keeleamet.ee/kontakt) | 27.12.2026 06:17 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227041343/https://www.keeleamet.ee/kontakt) |
 
 #### Riik - Digiriik ja IT-keskused
@@ -454,12 +454,12 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
 | 🟢 värske | [**Siseministeeriumi infotehnoloogia- ja arenduskeskus**](https://www.smit.ee/et/kontaktid) | 27.12.2026 07:48 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227054706/https://www.smit.ee/et/kontaktid) |
-| 🟢 värske | [**Riigi Info- ja Kommunikatsioonitehnoloogia Keskus**](https://www.rit.ee/kontakt) 👥 | 27.12.2026 14:34 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227095353/https://www.rit.ee/kontakt) |
+| 🟢 värske | [**Riigi Info- ja Kommunikatsioonitehnoloogia Keskus**](https://www.rit.ee/kontakt) | 27.12.2026 14:34 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227095353/https://www.rit.ee/kontakt) |
 | 🟢 värske | [**Riigi Infokommunikatsiooni Sihtasutus**](https://www.riks.ee/meist/kontaktid) | 27.12.2026 06:30 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227043025/https://www.riks.ee/meist/kontaktid) |
-| 🟢 värske | [**Registrite ja Infosüsteemide Keskus**](https://www.rik.ee/et/asutusest/kontaktid) 👥 | 27.12.2026 05:04 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227030437/https://www.rik.ee/et/asutusest/kontaktid) |
+| 🟢 värske | [**Registrite ja Infosüsteemide Keskus**](https://www.rik.ee/et/asutusest/kontaktid) | 27.12.2026 05:04 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227030437/https://www.rik.ee/et/asutusest/kontaktid) |
 | 🟢 värske | [**Rahandusministeeriumi Infotehnoloogiakeskus**](https://www.rmit.ee/kontakt) | 27.12.2026 08:34 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227063231/https://www.rmit.ee/kontakt) |
-| 🟢 värske | [**Tervise ja Heaolu Infosüsteemide Keskus**](https://www.tehik.ee/kontakt) 👥 | 27.12.2026 07:10 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050917/https://www.tehik.ee/kontakt) |
-| 🔴 tõrge | [**Keskkonnaministeeriumi Infotehnoloogiakeskus**](https://www.kemit.ee/kontakt) | – | **0%** _(0/61)_ | – |
+| 🟢 värske | [**Tervise ja Heaolu Infosüsteemide Keskus**](https://www.tehik.ee/kontakt) | 27.12.2026 07:10 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050917/https://www.tehik.ee/kontakt) |
+| 🔴 tõrge | [**Keskkonnaministeeriumi Infotehnoloogiakeskus**](https://www.kemit.ee/kontakt) | – | **0%** _(0/62)_ | – |
 | 🟢 värske | [**Sihtasutus CR14**](https://www.cr14.ee/about-us/) | 27.12.2026 06:57 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227045625/https://www.cr14.ee/about-us/) |
 | 🟢 värske | [**Eesti.ee riigiportaal**](https://www.eesti.ee/eraisik/et/kontaktid) | 27.12.2026 07:05 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050418/https://www.eesti.ee/eraisik/et/kontaktid) |
 
@@ -471,20 +471,20 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | 🟢 värske | [**Tervisekassa**](https://tervisekassa.ee/tervisekassa/kontakt) | 27.12.2026 07:05 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050312/https://tervisekassa.ee/tervisekassa/kontakt) |
 | 🟢 värske | [**Töötukassa**](https://www.tootukassa.ee/et/kontaktid/juhatus-ja-noukogu) | 27.12.2026 14:25 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227095850/https://www.tootukassa.ee/et/kontaktid/juhatus-ja-noukogu) |
 | 🟢 värske | [**ERR (info ja kontaktid)**](https://info.err.ee/kontaktid) | 27.12.2026 03:55 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227015526/https://info.err.ee/kontaktid) |
-| 🟢 värske | [**Eesti Teaduste Akadeemia**](https://www.akadeemia.ee/kontakt/) 👥 | 27.12.2026 08:02 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227055815/https://www.akadeemia.ee/kontakt/) |
+| 🟢 värske | [**Eesti Teaduste Akadeemia**](https://www.akadeemia.ee/kontakt/) | 27.12.2026 08:02 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227055815/https://www.akadeemia.ee/kontakt/) |
 | 🟢 värske | [**Tartu Ülikool**](https://ut.ee/et/kontakt) | 27.12.2026 05:18 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227031543/https://ut.ee/et/kontakt) |
 | 🟢 värske | [**Tallinna Tehnikaülikool**](https://taltech.ee/kontaktid) | 27.12.2026 06:00 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227035648/https://taltech.ee/kontaktid) |
 | 🟢 värske | [**Tallinna Ülikool**](https://www.tlu.ee/kontakt) | 27.12.2026 07:57 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227055416/https://www.tlu.ee/kontakt) |
-| 🟢 värske | [**Eesti Maaülikool**](https://www.emu.ee/kontaktid) 👥 | 27.12.2026 08:38 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227063636/https://www.emu.ee/kontaktid) |
+| 🟢 värske | [**Eesti Maaülikool**](https://www.emu.ee/kontaktid) | 27.12.2026 08:38 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227063636/https://www.emu.ee/kontaktid) |
 | 🟢 värske | [**Keemilise ja Bioloogilise Füüsika Instituut**](https://www.kbfi.ee/keaf/tootajad/) | 27.12.2026 14:47 EET | **100%** _(2/2)_ | [Ava koopia](https://web.archive.org/web/20261227101114/https://www.kbfi.ee/keaf/tootajad/) |
 | 🟢 värske | [**Eesti Advokatuur**](https://advokatuur.ee/et/advokatuurist/kontakt) | 27.12.2026 04:30 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227022854/https://advokatuur.ee/et/advokatuurist/kontakt) |
 | 🟢 värske | [**Notarite Koda**](https://www.notar.ee/notarite-koda/meie-inimesed/) | 27.12.2026 05:09 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227030533/https://www.notar.ee/notarite-koda/meie-inimesed/) |
 | 🟢 värske | [**Audiitorkogu**](https://www.audiitorkogu.ee/est/tootajad) | 27.12.2026 06:57 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227045350/https://www.audiitorkogu.ee/est/tootajad) |
-| 🟡 vana | [**Kaubandus-Tööstuskoda**](https://kpkoda.ee/koda/koik-kontaktid/) | 09.12.2026 19:06 EET _(eelmine)_ | **1%** _(1/61)_ | [Ava koopia](https://web.archive.org/web/20261209122212/https://kpkoda.ee/koda/koik-kontaktid/) |
-| 🟡 vana | [**Eesti Rahvusraamatukogu**](https://www.rara.ee/kontakt/) | 10.12.2026 15:19 EET _(eelmine)_ | **1%** _(1/61)_ | [Ava koopia](https://web.archive.org/web/20261210092053/https://www.rara.ee/kontakt/) |
-| 🟢 värske | [**Eesti Kunstiakadeemia**](https://www.artun.ee/et/kontakt/) 👥 | 27.12.2026 07:10 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050800/https://www.artun.ee/et/kontakt/) |
-| 🟢 värske | [**Eesti Muusika- ja Teatriakadeemia**](https://eamt.ee/uldinfo/kontaktid/) 👥 | 27.12.2026 08:15 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227061310/https://eamt.ee/uldinfo/kontaktid/) |
-| 🟢 värske | [**Eesti Rahvusooper**](https://opera.ee/et/kontakt/) 👥 | 27.12.2026 05:18 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227031401/https://opera.ee/et/kontakt/) |
+| 🟡 vana | [**Kaubandus-Tööstuskoda**](https://kpkoda.ee/koda/koik-kontaktid/) | 09.12.2026 19:06 EET _(eelmine)_ | **1%** _(1/62)_ | [Ava koopia](https://web.archive.org/web/20261209122212/https://kpkoda.ee/koda/koik-kontaktid/) |
+| 🟡 vana | [**Eesti Rahvusraamatukogu**](https://www.rara.ee/kontakt/) | 10.12.2026 15:19 EET _(eelmine)_ | **1%** _(1/62)_ | [Ava koopia](https://web.archive.org/web/20261210092053/https://www.rara.ee/kontakt/) |
+| 🟢 värske | [**Eesti Kunstiakadeemia**](https://www.artun.ee/et/kontakt/) | 27.12.2026 07:10 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050800/https://www.artun.ee/et/kontakt/) |
+| 🟢 värske | [**Eesti Muusika- ja Teatriakadeemia**](https://eamt.ee/uldinfo/kontaktid/) | 27.12.2026 08:15 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227061310/https://eamt.ee/uldinfo/kontaktid/) |
+| 🟢 värske | [**Eesti Rahvusooper**](https://opera.ee/et/kontakt/) | 27.12.2026 05:18 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227031401/https://opera.ee/et/kontakt/) |
 | 🟢 värske | [**Kultuurkapital**](https://www.kulka.ee/meist/tootajad) | 27.12.2026 04:26 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227022334/https://www.kulka.ee/meist/tootajad) |
 
 #### Riik - Hallatavad riigiasutused ja sihtasutused
@@ -492,55 +492,55 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
 | 🟢 värske | [**Riigi Kinnisvara**](https://rkas.ee/et/kontakt) | 27.12.2026 05:40 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227033930/https://rkas.ee/et/kontakt) |
-| 🟢 värske | [**Riigilaevastik**](https://riigilaevastik.ee/kontakt) 👥 | 27.12.2026 05:13 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227031144/https://riigilaevastik.ee/kontakt) |
+| 🟢 värske | [**Riigilaevastik**](https://riigilaevastik.ee/kontakt) | 27.12.2026 05:13 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227031144/https://riigilaevastik.ee/kontakt) |
 | 🟢 värske | [**Sisekaitseakadeemia**](https://www.sisekaitse.ee/kontaktid) | 27.12.2026 08:02 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227055959/https://www.sisekaitse.ee/kontaktid) |
-| 🟢 värske | [**Riigimetsa Majandamise Keskus**](https://rmk.ee/kontaktid/) 👥 | 27.12.2026 04:56 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227025514/https://rmk.ee/kontaktid/) |
+| 🟢 värske | [**Riigimetsa Majandamise Keskus**](https://rmk.ee/kontaktid/) | 27.12.2026 04:56 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227025514/https://rmk.ee/kontaktid/) |
 | 🟢 värske | [**Riigi Tugiteenuste Keskus**](https://www.rtk.ee/kontakt) | 27.12.2026 04:26 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227022227/https://www.rtk.ee/kontakt) |
-| 🟢 värske | [**Tervise Arengu Instituut**](https://www.tai.ee/et/kontakt) 👥 | 27.12.2026 04:34 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227023338/https://www.tai.ee/et/kontakt) |
+| 🟢 värske | [**Tervise Arengu Instituut**](https://www.tai.ee/et/kontakt) | 27.12.2026 04:34 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227023338/https://www.tai.ee/et/kontakt) |
 | 🟢 värske | [**Riigi Laboriuuringute ja Riskihindamise Keskus**](https://labris.agri.ee/kontaktid) | 27.12.2026 06:13 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227041153/https://labris.agri.ee/kontaktid) |
 | 🟢 värske | [**Ohutusjuurdluse Keskus**](https://ojk.ee/kontakt) | 27.12.2026 06:04 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227040051/https://ojk.ee/kontakt) |
-| 🟢 värske | [**Ettevõtluse ja Innovatsiooni Sihtasutus**](https://eis.ee/meist/kontaktid/) 👥 | 27.12.2026 08:43 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227063854/https://eis.ee/meist/kontaktid/) |
-| 🟢 värske | [**Keskkonnainvesteeringute Keskus**](https://kik.ee/et/kontaktid) 👥 | 27.12.2026 07:22 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227051954/https://kik.ee/et/kontaktid) |
-| 🟢 värske | [**Eesti Teadusagentuur**](https://etag.ee/eesti-teadusagentuur/kontaktid/) 👥 | 27.12.2026 04:05 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227020129/https://etag.ee/eesti-teadusagentuur/kontaktid/) |
-| 🟢 värske | [**Rahvusarhiiv**](https://www.ra.ee/kontakt/) 👥 | 27.12.2026 04:05 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227020352/https://www.ra.ee/kontakt/) |
+| 🟢 värske | [**Ettevõtluse ja Innovatsiooni Sihtasutus**](https://eis.ee/meist/kontaktid/) | 27.12.2026 08:43 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227063854/https://eis.ee/meist/kontaktid/) |
+| 🟢 värske | [**Keskkonnainvesteeringute Keskus**](https://kik.ee/et/kontaktid) | 27.12.2026 07:22 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227051954/https://kik.ee/et/kontaktid) |
+| 🟢 värske | [**Eesti Teadusagentuur**](https://etag.ee/eesti-teadusagentuur/kontaktid/) | 27.12.2026 04:05 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227020129/https://etag.ee/eesti-teadusagentuur/kontaktid/) |
+| 🟢 värske | [**Rahvusarhiiv**](https://www.ra.ee/kontakt/) | 27.12.2026 04:05 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227020352/https://www.ra.ee/kontakt/) |
 | 🟢 värske | [**Eesti Geoloogiateenistus**](https://www.egt.ee/kontakt) | 27.12.2026 04:34 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227023319/https://www.egt.ee/kontakt) |
-| 🟢 värske | [**Maaelu Teadmuskeskus**](https://metk.agri.ee/kontakt) 👥 | 27.12.2026 06:26 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227042329/https://metk.agri.ee/kontakt) |
+| 🟢 värske | [**Maaelu Teadmuskeskus**](https://metk.agri.ee/kontakt) | 27.12.2026 06:26 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227042329/https://metk.agri.ee/kontakt) |
 | 🟢 värske | [**Maaelu Edendamise Sihtasutus**](https://mes.ee/kontakt) | 27.12.2026 07:18 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227051739/https://mes.ee/kontakt) |
 | 🟢 värske | [**Võrdõigusvolinik**](https://www.volinik.ee/vota-meiega-uhendust.html) | 27.12.2026 07:14 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227051105/https://www.volinik.ee/vota-meiega-uhendust.html) |
 | 🟢 värske | [**Astangu Kutserehabilitatsiooni Keskus**](https://www.astangu.ee/et/koik-kontaktid) | 27.12.2026 05:13 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227031024/https://www.astangu.ee/et/koik-kontaktid) |
-| 🟢 värske | [**Integratsiooni Sihtasutus**](https://www.integratsioon.ee/kontaktid) 👥 | 27.12.2026 06:35 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227043214/https://www.integratsioon.ee/kontaktid) |
-| 🟢 värske | [**Kutsekoda**](https://kutsekoda.ee/kontakt/) 👥 | 27.12.2026 08:34 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227063204/https://kutsekoda.ee/kontakt/) |
-| 🟢 värske | [**Eesti Keele Instituut**](https://eki.ee/kontakt/) 👥 | 27.12.2026 14:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227094952/https://eki.ee/kontakt/) |
-| 🟢 värske | [**Eesti Rahva Muuseum**](https://www.erm.ee/inimesed/) 👥 | 27.12.2026 05:56 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227035332/https://www.erm.ee/inimesed/) |
+| 🟢 värske | [**Integratsiooni Sihtasutus**](https://www.integratsioon.ee/kontaktid) | 27.12.2026 06:35 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227043214/https://www.integratsioon.ee/kontaktid) |
+| 🟢 värske | [**Kutsekoda**](https://kutsekoda.ee/kontakt/) | 27.12.2026 08:34 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227063204/https://kutsekoda.ee/kontakt/) |
+| 🟢 värske | [**Eesti Keele Instituut**](https://eki.ee/kontakt/) | 27.12.2026 14:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227094952/https://eki.ee/kontakt/) |
+| 🟢 värske | [**Eesti Rahva Muuseum**](https://www.erm.ee/inimesed/) | 27.12.2026 05:56 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227035332/https://www.erm.ee/inimesed/) |
 | 🟢 värske | [**Eesti Kunstimuuseum**](https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) | 27.12.2026 05:30 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227032744/https://kunstimuuseum.ekm.ee/eesti-kunstimuuseumi-tootajad/#uldosakonnad) |
-| 🟢 värske | [**Eesti Kirjandusmuuseum**](https://www.kirmus.ee/et/meist/tootajad) 👥 | 27.12.2026 14:16 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227100346/https://www.kirmus.ee/et/meist/tootajad) |
-| 🔴 tõrge | [**Eesti Loodusmuuseum**](https://loodusmuuseum.ee/et/team) | – | **0%** _(0/61)_ | – |
+| 🟢 värske | [**Eesti Kirjandusmuuseum**](https://www.kirmus.ee/et/meist/tootajad) | 27.12.2026 14:16 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227100346/https://www.kirmus.ee/et/meist/tootajad) |
+| 🔴 tõrge | [**Eesti Loodusmuuseum**](https://loodusmuuseum.ee/et/team) | – | **0%** _(0/62)_ | – |
 | 🟢 värske | [**Eesti Vabaõhumuuseum**](https://evm.ee/kontakt) | 27.12.2026 08:02 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227060150/https://evm.ee/kontakt) |
-| 🟢 värske | [**Eesti Filmi Instituut**](https://filmi.ee/tegijale/instituut/noukogu/) 👥 | 27.12.2026 04:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227022912/https://filmi.ee/tegijale/instituut/noukogu/) |
+| 🟢 värske | [**Eesti Filmi Instituut**](https://filmi.ee/tegijale/instituut/noukogu/) | 27.12.2026 04:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227022912/https://filmi.ee/tegijale/instituut/noukogu/) |
 | 🟢 värske | [**Eesti Spordi- ja Olümpiamuuseum**](https://esm.ee/muuseumist/kontakt/) | 27.12.2026 06:04 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227040357/https://esm.ee/muuseumist/kontakt/) |
 | 🟢 värske | [**Eesti Tervisemuuseum**](https://tervisemuuseum.ee/meist/asutuse-andmed/) | 27.12.2026 08:15 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227061404/https://tervisemuuseum.ee/meist/asutuse-andmed/) |
 | 🟢 värske | [**Eesti Instituut**](https://estinst.ee/kontakt/) | 27.12.2026 04:38 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227023559/https://estinst.ee/kontakt/) |
 | 🟢 värske | [**Kultuurileht**](https://www.kultuurileht.ee/kontakt/) | 27.12.2026 04:17 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227021702/https://www.kultuurileht.ee/kontakt/) |
-| 🟢 värske | [**Võru Instituut**](https://wi.ee/instituudist/tuutaja/) 👥 | 27.12.2026 14:52 EET | **100%** _(2/2)_ | [Ava koopia](https://web.archive.org/web/20261227101139/https://wi.ee/instituudist/tuutaja/) |
+| 🟢 värske | [**Võru Instituut**](https://wi.ee/instituudist/tuutaja/) | 27.12.2026 14:52 EET | **100%** _(2/2)_ | [Ava koopia](https://web.archive.org/web/20261227101139/https://wi.ee/instituudist/tuutaja/) |
 | 🟢 värske | [**Tervise Fond**](https://www.tf.ee/et/organisatsiooni-struktuur) | 27.12.2026 06:44 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227044242/https://www.tf.ee/et/organisatsiooni-struktuur) |
 
 #### Riik - Riigiosalusega äriühingud
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Elering AS**](https://www.elering.ee/kontakt) 👥 | 27.12.2026 07:40 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227053756/https://www.elering.ee/kontakt) |
+| 🟢 värske | [**Elering AS**](https://www.elering.ee/kontakt) | 27.12.2026 07:40 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227053756/https://www.elering.ee/kontakt) |
 | 🟢 värske | [**AS Eesti Varude Keskus**](https://varudekeskus.ee/eesti-varude-keskus/kontakt-ja-uudised/ettevotte-ja-tootajate-kontaktandmed) | 27.12.2026 14:52 EET | **100%** _(2/2)_ | [Ava koopia](https://web.archive.org/web/20261227101259/https://varudekeskus.ee/eesti-varude-keskus/kontakt-ja-uudised/ettevotte-ja-tootajate-kontaktandmed) |
-| 🟢 värske | [**Eesti Energia AS**](https://www.enefit.com/et/kontaktid) 👥 | 27.12.2026 14:52 EET | **100%** _(2/2)_ | [Ava koopia](https://web.archive.org/web/20261227101230/https://www.enefit.com/et/kontaktid) |
+| 🟢 värske | [**Eesti Energia AS**](https://www.enefit.com/et/kontaktid) | 27.12.2026 14:52 EET | **100%** _(2/2)_ | [Ava koopia](https://web.archive.org/web/20261227101230/https://www.enefit.com/et/kontaktid) |
 | 🟢 värske | [**AS Levira**](https://levira.com/et-ee/contact-us) | 27.12.2026 14:05 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227095015/https://levira.com/et-ee/contact-us) |
 | 🟢 värske | [**Lennuliiklusteeninduse AS (EANS)**](https://www.eans.ee/vota-meiega-uhendust) | 27.12.2026 14:47 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227093939/https://www.eans.ee/vota-meiega-uhendust) |
 | 🟢 värske | [**AS Tallinna Sadam**](https://www.ts.ee/uldkontakt/) | 27.12.2026 04:21 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227021745/https://www.ts.ee/uldkontakt/) |
 | 🟢 värske | [**AS Tallinna Lennujaam**](https://airport.ee/kontaktid/) | 27.12.2026 04:51 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227025037/https://airport.ee/kontaktid/) |
 | 🟢 värske | [**AS Eesti Raudtee**](https://www.evr.ee/et/kontakt/uldkontaktid) | 27.12.2026 04:26 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227022446/https://www.evr.ee/et/kontakt/uldkontaktid) |
 | 🟢 värske | [**AS Eesti Liinirongid (Elron)**](https://elron.ee/uldinfo/uldkontaktid) | 27.12.2026 14:20 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227062136/https://elron.ee/uldinfo/uldkontaktid) |
-| 🟢 värske | [**AS Saarte Liinid**](https://saarteliinid.ee/kontakt/) 👥 | 27.12.2026 08:29 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227062637/https://saarteliinid.ee/kontakt/) |
+| 🟢 värske | [**AS Saarte Liinid**](https://saarteliinid.ee/kontakt/) | 27.12.2026 08:29 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227062637/https://saarteliinid.ee/kontakt/) |
 | 🟢 värske | [**Rail Baltic Estonia OÜ**](https://www.rbestonia.ee/kontaktid/) | 27.12.2026 03:59 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227015507/https://www.rbestonia.ee/kontaktid/) |
 | 🟢 värske | [**AS Eesti Post (Omniva)**](https://www.omnivagroup.com/et/kontaktid/) | 27.12.2026 05:56 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227035447/https://www.omnivagroup.com/et/kontaktid/) |
-| 🟢 värske | [**AS Metrosert**](https://metrosert.ee/kontakt/) 👥 | 27.12.2026 08:19 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227061918/https://metrosert.ee/kontakt/) |
+| 🟢 värske | [**AS Metrosert**](https://metrosert.ee/kontakt/) | 27.12.2026 08:19 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227061918/https://metrosert.ee/kontakt/) |
 | 🟢 värske | [**AS Hoolekandeteenused**](https://www.hoolekandeteenused.ee/kontakt/) | 27.12.2026 14:25 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227094222/https://www.hoolekandeteenused.ee/kontakt/) |
 | 🟢 värske | [**AS Eesti Loto**](https://www.eestiloto.ee/kontakt) | 27.12.2026 05:44 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227034043/https://www.eestiloto.ee/kontakt) |
 
@@ -553,7 +553,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | 🟢 värske | [**Eesti Antidopingu ja Spordieetika SA (EADSE)**](https://eadse.ee/organisatsioon/kontakt/) | 27.12.2026 14:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227095249/https://eadse.ee/organisatsioon/kontakt/) |
 | 🟢 värske | [**SA Eesti Kontsert**](https://concert.ee/kontakt/) | 27.12.2026 05:35 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227033449/https://concert.ee/kontakt/) |
 | 🟢 värske | [**Eesti Riiklik Sümfooniaorkester**](https://erso.ee/kontakt/) | 27.12.2026 05:40 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227033533/https://erso.ee/kontakt/) |
-| 🟢 värske | [**SA Eesti Meremuuseum**](https://meremuuseum.ee/organisatsioonist/kontakt/) 👥 | 27.12.2026 07:01 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227050124/https://meremuuseum.ee/organisatsioonist/kontakt/) |
+| 🟢 värske | [**SA Eesti Meremuuseum**](https://meremuuseum.ee/organisatsioonist/kontakt/) | 27.12.2026 07:01 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227050124/https://meremuuseum.ee/organisatsioonist/kontakt/) |
 | 🟢 värske | [**SA Eesti Ajaloomuuseum**](https://ajaloomuuseum.ee/kontakt) | 27.12.2026 06:00 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227035824/https://ajaloomuuseum.ee/kontakt) |
 | 🟢 värske | [**SA Eesti Draamateater**](https://www.draamateater.ee/kontakt/) | 27.12.2026 04:09 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227020704/https://www.draamateater.ee/kontakt/) |
 | 🟢 värske | [**SA Teater Vanemuine**](https://vanemuine.ee/info/kontakt/) | 27.12.2026 06:52 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227045227/https://vanemuine.ee/info/kontakt/) |
@@ -584,7 +584,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | 🟢 värske | [**Eesti Ekspress**](https://ekspress.delfi.ee/) | 27.12.2026 15:10 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227103312/https://ekspress.delfi.ee/) |
 | 🟢 värske | [**Maaleht**](https://maaleht.delfi.ee/) | 27.12.2026 14:56 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227103735/https://maaleht.delfi.ee/) |
 | 🟢 värske | [**Geenius**](https://geenius.delfi.ee/) | 27.12.2026 15:06 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227104202/https://geenius.delfi.ee/) |
-| 🟢 värske | [**Delfi Arvamus**](https://arvamus.delfi.ee/) 👥 | 27.12.2026 15:01 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227103402/https://arvamus.delfi.ee/) |
+| 🟢 värske | [**Delfi Arvamus**](https://arvamus.delfi.ee/) | 27.12.2026 15:01 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227103402/https://arvamus.delfi.ee/) |
 
 #### Riik - Meedia - Tele- ja raadiokanalid
 
@@ -592,7 +592,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 |---|---|---|---|---|
 | 🟢 värske | [**Vikerraadio**](https://eestiraadio.err.ee/vikerraadio) | 27.12.2026 15:10 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227102631/https://eestiraadio.err.ee/vikerraadio) |
 | 🟢 värske | [**Kanal 2**](https://kanal2.ee/et) | 27.12.2026 15:17 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227101454/https://kanal2.ee/et) |
-| 🟡 vana | [**TV3**](https://www.tv3.ee/) | 10.12.2026 12:41 EET _(eelmine)_ | **2%** _(1/48)_ | [Ava koopia](https://web.archive.org/web/20261210091908/https://www.tv3.ee/) |
+| 🟡 vana | [**TV3**](https://www.tv3.ee/) | 10.12.2026 12:41 EET _(eelmine)_ | **2%** _(1/49)_ | [Ava koopia](https://web.archive.org/web/20261210091908/https://www.tv3.ee/) |
 | 🟢 värske | [**Kuku Raadio**](https://kuku.postimees.ee/) | 27.12.2026 15:06 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227102328/https://kuku.postimees.ee/) |
 | 🟢 värske | [**Äripäeva Raadio**](https://www.aripaev.ee/raadio) | 27.12.2026 15:15 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227101953/https://www.aripaev.ee/raadio) |
 
@@ -631,7 +631,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | 🟢 värske | [**Maakodu**](https://maakodu.delfi.ee/) | 27.12.2026 14:52 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227103801/https://maakodu.delfi.ee/) |
 | 🟢 värske | [**Pere ja Kodu**](https://perejakodu.delfi.ee/) | 27.12.2026 15:05 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227101429/https://perejakodu.delfi.ee/) |
 | 🟢 värske | [**Eesti Naine**](https://eestinaine.delfi.ee/) | 27.12.2026 15:17 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227103337/https://eestinaine.delfi.ee/) |
-| 🟢 värske | [**Anne & Stiil**](https://annestiil.delfi.ee/) 👥 | 27.12.2026 15:01 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227102913/https://annestiil.delfi.ee/) |
+| 🟢 värske | [**Anne & Stiil**](https://annestiil.delfi.ee/) | 27.12.2026 15:01 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227102913/https://annestiil.delfi.ee/) |
 | 🟢 värske | [**Oma Maitse**](https://omamaitse.delfi.ee/) | 27.12.2026 15:15 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227102513/https://omamaitse.delfi.ee/) |
 | 🟢 värske | [**Kroonika**](https://kroonika.delfi.ee/) | 27.12.2026 15:15 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227103426/https://kroonika.delfi.ee/) |
 
@@ -811,7 +811,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🔴 tõrge | [**Tallinna Linnavalitsus**](https://www.tallinn.ee/et/kontakt) | – | **0%** _(0/61)_ | – |
+| 🔴 tõrge | [**Tallinna Linnavalitsus**](https://www.tallinn.ee/et/kontakt) | – | **0%** _(0/62)_ | – |
 
 #### Maakonnad - Harjumaa - Linnad - Tallinn - Politsei - Ida-Harju politseijaoskond
 
@@ -852,7 +852,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Lääne-Harju politseijaoskond**](https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond) 👥 | 27.12.2026 14:25 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227094759/https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond) |
+| 🟢 värske | [**Lääne-Harju politseijaoskond**](https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond) | 27.12.2026 14:25 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227094759/https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond) |
 | 🟢 värske | [**Lääne-Harju piirkonnagrupp**](https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond/laane-harju_piirkonnagrupp) | 27.12.2026 04:47 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227024327/https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond/laane-harju_piirkonnagrupp) |
 
 #### Maakonnad - Harjumaa - Linnad - Tallinn - Politsei - Lääne-Harju politseijaoskond - Menetlustalitus
@@ -888,9 +888,9 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Tallinna Ringkonnakohus**](https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus) 👥 | 27.12.2026 08:06 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227060518/https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus) |
-| 🟢 värske | [**Tallinna Halduskohus**](https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus) 👥 | 27.12.2026 04:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227022938/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus) |
-| 🟢 värske | [**Harju Maakohus**](https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus) 👥 | 27.12.2026 07:31 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227052905/https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus) |
+| 🟢 värske | [**Tallinna Ringkonnakohus**](https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus) | 27.12.2026 08:06 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227060518/https://www.kohus.ee/kohtute-kontaktid/ringkonnakohtud/tallinna-ringkonnakohus) |
+| 🟢 värske | [**Tallinna Halduskohus**](https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus) | 27.12.2026 04:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227022938/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus) |
+| 🟢 värske | [**Harju Maakohus**](https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus) | 27.12.2026 07:31 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227052905/https://www.kohus.ee/kohtute-kontaktid/maakohtud/harju-maakohus) |
 
 #### Maakonnad - Harjumaa - Linnad - Tallinn - Haiglad
 
@@ -906,13 +906,13 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
 | 🟢 värske | [**Tallinna Tehnikakõrgkool**](https://www.tktk.ee/korgkool/kontaktid/) | 27.12.2026 04:38 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227023712/https://www.tktk.ee/korgkool/kontaktid/) |
-| 🟢 värske | [**Tallinna Tervishoiu Kõrgkool**](https://www.ttk.ee/et/kontaktileht) 👥 | 27.12.2026 06:48 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227044713/https://www.ttk.ee/et/kontaktileht) |
+| 🟢 värske | [**Tallinna Tervishoiu Kõrgkool**](https://www.ttk.ee/et/kontaktileht) | 27.12.2026 06:48 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227044713/https://www.ttk.ee/et/kontaktileht) |
 
 #### Maakonnad - Harjumaa - Linnad - Maardu - Linnavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Maardu Linnavalitsus**](https://maardu.ee/kontakt) 👥 | 27.12.2026 05:13 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227030959/https://maardu.ee/kontakt) |
+| 🟢 värske | [**Maardu Linnavalitsus**](https://maardu.ee/kontakt) | 27.12.2026 05:13 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227030959/https://maardu.ee/kontakt) |
 
 #### Maakonnad - Harjumaa - Linnad - Keila - Linnavalitsus
 
@@ -930,25 +930,25 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Saue Vallavalitsus**](https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad) 👥 | 27.12.2026 08:34 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227063323/https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad) |
+| 🟢 värske | [**Saue Vallavalitsus**](https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad) | 27.12.2026 08:34 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227063323/https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad) |
 
 #### Maakonnad - Harjumaa - Vallad - Rae vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Rae Vallavalitsus**](https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid) 👥 | 27.12.2026 04:21 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227021905/https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid) |
+| 🟢 värske | [**Rae Vallavalitsus**](https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid) | 27.12.2026 04:21 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227021905/https://www.rae.ee/vald-info-ja-kontaktid/kontakt/uldkontaktid) |
 
 #### Maakonnad - Harjumaa - Vallad - Viimsi vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Viimsi Vallavalitsus**](https://viimsi.ee/kontaktid) 👥 | 27.12.2026 04:05 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227020326/https://viimsi.ee/kontaktid) |
+| 🟢 värske | [**Viimsi Vallavalitsus**](https://viimsi.ee/kontaktid) | 27.12.2026 04:05 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227020326/https://viimsi.ee/kontaktid) |
 
 #### Maakonnad - Harjumaa - Vallad - Harku vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Harku Vallavalitsus**](https://www.harku.ee/kontaktid) 👥 | 27.12.2026 14:16 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227093711/https://www.harku.ee/kontaktid) |
+| 🟢 värske | [**Harku Vallavalitsus**](https://www.harku.ee/kontaktid) | 27.12.2026 14:16 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227093711/https://www.harku.ee/kontaktid) |
 
 #### Maakonnad - Harjumaa - Vallad - Lääne-Harju vald - Vallavalitsus
 
@@ -996,7 +996,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Anija Vallavalitsus**](https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) 👥 | 27.12.2026 14:09 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227093102/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
+| 🟢 värske | [**Anija Vallavalitsus**](https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) | 27.12.2026 14:09 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227093102/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
 
 #### Maakonnad - Harjumaa - Vallad - Raasiku vald - Vallavalitsus
 
@@ -1170,7 +1170,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Tartu Linnavalitsus**](https://tartu.ee/kontaktid) 👥 | 27.12.2026 07:14 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227051250/https://tartu.ee/kontaktid) |
+| 🟢 värske | [**Tartu Linnavalitsus**](https://tartu.ee/kontaktid) | 27.12.2026 07:14 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227051250/https://tartu.ee/kontaktid) |
 
 #### Maakonnad - Tartumaa - Linnad - Tartu - Politsei - Tartu politseijaoskond
 
@@ -1234,7 +1234,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 |---|---|---|---|---|
 | 🟢 värske | [**Kaitseväe Akadeemia**](https://kvak.ee/kontakt/) | 27.12.2026 05:26 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227032336/https://kvak.ee/kontakt/) |
 | 🟢 värske | [**Eesti Lennuakadeemia**](https://lennuakadeemia.ee/kontakt/tootajad/juhtkond) | 27.12.2026 08:15 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227061152/https://lennuakadeemia.ee/kontakt/tootajad/juhtkond) |
-| 🟢 värske | [**Tartu Tervishoiu Kõrgkool**](https://www.tartuh.ee/kontakt/) 👥 | 27.12.2026 14:47 EET | **100%** _(2/2)_ | [Ava koopia](https://web.archive.org/web/20261227101206/https://www.tartuh.ee/kontakt/) |
+| 🟢 värske | [**Tartu Tervishoiu Kõrgkool**](https://www.tartuh.ee/kontakt/) | 27.12.2026 14:47 EET | **100%** _(2/2)_ | [Ava koopia](https://web.archive.org/web/20261227101206/https://www.tartuh.ee/kontakt/) |
 | 🟢 värske | [**Kõrgem Kunstikool Pallas**](https://pallasart.ee/main-page/kontakt/) | 27.12.2026 06:44 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227044115/https://pallasart.ee/main-page/kontakt/) |
 
 #### Maakonnad - Tartumaa - Linnad - Tartu - Meedia
@@ -1253,7 +1253,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Kambja Vallavalitsus**](https://www.kambja.ee/kontakt) 👥 | 27.12.2026 07:53 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227054924/https://www.kambja.ee/kontakt) |
+| 🟢 värske | [**Kambja Vallavalitsus**](https://www.kambja.ee/kontakt) | 27.12.2026 07:53 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227054924/https://www.kambja.ee/kontakt) |
 
 #### Maakonnad - Tartumaa - Vallad - Tartu vald - Vallavalitsus
 
@@ -1271,19 +1271,19 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Kastre Vallavalitsus**](https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/) 👥 | 27.12.2026 04:09 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227020636/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/) |
+| 🟢 värske | [**Kastre Vallavalitsus**](https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/) | 27.12.2026 04:09 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227020636/https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/) |
 
 #### Maakonnad - Tartumaa - Vallad - Peipsiääre vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Peipsiääre Vallavalitsus**](https://www.peipsivald.ee/kontakt) 👥 | 27.12.2026 07:18 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227051439/https://www.peipsivald.ee/kontakt) |
+| 🟢 värske | [**Peipsiääre Vallavalitsus**](https://www.peipsivald.ee/kontakt) | 27.12.2026 07:18 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227051439/https://www.peipsivald.ee/kontakt) |
 
 #### Maakonnad - Tartumaa - Vallad - Nõo vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Nõo Vallavalitsus**](https://nvv.ee/kontakt) 👥 | 27.12.2026 08:34 EET | **100%** _(17/17)_ | [Ava koopia](https://web.archive.org/web/20261227063351/https://nvv.ee/kontakt) |
+| 🟢 värske | [**Nõo Vallavalitsus**](https://nvv.ee/kontakt) | 27.12.2026 08:34 EET | **100%** _(17/17)_ | [Ava koopia](https://web.archive.org/web/20261227063351/https://nvv.ee/kontakt) |
 
 #### Maakonnad - Tartumaa - Meedia
 
@@ -1402,7 +1402,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Narva Linnavalitsus**](https://www.narva.ee/kontakt) 👥 | 27.12.2026 07:31 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227052723/https://www.narva.ee/kontakt) |
+| 🟢 värske | [**Narva Linnavalitsus**](https://www.narva.ee/kontakt) | 27.12.2026 07:31 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227052723/https://www.narva.ee/kontakt) |
 
 #### Maakonnad - Ida-Virumaa - Linnad - Narva - Politsei - Narva politseijaoskond - piirivalvebyroo
 
@@ -1443,7 +1443,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Kohtla-Järve Linnavalitsus**](https://kohtla-jarve.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) 👥 | 27.12.2026 06:08 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227040821/https://kohtla-jarve.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
+| 🟢 värske | [**Kohtla-Järve Linnavalitsus**](https://kohtla-jarve.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) | 27.12.2026 06:08 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227040821/https://kohtla-jarve.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
 
 #### Maakonnad - Ida-Virumaa - Linnad - Kohtla-Järve - Politsei
 
@@ -1455,13 +1455,13 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🔴 tõrge | [**SA Ida-Viru Keskhaigla**](https://www.ivkh.ee/) | – | **0%** _(0/59)_ | – |
+| 🔴 tõrge | [**SA Ida-Viru Keskhaigla**](https://www.ivkh.ee/) | – | **0%** _(0/60)_ | – |
 
 #### Maakonnad - Ida-Virumaa - Linnad - Sillamäe - Linnavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Sillamäe Linnavalitsus**](https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad) 👥 | 27.12.2026 14:09 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227095540/https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad) |
+| 🟢 värske | [**Sillamäe Linnavalitsus**](https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad) | 27.12.2026 14:09 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227095540/https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad) |
 
 #### Maakonnad - Ida-Virumaa - Linnad - Sillamäe - Politsei
 
@@ -1479,13 +1479,13 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Jõhvi Vallavalitsus**](https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/) 👥 | 27.12.2026 06:22 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227041956/https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/) |
+| 🟢 värske | [**Jõhvi Vallavalitsus**](https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/) | 27.12.2026 06:22 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227041956/https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/) |
 
 #### Maakonnad - Ida-Virumaa - Vallad - Jõhvi vald - Politsei - Jõhvi politseijaoskond
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Jõhvi politseijaoskond**](https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond) 👥 | 27.12.2026 04:30 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227022736/https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond) |
+| 🟢 värske | [**Jõhvi politseijaoskond**](https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond) | 27.12.2026 04:30 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227022736/https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond) |
 | 🟢 värske | [**Jõhvi piirkonnagrupp**](https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/johvi_piirkonnagrupp) | 27.12.2026 06:22 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227042122/https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/johvi_piirkonnagrupp) |
 | 🟢 värske | [**Jõhvi teenindus**](https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/johvi_teenindus) | 27.12.2026 03:59 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227015648/https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/johvi_teenindus) |
 | 🟢 värske | [**Lubadegrupp**](https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/lubadegrupp) | 27.12.2026 06:30 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227042658/https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/lubadegrupp) |
@@ -1520,7 +1520,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Alutaguse Vallavalitsus**](https://www.alutagusevald.ee/kontakt) 👥 | 27.12.2026 07:05 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050141/https://www.alutagusevald.ee/kontakt) |
+| 🟢 värske | [**Alutaguse Vallavalitsus**](https://www.alutagusevald.ee/kontakt) | 27.12.2026 07:05 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050141/https://www.alutagusevald.ee/kontakt) |
 
 #### Maakonnad - Ida-Virumaa - Meedia
 
@@ -1686,7 +1686,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Pärnu Linnavalitsus**](https://parnu.ee/kontaktid) 👥 | 27.12.2026 14:16 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227094405/https://parnu.ee/kontaktid) |
+| 🟢 värske | [**Pärnu Linnavalitsus**](https://parnu.ee/kontaktid) | 27.12.2026 14:16 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227094405/https://parnu.ee/kontaktid) |
 
 #### Maakonnad - Pärnumaa - Linnad - Pärnu - Politsei - Pärnu politseijaoskond
 
@@ -1709,7 +1709,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | 🟢 värske | [**Merepääste- ja piirikontrolligrupp**](https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/merepaaste-_ja_piirikontrolligrupp) | 27.12.2026 04:38 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227023502/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/merepaaste-_ja_piirikontrolligrupp) |
 | 🟢 värske | [**Patrulligrupp I**](https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_i) | 27.12.2026 07:48 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227054530/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_i) |
 | 🟢 värske | [**Patrulligrupp II**](https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_ii) | 27.12.2026 07:22 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227052137/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_ii) |
-| 🟢 värske | [**Patrulligrupp III**](https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) 👥 | 27.12.2026 06:00 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227035940/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) |
+| 🟢 värske | [**Patrulligrupp III**](https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) | 27.12.2026 06:00 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227035940/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) |
 | 🟢 värske | [**Patrulligrupp IV**](https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iv) | 27.12.2026 07:18 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227051530/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iv) |
 
 #### Maakonnad - Pärnumaa - Linnad - Pärnu - Politsei - Pärnu politseijaoskond - Teenindustalitus
@@ -1724,19 +1724,19 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Pärnu Maakohus**](https://www.kohus.ee/kohtute-kontaktid/maakohtud/parnu-maakohus) 👥 | 27.12.2026 07:31 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227052749/https://www.kohus.ee/kohtute-kontaktid/maakohtud/parnu-maakohus) |
+| 🟢 värske | [**Pärnu Maakohus**](https://www.kohus.ee/kohtute-kontaktid/maakohtud/parnu-maakohus) | 27.12.2026 07:31 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227052749/https://www.kohus.ee/kohtute-kontaktid/maakohtud/parnu-maakohus) |
 
 #### Maakonnad - Pärnumaa - Linnad - Pärnu - Haiglad
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**SA Pärnu Haigla**](https://www.ph.ee/et/kontaktid) 👥 | 27.12.2026 05:04 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227030314/https://www.ph.ee/et/kontaktid) |
+| 🟢 värske | [**SA Pärnu Haigla**](https://www.ph.ee/et/kontaktid) | 27.12.2026 05:04 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227030314/https://www.ph.ee/et/kontaktid) |
 
 #### Maakonnad - Pärnumaa - Vallad - Tori vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Tori Vallavalitsus**](https://www.torivald.ee/kontakt) 👥 | 27.12.2026 08:29 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227062855/https://www.torivald.ee/kontakt) |
+| 🟢 värske | [**Tori Vallavalitsus**](https://www.torivald.ee/kontakt) | 27.12.2026 08:29 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227062855/https://www.torivald.ee/kontakt) |
 
 #### Maakonnad - Pärnumaa - Vallad - Põhja-Pärnumaa vald - Vallavalitsus
 
@@ -1760,7 +1760,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Saarde Vallavalitsus**](https://saarde.ee/kontakt) 👥 | 27.12.2026 06:39 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227043524/https://saarde.ee/kontakt) |
+| 🟢 värske | [**Saarde Vallavalitsus**](https://saarde.ee/kontakt) | 27.12.2026 06:39 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227043524/https://saarde.ee/kontakt) |
 
 #### Maakonnad - Pärnumaa - Vallad - Kihnu vald - Vallavalitsus
 
@@ -1784,7 +1784,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Rakvere Linnavalitsus**](https://rakvere.ee/kontakt) 👥 | 27.12.2026 14:43 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227100833/https://rakvere.ee/kontakt) |
+| 🟢 värske | [**Rakvere Linnavalitsus**](https://rakvere.ee/kontakt) | 27.12.2026 14:43 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227100833/https://rakvere.ee/kontakt) |
 
 #### Maakonnad - Lääne-Virumaa - Linnad - Rakvere - Politsei - Rakvere politseijaoskond
 
@@ -1822,7 +1822,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Vinni Vallavalitsus**](https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) 👥 | 27.12.2026 14:16 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227092756/https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
+| 🟢 värske | [**Vinni Vallavalitsus**](https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) | 27.12.2026 14:16 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227092756/https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
 
 #### Maakonnad - Lääne-Virumaa - Vallad - Väike-Maarja vald - Vallavalitsus
 
@@ -1846,7 +1846,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Kadrina Vallavalitsus**](https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) 👥 | 27.12.2026 07:39 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227053601/https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) |
+| 🟢 värske | [**Kadrina Vallavalitsus**](https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) | 27.12.2026 07:39 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227053601/https://kadrina.ee/vald-uudised-ja-kontaktid/kontakt/kontaktid/) |
 
 #### Maakonnad - Lääne-Virumaa - Vallad - Haljala vald - Vallavalitsus
 
@@ -1865,13 +1865,13 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Viljandimaa Omavalitsuste Liit**](https://vol.ee/kontakt/) | 26.12.2026 23:11 EET | **1%** _(1/58)_ | [Ava koopia](https://web.archive.org/web/20261226210508/https://vol.ee/kontakt/) |
+| 🟢 värske | [**Viljandimaa Omavalitsuste Liit**](https://vol.ee/kontakt/) | 26.12.2026 23:11 EET | **1%** _(1/59)_ | [Ava koopia](https://web.archive.org/web/20261226210508/https://vol.ee/kontakt/) |
 
 #### Maakonnad - Viljandimaa - Linnad - Viljandi - Linnavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Viljandi Linnavalitsus**](https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) 👥 | 27.12.2026 06:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227042751/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) |
+| 🟢 värske | [**Viljandi Linnavalitsus**](https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) | 27.12.2026 06:30 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227042751/https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/) |
 
 #### Maakonnad - Viljandimaa - Linnad - Viljandi - Politsei - Viljandi politseijaoskond
 
@@ -1894,25 +1894,25 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**SA Viljandi Haigla**](https://viljandihaigla.ee/kontaktid-ja-arveinfo/) 👥 | 27.12.2026 05:00 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227030006/https://viljandihaigla.ee/kontaktid-ja-arveinfo/) |
+| 🟢 värske | [**SA Viljandi Haigla**](https://viljandihaigla.ee/kontaktid-ja-arveinfo/) | 27.12.2026 05:00 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227030006/https://viljandihaigla.ee/kontaktid-ja-arveinfo/) |
 
 #### Maakonnad - Viljandimaa - Vallad - Viljandi vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Viljandi Vallavalitsus**](https://www.viljandivald.ee/kontakt) 👥 | 27.12.2026 06:35 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227043101/https://www.viljandivald.ee/kontakt) |
+| 🟢 värske | [**Viljandi Vallavalitsus**](https://www.viljandivald.ee/kontakt) | 27.12.2026 06:35 EET | **93%** _(14/15)_ | [Ava koopia](https://web.archive.org/web/20261227043101/https://www.viljandivald.ee/kontakt) |
 
 #### Maakonnad - Viljandimaa - Vallad - Põhja-Sakala vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Põhja-Sakala Vallavalitsus**](https://www.pohja-sakala.ee/kontakt) 👥 | 27.12.2026 04:47 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227024559/https://www.pohja-sakala.ee/kontakt) |
+| 🟢 värske | [**Põhja-Sakala Vallavalitsus**](https://www.pohja-sakala.ee/kontakt) | 27.12.2026 04:47 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227024559/https://www.pohja-sakala.ee/kontakt) |
 
 #### Maakonnad - Viljandimaa - Vallad - Mulgi vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Mulgi Vallavalitsus**](https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) 👥 | 27.12.2026 06:00 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227035752/https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
+| 🟢 värske | [**Mulgi Vallavalitsus**](https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) | 27.12.2026 06:00 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227035752/https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
 
 #### Maakonnad - Viljandimaa - Meedia
 
@@ -1937,7 +1937,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
 | 🟢 värske | [**Rapla menetlusgrupp**](https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_menetlusgrupp) | 27.12.2026 08:06 EET | **100%** _(14/14)_ | [Ava koopia](https://web.archive.org/web/20261227060359/https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_menetlusgrupp) |
-| 🟢 värske | [**Rapla piirkonnagrupp**](https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp) 👥 | 27.12.2026 04:30 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227022754/https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp) |
+| 🟢 värske | [**Rapla piirkonnagrupp**](https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp) | 27.12.2026 04:30 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227022754/https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/rapla_piirkonnagrupp) |
 
 #### Maakonnad - Raplamaa - Vallad - Rapla vald - Haiglad
 
@@ -1955,7 +1955,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Märjamaa Vallavalitsus**](https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) 👥 | 27.12.2026 04:51 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227025116/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) |
+| 🟢 värske | [**Märjamaa Vallavalitsus**](https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) | 27.12.2026 04:51 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227025116/https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad) |
 
 #### Maakonnad - Raplamaa - Vallad - Kehtna vald - Vallavalitsus
 
@@ -1973,13 +1973,13 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**SA Võrumaa Arenduskeskus**](https://vorumaa.ee/meist/kontakt/) 👥 | 27.12.2026 07:36 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227053146/https://vorumaa.ee/meist/kontakt/) |
+| 🟢 värske | [**SA Võrumaa Arenduskeskus**](https://vorumaa.ee/meist/kontakt/) | 27.12.2026 07:36 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227053146/https://vorumaa.ee/meist/kontakt/) |
 
 #### Maakonnad - Võrumaa - Linnad - Võru - Linnavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Võru Linnavalitsus**](https://www.voru.ee/kontakt) 👥 | 27.12.2026 07:53 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227055042/https://www.voru.ee/kontakt) |
+| 🟢 värske | [**Võru Linnavalitsus**](https://www.voru.ee/kontakt) | 27.12.2026 07:53 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227055042/https://www.voru.ee/kontakt) |
 
 #### Maakonnad - Võrumaa - Linnad - Võru - Politsei - Kagu politseijaoskond
 
@@ -2022,7 +2022,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Antsla Vallavalitsus**](https://antsla.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) 👥 | 27.12.2026 04:21 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227021747/https://antsla.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
+| 🟢 värske | [**Antsla Vallavalitsus**](https://antsla.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) | 27.12.2026 04:21 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227021747/https://antsla.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
 
 #### Maakonnad - Võrumaa - Vallad - Setomaa vald - Vallavalitsus
 
@@ -2050,7 +2050,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Saaremaa Vallavalitsus**](https://www.saaremaavald.ee/kontakt) 👥 | 27.12.2026 05:51 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227034811/https://www.saaremaavald.ee/kontakt) |
+| 🟢 värske | [**Saaremaa Vallavalitsus**](https://www.saaremaavald.ee/kontakt) | 27.12.2026 05:51 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227034811/https://www.saaremaavald.ee/kontakt) |
 
 #### Maakonnad - Saaremaa - Vallad - Saaremaa vald - Politsei - Kuressaare politseijaoskond
 
@@ -2066,7 +2066,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Kuressaare Haigla SA**](https://saarehaigla.ee/kontakt/) 👥 | 27.12.2026 14:39 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227093451/https://saarehaigla.ee/kontakt/) |
+| 🟢 värske | [**Kuressaare Haigla SA**](https://saarehaigla.ee/kontakt/) | 27.12.2026 14:39 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227093451/https://saarehaigla.ee/kontakt/) |
 
 #### Maakonnad - Saaremaa - Vallad - Muhu vald - Vallavalitsus
 
@@ -2090,7 +2090,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Paide Linnavalitsus**](https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/) 👥 | 27.12.2026 07:27 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227052601/https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/) |
+| 🟢 värske | [**Paide Linnavalitsus**](https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/) | 27.12.2026 07:27 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227052601/https://paide.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/) |
 
 #### Maakonnad - Järvamaa - Linnad - Paide - Politsei - Kesk-Eesti politseijaoskond
 
@@ -2120,13 +2120,13 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Türi Vallavalitsus**](https://www.tyri.ee/kontakt) 👥 | 27.12.2026 08:19 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227061651/https://www.tyri.ee/kontakt) |
+| 🟢 värske | [**Türi Vallavalitsus**](https://www.tyri.ee/kontakt) | 27.12.2026 08:19 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227061651/https://www.tyri.ee/kontakt) |
 
 #### Maakonnad - Järvamaa - Vallad - Järva vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Järva Vallavalitsus**](https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) 👥 | 27.12.2026 05:44 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227034325/https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
+| 🟢 värske | [**Järva Vallavalitsus**](https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) | 27.12.2026 05:44 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227034325/https://jarvavald.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
 
 #### Maakonnad - Järvamaa - Meedia
 
@@ -2138,7 +2138,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Jõgeva Vallavalitsus**](https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) 👥 | 27.12.2026 14:20 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227100432/https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) |
+| 🟢 värske | [**Jõgeva Vallavalitsus**](https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) | 27.12.2026 14:20 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227100432/https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) |
 
 #### Maakonnad - Jõgevamaa - Vallad - Jõgeva vald - Politsei
 
@@ -2156,7 +2156,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Põltsamaa Vallavalitsus**](https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) 👥 | 27.12.2026 14:38 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227100131/https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) |
+| 🟢 värske | [**Põltsamaa Vallavalitsus**](https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) | 27.12.2026 14:38 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227100131/https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) |
 
 #### Maakonnad - Jõgevamaa - Vallad - Mustvee vald - Vallavalitsus
 
@@ -2180,7 +2180,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Valga Vallavalitsus**](https://valga.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) 👥 | 27.12.2026 07:01 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050058/https://valga.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
+| 🟢 värske | [**Valga Vallavalitsus**](https://valga.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) | 27.12.2026 07:01 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227050058/https://valga.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
 
 #### Maakonnad - Valgamaa - Vallad - Valga vald - Politsei - patrullitalitus
 
@@ -2212,13 +2212,13 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Põlvamaa Omavalitsuste Liit**](https://www.polvamaa.ee/polvamaa-omavalitsuste-liit/kontakt/) 👥 | 27.12.2026 04:26 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227022212/https://www.polvamaa.ee/polvamaa-omavalitsuste-liit/kontakt/) |
+| 🟢 värske | [**Põlvamaa Omavalitsuste Liit**](https://www.polvamaa.ee/polvamaa-omavalitsuste-liit/kontakt/) | 27.12.2026 04:26 EET | **100%** _(13/13)_ | [Ava koopia](https://web.archive.org/web/20261227022212/https://www.polvamaa.ee/polvamaa-omavalitsuste-liit/kontakt/) |
 
 #### Maakonnad - Põlvamaa - Vallad - Põlva vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Põlva Vallavalitsus**](https://polva.ee/kontaktid/) 👥 | 27.12.2026 05:56 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227035427/https://polva.ee/kontaktid/) |
+| 🟢 värske | [**Põlva Vallavalitsus**](https://polva.ee/kontaktid/) | 27.12.2026 05:56 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227035427/https://polva.ee/kontaktid/) |
 
 #### Maakonnad - Põlvamaa - Vallad - Põlva vald - Politsei - patrullitalitus
 
@@ -2238,7 +2238,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Räpina Vallavalitsus**](https://www.rapina.ee/kontakt/) 👥 | 27.12.2026 14:47 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227095448/https://www.rapina.ee/kontakt/) |
+| 🟢 värske | [**Räpina Vallavalitsus**](https://www.rapina.ee/kontakt/) | 27.12.2026 14:47 EET | **100%** _(16/16)_ | [Ava koopia](https://web.archive.org/web/20261227095448/https://www.rapina.ee/kontakt/) |
 
 #### Maakonnad - Põlvamaa - Vallad - Kanepi vald - Vallavalitsus
 
@@ -2256,7 +2256,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Haapsalu Linnavalitsus**](https://haapsalu.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) 👥 | 27.12.2026 07:53 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227055211/https://haapsalu.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
+| 🟢 värske | [**Haapsalu Linnavalitsus**](https://haapsalu.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) | 27.12.2026 07:53 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227055211/https://haapsalu.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/) |
 
 #### Maakonnad - Läänemaa - Linnad - Haapsalu - Politsei - Haapsalu politseijaoskond
 
@@ -2278,13 +2278,13 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Lääne-Nigula Vallavalitsus**](https://www.laanenigula.ee/kontakt) 👥 | 27.12.2026 06:13 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227040853/https://www.laanenigula.ee/kontakt) |
+| 🟢 värske | [**Lääne-Nigula Vallavalitsus**](https://www.laanenigula.ee/kontakt) | 27.12.2026 06:13 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227040853/https://www.laanenigula.ee/kontakt) |
 
 #### Maakonnad - Läänemaa - Vallad - Vormsi vald - Vallavalitsus
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Vormsi Vallavalitsus**](https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/) 👥 | 27.12.2026 07:27 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227052301/https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/) |
+| 🟢 värske | [**Vormsi Vallavalitsus**](https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/) | 27.12.2026 07:27 EET | **100%** _(15/15)_ | [Ava koopia](https://web.archive.org/web/20261227052301/https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/) |
 
 #### Maakonnad - Läänemaa - Meedia
 
@@ -2317,7 +2317,7 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 | Olek | Nimetus | Ajatempel (Eesti) | Õnnestumine | Lingid |
 |---|---|---|---|---|
-| 🟢 värske | [**Hiiu Leht**](https://hiiuleht.ee/) 👥 | 27.12.2026 15:17 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227102348/https://hiiuleht.ee/) |
+| 🟢 värske | [**Hiiu Leht**](https://hiiuleht.ee/) | 27.12.2026 15:17 EET | **100%** _(12/12)_ | [Ava koopia](https://web.archive.org/web/20261227102348/https://hiiuleht.ee/) |
 
 </details>
 
@@ -2325,5 +2325,5 @@ Veerg **Õnnestumine** = lehe eluea õnnestumise määr (sulgudes õnnestunud/ka
 
 ---
 
-`genereeritud 2026-12-27T13:22:38Z` · [Tagasi ülevaatesse](../STATUS.md)
+`genereeritud 2026-12-27T16:54:13Z` · [Tagasi ülevaatesse](../STATUS.md)
 
