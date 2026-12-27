@@ -1,6 +1,49 @@
 {
   "items": [
     {
+      "id": "3e3bbec1033fefe9",
+      "avastatud_utc": "2026-12-27T07:09:11Z",
+      "staatus": "muutus",
+      "muutus": "ametikohad",
+      "asutus": "Tarbijakaitse ja Tehnilise Järelevalve Amet",
+      "nimetus": "Tarbijakaitse ja Tehnilise Järelevalve Amet",
+      "url": "https://ttja.ee/kontakt",
+      "final_url": "https://ttja.ee/kontakt",
+      "isikuid_enne": 171,
+      "isikuid_parast": 171,
+      "lisandus": 0,
+      "lahkus": 0,
+      "ametikoht_muutus": 1,
+      "meetod": "struktuur",
+      "snapshot_enne_ts": "20261226035448",
+      "snapshot_enne_iso": "2026-12-26T03:54:48Z",
+      "snapshot_enne_url": "https://web.archive.org/web/20261226035448/https://ttja.ee/kontakt",
+      "snapshot_parast_ts": "20261227035303",
+      "snapshot_parast_iso": "2026-12-27T03:53:03Z",
+      "snapshot_parast_url": "https://web.archive.org/web/20261227035303/https://ttja.ee/kontakt",
+      "koosseisu_sha_enne": "aeb756382b91adf4e755d476eb92238aece0d4f40c18b1761ef100c97ede0b88",
+      "koosseisu_sha_parast": "aeb756382b91adf4e755d476eb92238aece0d4f40c18b1761ef100c97ede0b88",
+      "ametite_sha_enne": "35afa8593418df4fbee02e22e376d1db488876150307fa982366cac58eeb7acb",
+      "ametite_sha_parast": "1d15748f0e50952a944aa5019858588dfd7489c34823b7933fb258556d44778d",
+      "muudatused": {
+        "read_enne": 2687,
+        "read_parast": 2687,
+        "read": 0,
+        "epost_enne": 1,
+        "epost_parast": 1,
+        "epost": 0,
+        "telefon_enne": 574,
+        "telefon_parast": 542,
+        "telefon": -32,
+        "link_enne": 1270,
+        "link_parast": 1270,
+        "link": 0,
+        "pilt_enne": 3,
+        "pilt_parast": 3,
+        "pilt": 0
+      }
+    },
+    {
       "id": "791491b1fab04dd4",
       "avastatud_utc": "2026-12-26T06:45:50Z",
       "staatus": "muutus",
@@ -6739,5 +6782,5 @@
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
   "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2026-12-26T21:26:25Z"
+  "generated_at_utc": "2026-12-27T09:14:33Z"
 }

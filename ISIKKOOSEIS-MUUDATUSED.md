@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-26.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-161-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-758-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-26.12.2026-informational)
+![uuendatud](https://img.shields.io/badge/uuendatud-27.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-162-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-758-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-27.12.2026-informational)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,10 +9,10 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 26.12.2026 23:26 EET |
-| 📊 **Muudatusi kokku** | 161 |
+| 🕒 **Viimati uuendatud** | 27.12.2026 11:14 EET |
+| 📊 **Muudatusi kokku** | 162 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [JSON Feed](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
-| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (76) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (85) |
+| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (76) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (86) |
 | 📋 **Masinloetav register** | [JSON](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.json) · [CSV](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.csv) |
 | 🗂️ **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 🖥️ **Veebivaade** | [Otsitav vaade GitHub Pages'is](https://accessone67.github.io/eesti-veebiarhiveerija/) |
@@ -22,6 +22,8 @@
 
 ## 📌 Viimased muudatused
 
+- **27.12.2026 05:53** · 📋 **Tarbijakaitse ja Tehnilise Järelevalve Amet** — ametikohad muutusid: 📋 171 → 171 — ametikohamuutus 1 · [#3e3bbec1033fefe9](#3e3bbec1033fefe9)
+  - Arhiiv: [enne](https://web.archive.org/web/20261226035448/https://ttja.ee/kontakt) → [pärast](https://web.archive.org/web/20261227035303/https://ttja.ee/kontakt) · [Originaal](https://ttja.ee/kontakt)
 - **26.12.2026 07:31** · 📋 **Patrulligrupp III** — ametikohad muutusid: 📋 15 → 15 — ametikohamuutus 2 · [#e6b0dd1014fb4a7d](#e6b0dd1014fb4a7d)
   - Arhiiv: [enne](https://web.archive.org/web/20261225153755/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) → [pärast](https://web.archive.org/web/20261226053110/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) · [Originaal](https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii)
 - **26.12.2026 05:40** · 👥 **Riigilaevastik** — koosseis muutus: 🔁 243 → 243 — lisandus 1, lahkus 1 · [#791491b1fab04dd4](#791491b1fab04dd4)
@@ -30,18 +32,16 @@
   - Arhiiv: [enne](https://web.archive.org/web/20261220051614/https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) → [pärast](https://web.archive.org/web/20261225153850/https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) · [Originaal](https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad)
 - **24.12.2026 22:33** · 👥 **Võru Instituut** — koosseis muutus: 📉 41 → 40 (−1) · [#d2dcda6b21ee06dc](#d2dcda6b21ee06dc)
   - Arhiiv: [enne](https://web.archive.org/web/20261220051203/https://wi.ee/instituudist/tuutaja/) → [pärast](https://web.archive.org/web/20261224203345/https://wi.ee/instituudist/tuutaja/) · [Originaal](https://wi.ee/instituudist/tuutaja/)
-- **24.12.2026 17:24** · 👥 **Nõo Vallavalitsus** — koosseis muutus: 📈 25 → 26 (+1) · [#0d249a97d9d49e0f](#0d249a97d9d49e0f)
-  - Arhiiv: [enne](https://web.archive.org/web/20261220061536/https://nvv.ee/kontakt) → [pärast](https://web.archive.org/web/20261224152401/https://nvv.ee/kontakt) · [Originaal](https://nvv.ee/kontakt)
 
 ## 📊 Kokkuvõte
 
 | Näitaja | Väärtus |
 |---|---|
-| Muudatusi kokku | **161** |
+| Muudatusi kokku | **162** |
 | Asutusi, mille isikkooseis muutus | 117 |
-| Koosseisumuutused / ametikohamuutused | 150 / 11 |
+| Koosseisumuutused / ametikohamuutused | 150 / 12 |
 | Teadaolev lisandus / lahkumine | +77 / −82 isikut |
-| Viimane muutus | 26.12.2026 07:31 EET |
+| Viimane muutus | 27.12.2026 05:53 EET |
 
 ### 🏆 Kõige aktiivsemad asutused
 
@@ -62,7 +62,7 @@
 
 `▄█▆`
 
-_161 muutust 3 nädala jooksul (2026-W50 … 2026-W52). Iga märk = üks nädal, uusim paremal._
+_162 muutust 3 nädala jooksul (2026-W50 … 2026-W52). Iga märk = üks nädal, uusim paremal._
 
 ## 📜 Kogu ajalugu
 
@@ -70,15 +70,16 @@ _Kirjed on kronoloogilises järjekorras (sündmuse aeg Eesti aja järgi). Klõps
 
 | Kuu | Kirjeid | Lisandus | Lahkus | Avatav plokk |
 |---|---:|---:|---:|---|
-| **detsember 2026** | 161 | +77 | −82 | [ava](#kuu-2026-12) |
+| **detsember 2026** | 162 | +77 | −82 | [ava](#kuu-2026-12) |
 
 <a id="kuu-2026-12"></a>
 
 <details>
-<summary><b>detsember 2026</b> — 161 muutust · +77 / −82 isikut</summary>
+<summary><b>detsember 2026</b> — 162 muutust · +77 / −82 isikut</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| <a name="3e3bbec1033fefe9"></a>27.12.2026 05:53 | [**Tarbijakaitse ja Tehnilise Järelevalve Amet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/tarbijakaitse-ja-tehnilise-jarelevalve-amet) | 📋 ametikohad | 📋 171 → 171 (ametikohamuutus 1)<br><small>📄 0 rida · ☎️ −32</small> | [enne](https://web.archive.org/web/20261226035448/https://ttja.ee/kontakt) → [pärast](https://web.archive.org/web/20261227035303/https://ttja.ee/kontakt) | [Tarbijakaitse ja Tehnilise Järelevalve Amet](https://ttja.ee/kontakt) |
 | <a name="e6b0dd1014fb4a7d"></a>26.12.2026 07:31 | [**Patrulligrupp III**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/patrulligrupp-iii) | 📋 ametikohad | 📋 15 → 15 (ametikohamuutus 2)<br><small>📄 0 rida</small> | [enne](https://web.archive.org/web/20261225153755/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) → [pärast](https://web.archive.org/web/20261226053110/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) | [Patrulligrupp III](https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) |
 | <a name="791491b1fab04dd4"></a>26.12.2026 05:40 | [**Riigilaevastik**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/riigilaevastik) | 👥 koosseis | 🔁 243 → 243 (lisandus 1, lahkus 1)<br><small>📄 0 rida · ☎️ −44</small> | [enne](https://web.archive.org/web/20261225044716/https://riigilaevastik.ee/kontakt) → [pärast](https://web.archive.org/web/20261226034015/https://riigilaevastik.ee/kontakt) | [Riigilaevastik](https://riigilaevastik.ee/kontakt) |
 | <a name="1c7a911f11972336"></a>25.12.2026 17:38 | [**Jõgeva Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/jogeva-vallavalitsus) | 👥 koosseis | 📈 53 → 54 (+1) (lisandus 2, lahkus 1)<br><small>📄 +7 rida · ☎️ −14 · 🔗 +2 · 🖼 +1</small> | [enne](https://web.archive.org/web/20261220051614/https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) → [pärast](https://web.archive.org/web/20261225153850/https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) | [Jõgeva Vallavalitsus](https://xn--jgeva-dua.ee/asutus-uudised-ja-kontakt/kontaktid/teenistujad) |
@@ -315,4 +316,4 @@ lisarea isikuks või jääb mõni muutus tuvastamata). Kui märkad viga:
 
 ---
 
-_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-26T21:26:25Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
+_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-27T09:14:33Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
