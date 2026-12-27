@@ -45,7 +45,7 @@ https://etag.ee/eesti-teadusagentuur/kontaktid/	ok
 https://www.rescue.ee/et/kontaktid/ida_paastekeskus/ohutusjarelevalve_byroo	ok
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond/patrullitalitus/patrulligrupp_iv	ok
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/patrullitalitus/patrulligrupp_v	ok
-https://www.hol.ee/et/kontakt	ok
+https://www.hol.ee/et/kontakt	warn
 https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/harjumaa_paastepiirkond/komando/lasnamae_pk_3	ok
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/menetlustalitus/andmekvaliteedi_grupp	ok
 https://www.politsei.ee/et/kontaktid/arendusosakond/ennetuse_ja_syyteomenetluse_byroo/syyteomenetluse_grupp	ok
@@ -84,7 +84,7 @@ https://www.politsei.ee/et/kontaktid/arendusosakond/ennetuse_ja_syyteomenetluse_
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/teabebyroo/teenindustalitus	ok
 https://www.muinsuskaitseamet.ee/kontakt	ok
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/voru-polvamaa_paastepiirkond/rapina_ja_varska_yhendjuhtimine/varska_pk_2	ok
-https://www.rakvereteater.ee/kontakt	ok
+https://www.rakvereteater.ee/kontakt	warn
 https://pta.agri.ee/kontakt	ok
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/polva_patrulligrupp_i	ok
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/piirivalvebyroo	ok
@@ -495,7 +495,7 @@ https://www.eestinoorsooteater.ee/teater/kontakt/	ok
 https://www.delfi.ee/	ok
 https://www.tartumaa.ee/kontakt	ok
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/paastetoo_byroo/valijuhtide_grupp	ok
-https://www.politsei.ee/et/kontaktid/administratsioon/logistikabyroo/haldustalitus/isikuvarustuse_grupp	ok
+https://www.politsei.ee/et/kontaktid/administratsioon/logistikabyroo/haldustalitus/isikuvarustuse_grupp	warn
 https://www.kohus.ee/kohtute-kontaktid/maakohtud/viru-maakohus	ok
 https://objektiiv.ee/	ok
 https://www.rescue.ee/et/kontaktid/ida_paastekeskus/ida-virumaa_paastepiirkond/komando/iisaku_pk_2	ok
