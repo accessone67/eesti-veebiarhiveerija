@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-27T21:53:02Z",
+ "generated_at_utc": "2026-12-28T10:13:44Z",
  "kirjeldus": "Isikkooseisu suurus ajas (isikute arv arhiveeritud hetktõmmise hetkel). Avaldatakse ainult k-anonüümsuse läve ületavad arvud, ilma nimede ja ametikohtadeta.",
  "asutused": [
   {
@@ -727,6 +727,10 @@
     [
      "2026-12-20T02:22:39Z",
      359
+    ],
+    [
+     "2026-12-28T03:13:15Z",
+     358
     ]
    ]
   },
@@ -1276,6 +1280,10 @@
     [
      "2026-12-24T13:40:23Z",
      1100
+    ],
+    [
+     "2026-12-28T05:44:07Z",
+     1101
     ]
    ]
   },
@@ -1751,6 +1759,10 @@
     [
      "2026-12-23T19:46:04Z",
      34
+    ],
+    [
+     "2026-12-28T03:55:36Z",
+     33
     ]
    ]
   },
@@ -1822,6 +1834,15 @@
    "punktid": [
     [
      "2026-12-23T23:34:58Z",
+     15
+    ]
+   ]
+  },
+  {
+   "url": "https://www.politsei.ee/et/kontaktid/laane_prefektuur/kesk-eesti_politseijaoskond/patrullitalitus/patrulligrupp_i",
+   "punktid": [
+    [
+     "2026-12-28T05:37:22Z",
      15
     ]
    ]
