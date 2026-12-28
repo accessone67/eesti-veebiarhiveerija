@@ -6,7 +6,7 @@ https://airport.ee/kontaktid/	20261221072727	2026-12-23T23:41:45Z	OK
 https://ajaloomuuseum.ee/kontakt	20261221080128	2026-12-23T23:41:45Z	OK	
 https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/	20261224112036	2026-12-25T12:29:09Z	OK	
 https://annestiil.delfi.ee/	20261224213205	2026-12-26T00:37:30Z	OK	
-https://antsla.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261221090335	2026-12-23T23:41:45Z	ERROR	CDX päring ebaõnnestus
+https://antsla.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261227021747	2026-12-28T06:44:26Z	OK	
 https://arvamus.delfi.ee/	20261224212650	2026-12-26T00:37:30Z	OK	
 https://concert.ee/kontakt/	20261221092709	2026-12-23T23:41:45Z	ERROR	CDX päring ebaõnnestus
 https://diplomaatia.ee/	20261224212946	2026-12-26T00:37:30Z	OK	
@@ -17,11 +17,12 @@ https://eestinaine.delfi.ee/	20261224212842	2026-12-26T00:37:30Z	OK
 https://eestiraadio.err.ee/vikerraadio	20261224213724	2026-12-26T00:37:30Z	OK	
 https://eki.ee/kontakt/	20261224114641	2026-12-25T12:29:09Z	OK	
 https://ekspress.delfi.ee/	20261224215435	2026-12-26T00:37:30Z	OK	
+https://elron.ee/uldinfo/uldkontaktid	20261227062136	2026-12-28T06:44:26Z	OK	
 https://erso.ee/kontakt/	20261221085238	2026-12-23T23:41:45Z	ERROR	CDX päring ebaõnnestus
 https://esm.ee/muuseumist/kontakt/	20261221074726	2026-12-23T23:41:45Z	ERROR	CDX päring ebaõnnestus
 https://estinst.ee/kontakt/	20261221084940	2026-12-23T23:41:45Z	OK	
 https://estonianworld.com/	20261224211213	2026-12-26T00:37:30Z	OK	
-https://etag.ee/eesti-teadusagentuur/kontaktid/	20261224201730	2026-12-26T00:37:30Z	OK	
+https://etag.ee/eesti-teadusagentuur/kontaktid/	20261227020129	2026-12-28T06:44:26Z	OK	
 https://evm.ee/kontakt	20261217084025	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://filmi.ee/tegijale/instituut/noukogu/	20261221090524	2026-12-23T23:41:45Z	OK	
 https://fiu.ee/kontakt	20261220044531	2026-12-23T23:41:45Z	OK	
@@ -375,6 +376,7 @@ https://www.politsei.ee/et/kontaktid/piirivalveosakond/lennusalk/lennutehniline_
 https://www.politsei.ee/et/kontaktid/piirivalveosakond/merebyroo	20261217041625	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/piirivalveosakond/merebyroo/sar_talitus	20261217071516	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/piirivalveosakond/piirihaldusbyroo/seirehaldustalitus	20261218173215	2026-12-19T18:09:31Z	OK	
+https://www.politsei.ee/et/kontaktid/piirivalveosakond/rahvusvahelise_operatiivinfo_byroo	20261227061950	2026-12-28T06:44:26Z	OK	
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur	20261220021022	2026-12-21T10:06:30Z	OK	
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/ida-harju_piirkonnagrupp	20261218141654	2026-12-19T16:59:25Z	OK	
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/ida-harju_politseijaoskond/ida-tallinna_piirkonnagrupp	20261217084253	2026-12-19T06:37:32Z	OK	
@@ -429,6 +431,7 @@ https://www.politsei.ee/et/kontaktid/sisekontrollibyroo/ida_sisekontrollitalitus
 https://www.politsei.ee/et/kontaktid/sisekontrollibyroo/pohja_sisekontrollitalitus	20261217091516	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/strateegia-_ja_vastavuskontrollibyroo/strateegiagrupp	20261217041137	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/strateegia-_ja_vastavuskontrollibyroo/vastavuskontrolligrupp	20261217085415	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://www.polvahgl.ee/kontakt/	20261227064423	2026-12-28T06:44:26Z	ERROR	CDX päring ebaõnnestus
 https://www.polvamaa.ee/polvamaa-omavalitsuste-liit/kontakt/	20261225194111	2026-12-26T21:23:26Z	OK	
 https://www.postimees.ee/	20261219073431	2026-12-25T05:08:45Z	ERROR	CDX päring ebaõnnestus
 https://www.pparnumaa.ee/vald-uudised-ja-kontakt/kontakt/uldkontaktid-ja-teenistujad	20261224043820	2026-12-25T05:08:45Z	OK	
