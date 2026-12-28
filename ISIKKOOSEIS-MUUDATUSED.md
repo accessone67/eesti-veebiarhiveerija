@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-28.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-3-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-758-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-28.12.2026-informational)
+![uuendatud](https://img.shields.io/badge/uuendatud-28.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-6-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-758-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-28.12.2026-informational)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,10 +9,10 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 28.12.2026 12:13 EET |
-| 📊 **Muudatusi kokku** | 3 |
+| 🕒 **Viimati uuendatud** | 28.12.2026 14:57 EET |
+| 📊 **Muudatusi kokku** | 6 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [JSON Feed](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
-| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (1) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (2) |
+| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (3) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (3) |
 | 📋 **Masinloetav register** | [JSON](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.json) · [CSV](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.csv) |
 | 🗂️ **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 🖥️ **Veebivaade** | [Otsitav vaade GitHub Pages'is](https://accessone67.github.io/eesti-veebiarhiveerija/) |
@@ -22,44 +22,67 @@
 
 ## 📌 Viimased muudatused
 
+- **28.12.2026 12:42** · 👥 **Keskkonnaamet** — koosseis muutus: 📈 477 → 478 (+1) — lisandus 1, lahkus 0 · [#6dbc1306d1ceb36b](#6dbc1306d1ceb36b)
+  - Arhiiv: [enne](https://web.archive.org/web/20261227094926/https://keskkonnaamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261228104219/https://keskkonnaamet.ee/kontakt) · [Originaal](https://keskkonnaamet.ee/kontakt)
+- **28.12.2026 12:37** · 👥 **Põltsamaa Vallavalitsus** — koosseis muutus: 📈 41 → 44 (+3) — lisandus 3, lahkus 0 · [#97f9ae0615786854](#97f9ae0615786854)
+  - Arhiiv: [enne](https://web.archive.org/web/20261227100131/https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) → [pärast](https://web.archive.org/web/20261228103732/https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) · [Originaal](https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad)
 - **28.12.2026 07:44** · 👥 **Eesti Maaülikool** — koosseis muutus: 📈 1100 → 1101 (+1) — lisandus 1, lahkus 0 · [#07c74f45023bed78](#07c74f45023bed78)
   - Arhiiv: [enne](https://web.archive.org/web/20261227063636/https://www.emu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261228054407/https://www.emu.ee/kontaktid) · [Originaal](https://www.emu.ee/kontaktid)
+- **28.12.2026 07:33** · 📋 **Patrulligrupp III** — ametikohad muutusid: 📋 15 → 15 · [#97d8408c2c9bd5a9](#97d8408c2c9bd5a9)
+  - Arhiiv: [enne](https://web.archive.org/web/20261227035940/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) → [pärast](https://web.archive.org/web/20261228053345/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) · [Originaal](https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii)
 - **28.12.2026 05:55** · 👥 **Põhja-Sakala Vallavalitsus** — koosseis muutus: 📉 34 → 33 (−1) · [#d536efd101bda83f](#d536efd101bda83f)
   - Arhiiv: [enne](https://web.archive.org/web/20261227024559/https://www.pohja-sakala.ee/kontakt) → [pärast](https://web.archive.org/web/20261228035536/https://www.pohja-sakala.ee/kontakt) · [Originaal](https://www.pohja-sakala.ee/kontakt)
-- **28.12.2026 05:13** · 👥 **Põllumajandus- ja Toiduamet** — koosseis muutus: 📉 359 → 358 (−1) — lisandus 0, lahkus 1 · [#2c5276cd49c2f2de](#2c5276cd49c2f2de)
-  - Arhiiv: [enne](https://web.archive.org/web/20261227040613/https://pta.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261228031315/https://pta.agri.ee/kontakt) · [Originaal](https://pta.agri.ee/kontakt)
 
 ## 📊 Kokkuvõte
 
 | Näitaja | Väärtus |
 |---|---|
-| Muudatusi kokku | **3** |
-| Asutusi, mille isikkooseis muutus | 3 |
-| Koosseisumuutused / ametikohamuutused | 3 / 0 |
-| Teadaolev lisandus / lahkumine | +1 / −1 isikut |
-| Viimane muutus | 28.12.2026 07:44 EET |
+| Muudatusi kokku | **6** |
+| Asutusi, mille isikkooseis muutus | 6 |
+| Koosseisumuutused / ametikohamuutused | 5 / 1 |
+| Teadaolev lisandus / lahkumine | +5 / −1 isikut |
+| Viimane muutus | 28.12.2026 12:42 EET |
 
 ### 🏆 Kõige aktiivsemad asutused
 
 | Asutus | Muutusi | Lisandus | Lahkus | Viimane muutus |
 |---|---:|---:|---:|---|
 | **Eesti Maaülikool** | 1 | +1 | – | 28.12.2026 07:44 |
+| **Keskkonnaamet** | 1 | +1 | – | 28.12.2026 12:42 |
+| **Patrulligrupp III** | 1 | – | – | 28.12.2026 07:33 |
 | **Põhja-Sakala Vallavalitsus** | 1 | – | – | 28.12.2026 05:55 |
 | **Põllumajandus- ja Toiduamet** | 1 | – | −1 | 28.12.2026 05:13 |
+| **Põltsamaa Vallavalitsus** | 1 | +3 | – | 28.12.2026 12:37 |
 
 ### 📈 Aktiivsus nädalate kaupa
 
 `█`
 
-_3 muutust 1 nädala jooksul (2026-W53 … 2026-W53). Iga märk = üks nädal, uusim paremal._
+_6 muutust 1 nädala jooksul (2026-W53 … 2026-W53). Iga märk = üks nädal, uusim paremal._
 
-## 📜 Muudatuste ajalugu
+## 📜 Kogu ajalugu
+
+_Kirjed on kronoloogilises järjekorras (sündmuse aeg Eesti aja järgi). Klõpsa kuul, et avada._
+
+| Kuu | Kirjeid | Lisandus | Lahkus | Avatav plokk |
+|---|---:|---:|---:|---|
+| **detsember 2026** | 6 | +5 | −1 | [ava](#kuu-2026-12) |
+
+<a id="kuu-2026-12"></a>
+
+<details>
+<summary><b>detsember 2026</b> — 6 muutust · +5 / −1 isikut</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| <a name="6dbc1306d1ceb36b"></a>28.12.2026 12:42 | [**Keskkonnaamet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/keskkonnaamet) | 👥 koosseis | 📈 477 → 478 (+1) (lisandus 1, lahkus 0)<br><small>📄 +13 rida · ✉️ +1 · 🔗 +3</small> | [enne](https://web.archive.org/web/20261227094926/https://keskkonnaamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261228104219/https://keskkonnaamet.ee/kontakt) | [Keskkonnaamet](https://keskkonnaamet.ee/kontakt) |
+| <a name="97f9ae0615786854"></a>28.12.2026 12:37 | [**Põltsamaa Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/poltsamaa-vallavalitsus) | 👥 koosseis | 📈 41 → 44 (+3) (lisandus 3, lahkus 0)<br><small>📄 +8 rida · ☎️ −8</small> | [enne](https://web.archive.org/web/20261227100131/https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) → [pärast](https://web.archive.org/web/20261228103732/https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) | [Põltsamaa Vallavalitsus](https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) |
 | <a name="07c74f45023bed78"></a>28.12.2026 07:44 | [**Eesti Maaülikool**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/eesti-maaulikool) | 👥 koosseis | 📈 1100 → 1101 (+1) (lisandus 1, lahkus 0)<br><small>📄 +4 rida · ☎️ +55 · 🔗 +3 · 🖼 +1</small> | [enne](https://web.archive.org/web/20261227063636/https://www.emu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261228054407/https://www.emu.ee/kontaktid) | [Eesti Maaülikool](https://www.emu.ee/kontaktid) |
+| <a name="97d8408c2c9bd5a9"></a>28.12.2026 07:33 | [**Patrulligrupp III**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/patrulligrupp-iii) | 📋 ametikohad | 📋 15 → 15 | [enne](https://web.archive.org/web/20261227035940/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) → [pärast](https://web.archive.org/web/20261228053345/https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) | [Patrulligrupp III](https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/patrullitalitus/patrulligrupp_iii) |
 | <a name="d536efd101bda83f"></a>28.12.2026 05:55 | [**Põhja-Sakala Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/pohja-sakala-vallavalitsus) | 👥 koosseis | 📉 34 → 33 (−1) | [enne](https://web.archive.org/web/20261227024559/https://www.pohja-sakala.ee/kontakt) → [pärast](https://web.archive.org/web/20261228035536/https://www.pohja-sakala.ee/kontakt) | [Põhja-Sakala Vallavalitsus](https://www.pohja-sakala.ee/kontakt) |
 | <a name="2c5276cd49c2f2de"></a>28.12.2026 05:13 | [**Põllumajandus- ja Toiduamet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/pollumajandus-ja-toiduamet) | 👥 koosseis | 📉 359 → 358 (−1) (lisandus 0, lahkus 1)<br><small>📄 −16 rida · ☎️ +21 · 🔗 −5</small> | [enne](https://web.archive.org/web/20261227040613/https://pta.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261228031315/https://pta.agri.ee/kontakt) | [Põllumajandus- ja Toiduamet](https://pta.agri.ee/kontakt) |
+
+</details>
 
 ---
 
@@ -109,4 +132,4 @@ lisarea isikuks või jääb mõni muutus tuvastamata). Kui märkad viga:
 
 ---
 
-_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-28T10:13:44Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
+_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-28T12:57:26Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
