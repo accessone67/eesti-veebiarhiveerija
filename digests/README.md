@@ -1,6 +1,6 @@
 # Kokkuvõtete arhiiv
 
-Iga nädala ja kuu kokkuvõte eraldi failina.
+Iga nädala, kuu ja aasta kokkuvõte eraldi failina.
 
 | Periood | Muudatusi | Asutusi | Fail |
 |---|---:|---:|---|

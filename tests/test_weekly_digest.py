@@ -184,17 +184,47 @@ class PeriodArchiveTest(unittest.TestCase):
         self.assertEqual(weekly_digest.period_key(NOW, 7), "2026-W52")
         self.assertEqual(weekly_digest.period_key(NOW, 30), "2026-12")
 
+    def test_period_key_year_uses_window_start_year(self):
+        # 1.01.2027 jooks, 365 päeva → aken algab 01.01.2026 → digests/2026.md
+        jan1 = datetime(2027, 1, 1, 6, 43, tzinfo=timezone.utc)
+        self.assertEqual(weekly_digest.period_key(jan1, 365), "2026")
+        # NOW = 21.12.2026, 365 päeva → algus 21.12.2025
+        self.assertEqual(weekly_digest.period_key(NOW, 365), "2025")
+
+    def test_period_kind_thresholds(self):
+        self.assertEqual(weekly_digest.period_kind(7), "week")
+        self.assertEqual(weekly_digest.period_kind(30), "month")
+        self.assertEqual(weekly_digest.period_kind(365), "year")
+        self.assertEqual(weekly_digest.period_kind(weekly_digest.PERIOD_YEAR_DAYS), "year")
+        self.assertEqual(weekly_digest.period_kind(weekly_digest.PERIOD_MONTH_DAYS), "month")
+
+    def test_year_digest_title_and_wording(self):
+        agg = weekly_digest.collect({}, {}, [], [], NOW, 365)
+        md = weekly_digest.render(agg, [])
+        self.assertTrue(md.startswith("# Aasta kokkuvõte —"))
+        self.assertIn("viimasest aastast", md)
+        self.assertIn("Sel aastal isikkooseisu muudatusi ei tuvastatud", md)
+
+    def test_month_digest_title_and_wording(self):
+        agg = weekly_digest.collect({}, {}, [], [], NOW, 30)
+        md = weekly_digest.render(agg, [])
+        self.assertTrue(md.startswith("# Kuu kokkuvõte —"))
+        self.assertIn("Sel kuul isikkooseisu muudatusi ei tuvastatud", md)
+
     def test_write_archive_creates_index(self):
         agg = weekly_digest.collect({"items": [_item(1)]}, {}, [], [], NOW, 7)
         text = weekly_digest.render(agg, [])
         with tempfile.TemporaryDirectory() as d:
             weekly_digest.write_archive(d, "2026-W52", "# Nädal", text, agg)
             weekly_digest.write_archive(d, "2026-W50", "# Eelmine", text, agg)
+            weekly_digest.write_archive(d, "2026", "# Aasta", text, agg)
             self.assertTrue(os.path.exists(os.path.join(d, "2026-W52.md")))
+            self.assertTrue(os.path.exists(os.path.join(d, "2026.md")))
             with open(os.path.join(d, "README.md"), encoding="utf-8") as fh:
                 readme = fh.read()
             self.assertIn("2026-W52", readme)
             self.assertIn("2026-W50", readme)
+            self.assertIn("aasta", readme)
             # uuem periood on tabelis eespool
             self.assertLess(readme.index("2026-W52"), readme.index("2026-W50"))
 

@@ -10,6 +10,13 @@ standardit.
 
 ### Lisatud
 
+- **Aastakokkuvõte.** `weekly_digest.py` toetab nüüd ka aastaperioodi
+  (`--days 365`): pealkiri „Aasta kokkuvõte“, arhiivifail akna alguse aasta
+  järgi (`digests/2026.md`), `exports/yearly-digest.md`. Uus töövoog
+  `yearly-digest.yml` (1. jaanuar 06:43 UTC + `workflow_dispatch`) avab
+  kokkuvõtte GitHub Issue'na sildiga `yearly-digest`. `period_kind()` /
+  `period_key()` eristavad nüüd nädala (7 p), kuu (≥ 28 p) ja aasta (≥ 300 p)
+  perioodi; `check_md.py` kontrollib ka `exports/yearly-digest.md`-i.
 - **Ajakava järelevalve loogika eraldi skriptis:** inline-Python tõsteti
   `schedule-watchdog.yml`-st faili `watchdog.py` (`age` ja `banner`
   alamkäsud). Lisatud `tests/test_watchdog.py` (8 testi: andmete värskus,

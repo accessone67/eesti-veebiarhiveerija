@@ -7,7 +7,7 @@
 | **Dokumendi liik** | Õiguslik analüüs (vastavushinnang) |
 | **Reguleerimisese** | käesoleva repositooriumi (`accessone67/eesti-veebiarhiveerija`) skriptid ja nende loodavad/talletatavad/viidatavad andmed |
 | **Õiguslik alus** | Avaliku teabe seadus (AvTS), RT I 2000, 92, 597 – kehtiv redaktsioon alates 01.12.2026 (kontrollitud Riigi Teataja ametliku tervikteksti vastu); täiendavalt viidatud Isikuandmete kaitse seadus (IKS) ja autoriõiguse seadus (AutÕS) |
-| **Koostamise kuupäev** | 09.12.2026 (viimati üle vaadatud ja täiendatud 29.12.2026 – kogu projekti vastavusaudit: lisatud uued komponendid (avalik andme-API, veebivaade, nädala-/kuukokkuvõtted, ajajoone ja struktuuri tagantjärele täitmine, DNS- ja snapshotikontroll, järelevalve, PR-i URL-i kontroll, archive.today peegeldus) ning täiendatud k-anonüümsuse reeglit: künnisealused arvud maskeeritakse nüüd ka baasfailis ja „kahtlaste tuvastuste" tabelis, registrist eemaldati tagasiulatuvalt künnisevastased kirjed; vt ptk 3.5–3.9, 5.2, 5.8, 8.10–8.13 ja 11) |
+| **Koostamise kuupäev** | 09.12.2026 (viimati üle vaadatud ja täiendatud 29.12.2026 – kogu projekti vastavusaudit: lisatud uued komponendid (avalik andme-API, veebivaade, nädala-/kuu-/aastakokkuvõtted, ajajoone ja struktuuri tagantjärele täitmine, DNS- ja snapshotikontroll, järelevalve, PR-i URL-i kontroll, archive.today peegeldus) ning täiendatud k-anonüümsuse reeglit: künnisealused arvud maskeeritakse nüüd ka baasfailis ja „kahtlaste tuvastuste" tabelis, registrist eemaldati tagasiulatuvalt künnisevastased kirjed; vt ptk 3.5–3.9, 5.2, 5.8, 8.10–8.13 ja 11) |
 | **Autor / haldaja** | Tambet Paide ([@accessone67](https://github.com/accessone67)), projekti autor ja haldaja |
 | **Staatus** | Informatiivne vastavushinnang; ei asenda üksikjuhtumi õigusnõustamist |
 
@@ -55,7 +55,7 @@
    peatükis 8.
 7. **Kogu projekti vastavusaudit (29.12.2026).** Üle vaadati ka kõik hilisemad
    komponendid, mis esialgses analüüsis puudusid: avalik andme-API, veebivaade,
-   nädala-/kuukokkuvõtted, ajajoone ja struktuuri tagantjärele täitmine,
+   nädala-/kuu-/aastakokkuvõtted, ajajoone ja struktuuri tagantjärele täitmine,
    DNS-/snapshotikontroll, järelevalve, PR-i URL-i kontroll ja archive.today
    peegeldus (ptk 3.5–3.9, 5.8–5.9). Audit tuvastas **kolm kõrvalekaldet
    projektile endale seatud k-anonüümsuse reeglist** (künnisealused arvud
@@ -80,7 +80,7 @@ Käesolev analüüs:
   - `dns_check.py` (domeenide DNS-kontroll),
   - `watchlist_log.py` (nimekirja muudatuste logi),
   - `build_api.py` (avalik andme-API ekspordid),
-  - `weekly_digest.py` (nädala-/kuukokkuvõtted, `digests/`),
+  - `weekly_digest.py` (nädala-/kuu-/aastakokkuvõtted, `digests/`),
   - `watchdog.py` (ajakava järelevalve),
   - `pr_url_check.py` (PR-is lisatud URL-ide kontroll),
   - `mirror_archive_today.sh` (valikuline archive.today peegeldus),
@@ -219,11 +219,15 @@ ega kontaktandmeid – ainult asutuste nimesid, olekuid, arve ja viiteid
 (struktuurne vahe = loendurid, vt ptk 5.7). Leht avaldatakse GitHub Pages'is
 (`pages.yml`), st sama avalik teave, mis on juba repositooriumis.
 
-### 3.7 Nädala- ja kuukokkuvõtted (`weekly_digest.py`, `digests/`)
+### 3.7 Nädala-, kuu- ja aastakokkuvõtted (`weekly_digest.py`, `digests/`)
 
-`weekly_digest.py` koostab viimase 7 (või 30) päeva kohta kokkuvõtte
-(`exports/weekly-digest.md`, arhiiv `digests/<periood>.md`, `digests/index.json`)
-ning postitab selle GitHub Issue'na (ja kord kuus GitHub Release'ina).
+`weekly_digest.py` koostab viimase **7** (nädal), **30** (kuu) või **365** päeva
+(aasta) kohta kokkuvõtte (`exports/weekly-digest.md`, `exports/monthly-digest.md`,
+`exports/yearly-digest.md`; arhiiv `digests/<periood>.md`, `digests/index.json`)
+ning postitab selle GitHub Issue'na (nädal, aasta) või GitHub Release'ina
+(kuu). Perioodi liik valitakse päevade arvu järgi (`period_kind`): ≥ 28 päeva →
+kuu, ≥ 300 päeva → aasta; aastakokkuvõtte arhiivifail nimetatakse akna alguse
+aasta järgi (`digests/2026.md`).
 Kokkuvõte sisaldab **ainult agregaatarve**: muudatuste arv, asutuste arv,
 lisandunud/lahkunud isikute summa, jooksude statistika, suurimate muutuste tabel
 (asutus, muutuse liik, isikute arv enne → pärast) ja viited. Väljundis ei ole
@@ -596,7 +600,7 @@ avaldatud muutuste registrist, mis järgib k-anonüümsuse künniseid. Seega:
 - **veebivaade** ei laadi originaalservereid: kõrvuti-võrdluse iframe'id
   näitavad Waybacki koopiaid ning `referrerpolicy="no-referrer"` hoiab ära
   viiteinfo lekkimise (ptk 3.6);
-- **nädala-/kuukokkuvõtted** sisaldavad üksnes agregaatarve ja viiteid
+- **nädala-/kuu-/aastakokkuvõtted** sisaldavad üksnes agregaatarve ja viiteid
   (ptk 3.7); Issue/Release kehas on lingid absolutiseeritud, repo-failides
   suhtelised;
 - **andmete avaldamine** toimub avatud litsentsi (MIT) ja avatud vormingute
@@ -848,11 +852,12 @@ hinnangu vajadusel tuleb konsulteerida litsentseeritud õigusnõustajaga.
 | 26.12.2026 | RSS- ja JSON-voo kirje põhilink viib Waybacki arhiveeritud koopiale (mitte originaallehele) – feed-lugeja eelvaatepäring ei lähe originaalserveri vastu; originaal-link jääb kirjeldusse | ptk 3.3 |
 | 26.12.2026 | Täpsustus: k-anonüümsuse ja julgeolekuüksuste künnised kehtivad alates 17.12.2026; vähesed varasemad ajaloolised kirjed jäävad registrisse (kumulatiivne) | ptk 8 p 10 |
 | 26.12.2026 | `exports/snapshots.csv` struktuuriveerud (`struktuur_read` … `struktuur_pilt`) – ainult arvud, privaatselt/autoriõiguslikult ohutu | ptk 5.7 |
-| 29.12.2026 | **Kogu projekti vastavusaudit**: lisatud puudunud komponendid – avalik andme-API (`build_api.py`), veebivaade (`site/`), nädala-/kuukokkuvõtted (`weekly_digest.py`, `digests/`), ajajoone ja struktuuri tagantjärele täitmine (`backfill_*`), `verify_snapshots.py`, `dns_check.py`, `watchlist_log.py`, `watchdog.py`, `pr_url_check.py` (PR-i URL-i kontroll – ainus otsene päring originaalserverile), `mirror_archive_today.sh`, `check_md.py`, `coverage_report.py` | ptk 2, 3.5–3.9, 5.8–5.9 |
+| 29.12.2026 | **Kogu projekti vastavusaudit**: lisatud puudunud komponendid – avalik andme-API (`build_api.py`), veebivaade (`site/`), nädala-/kuu-/aastakokkuvõtted (`weekly_digest.py`, `digests/`), ajajoone ja struktuuri tagantjärele täitmine (`backfill_*`), `verify_snapshots.py`, `dns_check.py`, `watchlist_log.py`, `watchdog.py`, `pr_url_check.py` (PR-i URL-i kontroll – ainus otsene päring originaalserverile), `mirror_archive_today.sh`, `check_md.py`, `coverage_report.py` | ptk 2, 3.5–3.9, 5.8–5.9 |
 | 29.12.2026 | **Künnisealuste arvude maskeerimine kõikjal**: `publishable_roster_count()` – baasfail, ajajoon, „kahtlased tuvastused"; 482 baasfaili ja 7 hoiatuse arvu maskeeritud | ptk 5.2, 8 p 12 |
 | 29.12.2026 | **Tagasiulatuv korrastus**: registrist eemaldati 6 künnisevastast ajaloolist kirjet (5 alla `K_ANONYMITY`, neist 3 julgeolekuüksuse alla `SECURITY_MIN_ROSTER`; +1 julgeolekuüksus 5 → 5); nädalakokkuvõttest eemaldati vastav rida | ptk 5.2, 8 p 10 |
 | 29.12.2026 | **Automaatne vastavuskontroll**: `tests/test_compliance.py` kontrollib kõiki avaldatud artefakte igal push'il | ptk 8 p 13 |
 | 29.12.2026 | **Nädalakokkuvõtte Issue/Release keha**: suhtelised lingid absolutiseeritud (`absolutize_links`) – varem andis suhteline link Issue's 404 | ptk 3.7, 5.8 |
+| 29.12.2026 | **Aastakokkuvõte**: `weekly_digest.py` toetab nüüd ka aastaperioodi (`--days 365` → `exports/yearly-digest.md`, `digests/<akna alguse aasta>.md`), uus töövoog `yearly-digest.yml` (1. jaanuar, Issue) | ptk 3.7, 5.8 |
 
 Uue muudatuse lisandumisel tuleb lisada rida siia tabelisse **ja** uuendada
 vastavat peatükki, et dokument püsiks ajakohane (ptk 8 p 8).

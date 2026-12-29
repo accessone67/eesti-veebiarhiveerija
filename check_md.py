@@ -112,8 +112,9 @@ def default_files() -> list[str]:
              "exports/weekly-digest.md"]
     files += sorted(glob.glob("arhiiv/*.md"))
     files += sorted(glob.glob("digests/*.md"))
-    spec = sorted(glob.glob("exports/monthly-digest.md"))
-    files += spec
+    # Kuu- ja aastakokkuvõtted (tekivad kuu/aasta töövoogudest).
+    files += sorted(glob.glob("exports/monthly-digest.md"))
+    files += sorted(glob.glob("exports/yearly-digest.md"))
     return [f for f in files if os.path.exists(f)]
 
 

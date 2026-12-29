@@ -1,0 +1,104 @@
+name: Aasta kokkuvõte
+
+# Iga aasta 1. jaanuaril kell 06:43 UTC (08:43 Eesti aeg) koostab viimase
+# 365 päeva kokkuvõtte (exports/yearly-digest.md) – sama loogika kui nädala-
+# ja kuukokkuvõttel (`weekly_digest.py --days 365`), ainult aasta aknaga.
+# Perioodi arhiivi fail nimetatakse akna ALGUSE aasta järgi
+# (`digests/<aasta>.md`): 1.01.2027 jooks → `digests/2026.md`.
+#
+# Kokkuvõte commititakse ja avatakse GitHub Issue sildiga `yearly-digest`
+# (nagu nädalakokkuvõttel), et aasta kokkuvõte oleks kergesti leitav.
+# Aeg on taas „mitte täistund” – vt archive-snapshot.yml kommentaari
+# GitHubi schedule'i hilinemise kohta.
+
+on:
+  schedule:
+    - cron: '43 6 1 1 *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Ajavahemik päevades (tühi = 365)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: yearly-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lae repositoorium alla
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Koosta aastakokkuvõte
+        env:
+          DAYS: ${{ inputs.days }}
+        run: |
+          set -euo pipefail
+          days="${DAYS:-365}"
+          [[ "${days}" =~ ^[0-9]+$ ]] || days=365
+          # --issue-out: Issue keha jaoks suhtelised lingid absoluutseks
+          # (repo-failis on ../ISIKKOOSEIS-MUUDATUSED.md õige, aga Issue kehas
+          # lahendatakse see URL-i tee suhtes → 404).
+          python3 weekly_digest.py --days "${days}" \
+            --out exports/yearly-digest.md \
+            --state state/yearly-digest-state.json \
+            --archive-dir digests \
+            --issue-out "${RUNNER_TEMP}/yearly-issue.md"
+
+      - name: Committi kokkuvõte
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [[ -f exports/yearly-digest.md ]] || { echo "Kokkuvõtet ei tekkinud."; exit 1; }
+          git add -- exports/yearly-digest.md
+          [[ -d digests ]] && git add -- digests
+          [[ -f state/yearly-digest-state.json ]] && git add -- state/yearly-digest-state.json
+          if git diff --cached --quiet; then
+            echo "Kokkuvõte ei muutunud – commit'i ei tehta."
+            echo "changed=0" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          git commit -m "docs: aasta kokkuvõte [$(date -u +%Y-%m-%dT%H:%M:%SZ)]"
+          for i in 1 2 3; do
+            git fetch origin "${{ github.ref_name }}" --depth=20 || true
+            git rebase -X theirs "origin/${{ github.ref_name }}" || { git rebase --abort; exit 1; }
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              echo "changed=1" >> "${GITHUB_OUTPUT}"
+              exit 0
+            fi
+          done
+          echo "::error::git push ebaõnnestus pärast 3 katset."
+          exit 1
+
+      - name: Ava aasta Issue
+        if: steps.commit.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh label create yearly-digest \
+            --description "Automaatne aasta kokkuvõte" \
+            --color 0E8A16 >/dev/null 2>&1 || true
+          # Pealkiri = kokkuvõtte H1 („Aasta kokkuvõte — 01.01.2026 … 01.01.2027”),
+          # nii ei lähe kuupäev ja perioodi aasta segamini.
+          title="$(head -n 1 "${RUNNER_TEMP}/yearly-issue.md" | sed -e 's/^# *//')"
+          {
+            cat "${RUNNER_TEMP}/yearly-issue.md"
+            echo ""
+            echo "---"
+            echo "Automaatne kokkuvõte (töövoog: ${RUN_URL})."
+          } > "${RUNNER_TEMP}/issue.md"
+          gh issue create --title "${title}" --label yearly-digest --body-file "${RUNNER_TEMP}/issue.md"

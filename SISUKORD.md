@@ -49,8 +49,9 @@ joosta.
 | [**arhiiv/eesti-avalik-veeb.md**](arhiiv/eesti-avalik-veeb.md) | Kõigi 825 jälgitava lehe täielik tabel valdkondade kaupa (hoiab `STATUS.md` väikese ja loetavana). | `archive.sh` | iga jooks |
 | [**ISIKKOOSEIS-MUUDATUSED.md**](ISIKKOOSEIS-MUUDATUSED.md) | Kumulatiivne isikkooseisu muudatuste logi — ainult viited, arvud ja suunad (nimesid ei kuvata). | `detect_isikkooseis.py` | iga arhiveerimisjooks |
 | [**exports/weekly-digest.md**](exports/weekly-digest.md) | Viimase nädala kokkuvõte (muudatused, saldo, jooksude seis, hoiatused). | `weekly_digest.py` | esmaspäeviti 06:07 UTC |
-| [**digests/README.md**](digests/README.md) | Kokkuvõtete arhiiv: iga nädal (`digests/2026-W52.md`) ja kuu (`digests/2026-12.md`) eraldi failina + `digests/index.json`. | `weekly_digest.py` | iga kokkuvõtte järel |
+| [**digests/README.md**](digests/README.md) | Kokkuvõtete arhiiv: iga nädal (`digests/2026-W52.md`), kuu (`digests/2026-12.md`) ja aasta (`digests/2026.md`) eraldi failina + `digests/index.json`. | `weekly_digest.py` | iga kokkuvõtte järel |
 | `exports/monthly-digest.md` | Kuukokkuvõte (30 päeva). | `weekly_digest.py` | 1. kuupäev 06:41 UTC |
+| `exports/yearly-digest.md` | Aastakokkuvõte (365 päeva). | `weekly_digest.py` | 1. jaanuar 06:43 UTC |
 | [**exports/snapshots.csv**](exports/snapshots.csv) | Kõigi lehtede hetkeseis tabelina: olek, ajatemplid, Waybacki viited (ava/võrdle/ajalugu), õnnestumise % ja lehe struktuursed loendurid (`struktuur_read`, `struktuur_epost`, `struktuur_telefon`, `struktuur_link`, `struktuur_pilt`). | `archive.sh` | iga jooks |
 | [exports/events.xml](exports/events.xml) | Arhiivisündmused (ümbersuunamised, peatatud lingid, DNS), Atom-voog. | `archive.sh` | iga jooks |
 | [exports/status.json](exports/status.json) | Hetkeseis masinloetavalt: viimane jooks, järgmine kontroll (`next_check_eest`), koondarvud. | `archive.sh` | iga jooks |
@@ -159,6 +160,7 @@ ei salvestata).
 | `state/snapshot-verify.tsv` | Koopiate olemasolu kontrolli tulemused (OK / DELETED / ERROR). |
 | `state/watchlist-log.tsv` · `state/watchlist-state.tsv` | Nimekirjade muudatuste logi ja olek. |
 | `state/weekly-digest-state.json` | Eelmise nädala numbrid võrdluseks. |
+| `state/yearly-digest-state.json` | Eelmise aasta numbrid võrdluseks. |
 | `state/site-quality.json` | Lighthouse + axe tulemused. |
 
 ---
@@ -172,6 +174,7 @@ ei salvestata).
 | **Surnud linkide ja tõrkejooksude hoiatus** | [`dead-links-alert.yml`](.github/workflows/dead-links-alert.yml) | `41 5 * * *` (iga päev) | Avab/sulgab `wayback-blocked` Issue, kui 0%-õnnestumisega jooksusid on ≥ 3 (või < 3). Tõrkejooksuks loetakse vaid jooks, mis katab ≥ 10% nimekirjast (min 25 katset) – päeva lõpu jääkkordused (nt 0/8) ei ole blokeering. |
 | **Nädala kokkuvõte** | [`weekly-digest.yml`](.github/workflows/weekly-digest.yml) | `7 6 * * 1` (esmaspäev) | `exports/weekly-digest.md`, `digests/<periood>.md` + `digests/index.json`, Issue. |
 | **Kuukokkuvõte ja väljaanne** | [`monthly-release.yml`](.github/workflows/monthly-release.yml) | `41 6 1 * *` (1. kuupäev) | `exports/monthly-digest.md`, `digests/<YYYY-MM>.md`, GitHub Release + `exports.zip`. |
+| **Aasta kokkuvõte** | [`yearly-digest.yml`](.github/workflows/yearly-digest.yml) | `43 6 1 1 *` (1. jaanuar) | `exports/yearly-digest.md`, `digests/<aasta>.md` (akna alguse aasta), Issue. |
 | **Ajajoone tagantjärele täitmine** | [`backfill-timeline.yml`](.github/workflows/backfill-timeline.yml) | `17 4 * * 0` (pühapäev) | Täidab ajaloolised koosseisu ajajoone punktid (`state/roster-timeline.tsv`). |
 | **GitHub Pages** | [`pages.yml`](.github/workflows/pages.yml) | push (paths) + `workflow_dispatch` | `build_api.py --prerender site/index.html`, kopeerib ekspordid `site/data/`, avaldab saidi. |
 | **Saidi kvaliteet** | [`site-quality.yml`](.github/workflows/site-quality.yml) | push/PR `site/**` + nädalane cron (teisipäev 06:27) | axe-core + Lighthouse → `state/site-quality.json`. |
@@ -201,7 +204,7 @@ kolm jooksu ööpäevas katavad kogu nimekirja. Ajastus ja `archive.sh`
 | [`build_api.py`](build_api.py) | Ehitab avaliku andme-API ja eelrenderdab noscript-vaate. | `exports/index.json`, `asutused.json`, `link-rot.json`, `summary.json`, `badge.json`, `trend.json`, `watchlist.json`, `state/archive-trend.tsv`; `--prerender site/index.html` |
 | [`dns_check.py`](dns_check.py) | Domeenide DNS-seis. | `exports/dns-status.json` |
 | [`watchlist_log.py`](watchlist_log.py) | Nimekirjade muudatuste logi. | `state/watchlist-log.tsv`, `state/watchlist-state.tsv` |
-| [`weekly_digest.py`](weekly_digest.py) | Nädala/kuu kokkuvõte. | `exports/weekly-digest.md`, `exports/monthly-digest.md`, `digests/*`, `state/weekly-digest-state.json` |
+| [`weekly_digest.py`](weekly_digest.py) | Nädala/kuu/aasta kokkuvõte (`--days 7/30/365`). | `exports/weekly-digest.md`, `exports/monthly-digest.md`, `exports/yearly-digest.md`, `digests/*`, `state/{weekly,monthly,yearly}-digest-state.json` |
 | [`backfill_timeline.py`](backfill_timeline.py) · [`backfill_structure.py`](backfill_structure.py) | Ajalooliste andmete tagantjärele täitmine. | `state/roster-timeline.tsv`, ajaloolised kirjed |
 | [`check_md.py`](check_md.py) | Genereeritud Markdowni tervisekontroll (suurus, ankrud, lingid, ajatempel). | kontrolli väljund (CI) |
 | [`dedupe.sh`](dedupe.sh) | Nimekirjade duplikaatide kontroll/eemaldus. | `master.txt`, `community.txt` |

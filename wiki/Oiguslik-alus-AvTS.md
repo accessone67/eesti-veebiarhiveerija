@@ -84,7 +84,7 @@ Projekt vastab sellele:
 ### Avalikud väljundid, veebivaade ja kokkuvõtted
 
 Kõik avaldatud väljundid – `STATUS.md`, avalik andme-API (`exports/*.json`),
-veebivaade (`site/`), nädala- ja kuukokkuvõtted (`digests/`, GitHub Issue'na ja
+veebivaade (`site/`), nädala-, kuu- ja aastakokkuvõtted (`digests/`, GitHub Issue'na ja
 Release'ina) ning ajajoon (`exports/koosseis-ajajoon.json`) – on tuletatud
 avalikest nimekirjadest ja avaldatud muutuste registrist. Need sisaldavad
 **ainult asutuste nimesid, URL-e, ajatempleid, olekuid, arve ja viiteid**

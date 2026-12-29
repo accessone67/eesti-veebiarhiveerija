@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-weekly_digest.py — nädala kokkuvõte (exports/weekly-digest.md).
+weekly_digest.py — nädala-, kuu- ja aastakokkuvõte.
 
-Koostab viimase 7 päeva kohta lühikese, inimloetava kokkuvõtte:
+Koostab viimase perioodi kohta lühikese, inimloetava kokkuvõtte:
   - mitu isikkooseisu muutust, mitmelt asutuselt, milline saldo;
   - millised olid suurimad muutused;
   - kuidas arhiveerimine töötas (jooksud, õnnestumine);
   - kas mõni link peatati.
+
+Perioodi liik valitakse päevade arvu järgi (`period_kind`):
+  - `--days 7`   → nädala kokkuvõte (`digests/2026-W52.md`);
+  - `--days 30`  → kuu kokkuvõte (`digests/2026-12.md`);
+  - `--days 365` → **aasta kokkuvõte** (`digests/2026.md`, vt `period_key`).
 
 Kasutus:
     python3 weekly_digest.py [--days 7] [--out exports/weekly-digest.md]
@@ -43,6 +48,39 @@ def _ee(dt: datetime | None, fmt: str = "%d.%m.%Y %H:%M") -> str:
 
 
 SITE_URL = "https://accessone67.github.io/eesti-veebiarhiveerija"
+
+# Perioodi liigi künnised päevades: alla 28 → nädal, 28 … 299 → kuu,
+# 300 ja rohkem → aasta (vt period_kind / period_key).
+PERIOD_MONTH_DAYS = 28
+PERIOD_YEAR_DAYS = 300
+
+
+def period_kind(days: int) -> str:
+    """Perioodi liik päevade arvu järgi: ``week`` | ``month`` | ``year``."""
+    d = int(days or 0)
+    if d >= PERIOD_YEAR_DAYS:
+        return "year"
+    if d >= PERIOD_MONTH_DAYS:
+        return "month"
+    return "week"
+
+
+def period_key(now: datetime, days: int) -> str:
+    """Perioodi võti arhiivifaili jaoks.
+
+    - nädal → ``2026-W51``
+    - kuu   → ``2026-12``
+    - aasta → ``2026`` – **perioodi alguse aasta järgi**: aastakokkuvõte algab
+      oma akna algusest (nt 1.01.2027 jooks, 365 päeva → algus 01.01.2026)
+      ja kirjutab faili ``digests/2026.md``.
+    """
+    kind = period_kind(days)
+    if kind == "year":
+        return (now - timedelta(days=int(days))).strftime("%Y")
+    if kind == "month":
+        return now.strftime("%Y-%m")
+    iso = now.isocalendar()
+    return "%s-W%02d" % (iso[0], iso[1])
 
 
 def _load_json(path: str) -> dict:
@@ -165,7 +203,7 @@ def collect(history: dict, status: dict, runs: list[dict], dead: list[dict] | di
 
 def render(agg: dict, dead: list[dict] | None = None,
            prev: dict | None = None, site_url: str = SITE_URL) -> str:
-    """Renderdab nädala-/kuukokkuvõtte Markdown-ina.
+    """Renderdab nädala-, kuu- või aastakokkuvõtte Markdown-ina.
 
     `prev` on eelmise perioodi kokkuvõtte numbrid (state-failist) – kui antud,
     lisatakse tabelisse võrdlus („eelmisel nädalal X, muutus ±Y”).
@@ -186,8 +224,11 @@ def render(agg: dict, dead: list[dict] | None = None,
     start, end = agg["start"], agg["end"]
     items = agg["items"]
     days = int(agg.get("days") or 7)
-    title_word = "Kuu kokkuvõte" if days >= 28 else "Nädala kokkuvõte"
-    period_word = "kuust" if days >= 28 else "nädalast"
+    kind = period_kind(days)
+    title_word = {"year": "Aasta kokkuvõte", "month": "Kuu kokkuvõte"}.get(
+        kind, "Nädala kokkuvõte")
+    period_word = {"year": "aastast", "month": "kuust"}.get(kind, "nädalast")
+    empty_word = {"year": "Sel aastal", "month": "Sel kuul"}.get(kind, "Sel nädalal")
     lines = [
         "# %s — %s … %s" % (title_word, _ee_date(start), _ee_date(end)),
         "",
@@ -213,7 +254,7 @@ def render(agg: dict, dead: list[dict] | None = None,
                   "Internet Archive'i ajutine blokeering, mitte lehtede kadumine." % agg["runs_zero"], ""]
 
     if not items:
-        lines += ["> Sel nädalal isikkooseisu muudatusi ei tuvastatud.", ""]
+        lines += ["> %s isikkooseisu muudatusi ei tuvastatud." % empty_word, ""]
     else:
         lines += [
             "## Suurimad muutused",
@@ -294,14 +335,6 @@ def render(agg: dict, dead: list[dict] | None = None,
     return "\n".join(lines)
 
 
-def period_key(now: datetime, days: int) -> str:
-    """Perioodi võti arhiivifaili jaoks: nädal (2026-W51) või kuu (2026-12)."""
-    if days >= 28:
-        return now.strftime("%Y-%m")
-    iso = now.isocalendar()
-    return "%s-W%02d" % (iso[0], iso[1])
-
-
 # Suhteline Markdown-link (mitte https://, mailto: ega #ankur).
 _REL_LINK_RE = re.compile(r"\]\((?!https?://|mailto:|#)([^)\s]+)\)")
 
@@ -346,7 +379,7 @@ def write_archive(archive_dir: str, key: str, title: str, text: str, agg: dict) 
         fh.write("\n")
     # Inimloetav indeks
     lines = ["# Kokkuvõtete arhiiv", "",
-             "Iga nädala ja kuu kokkuvõte eraldi failina.", "",
+             "Iga nädala, kuu ja aasta kokkuvõte eraldi failina.", "",
              "| Periood | Muudatusi | Asutusi | Fail |", "|---|---:|---:|---|"]
     for k in sorted(entries, reverse=True):
         e = entries[k]
@@ -384,8 +417,9 @@ def _read_runs(path: str) -> list[dict]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Koosta nädala kokkuvõte.")
-    ap.add_argument("--days", type=int, default=7)
+    ap = argparse.ArgumentParser(description="Koosta nädala-, kuu- või aastakokkuvõte.")
+    ap.add_argument("--days", type=int, default=7,
+                    help="periood päevades: 7 = nädal, 30 = kuu, 365 = aasta")
     ap.add_argument("--history", default="exports/roster-muudatused.json")
     ap.add_argument("--status", default="exports/status.json")
     ap.add_argument("--runs", default="state/archive-history.tsv")
