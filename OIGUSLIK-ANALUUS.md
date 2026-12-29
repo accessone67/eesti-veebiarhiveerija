@@ -7,7 +7,7 @@
 | **Dokumendi liik** | Õiguslik analüüs (vastavushinnang) |
 | **Reguleerimisese** | käesoleva repositooriumi (`accessone67/eesti-veebiarhiveerija`) skriptid ja nende loodavad/talletatavad/viidatavad andmed |
 | **Õiguslik alus** | Avaliku teabe seadus (AvTS), RT I 2000, 92, 597 – kehtiv redaktsioon alates 01.12.2026 (kontrollitud Riigi Teataja ametliku tervikteksti vastu); täiendavalt viidatud Isikuandmete kaitse seadus (IKS) ja autoriõiguse seadus (AutÕS) |
-| **Koostamise kuupäev** | 09.12.2026 (viimati üle vaadatud ja täiendatud 16.12.2026 – rakendatud k-anonüümsus (K_ANONYMITY=5) ning julgeoleku-/jõustruktuuride väikeüksuste vaikimisi välistamine isikkooseisu võrdlusest ja avaldamisest (SECURITY_MIN_ROSTER=15); vt p 3.3, 5.2, 5.5, K10 ja 8.10) |
+| **Koostamise kuupäev** | 09.12.2026 (viimati üle vaadatud ja täiendatud 29.12.2026 – kogu projekti vastavusaudit: lisatud uued komponendid (avalik andme-API, veebivaade, nädala-/kuukokkuvõtted, ajajoone ja struktuuri tagantjärele täitmine, DNS- ja snapshotikontroll, järelevalve, PR-i URL-i kontroll, archive.today peegeldus) ning täiendatud k-anonüümsuse reeglit: künnisealused arvud maskeeritakse nüüd ka baasfailis ja „kahtlaste tuvastuste" tabelis, registrist eemaldati tagasiulatuvalt künnisevastased kirjed; vt ptk 3.5–3.9, 5.2, 5.8, 8.10–8.13 ja 11) |
 | **Autor / haldaja** | Tambet Paide ([@accessone67](https://github.com/accessone67)), projekti autor ja haldaja |
 | **Staatus** | Informatiivne vastavushinnang; ei asenda üksikjuhtumi õigusnõustamist |
 
@@ -53,6 +53,15 @@
    aadresse, nimetusi ja viiteid – ning täiskoopiad hoitakse Internet Archive'is,
    kus kehtivad selle enda arhiivieeskirjad. Soovitused selle riski haldamiseks on
    peatükis 8.
+7. **Kogu projekti vastavusaudit (29.12.2026).** Üle vaadati ka kõik hilisemad
+   komponendid, mis esialgses analüüsis puudusid: avalik andme-API, veebivaade,
+   nädala-/kuukokkuvõtted, ajajoone ja struktuuri tagantjärele täitmine,
+   DNS-/snapshotikontroll, järelevalve, PR-i URL-i kontroll ja archive.today
+   peegeldus (ptk 3.5–3.9, 5.8–5.9). Audit tuvastas **kolm kõrvalekaldet
+   projektile endale seatud k-anonüümsuse reeglist** (künnisealused arvud
+   võrdlusbaasis, 6 ajaloolist kirjet registris, künnisealused arvud
+   „kahtlaste tuvastuste" tabelis); need kõrvaldati 29.12.2026 (ptk 5.2,
+   8 p 12–13) ja kinnitati automaatse vastavustestiga.
 
 ---
 
@@ -65,10 +74,22 @@ Käesolev analüüs:
   - `dedupe.sh` (duplikaatide kontroll),
   - `detect_isikkooseis.py` (isikkooseisu muutuste tuvastamine),
   - `roster_extract.py` (isikkooseisu ekstraktor),
+  - `backfill_timeline.py`, `backfill_structure.py` (ajajoone ja struktuuri
+    tagantjärele täitmine),
+  - `verify_snapshots.py` (Waybacki koopiate olemasolu kontroll),
+  - `dns_check.py` (domeenide DNS-kontroll),
+  - `watchlist_log.py` (nimekirja muudatuste logi),
+  - `build_api.py` (avalik andme-API ekspordid),
+  - `weekly_digest.py` (nädala-/kuukokkuvõtted, `digests/`),
+  - `watchdog.py` (ajakava järelevalve),
+  - `pr_url_check.py` (PR-is lisatud URL-ide kontroll),
+  - `mirror_archive_today.sh` (valikuline archive.today peegeldus),
+  - `check_md.py`, `coverage_report.py` (sisemised kvaliteedikontrollid),
   - `.github/workflows/*.yml` (käivitus- ja õigusloogika),
   - `master.txt`, `community.txt` (jälgitavad aadressid),
-  - `state/`, `exports/`, `STATUS.md`, `ISIKKOOSEIS-MUUDATUSED.md`
-    (loodavad ja talletatavad andmed);
+  - `state/`, `exports/`, `digests/`, `STATUS.md`,
+    `ISIKKOOSEIS-MUUDATUSED.md` (loodavad ja talletatavad andmed),
+  - `site/` (veebivaade, avaldatakse GitHub Pages'is);
 - tugineb Avaliku teabe seaduse kehtivale redaktsioonile. Paragrahvide
   numeratsioon ja kõik tsiteeritud lõiked on **kontrollitud Riigi Teataja
   ametliku tervikteksti vastu** (kehtiv redaktsioon alates 01.12.2026,
@@ -158,14 +179,101 @@ mälus** sõrmejälje arvutamiseks; gitti jõuab ainult räsi ja isikute arv (vt
 | Oleku-/statistikafailid | URL-id, loendurid, ajatemplid | `state/` | Ei |
 | Seisuleht | asutuste nimed, olekud, % | `STATUS.md` | Ei |
 | Ekspordid | URL-id, asutuste nimed, ajatemplid, olekud | `exports/` | Ei |
-| Isikkooseisu baas | URL, ajatempel, SHA-256 räsid, isikute arv, meetod | `state/roster-baseline.tsv` | Ei (pseudonüümsed räsid + arv) |
+| Isikkooseisu baas | URL, ajatempel, SHA-256 räsid, isikute arv (maskitud alla künnise), meetod | `state/roster-baseline.tsv` | Ei (pseudonüümsed räsid + künniseülene arv) |
+| Isikkooseisu ajajoon | URL, ajatempel, isikute arv (ainult künniseülene) | `state/roster-timeline.tsv`, `exports/koosseis-ajajoon.json` | Ei |
 | Isikkooseisu logi/RSS | asutuse nimi, arvud (sh lisandus/lahkus/ametikohamuutus), viited | `ISIKKOOSEIS-MUUDATUSED.md`, `exports/roster-muudatused.*` | Ei |
-| **Lehtede täiskoopiad** | kogu lehe sisu (võib sisaldada avalikke nimesid/ametikohti) | **Internet Archive'i** (Wayback) serverid | **Jah, kolmanda osapoole valduses** – juba avalikustatud sisu koopia |
+| **Lehtede täiskoopiad** | kogu lehe sisu (võib sisaldada avalikke nimesi/ametikohti) | **Internet Archive'i** (Wayback) serverid | **Jah, kolmanda osapoole valduses** – juba avalikustatud sisu koopia |
 
 Eristus on õiguslikult määrav: projekt ise **ei reprodutseeri** lehtede sisu ega
 isikuandmeid; ta talletab viiteid ja räsisid. Lehe täiskoopia asub sõltumatu
 arhiiviasutuse (Internet Archive) valduses, mis tegutseb oma arhiivieeskirjade ja
 oma õigusruumi alusel.
+
+### 3.5 Avalik andme-API (`build_api.py`)
+
+`build_api.py` ehitab `exports/`-ist kompactsed masinloetavad koondid (skeemid
+`schemas/*.schema.json`):
+
+| Fail | Sisu | Isikuandmeid? |
+|---|---|---|
+| `exports/index.json` | otsinguindeks: lühend, URL, hierarhia, olekukood, aeg, % | Ei |
+| `exports/asutused.json` | asutuste koond: nimi, URL, valdkond, olek, muutuste arv ja saldo | Ei (ainult registris juba avaldatud muutuste agregaat) |
+| `exports/link-rot.json` | peatatud (surnud) linkide loend | Ei |
+| `exports/trend.json` | päevade kaupa loendurid (kokku, peatatud, valdkondade lõikes) | Ei |
+| `exports/summary.json` | hetkeseisu kokkuvõte (jälgitavaid, olekud, muudatusi) | Ei |
+| `exports/badge.json` | Shields.io märgi lähteandmed | Ei |
+| `exports/changes-by-day.json` | muudatuste arv päevade kaupa | Ei |
+
+API ei sisalda ühtegi nime, ametikohta, e-posti ega telefoninumbrit; kõik
+väljad on tuletatud avalikest nimekirjadest ja avaldatud muutuste registrist
+(sh k-anonüümsuse künniseid järgivast registrist).
+
+### 3.6 Veebivaade (`site/`, GitHub Pages)
+
+`site/index.html` on staatiline leht, mis laeb andmed repositooriumi
+ekspordifailidest (`exports/*.json`, `snapshots.csv` ja `roster-muudatused.json`).
+Kõrvuti-võrdluses kuvatakse **Wayback Machine'i koopiaid** `<iframe>`-is
+(`web.archive.org/web/...`) – originaallehele ei tehta päringut; iframe'il on
+`referrerpolicy="no-referrer"`. Veebivaade ei kuva isikute nimesid, ametikohti
+ega kontaktandmeid – ainult asutuste nimesid, olekuid, arve ja viiteid
+(struktuurne vahe = loendurid, vt ptk 5.7). Leht avaldatakse GitHub Pages'is
+(`pages.yml`), st sama avalik teave, mis on juba repositooriumis.
+
+### 3.7 Nädala- ja kuukokkuvõtted (`weekly_digest.py`, `digests/`)
+
+`weekly_digest.py` koostab viimase 7 (või 30) päeva kohta kokkuvõtte
+(`exports/weekly-digest.md`, arhiiv `digests/<periood>.md`, `digests/index.json`)
+ning postitab selle GitHub Issue'na (ja kord kuus GitHub Release'ina).
+Kokkuvõte sisaldab **ainult agregaatarve**: muudatuste arv, asutuste arv,
+lisandunud/lahkunud isikute summa, jooksude statistika, suurimate muutuste tabel
+(asutus, muutuse liik, isikute arv enne → pärast) ja viited. Väljundis ei ole
+nimesid ega ametikohti. **Issue/Release kehas** teisendatakse suhtelised lingid
+absoluutseteks (`absolutize_links`), sest GitHub Issue's ei lahendata suhtelisi
+linke (repo-failis jäävad suhtelised lingid kehtima).
+
+### 3.8 Abikontrollid ja hooldus
+
+- **`verify_snapshots.py`** – pärib Waybacki CDX-ilt, kas varasem hetktõmmis on
+  endiselt olemas (`state/snapshot-verify.tsv`: URL, ajatempel, kontrolli aeg,
+  olek OK/DELETED/ERROR). Ei salvesta lehe sisu.
+- **`dns_check.py`** – teeb iga jälgitava domeeni kohta **DNS-päringu**
+  (`socket.getaddrinfo`), et tuvastada link rot (`exports/dns-status.json`:
+  domeen, olek, viga). Ei laadi lehe sisu.
+- **`backfill_timeline.py`** – lisab ajajoone varasemad punktid Waybacki CDX-i
+  ja hetktõmmiste põhjal; arv lisatakse **ainult künnise ületamisel** (sama
+  k-anonüümsus / `SECURITY_MIN_ROSTER`).
+- **`backfill_structure.py`** – täidab vanemate kirjete **struktuurse vahe**
+  (loendurid: read, e-postid, telefonid, lingid, pildid) Waybacki hetktõmmistest;
+  sisu ega nimesid ei salvestata (vt ptk 5.7).
+- **`watchlist_log.py`** – peab arvet nimekirja lisanduste/eemalduste üle
+  (`state/watchlist-state.tsv`, `state/watchlist-log.tsv`: URL + aeg).
+- **`watchdog.py`** – ajakava järelevalve (loeb GitHubi jooksude nimekirja,
+  ei töötle isikuandmeid); käivitab vahelejäänud arhiveerimisjooksu.
+- **`pr_url_check.py`** – vt ptk 3.9.
+- **`check_md.py`, `coverage_report.py`** – sisemised kvaliteedi-/katvus-
+  kontrollid (ei töötle isikuandmeid).
+- **`mirror_archive_today.sh`** – vt ptk 3.9.
+
+### 3.9 Ainus otsene päring originaalserverile: PR-i URL-i kontroll (`pr_url_check.py`)
+
+Kogu põhipipeline (arhiveerimine ja isikkooseisu tuvastus) teeb päringuid
+**ainult `web.archive.org`-i vastu**. Ainus erand on `pr-url-check.yml` töövoog:
+
+- käivitub **ainult pull requesti puhul**, kui PR muudab `master.txt`-i või
+  `community.txt`-i (st kui keegi pakub uut URL-i nimekirja);
+- teeb iga **lisatud URL-i** kohta **ühe** HTTP-päringu (kontrollib, kas URL
+  vastab, ja loeb ümbersuunamise sihi) ning küsib lisaks Internet Archive'i
+  olemasolu-API-lt (`archive.org/wayback/available`), kas koopia on olemas;
+- tulemus postitatakse PR-i kommentaarina (Markdown-tabel). Tulemust
+  repositooriumi ei salvestata.
+
+Õiguslikult on tegemist üksiku, inimese algatatud kontrollpäringuga, mis on
+võrreldav tavalise brauseri lehe avamisega (ei salvesta ega töötle sisu; ei
+mööda `robots.txt`-ist ega ligipääsupiirangutest, sest päring on üks ja
+avaliku URL-i vastu). Sama kehtib valikulise `mirror_archive_today.sh` kohta:
+see saadab URL-i **käsitsi käivitatuna** kolmandale osapoolele (archive.today /
+archive.ph), ei ole põhipipeline'i osa ega kirjuta repositooriumisse lehe sisu;
+kui teenus ei vasta või küsib CAPTCHA-t, ei juhtu midagi.
 
 ---
 
@@ -325,7 +433,20 @@ teave kasutamiseks vajadusel **viisil, mis ei kahjusta eraelu puutumatust**
 - **julgeoleku-/jõustruktuuride väikeüksuseid** (politsei, piirivalve, kaitsevägi,
   Kaitseliit, pääste, sisekontroll jne; alla `SECURITY_MIN_ROSTER = 15` isiku)
   ei võrrelda ega avaldata vaikimisi üldse – nende lävi on teadlikult kõrgem;
-- üle 50% hüppeid ei avaldata (valepositiivide kaitse).
+- üle 50% hüppeid ei avaldata (valepositiivide kaitse);
+- **künnisealused arvud maskeeritakse kõikjal** (29.12.2026): kui üksuse isikute
+  arv on 1 … künnis−1, ei kirjutata seda ei muutuste registrisse, ajajoonele
+  (`state/roster-timeline.tsv`, `exports/koosseis-ajajoon.json`) ega
+  **võrdlusbaasi** (`state/roster-baseline.tsv` – väli jääb tühjaks) ega
+  „kahtlaste tuvastuste" tabelisse (kuvatakse „—"). Null (0) jääb 0-ks:
+  „isikkooseisu ei tuvastatud" ei ole isikuandmed. Sama reeglit kontrollib
+  automaattest `tests/test_compliance.py` igal push'il;
+- **tagasiulatuv korrastus (29.12.2026):** registrist eemaldati 6 enne künniste
+  kehtestamist (17.12.2026) loodud kirjet, mille „enne" või „pärast" arv jäi alla
+  künnise (5 kirjet alla `K_ANONYMITY`, neist 3 ka julgeolekuüksuse alla
+  `SECURITY_MIN_ROSTER`; lisaks 1 julgeolekuüksus 5 → 5). Baasfailis maskeeriti
+  482 alla künnise jäävat arvu ning ajaloos 7 „kahtlaste tuvastuste" arvu.
+  Ühtegi künnisevastast arvu avaldatud artefaktides enam ei ole.
 
 **Koosseisu arv (isikute arv) ei ole isikuandmed** – suurte üksuste puhul.
 Avaldatav kuju „isikuid enne → pärast“ (näiteks „42 → 43“) ja muutuse suund
@@ -457,6 +578,48 @@ oleks vastuolus projekti senise minimaalsuse põhimõttega (ptk 5.2).
 
 **Järeldus:** arvuline struktuurne vahe on kooskõlas AvTS-i, AutÕS-i ja GDPR-i
 nõuetega; tekstiline diff jäetakse teadlikult rakendamata.
+
+### 5.8 Avalik andme-API, veebivaade, nädalakokkuvõtted ja ajajoon – LUBATUD (agregaadid ja viited)
+
+Kõik avaldatud väljundid – `exports/index.json`, `asutused.json`, `link-rot.json`,
+`trend.json`, `summary.json`, `badge.json`, `changes-by-day.json`,
+`koosseis-ajajoon.json`, `STATUS.md`, `exports/weekly-digest.md`,
+`digests/*.md` ning `site/` veebivaade – on tuletatud kahest allikast:
+(a) avalikest nimekirjadest (URL, asutuse nimi, olek, ajatempel) ja (b) juba
+avaldatud muutuste registrist, mis järgib k-anonüümsuse künniseid. Seega:
+
+- **isikuandmeid ega autoriõigusega kaitstud sisu ei ole** üheski väljundis –
+  ainult asutuste nimi, URL, ajatempel, olek, arv ja viide Waybacki koopiale;
+- **ajajoon** (`koosseis-ajajoon.json`, `state/roster-timeline.tsv`) sisaldab
+  ainult künnist ületavaid isikute arve (sama `K_ANONYMITY` /
+  `SECURITY_MIN_ROSTER` filter, sh tagantjärele täites `backfill_timeline.py`-s);
+- **veebivaade** ei laadi originaalservereid: kõrvuti-võrdluse iframe'id
+  näitavad Waybacki koopiaid ning `referrerpolicy="no-referrer"` hoiab ära
+  viiteinfo lekkimise (ptk 3.6);
+- **nädala-/kuukokkuvõtted** sisaldavad üksnes agregaatarve ja viiteid
+  (ptk 3.7); Issue/Release kehas on lingid absolutiseeritud, repo-failides
+  suhtelised;
+- **andmete avaldamine** toimub avatud litsentsi (MIT) ja avatud vormingute
+  (JSON, CSV, RSS/Atom, JSON Feed) kaudu, mis vastab AvTS § 3¹ lg 9 põhimõttele
+  (avaandmed antakse taaskasutamisse tingimusteta).
+
+**Järeldus:** API, veebivaade ja kokkuvõtted on sama avaliku teabe
+taaskasutamine (AvTS § 3¹) ega lisa uusi isikuandmeid ega autoriõiguslikku
+riski.
+
+### 5.9 Abikontrollid: DNS, snapshottide olemasolu, PR-i URL-i kontroll
+
+- **DNS-kontroll (`dns_check.py`)** teeb domeenide kohta ainult DNS-päringu ega
+  laadi lehe sisu – isikuandmeid ei töötleta (tulemus: domeen, olek, viga).
+- **Snapshotide olemasolu kontroll (`verify_snapshots.py`)** küsib Waybacki
+  CDX-ilt, kas varasem hetktõmmis on endiselt olemas; salvestab URL-i, ajatempli
+  ja oleku (`state/snapshot-verify.tsv`), mitte sisu.
+- **PR-i URL-i kontroll (`pr_url_check.py`)** – vt ptk 3.9: ainus otsene
+  päring originaalserverile, ainult PR-i puhul, üks päring URL-i kohta, tulemus
+  PR-i kommentaarina, repositooriumi ei salvestata.
+- **Järeldus:** need abikontrollid ei töötle isikuandmeid ega reprodutseeri
+  teoseid; need on projekti hooldusvahendid, mis aitavad hoida arhiivi
+  ajakohase ja piiratud teabeta.
 
 ---
 
@@ -606,11 +769,12 @@ läbipaistvust:
     jäetakse vaikimisi võrdlusest ja avaldamisest välja kõrgema lävega
     `SECURITY_MIN_ROSTER = 15`. See välistab kaudse tuvastamise väikestes
     üksustes ja vähendab operatiivse personaliinfo avalikuks tuleku riski.
-    **Ajaline märkus:** reeglid lisati 17.12.2026 (commit `3c97114`). Registris
-    on veel vähesed enne seda kuupäeva tuvastatud ajaloolised kirjed (u 5 kirjet
-    alla `K_ANONYMITY` ja 3 julgeoleku-väikeüksust alla `SECURITY_MIN_ROSTER`),
-    mis on loodud tolleaegse loogikaga ega ole kumulatiivsest registrist
-    kustutatud; kõik 17.12.2026-järgsed kirjed järgivad künniseid.
+    **Ajaline märkus:** reeglid lisati 17.12.2026 (commit `3c97114`). Enne seda
+    kuupäeva tuvastatud ajaloolised kirjed, mis jäid künnise alla (5 kirjet alla
+    `K_ANONYMITY`, neist 3 ka julgeolekuüksuse alla `SECURITY_MIN_ROSTER`,
+    lisaks 1 julgeolekuüksus 5 → 5), **eemaldati registrist tagasiulatuvalt
+    29.12.2026** (vt ptk 8 p 12 ja ptk 11). Kõik registris olevad kirjed
+    järgivad nüüd künniseid.
 11. **Struktuurne vahe ilma tekstita (rakendatud).** Veebivaate kõrvuti-võrdluses
     ja muudatuste kirjetes näidatakse lehe kohta **ainult loendureid** – mitu
     tekstirida, e-posti aadressi, telefoninumbrit, linki ja pilti lisandus või
@@ -625,6 +789,23 @@ läbipaistvust:
       on kooskõlas AvTS § 3¹ taaskasutuse ja § 4 lg 3 autoriõiguse kaitse nõudega.
     Täielik tekstiline diff (muutunud lõikude kuvamine) **ei ole** rakendatud ja
     seda ei soovitata ilma täiendava õigusliku hinnanguta (vt ptk 5.7).
+12. **Künnisealuste arvude maskeerimine kõikjal (rakendatud 29.12.2026).**
+    K-anonüümsuse reegel ei kehti enam ainult muutuste registri kohta:
+    `publishable_roster_count()` maskeerib alla künnise jääva isikute arvu (1 …
+    künnis−1) ka **võrdlusbaasis** (`state/roster-baseline.tsv` – väli jääb
+    tühjaks), **ajajoone** kirjetes ja **„kahtlaste tuvastuste"** tabelis (kuvab
+    „—"). Null (0) jääb 0-ks, sest „isikkooseisu ei tuvastatud" ei ole
+    isikuandmed. Baasfaili loeb ainult `detect_isikkooseis.py`; tühja arvuga
+    rida ei ole võrreldav (`classify` → `None`) ega jõua seega avalikku
+    registrisse.
+13. **Automaatne vastavuskontroll (rakendatud 29.12.2026).**
+    `tests/test_compliance.py` kontrollib igal push'il, et ükski avaldatud
+    artefakt (register, `hoiatused`, baasfail, ajajoon, avalik ajajoon,
+    nädalakokkuvõtted) ei sisaldaks ühtegi alla künnise jäävat isikute arvu.
+    Lisaks eemaldati registrist **tagasiulatuvalt** 6 künnisevastast ajaloolist
+    kirjet ning maskeeriti 482 baasfaili ja 7 hoiatuse arvu (vt ptk 5.2, 8 p 10).
+    Nii ei saa künnisevastane arv uuesti avalikku väljundisse sattuda ilma, et
+    test punaseks läheks.
 
 ---
 
@@ -667,6 +848,11 @@ hinnangu vajadusel tuleb konsulteerida litsentseeritud õigusnõustajaga.
 | 26.12.2026 | RSS- ja JSON-voo kirje põhilink viib Waybacki arhiveeritud koopiale (mitte originaallehele) – feed-lugeja eelvaatepäring ei lähe originaalserveri vastu; originaal-link jääb kirjeldusse | ptk 3.3 |
 | 26.12.2026 | Täpsustus: k-anonüümsuse ja julgeolekuüksuste künnised kehtivad alates 17.12.2026; vähesed varasemad ajaloolised kirjed jäävad registrisse (kumulatiivne) | ptk 8 p 10 |
 | 26.12.2026 | `exports/snapshots.csv` struktuuriveerud (`struktuur_read` … `struktuur_pilt`) – ainult arvud, privaatselt/autoriõiguslikult ohutu | ptk 5.7 |
+| 29.12.2026 | **Kogu projekti vastavusaudit**: lisatud puudunud komponendid – avalik andme-API (`build_api.py`), veebivaade (`site/`), nädala-/kuukokkuvõtted (`weekly_digest.py`, `digests/`), ajajoone ja struktuuri tagantjärele täitmine (`backfill_*`), `verify_snapshots.py`, `dns_check.py`, `watchlist_log.py`, `watchdog.py`, `pr_url_check.py` (PR-i URL-i kontroll – ainus otsene päring originaalserverile), `mirror_archive_today.sh`, `check_md.py`, `coverage_report.py` | ptk 2, 3.5–3.9, 5.8–5.9 |
+| 29.12.2026 | **Künnisealuste arvude maskeerimine kõikjal**: `publishable_roster_count()` – baasfail, ajajoon, „kahtlased tuvastused"; 482 baasfaili ja 7 hoiatuse arvu maskeeritud | ptk 5.2, 8 p 12 |
+| 29.12.2026 | **Tagasiulatuv korrastus**: registrist eemaldati 6 künnisevastast ajaloolist kirjet (5 alla `K_ANONYMITY`, neist 3 julgeolekuüksuse alla `SECURITY_MIN_ROSTER`; +1 julgeolekuüksus 5 → 5); nädalakokkuvõttest eemaldati vastav rida | ptk 5.2, 8 p 10 |
+| 29.12.2026 | **Automaatne vastavuskontroll**: `tests/test_compliance.py` kontrollib kõiki avaldatud artefakte igal push'il | ptk 8 p 13 |
+| 29.12.2026 | **Nädalakokkuvõtte Issue/Release keha**: suhtelised lingid absolutiseeritud (`absolutize_links`) – varem andis suhteline link Issue's 404 | ptk 3.7, 5.8 |
 
 Uue muudatuse lisandumisel tuleb lisada rida siia tabelisse **ja** uuendada
 vastavat peatükki, et dokument püsiks ajakohane (ptk 8 p 8).
@@ -674,6 +860,7 @@ vastavat peatükki, et dokument püsiks ajakohane (ptk 8 p 8).
 ---
 
 _Fail: `OIGUSLIK-ANALUUS.md` · Koostatud 09.12.2026, täiendatud 10.12.2026,
-16.12.2026, 21.12.2026 (lehe struktuurne vahe – ptk 5.7 ja ptk 8 p 11) ja
-26.12.2026 (RSS/JSON-i põhilink Waybacki koopiale – ptk 3.3) ·
+16.12.2026, 21.12.2026 (lehe struktuurne vahe – ptk 5.7 ja ptk 8 p 11),
+26.12.2026 (RSS/JSON-i põhilink Waybacki koopiale – ptk 3.3) ja 29.12.2026
+(kogu projekti vastavusaudit – ptk 3.5–3.9, 5.8–5.9, 8 p 12–13) ·
 Autor: Tambet Paide ([@accessone67](https://github.com/accessone67)) · Seotud käsiraamatu leht: `wiki/Oiguslik-alus-AvTS.md`_

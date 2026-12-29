@@ -152,7 +152,7 @@ ei salvestata).
 | `state/archive-events.tsv` | Sündmuste logi (ringpuhver). |
 | `state/archive-monthly.tsv` · `state/archive-totals.json` · `state/archive-trend.tsv` | Kuu- ja päevakoondid, koondarvud. |
 | `state/archive-status-prev.tsv` | Eelmise jooksu olek „viimase jooksu vahe" võrdluseks. |
-| `state/roster-baseline.tsv` | Isikkooseisu sõrmejäljed (räsi + arv + viide) iga lehe kohta. |
+| `state/roster-baseline.tsv` | Isikkooseisu sõrmejäljed (räsi + arv + viide) iga lehe kohta; isikute arv on maskitud (tühi), kui see jääb alla k-anonüümsuse künnise. |
 | `state/roster-timeline.tsv` | Asutuse isikute arv ajas (k-anonüümsuse läve ületavad arvud). |
 | `state/roster-cdx-cache.tsv` | Waybacki CDX vahemälu (URL + ajatempel). |
 | `state/roster-structure.tsv` | Lehe struktuursed loendurid URL-i kohta (read, epost, telefon, link, pilt) `snapshots.csv` struktuuriveergude jaoks. |
@@ -221,7 +221,9 @@ kolm jooksu ööpäevas katavad kogu nimekirja. Ajastus ja `archive.sh`
   viited (`state/roster-baseline.tsv`, `ISIKKOOSEIS-MUUDATUSED.md`).
 - **k-anonüümsus** (`K_ANONYMITY = 5`) ja **julgeoleku-/jõustruktuuride
   väikeüksuste kõrgem lävi** (`SECURITY_MIN_ROSTER = 15`), kehtivad alates
-  17.12.2026 (vt [OIGUSLIK-ANALUUS.md](OIGUSLIK-ANALUUS.md) ptk 8 p 10).
+  17.12.2026; künnisealused arvud maskeeritakse kõikjal (register, baasfail,
+  ajajoon, „kahtlased tuvastused") ja seda kontrollib `tests/test_compliance.py`
+  (vt [OIGUSLIK-ANALUUS.md](OIGUSLIK-ANALUUS.md) ptk 5.2, 8 p 10, 12–13).
 - **Meedia välja jäetud** isikkooseisu võrdlusest (alarühm `Meedia`).
 - Täielik õiguslik hinnang: [OIGUSLIK-ANALUUS.md](OIGUSLIK-ANALUUS.md) ·
   teavitused asutustele: [TEAVITUSED.md](TEAVITUSED.md) ·

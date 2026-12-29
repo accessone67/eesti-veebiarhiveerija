@@ -59,7 +59,11 @@ Projekt teeb seda nii:
 - jätab **julgeoleku-/jõustruktuuride väikeüksused** (politsei, piirivalve,
   kaitsevägi, Kaitseliit, pääste, sisekontroll jne) vaikimisi võrdlusest ja
   avaldamisest välja kõrgema lävega (`SECURITY_MIN_ROSTER = 15`);
-- järske, üle 50% hüppeid **ei avaldata** (väldib valehäireid).
+- järske, üle 50% hüppeid **ei avaldata** (väldib valehäireid);
+- **künnisealuseid arve ei avaldata kusagil**: alla künnise jääv isikute arv
+  maskeeritakse nii muutuste registris, võrdlusbaasis (`state/roster-baseline.tsv`)
+  kui ajajoones ja „kahtlaste tuvastuste" tabelis (kuvatakse „—"). Seda
+  kontrollib automaattest `tests/test_compliance.py`.
 
 Seega on tulemus anonümiseeritud: muutuse **fakt** on avalikkusele nähtav,
 konkreetsed isikud aga mitte. Täpsemalt:
@@ -76,6 +80,20 @@ Projekt vastab sellele:
 - täiskoopia asub **Internet Archive'i** arhiivis, millel on oma arhiivieeskirjad
   ja õiguste omajate eemaldamisprotsess;
 - projekt austab `robots.txt` keelde ja lehe seatud piiranguid.
+
+### Avalikud väljundid, veebivaade ja kokkuvõtted
+
+Kõik avaldatud väljundid – `STATUS.md`, avalik andme-API (`exports/*.json`),
+veebivaade (`site/`), nädala- ja kuukokkuvõtted (`digests/`, GitHub Issue'na ja
+Release'ina) ning ajajoon (`exports/koosseis-ajajoon.json`) – on tuletatud
+avalikest nimekirjadest ja avaldatud muutuste registrist. Need sisaldavad
+**ainult asutuste nimesid, URL-e, ajatempleid, olekuid, arve ja viiteid**
+Waybacki koopiatele – mitte ühtegi isikunime, ametikohta ega kontaktandmest.
+
+Kõrvuti-võrdluses kuvatakse **Wayback Machine'i** koopiaid (iframe'is, ilma
+originaalserverile päringut tegemata). Ainus otsene päring originaalserverile
+on PR-i URL-i kontroll (kui keegi pakub nimekirja uut URL-i: üks päring URL-i
+kohta, tulemus PR-i kommentaarina, repositooriumi ei salvestata).
 
 ### 4. Mida projekt teadlikult ei tee
 

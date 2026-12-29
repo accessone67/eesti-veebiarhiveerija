@@ -180,6 +180,23 @@ def is_security_group(subgroup: str) -> bool:
     return any(p in SECURITY_GROUP_MARKERS for p in parts)
 
 
+def publishable_roster_count(count: int | None, min_roster: int = K_ANONYMITY) -> int | None:
+    """Avaldatav isikute arv: alla künnise (1 … min_roster-1) → ``None`` (maskitud).
+
+    K-anonüümsuse reegel: üksuse täpset isikute arvu, mis jääb alla läve
+    (üldine ``K_ANONYMITY``, julgeolekuüksusel ``SECURITY_MIN_ROSTER``), ei
+    avaldata – ka mitte baasfailis ega „kahtlaste tuvastuste" tabelis.
+    Null (0) jääb 0-ks: „isikkooseisu ei tuvastatud" ei ole isikuandmed ega
+    võimalda kedagi tuvastada.
+    """
+    if count is None:
+        return None
+    n = int(count)
+    if 0 < n < min_roster:
+        return None
+    return n
+
+
 def _skip_if_checked_today(prev_row: dict | None, wayback_ts: str,
                            today_utc: str) -> bool:
     """Kas leht tuleb selles jooksus vahele jätta (juba täna tehtud).
@@ -832,13 +849,21 @@ def classify(prev: dict, cur: dict, min_roster: int = K_ANONYMITY) -> str | None
     ega avaldatav. Julgeoleku-/jõustruktuuride puhul antakse kõrgem lävi
     (SECURITY_MIN_ROSTER), et nende väikeüksuseid üldse mitte võrrelda ega
     avaldata.
+
+    NB! Baasfailis on alla läve jääv arv MASKITUD (`None`) – sellist eelmist
+    seisu ei saa võrrelda ja tagastatakse `None` (muutust ei emiteerita).
     """
-    vana = int(prev.get("isikute_arv") or 0)
+    vana_raw = prev.get("isikute_arv")
+    vana = None if vana_raw in (None, "") else int(vana_raw)
     uus = int(cur.get("isikute_arv") or 0)
 
     # Quality gate: tühi leht ei ole võrreldav; k-anonüümsus: alla läve lahtrit
     # ei võrrelda ega avaldata.
     if cur.get("meetod") == "puudub" or uus < min_roster:
+        return None
+
+    # Eelmine arv oli alla läve (maskitud) – ei saa võrrelda ega avaldada.
+    if vana is None:
         return None
 
     # Eelmine hetktõmmis oli tühi/katkine, praegune on loetav – see on
@@ -868,6 +893,8 @@ BASELINE_HEADER = (
     "# final_url<TAB>wayback_ts<TAB>iso<TAB>koosseisu_sha<TAB>ametite_sha"
     "<TAB>isikute_arv<TAB>meetod<TAB>viimane_kontroll_iso\n"
     "# Ainult isikkooseisu sõrmejäljed ja viited – nimesid ega ametikohti ei salvestata.\n"
+    "# isikute_arv on TÜHI, kui arv jääb alla k-anonüümsuse künnise (K_ANONYMITY /\n"
+    "# SECURITY_MIN_ROSTER) – väikeüksuste täpseid isikute arve ei avaldata.\n"
 )
 
 
@@ -883,12 +910,14 @@ def load_baseline(path: str) -> dict[str, dict]:
             if len(cols) < 7 or not cols[0].startswith("http"):
                 continue
             try:
+                raw_n = cols[5].strip()
                 out[cols[0]] = {
                     "wayback_ts": cols[1],
                     "iso": cols[2],
                     "koosseisu_sha": cols[3],
                     "ametite_sha": cols[4],
-                    "isikute_arv": int(cols[5] or 0),
+                    # tühi väli = alla künnise (maskitud), vt publishable_roster_count
+                    "isikute_arv": (int(raw_n) if raw_n else None),
                     "meetod": cols[6],
                     "viimane_kontroll_iso": cols[7] if len(cols) > 7 else "",
                 }
@@ -904,9 +933,10 @@ def save_baseline(path: str, data: dict[str, dict]) -> None:
         fh.write(BASELINE_HEADER)
         for url in sorted(data):
             b = data[url]
-            fh.write("%s\t%s\t%s\t%s\t%s\t%d\t%s\t%s\n" % (
+            n = b.get("isikute_arv")
+            fh.write("%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" % (
                 url, b["wayback_ts"], b["iso"], b["koosseisu_sha"],
-                b["ametite_sha"], int(b["isikute_arv"] or 0), b["meetod"],
+                b["ametite_sha"], ("" if n is None else str(int(n))), b["meetod"],
                 b["viimane_kontroll_iso"]))
     os.replace(tmp, path)
 
@@ -951,13 +981,15 @@ _CDX_CACHE: dict[str, tuple[str, str]] = {}
 _CDX_CACHE_LOCK = threading.Lock()
 
 
-def baseline_row(url: str, wayback_ts: str, fp: dict) -> dict:
+def baseline_row(url: str, wayback_ts: str, fp: dict,
+                 min_roster: int = K_ANONYMITY) -> dict:
     return {
         "wayback_ts": wayback_ts,
         "iso": ts_to_iso(wayback_ts),
         "koosseisu_sha": fp["koosseisu_sha"],
         "ametite_sha": fp["ametite_sha"],
-        "isikute_arv": fp["isikute_arv"],
+        # alla k-anonüümsuse künnise jääv arv maskeeritakse (None → tühi väli)
+        "isikute_arv": publishable_roster_count(fp.get("isikute_arv"), min_roster),
         "meetod": fp["meetod"],
         "viimane_kontroll_iso": utc_now(),
     }
@@ -1501,7 +1533,10 @@ def _delta_symbol(it: dict) -> str:
     """Muutuse suund: 📈 kasv, 📉 kahanemine, 🔁 vahetus, 📋 ametikohad."""
     if it.get("muutus") != "koosseis":
         return "📋"
-    net = int(it.get("isikuid_parast") or 0) - int(it.get("isikuid_enne") or 0)
+    enne, parast = it.get("isikuid_enne"), it.get("isikuid_parast")
+    if enne is None or parast is None:
+        return "📋"
+    net = int(parast) - int(enne)
     if net > 0:
         return "📈"
     if net < 0:
@@ -1510,15 +1545,20 @@ def _delta_symbol(it: dict) -> str:
 
 
 def _delta_short(it: dict) -> str:
-    """'76 → 75 (−1)' – lühike arvuline muutus pealkirja ja tabeli jaoks."""
-    enne = int(it.get("isikuid_enne") or 0)
-    parast = int(it.get("isikuid_parast") or 0)
-    net = parast - enne
-    out = "%d → %d" % (enne, parast)
-    if net > 0:
-        out += " (+%d)" % net
-    elif net < 0:
-        out += " (−%d)" % abs(net)
+    """'76 → 75 (−1)' – lühike arvuline muutus pealkirja ja tabeli jaoks.
+
+    Maskitud arv (None – alla k-anonüümsuse künnise) kuvatakse „—".
+    """
+    enne, parast = it.get("isikuid_enne"), it.get("isikuid_parast")
+    e = "—" if enne is None else str(int(enne))
+    p = "—" if parast is None else str(int(parast))
+    out = "%s → %s" % (e, p)
+    if enne is not None and parast is not None:
+        net = int(parast) - int(enne)
+        if net > 0:
+            out += " (+%d)" % net
+        elif net < 0:
+            out += " (−%d)" % abs(net)
     return out
 
 
@@ -2510,6 +2550,14 @@ def main() -> int:
         if cur is None:
             return False, True
 
+        # k-anonüümsus + julgeoleku-/jõustruktuuride väikeüksuste kaitse:
+        # tundlike rühmade puhul kehtib kõrgem lävi, nii et nende väikeüksuseid
+        # (nt 3–10-liikmelisi politseijaoskondi, komandosid, talitusi) üldse ei
+        # võrrelda ega avaldata. Sama läve järgi maskeeritakse baasfaili arv.
+        min_roster = (SECURITY_MIN_ROSTER
+                      if is_security_group(entry.get("alarühm") or "")
+                      else K_ANONYMITY)
+
         # Lehe struktuursed loendurid (ainult arvud) – salvesta iga laetud
         # lehe kohta, et snapshots.csv saaks näidata read/epost/telefon/link/pilt.
         _st = cur.get("struktuur") or {}
@@ -2525,7 +2573,7 @@ def main() -> int:
 
         if prev is None:
             # Võrdlusbaasi pole – loo baas, muutust ei emiteeri.
-            baseline[key] = baseline_row(key, entry["wayback_ts"], cur)
+            baseline[key] = baseline_row(key, entry["wayback_ts"], cur, min_roster)
             return False, False
 
         prev_ts = prev_ts or prev.get("wayback_ts") or ""
@@ -2533,7 +2581,7 @@ def main() -> int:
                 and prev.get("ametite_sha") == cur["ametite_sha"])
 
         if same:
-            baseline[key] = baseline_row(key, entry["wayback_ts"], cur)
+            baseline[key] = baseline_row(key, entry["wayback_ts"], cur, min_roster)
             return False, False
 
         # Tühi/katkine praegune snapshot: ära kirjuta head baasi üle ega
@@ -2541,16 +2589,9 @@ def main() -> int:
         # uuendame vaid ajatemplit (et baas ei vananeks asjata).
         if cur["meetod"] == "puudub" or int(cur["isikute_arv"] or 0) == 0:
             if not (int(prev.get("isikute_arv") or 0)):
-                baseline[key] = baseline_row(key, entry["wayback_ts"], cur)
+                baseline[key] = baseline_row(key, entry["wayback_ts"], cur, min_roster)
             return False, False
 
-        # k-anonüümsus + julgeoleku-/jõustruktuuride väikeüksuste kaitse:
-        # tundlike rühmade puhul kehtib kõrgem lävi, nii et nende väikeüksuseid
-        # (nt 3–10-liikmelisi politseijaoskondi, komandosid, talitusi) üldse ei
-        # võrrelda ega avaldata.
-        min_roster = (SECURITY_MIN_ROSTER
-                      if is_security_group(entry.get("alarühm") or "")
-                      else K_ANONYMITY)
         # Koosseisu ajajoon: salvesta arv ainult siis, kui see ületab
         # k-anonüümsuse läve (tundlike rühmade puhul kõrgema). Nii ei satu
         # väikeüksuste arve ka aegridasse.
@@ -2561,7 +2602,7 @@ def main() -> int:
         if muutus is None:
             # Nt alla k-anonüümsuse läve jääv leht või tundlik väikeüksus –
             # uuenda baas, aga ära emiteeri.
-            baseline[key] = baseline_row(key, entry["wayback_ts"], cur)
+            baseline[key] = baseline_row(key, entry["wayback_ts"], cur, min_roster)
             return False, False
 
         # Suunaarvud (lisandus/lahkus/ametikohamuutus) – ainult agregaatarvud,
@@ -2604,8 +2645,8 @@ def main() -> int:
             "nimetus": entry["nimetus"],
             "url": entry["url"],
             "final_url": key,
-            "isikuid_enne": int(prev_eff.get("isikute_arv") or 0),
-            "isikuid_parast": int(cur["isikute_arv"] or 0),
+            "isikuid_enne": publishable_roster_count(prev_eff.get("isikute_arv"), min_roster),
+            "isikuid_parast": publishable_roster_count(cur["isikute_arv"], min_roster),
             "lisandus": lisandus,
             "lahkus": lahkus,
             "ametikoht_muutus": amk,
@@ -2637,7 +2678,7 @@ def main() -> int:
             return False, True
 
         # Päris muutus: uuenda baas ja lisa kumulatiivsesse ajalukku.
-        baseline[key] = baseline_row(key, entry["wayback_ts"], cur)
+        baseline[key] = baseline_row(key, entry["wayback_ts"], cur, min_roster)
         if record["id"] not in existing_ids:
             new_items.append(record)
             existing_ids.add(record["id"])

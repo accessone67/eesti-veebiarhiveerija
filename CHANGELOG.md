@@ -538,6 +538,25 @@ standardit.
 
 ### Parandatud
 
+- **Vastavusaudit ja k-anonüümsuse reegli järgimine kõikjal (29.12.2026).**
+  Kogu projekti läbivaatus leidis kolm kohta, kus avaldati alla k-anonüümsuse
+  künnise jäävaid isikute arve, kuigi `OIGUSLIK-ANALUUS.md` seda keelas:
+  1. `state/roster-baseline.tsv` sisaldas 482 alla künnise jäävat arvu (nt 3, 4,
+     11 – sealhulgas julgeolekuüksuste väikeüksused) → uus
+     `detect_isikkooseis.publishable_roster_count()` maskeerib 1 … künnis−1
+     (baasfailis jääb väli tühjaks; `classify` loeb sellise rea
+     võrreldamatuks); maskeeritud ka olemasolev baasfail;
+  2. registris oli 6 enne künniste kehtestamist (17.12.2026) loodud kirjet alla
+     künnise (5 alla `K_ANONYMITY`, neist 3 julgeolekuüksuse alla
+     `SECURITY_MIN_ROSTER`; +1 julgeolekuüksus 5 → 5) → eemaldati registrist
+     tagasiulatuvalt ja rendati väljundid uuesti (nädalakokkuvõttest W52
+     eemaldati vastav rida);
+  3. „Kahtlased tuvastused“ tabelis/`hoiatused`-objektis olid künnisealused
+     arvud → maskeeritud (kuvatakse „—“).
+  Lisatud on **`tests/test_compliance.py`**, mis kontrollib igal push'il, et
+  register, `hoiatused`, baasfail, ajajoon, avalik ajajoon ja nädalakokkuvõtted
+  ei sisalda ühtegi künnisealust arvu. `OIGUSLIK-ANALUUS.md` täiendati kogu
+  projekti auditiga (uued peatükid 3.5–3.9, 5.8–5.9, 8 p 12–13, muudatuste logi).
 - **Nädalakokkuvõtte Issue suhteline link (404).** `weekly-digest.yml` postitas
   `exports/weekly-digest.md` sisu muutmata kujul Issue kehana, kus GitHub
   lahendab suhtelise linki URL-i tee suhtes – seega

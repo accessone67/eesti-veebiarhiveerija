@@ -99,7 +99,9 @@ kas mõne asutuse **isikkooseis** (kontaktide/personali nimekiri) on muutunud:
   väikeüksused** (politsei, piirivalve, kaitsevägi, Kaitseliit, pääste,
   sisekontroll jne) jäetakse vaikimisi võrdlusest ja avaldamisest välja kõrgema
   lävega (`SECURITY_MIN_ROSTER = 15`). Järsud, üle 50% kõikumised loetakse pigem
-  lehe/parseri tõrkeks kui personalimuutuseks ja neid ei avaldata.
+  lehe/parseri tõrkeks kui personalimuutuseks ja neid ei avaldata. Künnisealused
+  arvud maskeeritakse kõikjal (register, võrdlusbaas, ajajoon, „kahtlased
+  tuvastused" – kuvatakse „—") ja seda kontrollib `tests/test_compliance.py`.
 
 ## Andmekaitse ja sõltumatus
 

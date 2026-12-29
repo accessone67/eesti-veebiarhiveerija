@@ -328,6 +328,10 @@ Lisaks lehtede arhiveerimisele tuvastab projekt automaatselt, kui mõne asutuse
 - rakendatud on **k-anonüümsus** (`K_ANONYMITY = 5`): lahtrit, mille „enne" või
   „pärast" pool jääb alla 5 isiku, ei võrrelda ega avaldata – nii välditakse
   kaudset isikute tuvastamist väikestes üksustes;
+- **künnisealuseid arve ei avaldata kusagil**: alla künnise jääv isikute arv
+  maskeeritakse muutuste registris, võrdlusbaasis (`state/roster-baseline.tsv`),
+  ajajoones ja „kahtlaste tuvastuste" tabelis („—"); seda kontrollib
+  `tests/test_compliance.py` igal push'il;
 - **julgeoleku-/jõustruktuuride väikeüksused** (politsei, piirivalve, kaitsevägi,
   Kaitseliit, pääste, sisekontroll jne; alarühmad `Jõustruktuurid ja staabid`,
   `Politsei`, `Pääste`) jäetakse vaikimisi võrdlusest ja avaldamisest välja
