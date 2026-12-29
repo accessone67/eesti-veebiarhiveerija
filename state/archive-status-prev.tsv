@@ -411,7 +411,7 @@ https://www.politsei.ee/et/kontaktid/arendusosakond	ok
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/menetlusgrupp_iii	ok
 https://ut.ee/et/kontakt	ok
 https://www.politsei.ee/et/kontaktid/administratsioon/logistikabyroo/ida_majandustalitus/maismaasoidukite_grupp	ok
-https://www.politsei.ee/et/kontaktid/administratsioon/logistikabyroo/louna_majandustalitus	ok
+https://www.politsei.ee/et/kontaktid/administratsioon/logistikabyroo/louna_majandustalitus	warn
 https://www.politsei.ee/et/kontaktid/sisekontrollibyroo/pohja_sisekontrollitalitus	ok
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/ennetusbyroo	ok
 https://mkm.ee/kontakt	ok
@@ -509,7 +509,7 @@ https://pria.ee/teenistujad	ok
 https://www.politsei.ee/et/kontaktid/sisekontrollibyroo/louna_sisekontrollitalitus	ok
 https://keskkonnaamet.ee/kontakt	ok
 https://www.rescue.ee/et/kontaktid/paasteamet	ok
-https://www.kaitseinvesteeringud.ee/organisatsioon/kontaktid/	ok
+https://www.kaitseinvesteeringud.ee/organisatsioon/kontaktid/	warn
 https://www.politsei.ee/et/kontaktid/administratsioon/teabehaldusbyroo/tolketalitus/tolkegrupp_i	ok
 https://v-maarja.ee/kontakt	ok
 https://meremuuseum.ee/organisatsioonist/kontakt/	ok
@@ -792,7 +792,7 @@ https://www.politsei.ee/et/kontaktid/laane_prefektuur/kuressaare_politseijaoskon
 https://sonumitooja.ee/	ok
 https://eestiraadio.err.ee/vikerraadio	ok
 https://erso.ee/kontakt/	ok
-https://www.artun.ee/et/kontakt/	ok
+https://www.artun.ee/et/kontakt/	warn
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/menetlustalitus/uurimisgrupp_ii	ok
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/laane-harju_politseijaoskond/patrullitalitus/patrulligrupp_i	ok
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/piirivalvebyroo/piusa_kordon	ok
