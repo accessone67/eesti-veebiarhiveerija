@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-29T09:43:09Z",
+ "generated_at_utc": "2026-12-29T10:33:53Z",
  "kirjeldus": "Isikkooseisu suurus ajas (isikute arv arhiveeritud hetktõmmise hetkel). Avaldatakse ainult k-anonüümsuse läve ületavad arvud, ilma nimede ja ametikohtadeta.",
  "asutused": [
   {
@@ -30,6 +30,10 @@
     [
      "2026-12-24T11:20:36Z",
      41
+    ],
+    [
+     "2026-12-29T05:36:47Z",
+     44
     ]
    ]
   },
@@ -541,6 +545,10 @@
     [
      "2026-12-24T06:03:00Z",
      309
+    ],
+    [
+     "2026-12-29T02:51:22Z",
+     310
     ]
    ]
   },
@@ -1326,6 +1334,10 @@
     [
      "2026-12-24T13:36:01Z",
      35
+    ],
+    [
+     "2026-12-28T11:09:27Z",
+     36
     ]
    ]
   },
