@@ -59,6 +59,7 @@ echo "Leitud $total unikaalset URL-i."
 if [[ "$MIRROR_LIMIT" -gt 0 && "$total" -gt "$MIRROR_LIMIT" ]]; then
   urls=("${urls[@]:0:$MIRROR_LIMIT}")
   echo "Piiratud $MIRROR_LIMIT URL-ile."
+  total=${#urls[@]}
 fi
 if [[ "$total" -eq 0 ]]; then
   echo "URL-e pole – lõpetan."; exit 0
@@ -68,14 +69,35 @@ echo "Peegeldan archive.today-sse (delay ${MIRROR_DELAY}s, logi: $MIRROR_LOG)…
 : > "$MIRROR_LOG"
 
 i=0
+ok_count=0; captcha_count=0; err_count=0
+BODY_FILE="$(mktemp)"
+trap 'rm -f "${BODY_FILE}"' EXIT
 for url in "${urls[@]}"; do
   i=$((i+1))
   enc=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$url")
-  code=$(curl -s -L --proto '=https' --proto-redir '=https' -m 60 -o /dev/null -w "%{http_code}" "${SUBMIT}?url=${enc}" 2>/dev/null || echo "ERR")
-  echo "[$i/$total] $code  $url"
-  printf '%s\t%s\n' "$code" "$url" >> "$MIRROR_LOG"
+  code=$(curl -s -L --proto '=https' --proto-redir '=https' -m 60 -o "$BODY_FILE" -w "%{http_code}" "${SUBMIT}?url=${enc}" 2>/dev/null || echo "ERR")
+  # NB! archive.today vastab ka CAPTCHA/„One more step” lehele HTTP 200-ga –
+  # seega 200 EI tõenda, et koopia tekkis. Tuvastame CAPTCHA lehe sisu järgi
+  # (muidu loeksime blokeeringu valeks õnnestumiseks).
+  olek="viga"
+  if grep -qiE 'security check|captcha|one more step' "$BODY_FILE" 2>/dev/null; then
+    olek="captcha"
+  elif [[ "$code" =~ ^(2|3) ]]; then
+    olek="ok"
+  fi
+  case "$olek" in
+    ok) ok_count=$((ok_count + 1)) ;;
+    captcha) captcha_count=$((captcha_count + 1)) ;;
+    *) err_count=$((err_count + 1)) ;;
+  esac
+  echo "[$i/$total] $code $olek  $url"
+  printf '%s\t%s\t%s\n' "$code" "$url" "$olek" >> "$MIRROR_LOG"
   [[ "$i" -lt "$total" ]] && sleep "$MIRROR_DELAY"
 done
+echo "Tulemus: ok=${ok_count} captcha=${captcha_count} viga=${err_count} (kokku ${total})."
+if [[ "$ok_count" -eq 0 && "$captcha_count" -gt 0 ]]; then
+  echo "::warning::archive.today vastas CAPTCHA/kaitsetähega (${captcha_count}/${total}) – ükski peegeldus ei õnnestunud (tõenäoliselt runneri IP blokeeritud)."
+fi
 
 # Püsiv koondfail (exports/archive-today.tsv): URL-i kohta viimane katse.
 # Varasemad read säilivad, sama URL kirjutatakse üle (vt MIRROR_OUT).
@@ -103,12 +125,15 @@ with open(log, encoding="utf-8") as fh:
         if len(parts) < 2:
             continue
         code, url = parts[0], parts[1]
-        ok = "ok" if code[:1] in ("2", "3") else "viga"
-        rows[url] = [now, code, ok]
+        if len(parts) >= 3 and parts[2] in ("ok", "captcha", "viga"):
+            status = parts[2]
+        else:
+            status = "ok" if code[:1] in ("2", "3") else "viga"
+        rows[url] = [now, code, status]
 tmp = out + ".tmp"
 with open(tmp, "w", encoding="utf-8") as fh:
     fh.write("# url<TAB>viimane_katse_iso<TAB>http_kood<TAB>olek\n")
-    fh.write("# olek: ok (HTTP 2xx/3xx) | viga (muu kood voi ERR)\n")
+    fh.write("# olek: ok | captcha (archive.today kaitsetäht) | viga (muu kood voi ERR)\n")
     for url in sorted(rows):
         iso, code, status = rows[url]
         fh.write("%s\t%s\t%s\t%s\n" % (url, iso, code, status))

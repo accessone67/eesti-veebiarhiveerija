@@ -1,12 +1,12 @@
 # url<TAB>viimane_katse_iso<TAB>http_kood<TAB>olek
-# olek: ok (HTTP 2xx/3xx) | viga (muu kood voi ERR)
-https://president.ee/kontakt	2026-12-29T16:35:25Z	200	ok
-https://riigikantselei.ee/kontakt	2026-12-29T16:35:25Z	200	ok
-https://valitsus.ee/peaminister-ministrid/peaminister/peaministri-buroo	2026-12-29T16:35:25Z	200	ok
-https://www.oiguskantsler.ee/meist/ametkond	2026-12-29T16:35:25Z	200	ok
-https://www.riha.ee/	2026-12-29T16:35:25Z	200	ok
-https://www.riigikogu.ee/riigikogu/riigikogu-kantselei/kontaktid/	2026-12-29T16:35:25Z	200	ok
-https://www.riigikohus.ee/et/kontakt/kontaktid	2026-12-29T16:35:25Z	200	ok
-https://www.riigikontroll.ee/kontakt	2026-12-29T16:35:25Z	200	ok
-https://www.riigiteataja.ee/tagasiside	2026-12-29T16:35:25Z	200	ok
-https://www.valimised.ee/et/kontaktandmed	2026-12-29T16:35:25Z	200	ok
+# olek: ok | captcha (archive.today kaitsetäht) | viga (muu kood voi ERR)
+https://president.ee/kontakt	2026-12-29T16:35:25Z	200	captcha
+https://riigikantselei.ee/kontakt	2026-12-29T16:35:25Z	200	captcha
+https://valitsus.ee/peaminister-ministrid/peaminister/peaministri-buroo	2026-12-29T16:35:25Z	200	captcha
+https://www.oiguskantsler.ee/meist/ametkond	2026-12-29T16:35:25Z	200	captcha
+https://www.riha.ee/	2026-12-29T16:35:25Z	200	captcha
+https://www.riigikogu.ee/riigikogu/riigikogu-kantselei/kontaktid/	2026-12-29T16:35:25Z	200	captcha
+https://www.riigikohus.ee/et/kontakt/kontaktid	2026-12-29T16:35:25Z	200	captcha
+https://www.riigikontroll.ee/kontakt	2026-12-29T16:35:25Z	200	captcha
+https://www.riigiteataja.ee/tagasiside	2026-12-29T16:35:25Z	200	captcha
+https://www.valimised.ee/et/kontaktandmed	2026-12-29T16:35:25Z	200	captcha

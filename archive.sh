@@ -1973,7 +1973,7 @@ load_snapshot_verify() {
 # Kasutatakse STATUS.md „Kiirtööriistade" märkes (ei ole kriitiline – faili
 # puudumisel jäävad loendurid nulliks).
 load_archive_today() {
-  MIRROR_TOTAL=0; MIRROR_OK=0; MIRROR_FAIL=0; MIRROR_LAST=""
+  MIRROR_TOTAL=0; MIRROR_OK=0; MIRROR_FAIL=0; MIRROR_CAPTCHA=0; MIRROR_LAST=""
   [[ -f "${MIRROR_FILE}" ]] || return 0
   local line url iso code status rest
   while IFS=$'\t' read -r url iso code status rest; do
@@ -1983,6 +1983,7 @@ load_archive_today() {
       MIRROR_OK=$((MIRROR_OK + 1))
     else
       MIRROR_FAIL=$((MIRROR_FAIL + 1))
+      [[ "${status}" == "captcha" ]] && MIRROR_CAPTCHA=$((MIRROR_CAPTCHA + 1))
     fi
     if [[ -n "${iso}" ]] && { [[ -z "${MIRROR_LAST}" ]] || [[ "${iso}" > "${MIRROR_LAST}" ]]; }; then
       MIRROR_LAST="${iso}"
@@ -2102,7 +2103,9 @@ write_status() {
     echo "| 🔔 RSS/Atom teavitused | [Telli events.xml](${RAW_EXPORTS}/events.xml) |"
     if (( MIRROR_TOTAL > 0 )); then
       mirror_last_ts=$(date -u -d "${MIRROR_LAST}" +%s 2>/dev/null || echo 0)
-      echo "| 🪞 archive.today peegeldus | [archive-today.tsv](${RAW_EXPORTS}/archive-today.tsv) · viimane katse $(ee_time "${mirror_last_ts}") · ${MIRROR_OK}/${MIRROR_TOTAL} õnnestus |"
+      mirror_cap=""
+      (( MIRROR_CAPTCHA > 0 )) && mirror_cap=" · ${MIRROR_CAPTCHA} CAPTCHA"
+      echo "| 🪞 archive.today peegeldus | [archive-today.tsv](${RAW_EXPORTS}/archive-today.tsv) · viimane katse $(ee_time "${mirror_last_ts}") · ${MIRROR_OK}/${MIRROR_TOTAL} õnnestus${mirror_cap} |"
     else
       echo "| 🪞 archive.today peegeldus | [archive-today.tsv](${RAW_EXPORTS}/archive-today.tsv) · jooksu veel ei ole |"
     fi
@@ -2114,7 +2117,9 @@ write_status() {
     echo ""
     # archive.today peegelduse märge (valikuline lisaarhiiv archive.ph-s).
     if (( MIRROR_TOTAL > 0 )); then
-      echo "_🪞 **archive.today peegeldus** (valikuline lisaarhiiv archive.ph-s): viimane katse $(ee_time "${mirror_last_ts}") – ${MIRROR_OK}/${MIRROR_TOTAL} URL-i õnnestus, ${MIRROR_FAIL} ebaõnnestus. Üksikasjad: [archive-today.tsv](${RAW_EXPORTS}/archive-today.tsv)._"
+      mirror_cap_note=""
+      (( MIRROR_CAPTCHA > 0 )) && mirror_cap_note=" (neist ${MIRROR_CAPTCHA} blokeeris archive.today CAPTCHA/kaitsetäht – koopiat ei tekkinud)"
+      echo "_🪞 **archive.today peegeldus** (valikuline lisaarhiiv archive.ph-s): viimane katse $(ee_time "${mirror_last_ts}") – ${MIRROR_OK}/${MIRROR_TOTAL} URL-i õnnestus, ${MIRROR_FAIL} ebaõnnestus${mirror_cap_note}. Üksikasjad: [archive-today.tsv](${RAW_EXPORTS}/archive-today.tsv)._"
     else
       echo "_🪞 **archive.today peegeldus** (valikuline lisaarhiiv archive.ph-s): jooksu veel ei ole toimunud – vt [archive-today.tsv](${RAW_EXPORTS}/archive-today.tsv)._"
     fi

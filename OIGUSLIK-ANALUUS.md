@@ -281,8 +281,8 @@ ega kirjuta repositooriumisse lehe sisu; kui teenus ei vasta või küsib
 CAPTCHA-t, ei juhtu midagi.
 
 Peegelduse tulemus salvestatakse **koondfaili `exports/archive-today.tsv`**
-(URL, viimane katse ISO-ajaga, HTTP-kood ja olek `ok`/`viga`) – ainult need
-neli välja, ilma lehe sisu, pealkirja ega isikuandmeteta. Fail on väike
+(URL, viimane katse ISO-ajaga, HTTP-kood ja olek `ok`/`captcha`/`viga`) – ainult
+need neli välja, ilma lehe sisu, pealkirja ega isikuandmeteta. Fail on väike
 (üks rida URL-i kohta, varasemad read säilivad) ja `STATUS.md` kuvab selle
 põhjal lühikese märke (viimane katse, õnnestumiste arv).
 

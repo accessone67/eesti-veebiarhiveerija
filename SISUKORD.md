@@ -53,7 +53,7 @@ joosta.
 | `exports/monthly-digest.md` | Kuukokkuvõte (30 päeva). | `weekly_digest.py` | 1. kuupäev 06:41 UTC |
 | `exports/yearly-digest.md` | Aastakokkuvõte (365 päeva). | `weekly_digest.py` | 1. jaanuar 06:43 UTC |
 | [**exports/snapshots.csv**](exports/snapshots.csv) | Kõigi lehtede hetkeseis tabelina: olek, ajatemplid, Waybacki viited (ava/võrdle/ajalugu), õnnestumise % ja lehe struktuursed loendurid (`struktuur_read`, `struktuur_epost`, `struktuur_telefon`, `struktuur_link`, `struktuur_pilt`). | `archive.sh` | iga jooks |
-| [exports/archive-today.tsv](exports/archive-today.tsv) | archive.today peegelduse koondfail: URL-i kohta viimane katse (ISO aeg), HTTP-kood ja olek (ok/viga). | `mirror_archive_today.sh` | iga peegeldusjooksu järel |
+| [exports/archive-today.tsv](exports/archive-today.tsv) | archive.today peegelduse koondfail: URL-i kohta viimane katse (ISO aeg), HTTP-kood ja olek (`ok` / `captcha` / `viga`; archive.today vastab CAPTCHA-lehele HTTP 200-ga). | `mirror_archive_today.sh` | iga peegeldusjooksu järel |
 | [exports/events.xml](exports/events.xml) | Arhiivisündmused (ümbersuunamised, peatatud lingid, DNS), Atom-voog. | `archive.sh` | iga jooks |
 | [exports/status.json](exports/status.json) | Hetkeseis masinloetavalt: viimane jooks, järgmine kontroll (`next_check_eest`), koondarvud. | `archive.sh` | iga jooks |
 | `exports/summary.json` | Koondarvud (märgiste ja noscript-vaate jaoks). | `build_api.py` | iga jooks |

@@ -553,6 +553,15 @@ standardit.
 
 ### Parandatud
 
+- **archive.today peegeldus: CAPTCHA-loaga „200” loeti valeks õnnestumiseks.**
+  archive.today/archive.ph vastab kaitselehele (CAPTCHA, „One more step”) HTTP
+  200-ga – esimene peegeldusjooks (run 52564194633) märkis 10 URL-i „200 ok”,
+  kuigi ühtegi koopiat ei tekkinud (`/newest/<url>` → „No results”).
+  `mirror_archive_today.sh` salvestab nüüd vastuse keha ja liigitab: `ok` |
+  `captcha` | `viga`; kui kõik vastused on CAPTCHA, väljastab `::warning::`.
+  Koondfaili `exports/archive-today.tsv` 10 rida märgiti ümber `captcha`-ks
+  (`STATUS.md` kuvab „10 CAPTCHA“) ning edenemisnäidik näitab piiratud arvu
+  (`[i/10]`, mitte `[i/825]`).
 - **Vastavusaudit ja k-anonüümsuse reegli järgimine kõikjal (29.12.2026).**
   Kogu projekti läbivaatus leidis kolm kohta, kus avaldati alla k-anonüümsuse
   künnise jäävaid isikute arve, kuigi `OIGUSLIK-ANALUUS.md` seda keelas:

@@ -14,13 +14,23 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(REPO, "mirror_archive_today.sh")
 
 FAKE_CURL = """#!/usr/bin/env bash
-# Võlts-curl: viimane argument on URL; vasta sisu järgi.
+# Võlts-curl: viimane argument on URL; -o <fail> kirjutab keha, -w on kood.
+out=""; prev=""
+for a in "$@"; do
+  case "$prev" in
+    -o) out="$a" ;;
+  esac
+  prev="$a"
+done
 url="${@: -1}"
+code=500; body="OK"
 case "$url" in
-  *ok*)   printf '200' ;;
-  *fail*) printf '429' ;;
-  *)      printf '500' ;;
+  *captcha*) code=200; body="Please complete the security check to access" ;;
+  *ok*)      code=200 ;;
+  *fail*)    code=429 ;;
 esac
+if [[ -n "$out" && "$out" != "/dev/null" ]]; then printf '%s' "$body" > "$out"; fi
+printf '%s' "$code"
 """
 
 
@@ -88,11 +98,26 @@ class MirrorArchiveTodayTest(unittest.TestCase):
         self.assertIn("https://naide.ee/ok-1", rows)
         self.assertEqual(rows["https://vana.ee/leht"][1:], ["200", "ok"])
 
+    def test_captcha_body_is_not_success(self):
+        # archive.today vastab CAPTCHA-lehele HTTP 200-ga – seda EI tohi lugeda ok-ks.
+        proc, rows, _ = self._run("https://naide.ee/captcha-1\nhttps://naide.ee/ok-1\n")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(rows["https://naide.ee/captcha-1"][1:], ["200", "captcha"])
+        self.assertEqual(rows["https://naide.ee/ok-1"][1:], ["200", "ok"])
+        self.assertIn("captcha=1", proc.stdout)
+
+    def test_all_captcha_emits_warning(self):
+        proc, rows, _ = self._run("https://naide.ee/captcha-1\n")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("::warning::", proc.stdout)
+
     def test_limit_restricts_attempts(self):
         proc, rows, _ = self._run("https://naide.ee/ok-1\nhttps://naide.ee/ok-2\n",
                                   env_extra={"MIRROR_LIMIT": "1"})
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual(len(rows), 1)
+        # Edenemisnäidik peab näitama piiratud arvu (1/1), mitte kogu nimekirja
+        self.assertIn("[1/1]", proc.stdout)
 
     def test_empty_list_is_noop(self):
         proc, rows, _ = self._run("# ainult kommentaar\n\n")
