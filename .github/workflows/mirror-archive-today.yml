@@ -33,7 +33,7 @@ on:
         default: 'master.txt community.txt'
 
 permissions:
-  contents: read
+  contents: write        # koondfaili exports/archive-today.tsv commit'imine
 
 concurrency:
   group: mirror-archive-today
@@ -53,6 +53,28 @@ jobs:
           MIRROR_DELAY: ${{ inputs.delay || '30' }}
           LINKS_FILES: ${{ inputs.files }}
         run: bash mirror_archive_today.sh
+
+      - name: Commetti koondfail (exports/archive-today.tsv)
+        # Püsiv koondfail: URL-i kohta viimane katse (ISO aeg), HTTP-kood ja olek.
+        # Varasemad read säilivad – kaob ainult sama URL-i varasem kirje.
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [[ -f exports/archive-today.tsv ]] || { echo "Koondfaili ei tekkinud."; exit 1; }
+          git add -- exports/archive-today.tsv
+          if git diff --cached --quiet; then
+            echo "Koondfail ei muutunud – commit'i ei tehta."
+            exit 0
+          fi
+          git commit -m "chore: uuenda archive.today koondfaili [$(date -u +%Y-%m-%dT%H:%M:%SZ)]"
+          for i in 1 2 3; do
+            git fetch origin "${{ github.ref_name }}" --depth=20 || true
+            git rebase -X theirs "origin/${{ github.ref_name }}" || { git rebase --abort; exit 1; }
+            git push origin "HEAD:${{ github.ref_name }}" && exit 0
+          done
+          echo "::error::git push ebaõnnestus pärast 3 katset."
+          exit 1
 
       - name: Salvesta logi artefaktina
         if: always()

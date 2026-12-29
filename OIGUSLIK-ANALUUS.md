@@ -275,9 +275,16 @@ Kogu põhipipeline (arhiveerimine ja isikkooseisu tuvastus) teeb päringuid
 võrreldav tavalise brauseri lehe avamisega (ei salvesta ega töötle sisu; ei
 mööda `robots.txt`-ist ega ligipääsupiirangutest, sest päring on üks ja
 avaliku URL-i vastu). Sama kehtib valikulise `mirror_archive_today.sh` kohta:
-see saadab URL-i **käsitsi käivitatuna** kolmandale osapoolele (archive.today /
-archive.ph), ei ole põhipipeline'i osa ega kirjuta repositooriumisse lehe sisu;
-kui teenus ei vasta või küsib CAPTCHA-t, ei juhtu midagi.
+see saadab URL-i **käsitsi käivitatuna** (või nädalase piiratud cron'iga)
+kolmandale osapoolele (archive.today / archive.ph), ei ole põhipipeline'i osa
+ega kirjuta repositooriumisse lehe sisu; kui teenus ei vasta või küsib
+CAPTCHA-t, ei juhtu midagi.
+
+Peegelduse tulemus salvestatakse **koondfaili `exports/archive-today.tsv`**
+(URL, viimane katse ISO-ajaga, HTTP-kood ja olek `ok`/`viga`) – ainult need
+neli välja, ilma lehe sisu, pealkirja ega isikuandmeteta. Fail on väike
+(üks rida URL-i kohta, varasemad read säilivad) ja `STATUS.md` kuvab selle
+põhjal lühikese märke (viimane katse, õnnestumiste arv).
 
 ---
 
@@ -858,6 +865,7 @@ hinnangu vajadusel tuleb konsulteerida litsentseeritud õigusnõustajaga.
 | 29.12.2026 | **Automaatne vastavuskontroll**: `tests/test_compliance.py` kontrollib kõiki avaldatud artefakte igal push'il | ptk 8 p 13 |
 | 29.12.2026 | **Nädalakokkuvõtte Issue/Release keha**: suhtelised lingid absolutiseeritud (`absolutize_links`) – varem andis suhteline link Issue's 404 | ptk 3.7, 5.8 |
 | 29.12.2026 | **Aastakokkuvõte**: `weekly_digest.py` toetab nüüd ka aastaperioodi (`--days 365` → `exports/yearly-digest.md`, `digests/<akna alguse aasta>.md`), uus töövoog `yearly-digest.yml` (1. jaanuar, Issue) | ptk 3.7, 5.8 |
+| 29.12.2026 | **archive.today peegelduse koondfail**: `exports/archive-today.tsv` (URL, viimane katse, HTTP-kood, olek – ilma lehe sisuta), commititakse töövoost; `STATUS.md` kuvab märke | ptk 3.9 |
 
 Uue muudatuse lisandumisel tuleb lisada rida siia tabelisse **ja** uuendada
 vastavat peatükki, et dokument püsiks ajakohane (ptk 8 p 8).

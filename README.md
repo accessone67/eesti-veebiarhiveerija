@@ -197,6 +197,7 @@ käsitsi haldamist pole vaja.
 | 🔍 **Kuidas ise kontrollida** | [kontrolli.html](https://accessone67.github.io/eesti-veebiarhiveerija/kontrolli.html) · [verify_autorsus.sh](verify_autorsus.sh) |
 | 🌐 Domeenide DNS-seis | [dns-status.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/dns-status.json) |
 | 📈 Aegread (kasv, link rot, jooksud) | [trend.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/trend.json) |
+| 🪞 archive.today peegeldus | [archive-today.tsv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/archive-today.tsv) (URL, viimane katse, HTTP-kood, olek) |
 | ➕ Uue lehe soovitamise veebivorm | [Lisa uus veebileht](https://github.com/accessone67/eesti-veebiarhiveerija/issues/new?template=lisa-url.yml) |
 | 🌐 **Otsitav veebivaade** | [Ava veebileht](https://accessone67.github.io/eesti-veebiarhiveerija/) |
 
@@ -507,7 +508,7 @@ veel, et jooks ei tööta.
 | [`verify_snapshots.py`](verify_snapshots.py) | Kontrollib, kas tehtud Waybacki snapshotid on endiselt olemas; tulemus `state/snapshot-verify.tsv` → `STATUS.md` sektsioon „🚫 Waybackist kustutatud koopiad". Jookseb eraldi töövoo jobis **`verify-snapshots`** (best-effort, ei blokeeri arhiveerimist). |
 | [`roster_extract.py`](roster_extract.py) | Isikkooseisu sõrmejälje ekstraktor (`detect_isikkooseis.py` sõltuvus) – struktuur (`data-employee-name`, JSON, `/ametnik/` lingid), tabel, heuristika ja e-posti ankur. |
 | [`dedupe.sh`](dedupe.sh) | Duplikaatide kontroll ja eemaldamine. |
-| [`mirror_archive_today.sh`](mirror_archive_today.sh) | Valikuline best-effort peegeldus archive.today-sse (mitteametlik sisestuspunkt; käivitatav käsitsi või töövooga `mirror-archive-today.yml`). |
+| [`mirror_archive_today.sh`](mirror_archive_today.sh) | Valikuline best-effort peegeldus archive.today-sse (mitteametlik sisestuspunkt; käivitatav käsitsi või töövooga `mirror-archive-today.yml`). Tulemus: koondfail [`exports/archive-today.tsv`](exports/archive-today.tsv) (URL, aeg, HTTP-kood, olek). |
 | [`coverage_report.py`](coverage_report.py) | Katvuse aruanne: URL-id valdkondade/koondgruppide kaupa (`exports/coverage.json`) – käivitub automaatselt arhiveerimisjooksus. |
 | [`build_api.py`](build_api.py) | Ehitab avaliku andme-API: `exports/index.json`, `exports/asutused.json`, `exports/link-rot.json` – käivitub automaatselt arhiveerimisjooksus. |
 | [`weekly_digest.py`](weekly_digest.py) | Nädala/kuu/aasta kokkuvõte (`--days 7/30/365` → `exports/{weekly,monthly,yearly}-digest.md`), võrdlus eelmise perioodiga ja arhiiv `digests/<periood>.md` – `weekly-digest.yml` (Issue), `monthly-release.yml` (Release) ja `yearly-digest.yml` (Issue). |

@@ -53,6 +53,7 @@ joosta.
 | `exports/monthly-digest.md` | Kuukokkuvõte (30 päeva). | `weekly_digest.py` | 1. kuupäev 06:41 UTC |
 | `exports/yearly-digest.md` | Aastakokkuvõte (365 päeva). | `weekly_digest.py` | 1. jaanuar 06:43 UTC |
 | [**exports/snapshots.csv**](exports/snapshots.csv) | Kõigi lehtede hetkeseis tabelina: olek, ajatemplid, Waybacki viited (ava/võrdle/ajalugu), õnnestumise % ja lehe struktuursed loendurid (`struktuur_read`, `struktuur_epost`, `struktuur_telefon`, `struktuur_link`, `struktuur_pilt`). | `archive.sh` | iga jooks |
+| [exports/archive-today.tsv](exports/archive-today.tsv) | archive.today peegelduse koondfail: URL-i kohta viimane katse (ISO aeg), HTTP-kood ja olek (ok/viga). | `mirror_archive_today.sh` | iga peegeldusjooksu järel |
 | [exports/events.xml](exports/events.xml) | Arhiivisündmused (ümbersuunamised, peatatud lingid, DNS), Atom-voog. | `archive.sh` | iga jooks |
 | [exports/status.json](exports/status.json) | Hetkeseis masinloetavalt: viimane jooks, järgmine kontroll (`next_check_eest`), koondarvud. | `archive.sh` | iga jooks |
 | `exports/summary.json` | Koondarvud (märgiste ja noscript-vaate jaoks). | `build_api.py` | iga jooks |
@@ -131,6 +132,7 @@ autentimist ega API-võtit ei ole. Sama sisu on saadaval GitHub Pages'i alt:
 | [`exports/changes-by-day.json`](exports/changes-by-day.json) | Muudatuste arv päevade kaupa | [`schemas/changes-by-day.schema.json`](schemas/changes-by-day.schema.json) |
 | [`exports/snapshots.csv`](exports/snapshots.csv) | Kõigi lehtede hetkeseis | – |
 | [`exports/coverage.json`](exports/coverage.json) | Katvus valdkondade kaupa | [`schemas/coverage.schema.json`](schemas/coverage.schema.json) |
+| [`exports/archive-today.tsv`](exports/archive-today.tsv) | archive.today peegelduse koondfail (URL, aeg, HTTP-kood, olek) | – |
 
 Igas JSON-failis on väli `schema_version`; skeemidele vastavust kontrollib CI
 (`tests/test_schemas.py`). Veebivaates kuvatavate kirjete sisu (kirjeldused,
@@ -183,7 +185,7 @@ ei salvestata).
 | **SonarCloud** | [`sonarcloud.yml`](.github/workflows/sonarcloud.yml) | push (koodimuudatused) | Staatiline analüüs. |
 | **Wiki sünkroonimine** | [`wiki-sync.yml`](.github/workflows/wiki-sync.yml) | push `wiki/**` | Kopeerib `wiki/*.md` GitHub Wiki'sse. |
 | **PR-i URL-i kontroll** | [`pr-url-check.yml`](.github/workflows/pr-url-check.yml) | PR | Kontrollib uusi URL-e (vorming, duplikaadid). |
-| **archive.today peegeldamine** | [`mirror-archive-today.yml`](.github/workflows/mirror-archive-today.yml) | käsitsi (`workflow_dispatch`) + nädalane piiratud cron (laupäev 03:17, limit 10) | Peegeldab lehed archive.today'sse. |
+| **archive.today peegeldamine** | [`mirror-archive-today.yml`](.github/workflows/mirror-archive-today.yml) | käsitsi (`workflow_dispatch`) + nädalane piiratud cron (laupäev 03:17, limit 10) | Peegeldab lehed archive.today'sse (archive.ph) ja uuendab koondfaili `exports/archive-today.tsv` (commititakse). |
 | **Dependabot automaatne liitmine** | [`dependabot-auto-merge.yml`](.github/workflows/dependabot-auto-merge.yml) | Dependaboti PR-id | Automaatne liitmine. |
 
 Ajastus on **ankurdatud UTC-le**: iga leht teeb ühe eduka kontrolli ööpäevas,

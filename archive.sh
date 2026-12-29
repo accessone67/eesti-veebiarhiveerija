@@ -251,6 +251,10 @@ ARHIIV_DIR="${ARHIIV_DIR:-arhiiv}"
 # päringud) edasi lükata write_status'i ega commit'i. Siin hoitakse ainult selle
 # tulemuste vahemälu teed, mida write_status loeb.
 VERIFY_FILE="${VERIFY_FILE:-state/snapshot-verify.tsv}"  # kontrolli tulemuste vahemälu
+# archive.today peegelduse (mirror_archive_today.sh) püsiv koondfail: URL-i kohta
+# viimane katse (ISO aeg), HTTP-kood ja olek. STATUS.md kuvab selle põhjal lühikese
+# märke (viimane jooks, õnnestumiste arv) – vt load_archive_today.
+MIRROR_FILE="${MIRROR_FILE:-exports/archive-today.tsv}"
 # Ajakava tõeallikas. Cron .github/workflows/archive-snapshot.yml PEAB kattuma:
 #   minute = SCHEDULE_MINUTE_UTC, hour = SCHEDULE_HOURS_UTC
 # Minut EI ole teadlikult 0: GitHub dokumenteerib täistunni alguse GitHub Actionsi
@@ -1964,6 +1968,29 @@ load_snapshot_verify() {
   done < "${VERIFY_FILE}"
 }
 
+# Loe archive.today peegelduse koondfail (MIRROR_FILE): mitu URL-i on kunagi
+# peegeldatud, mitu õnnestus/ebaõnnestus ja millal toimus viimane katse.
+# Kasutatakse STATUS.md „Kiirtööriistade" märkes (ei ole kriitiline – faili
+# puudumisel jäävad loendurid nulliks).
+load_archive_today() {
+  MIRROR_TOTAL=0; MIRROR_OK=0; MIRROR_FAIL=0; MIRROR_LAST=""
+  [[ -f "${MIRROR_FILE}" ]] || return 0
+  local line url iso code status rest
+  while IFS=$'\t' read -r url iso code status rest; do
+    [[ -n "${url}" && "${url:0:1}" != "#" ]] || continue
+    MIRROR_TOTAL=$((MIRROR_TOTAL + 1))
+    if [[ "${status}" == "ok" ]]; then
+      MIRROR_OK=$((MIRROR_OK + 1))
+    else
+      MIRROR_FAIL=$((MIRROR_FAIL + 1))
+    fi
+    if [[ -n "${iso}" ]] && { [[ -z "${MIRROR_LAST}" ]] || [[ "${iso}" > "${MIRROR_LAST}" ]]; }; then
+      MIRROR_LAST="${iso}"
+    fi
+  done < "${MIRROR_FILE}"
+  return 0
+}
+
 # -----------------------------------------------------------------------------
 # STATUS.md aruanne – kogukonna- ja ajakirjandussõbralik, 11-osaline struktuur
 # -----------------------------------------------------------------------------
@@ -1977,7 +2004,7 @@ write_status() {
   local empty_group_seen
   local g grp grp_total grp_fresh ug child coh
   local -a CAT_LIST url_list render_urls xlabels bars
-  local zero_runs hist_days zero_min attn p low_pct low_a low_ok u2 cat_i legend slug part_file part_tmp fail_cnt
+  local zero_runs hist_days zero_min attn p low_pct low_a low_ok u2 cat_i legend slug part_file part_tmp fail_cnt mirror_last_ts
   local -a ARHIIV_FILES=()
   local -a low=()
   local -a vahe_taastus=() vahe_katkes=() vahe_uued=()
@@ -1997,6 +2024,9 @@ write_status() {
 
   # Laadi Waybackist kustutatud koopiad (verify_snapshots.py eelmine tulemus).
   load_snapshot_verify
+
+  # Laadi archive.today peegelduse koondfail (märke „Kiirtööriistade" tabelis).
+  load_archive_today
 
   # Eelmise aruande lehe-olekud („Viimase jooksu vahe” võrdluseks).
   load_status_prev
@@ -2070,11 +2100,24 @@ write_status() {
     echo "| 👥 Isikkooseisu muudatused | [Vaata ISIKKOOSEIS-MUUDATUSED.md](./ISIKKOOSEIS-MUUDATUSED.md) |"
     echo "| 🔔 Isikkooseisu RSS | [Telli roster-muudatused.xml](${RAW_EXPORTS}/roster-muudatused.xml) |"
     echo "| 🔔 RSS/Atom teavitused | [Telli events.xml](${RAW_EXPORTS}/events.xml) |"
+    if (( MIRROR_TOTAL > 0 )); then
+      mirror_last_ts=$(date -u -d "${MIRROR_LAST}" +%s 2>/dev/null || echo 0)
+      echo "| 🪞 archive.today peegeldus | [archive-today.tsv](${RAW_EXPORTS}/archive-today.tsv) · viimane katse $(ee_time "${mirror_last_ts}") · ${MIRROR_OK}/${MIRROR_TOTAL} õnnestus |"
+    else
+      echo "| 🪞 archive.today peegeldus | [archive-today.tsv](${RAW_EXPORTS}/archive-today.tsv) · jooksu veel ei ole |"
+    fi
     echo "| 🧾 Masinloetav register (JSON) | [roster-muudatused.json](${RAW_EXPORTS}/roster-muudatused.json) |"
     echo "| 📑 Muudatuste register (CSV) | [roster-muudatused.csv](${RAW_EXPORTS}/roster-muudatused.csv) |"
     echo "| 🖥️ Otsitav veebivaade | [Ava GitHub Pages](https://accessone67.github.io/eesti-veebiarhiveerija/) |"
     echo "| ➕ Uue lehe soovitamine | [Täida veebivorm](${ISSUE_URL}) |"
     echo "| 📖 Käsiraamat ajakirjanikele ja kogukonnale | [Ava Wiki](https://github.com/${REPO}/wiki) |"
+    echo ""
+    # archive.today peegelduse märge (valikuline lisaarhiiv archive.ph-s).
+    if (( MIRROR_TOTAL > 0 )); then
+      echo "_🪞 **archive.today peegeldus** (valikuline lisaarhiiv archive.ph-s): viimane katse $(ee_time "${mirror_last_ts}") – ${MIRROR_OK}/${MIRROR_TOTAL} URL-i õnnestus, ${MIRROR_FAIL} ebaõnnestus. Üksikasjad: [archive-today.tsv](${RAW_EXPORTS}/archive-today.tsv)._"
+    else
+      echo "_🪞 **archive.today peegeldus** (valikuline lisaarhiiv archive.ph-s): jooksu veel ei ole toimunud – vt [archive-today.tsv](${RAW_EXPORTS}/archive-today.tsv)._"
+    fi
     echo ""
 
     # ---------- 3. TIP kast + sisukord + GFM hoiatus ----------

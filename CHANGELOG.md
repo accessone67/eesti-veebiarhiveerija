@@ -10,6 +10,14 @@ standardit.
 
 ### Lisatud
 
+- **archive.today peegelduse koondfail ja märge STATUS.md-s.**
+  `mirror_archive_today.sh` uuendab nüüd püsivat koondfaili
+  `exports/archive-today.tsv` (URL, viimane katse ISO-ajaga, HTTP-kood, olek
+  `ok`/`viga`; varasemad read säilivad, sama URL kirjutatakse üle).
+  `mirror-archive-today.yml` commitib faili (permissions: contents: write) ja
+  `archive.sh`/`STATUS.md` kuvab „Kiirtööriistade“ tabelis rea
+  „🪞 archive.today peegeldus“ + lühikese märke (viimane katse, õnnestumiste
+  arv). Seega pole tulemus enam ainult Actionsi logis/artefaktis.
 - **Aastakokkuvõte.** `weekly_digest.py` toetab nüüd ka aastaperioodi
   (`--days 365`): pealkiri „Aasta kokkuvõte“, arhiivifail akna alguse aasta
   järgi (`digests/2026.md`), `exports/yearly-digest.md`. Uus töövoog

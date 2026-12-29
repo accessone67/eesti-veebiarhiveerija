@@ -16,7 +16,10 @@
 #   LINKS_FILES   – failid tühikuga eraldatult (vaikimisi: master.txt community.txt)
 #   MIRROR_LIMIT  – max URL-ide arv (0 = kõik)
 #   MIRROR_DELAY  – paus sekundites esituste vahel (vaikimisi 30)
-#   MIRROR_LOG    – logifail (vaikimisi: mirror_archive_today.log)
+#   MIRROR_LOG    – jooksulogi (vaikimisi: mirror_archive_today.log)
+#   MIRROR_OUT    – püsiv koondfail (vaikimisi: exports/archive-today.tsv) –
+#                   URL-i kohta viimane katse (ISO aeg), HTTP-kood ja olek;
+#                   varasemad read säilivad, sama URL kirjutatakse üle
 #
 # Nõuded: bash, curl, python3.
 # =============================================================================
@@ -26,6 +29,7 @@ LINKS_FILES="${LINKS_FILES:-master.txt community.txt}"
 MIRROR_LIMIT="${MIRROR_LIMIT:-0}"
 MIRROR_DELAY="${MIRROR_DELAY:-30}"
 MIRROR_LOG="${MIRROR_LOG:-mirror_archive_today.log}"
+MIRROR_OUT="${MIRROR_OUT:-exports/archive-today.tsv}"
 
 SUBMIT="https://archive.ph/submit/"
 
@@ -73,4 +77,44 @@ for url in "${urls[@]}"; do
   [[ "$i" -lt "$total" ]] && sleep "$MIRROR_DELAY"
 done
 
-echo "Valmis. Logi: $MIRROR_LOG"
+# Püsiv koondfail (exports/archive-today.tsv): URL-i kohta viimane katse.
+# Varasemad read säilivad, sama URL kirjutatakse üle (vt MIRROR_OUT).
+if [[ -f "$MIRROR_LOG" ]]; then
+  mkdir -p "$(dirname "$MIRROR_OUT")"
+  python3 - "$MIRROR_OUT" "$MIRROR_LOG" <<'PY'
+import os
+import sys
+from datetime import datetime, timezone
+
+out, log = sys.argv[1], sys.argv[2]
+now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+rows = {}
+if os.path.exists(out):
+    with open(out, encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 4:
+                rows[parts[0]] = parts[1:4]
+with open(log, encoding="utf-8") as fh:
+    for line in fh:
+        parts = line.rstrip("\n").split("\t")
+        if len(parts) < 2:
+            continue
+        code, url = parts[0], parts[1]
+        ok = "ok" if code[:1] in ("2", "3") else "viga"
+        rows[url] = [now, code, ok]
+tmp = out + ".tmp"
+with open(tmp, "w", encoding="utf-8") as fh:
+    fh.write("# url<TAB>viimane_katse_iso<TAB>http_kood<TAB>olek\n")
+    fh.write("# olek: ok (HTTP 2xx/3xx) | viga (muu kood voi ERR)\n")
+    for url in sorted(rows):
+        iso, code, status = rows[url]
+        fh.write("%s\t%s\t%s\t%s\n" % (url, iso, code, status))
+os.replace(tmp, out)
+print("Koondfail uuendatud: %s (%d URL-i)" % (out, len(rows)))
+PY
+fi
+
+echo "Valmis. Logi: $MIRROR_LOG · koondfail: $MIRROR_OUT"
