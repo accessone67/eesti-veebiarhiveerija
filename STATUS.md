@@ -2,7 +2,7 @@
 
 See leht näitab Eesti avaliku veebi automaatse arhiveerimise hetkeseisu. Iga lehekülje koopia salvestatakse Internet Archive'i Wayback Machine'i ja jääb kõigile tasuta, muutumatul kujul kättesaadavaks.
 
-![arhiivi seis](https://img.shields.io/badge/arhiivi%20seis-Osaline%20%E2%80%93%20ajapiirang-yellow) ![uuendatud EET/EEST](https://img.shields.io/badge/uuendatud%20EET%2FEEST-29.12.2026%2008%3A45%20EET-blue) ![arhiveeritud ok/kokku](https://img.shields.io/badge/arhiveeritud%20ok%20%2F%20kokku%20%28%25%29-651%2F662%20%2898%25%29-yellow) ![järgmine kontroll EET/EEST](https://img.shields.io/badge/j%C3%A4rgmine%20kontroll%20EET%2FEEST-29.12.2026%2011%3A41%20EET-lightgrey)
+![arhiivi seis](https://img.shields.io/badge/arhiivi%20seis-Katkestatud%20%E2%80%93%20kaitsel%C3%BCliti-red) ![uuendatud EET/EEST](https://img.shields.io/badge/uuendatud%20EET%2FEEST-29.12.2026%2011%3A59%20EET-blue) ![arhiveeritud ok/kokku](https://img.shields.io/badge/arhiveeritud%20ok%20%2F%20kokku%20%28%25%29-1%2F10%20%2810%25%29-yellow) ![järgmine kontroll EET/EEST](https://img.shields.io/badge/j%C3%A4rgmine%20kontroll%20EET%2FEEST-29.12.2026%2019%3A41%20EET-lightgrey) ![kustutatud koopiaid](https://img.shields.io/badge/Waybackist%20kustutatud%20koopiaid-2-red)
 
 <!-- ALGUS: ajakava hoiatus (haldab schedule-watchdog) -->
 <!-- LÕPP: ajakava hoiatus -->
@@ -10,10 +10,10 @@ See leht näitab Eesti avaliku veebi automaatse arhiveerimise hetkeseisu. Iga le
 | | |
 |---|---|
 | 📄 Jälgitavaid lehti | **825** |
-| 🟢 Värskelt salvestatud | **651** |
-| 🔴 Viimasel kontrollil ei vastanud | **10** |
-| ✅ Viimase jooksu õnnestumine | **98%** (651/662) |
-| 🕒 Seis | 29.12.2026 08:45 EET · jooks: Osaline – ajapiirang |
+| 🟢 Värskelt salvestatud | **1** |
+| 🔴 Viimasel kontrollil ei vastanud | **9** |
+| ✅ Viimase jooksu õnnestumine | **10%** (1/10) |
+| 🕒 Seis | 29.12.2026 11:59 EET · jooks: Katkestatud – kaitselüliti |
 
 ## Kiirtööriistad
 
@@ -44,23 +44,25 @@ See leht näitab Eesti avaliku veebi automaatse arhiveerimise hetkeseisu. Iga le
 8. [Kuidas arhiivi kasutada ja artiklis viidata](#kuidas-arhiivi-kasutada-ja-artiklis-viidata)
 9. [⚙️ Tehniline info ja arendajatele](#tehniline-info)
 
-_Veebivaade: [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) — otsitav ja filtreeritav. See fail on sama info masinloetaval kujul: [exports/status.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/status.json). Genereritud: `2026-12-29T06:45:36Z`_
+_Veebivaade: [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) — otsitav ja filtreeritav. See fail on sama info masinloetaval kujul: [exports/status.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/status.json). Genereritud: `2026-12-29T09:59:59Z`_
 
-> [!WARNING]
-> Mõni leht ei vastanud või jooks katkes enne lõppu. Kehtivad varasemad koopiad on endiselt allpool näha.
+> [!CAUTION]
+> Arhiveerimine vajab tähelepanu: autentimine aegus (HTTP 401) või kaitselüliti seiskas jooksu. Andmed uuenevad kohe, kui tingimused paranevad.
 
 <a id="tahelepanu"></a>
 
 ### 📌 Tähelepanu – mida tasub kohe vaadata
 
-- 🔴 **10** lehte ei vastanud viimasel kontrollil — [vaata loetelu](#ei-vastanud)
-- ⚠️ **10** jooksu viimase 30 päeva jooksul ebaõnnestus täielikult (0% õnnestumine) — vt [jooksude ajalugu](#arhiivi-ülevaade)
+- 🔴 **9** lehte ei vastanud viimasel kontrollil — [vaata loetelu](#ei-vastanud)
+- 🚫 **2** arhiveeritud koopiat ei leitud Wayback Machine'i indeksist — [vaata](#kustutatud-koopiad)
+- ⚠️ **9** jooksu viimase 30 päeva jooksul ebaõnnestus täielikult (0% õnnestumine) — vt [jooksude ajalugu](#arhiivi-ülevaade)
 - 👥 **7** lehel on tuvastatud isikkooseisu muutus — [vaata registrit](./ISIKKOOSEIS-MUUDATUSED.md)
 
 ## Viimased olulised muudatused
 
 | Aeg (Eesti) | Sündmus | Detail | Lingid |
 |---|---|---|---|
+| 29.12.2026 11:50 EET | Kaitselüliti seiskas jooksu | kaitselüliti seiskas jooksu (10 järjestikust taristuviga) | – |
 | 26.12.2026 20:09 EET | Autentimine taastus | autentimine toimib taas | – |
 | 26.12.2026 14:49 EET | Autentimine aegus (HTTP 401) | Internet Archive API võtmed aegunud (HTTP 401) | – |
 | 21.12.2026 09:05 EET | Ümbersuunamine muutus | **kbfi.ee/keaf/tootajad/** — https://kbfi.ee/keaf/tootajad/ -> https://www.kbfi.ee/keaf/tootajad/ | [Võrdle muudatusi](https://web.archive.org/web/changes/https://kbfi.ee/keaf/tootajad/) · [Ava koopia](https://web.archive.org/web/https://kbfi.ee/keaf/tootajad/) · [Kogu ajalugu](https://web.archive.org/web/*/https://kbfi.ee/keaf/tootajad/) |
@@ -86,7 +88,6 @@ _Eelmise aruandega võrreldes lehtede olek ei muutunud._
 | **Viljandimaa Omavalitsuste Liit** (<a href="https://vol.ee/kontakt/" target="_blank" rel="noopener noreferrer">vol.ee/kontakt/</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | [Ava eelmine koopia](https://web.archive.org/web/20261226210508/https://vol.ee/kontakt/) |
 | **Eesti Kunstiakadeemia** (<a href="https://artun.ee/et/kontakt/" target="_blank" rel="noopener noreferrer">artun.ee/et/kontakt/</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | [Ava eelmine koopia](https://web.archive.org/web/20261228050930/https://www.artun.ee/et/kontakt/) |
 | **SA Ida-Viru Keskhaigla** (<a href="https://ivkh.ee/" target="_blank" rel="noopener noreferrer">ivkh.ee/</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | – |
-| **Riigi Kaitseinvesteeringute Keskus** (<a href="https://kaitseinvesteeringud.ee/organisatsioon/kontaktid/" target="_blank" rel="noopener noreferrer">kaitseinvesteeringud.ee/organisatsioon/kontaktid/</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | [Ava eelmine koopia](https://web.archive.org/web/20261228035248/https://www.kaitseinvesteeringud.ee/organisatsioon/kontaktid/) |
 | **Keskkonnaministeeriumi Infotehnoloogiakeskus** (<a href="https://kemit.ee/kontakt" target="_blank" rel="noopener noreferrer">kemit.ee/kontakt</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | – |
 | **Eesti Rahvusraamatukogu** (<a href="https://rara.ee/kontakt/" target="_blank" rel="noopener noreferrer">rara.ee/kontakt/</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | [Ava eelmine koopia](https://web.archive.org/web/20261210092053/https://www.rara.ee/kontakt/) |
 | **Tallinna Linnavalitsus** (<a href="https://tallinn.ee/et/kontakt" target="_blank" rel="noopener noreferrer">tallinn.ee/et/kontakt</a>) | Veebiserver ei vastanud õigeaegselt (ajutine tõrge) | – |
@@ -108,25 +109,26 @@ _Eelmise aruandega võrreldes lehtede olek ei muutunud._
 
 | Jälgitavad lehed | Värskelt salvestatud | Ajutiselt tõrkunud | Ootel/surnud | Koopiaid eluea jooksul | 30 päeva töökindlus |
 |---|---|---|---|---|---|
-| 825 | 651 | 10 | 0 | 13315 | 94% |
+| 825 | 1 | 9 | 0 | 13316 | 94% |
 
-_Juba värske (selle jooksu jaoks vahele jäetud): 0 · veel ootel järgmistesse jooksudesse: 161._
+_Juba värske (selle jooksu jaoks vahele jäetud): 651 · veel ootel järgmistesse jooksudesse: 164._
 
 ```mermaid
 xychart-beta
     title "Õnnestumise % viimased kontrollid"
-    x-axis [26.12 08h, 26.12 18h, 26.12 20h, 26.12 23h, 27.12 08h, 27.12 15h, 27.12 18h, 27.12 19h, 27.12 23h, 28.12 08h, 28.12 13h, 28.12 19h, 28.12 22h, 29.12 08h]
+    x-axis [26.12 18h, 26.12 20h, 26.12 23h, 27.12 08h, 27.12 15h, 27.12 18h, 27.12 19h, 27.12 23h, 28.12 08h, 28.12 13h, 28.12 19h, 28.12 22h, 29.12 08h, 29.12 11h]
     y-axis "Õnnestumine %" 0 --> 100
-    bar [98, 90, 25, 38, 98, 95, 0, 0, 0, 98, 94, 0, 0, 98]
+    bar [90, 25, 38, 98, 95, 0, 0, 0, 98, 94, 0, 0, 98, 10]
 ```
 
 > [!WARNING]
-> **10** jooksu viimase 30 päeva jooksul lõpetas **0% õnnestumisega** – kõik katsed ebaõnnestusid. See ei tähenda, et lehed kadunud oleksid: põhjuseks on tavaliselt Internet Archive'i ajutine blokeering (rate-limit, Connection refused). Varasemad koopiad on endiselt allolevas tabelis olemas.
+> **9** jooksu viimase 30 päeva jooksul lõpetas **0% õnnestumisega** – kõik katsed ebaõnnestusid. See ei tähenda, et lehed kadunud oleksid: põhjuseks on tavaliselt Internet Archive'i ajutine blokeering (rate-limit, Connection refused). Varasemad koopiad on endiselt allolevas tabelis olemas.
 
 #### Viimased jooksud
 
 | Aeg (Eesti) | Olek | Õnnestumine | Õnnestunud / kokku | Kestus |
 |---|---|---:|---:|---:|
+| 29.12.2026 11:59 EET | Katkestatud – kaitselüliti | 10% | 1 / 10 | 16 min |
 | 29.12.2026 08:45 EET | Osaline – ajapiirang | 98% | 651 / 662 | 303 min |
 | 28.12.2026 22:35 EET | Täielik ⚠️ | 0% | 0 / 9 | 16 min |
 | 28.12.2026 19:56 EET | Täielik ⚠️ | 0% | 0 / 9 | 14 min |
@@ -136,7 +138,6 @@ xychart-beta
 | 27.12.2026 19:57 EET | Täielik ⚠️ | 0% | 0 / 8 | 15 min |
 | 27.12.2026 18:53 EET | Täielik ⚠️ | 0% | 0 / 8 | 16 min |
 | 27.12.2026 15:21 EET | Täielik | 95% | 168 / 176 | 94 min |
-| 27.12.2026 08:43 EET | Osaline – ajapiirang | 98% | 649 / 661 | 301 min |
 
 _⚠️ = jooks ebaõnnestus täielikult (0% õnnestumine) – tavaliselt Internet Archive'i ajutine blokeering._
 
@@ -146,15 +147,15 @@ Lehed, mille eluea õnnestumine on **alla 80%** (vähemalt 3 katset). Tasub käs
 
 | Leht | Õnnestumine | Õnnestunud / katsed | Lingid |
 |---|---|---|---|
-| **SA Ida-Viru Keskhaigla** (<a href="https://ivkh.ee/" target="_blank" rel="noopener noreferrer">ivkh.ee/</a>) | 0% | 0 / 67 | [Ajalugu](https://web.archive.org/web/*/https://www.ivkh.ee/) |
-| **Eesti Loodusmuuseum** (<a href="https://loodusmuuseum.ee/et/team" target="_blank" rel="noopener noreferrer">loodusmuuseum.ee/et/team</a>) | 0% | 0 / 69 | [Ajalugu](https://web.archive.org/web/*/https://loodusmuuseum.ee/et/team) |
-| **Keskkonnaministeeriumi Infotehnoloogiakeskus** (<a href="https://kemit.ee/kontakt" target="_blank" rel="noopener noreferrer">kemit.ee/kontakt</a>) | 0% | 0 / 69 | [Ajalugu](https://web.archive.org/web/*/https://www.kemit.ee/kontakt) |
-| **Tallinna Linnavalitsus** (<a href="https://tallinn.ee/et/kontakt" target="_blank" rel="noopener noreferrer">tallinn.ee/et/kontakt</a>) | 0% | 0 / 69 | [Ajalugu](https://web.archive.org/web/*/https://www.tallinn.ee/et/kontakt) |
+| **SA Ida-Viru Keskhaigla** (<a href="https://ivkh.ee/" target="_blank" rel="noopener noreferrer">ivkh.ee/</a>) | 0% | 0 / 68 | [Ajalugu](https://web.archive.org/web/*/https://www.ivkh.ee/) |
+| **Eesti Loodusmuuseum** (<a href="https://loodusmuuseum.ee/et/team" target="_blank" rel="noopener noreferrer">loodusmuuseum.ee/et/team</a>) | 0% | 0 / 70 | [Ajalugu](https://web.archive.org/web/*/https://loodusmuuseum.ee/et/team) |
+| **Keskkonnaministeeriumi Infotehnoloogiakeskus** (<a href="https://kemit.ee/kontakt" target="_blank" rel="noopener noreferrer">kemit.ee/kontakt</a>) | 0% | 0 / 70 | [Ajalugu](https://web.archive.org/web/*/https://www.kemit.ee/kontakt) |
+| **Tallinna Linnavalitsus** (<a href="https://tallinn.ee/et/kontakt" target="_blank" rel="noopener noreferrer">tallinn.ee/et/kontakt</a>) | 0% | 0 / 70 | [Ajalugu](https://web.archive.org/web/*/https://www.tallinn.ee/et/kontakt) |
 | **TV3** (<a href="https://tv3.ee/" target="_blank" rel="noopener noreferrer">tv3.ee/</a>) | 1% | 1 / 54 | [Ajalugu](https://web.archive.org/web/*/https://www.tv3.ee/) |
-| **Viljandimaa Omavalitsuste Liit** (<a href="https://vol.ee/kontakt/" target="_blank" rel="noopener noreferrer">vol.ee/kontakt/</a>) | 1% | 1 / 66 | [Ajalugu](https://web.archive.org/web/*/https://vol.ee/kontakt/) |
-| **Kaubandus-Tööstuskoda** (<a href="https://kpkoda.ee/koda/koik-kontaktid/" target="_blank" rel="noopener noreferrer">kpkoda.ee/koda/koik-kontaktid/</a>) | 1% | 1 / 69 | [Ajalugu](https://web.archive.org/web/*/https://kpkoda.ee/koda/koik-kontaktid/) |
-| **Eesti Rahvusraamatukogu** (<a href="https://rara.ee/kontakt/" target="_blank" rel="noopener noreferrer">rara.ee/kontakt/</a>) | 1% | 1 / 69 | [Ajalugu](https://web.archive.org/web/*/https://www.rara.ee/kontakt/) |
-| **Mustvee Vallavalitsus** (<a href="https://mustvee.ee/kontaktid/" target="_blank" rel="noopener noreferrer">mustvee.ee/kontaktid/</a>) | 3% | 2 / 66 | [Ajalugu](https://web.archive.org/web/*/https://mustvee.ee/kontaktid/) |
+| **Viljandimaa Omavalitsuste Liit** (<a href="https://vol.ee/kontakt/" target="_blank" rel="noopener noreferrer">vol.ee/kontakt/</a>) | 1% | 1 / 67 | [Ajalugu](https://web.archive.org/web/*/https://vol.ee/kontakt/) |
+| **Kaubandus-Tööstuskoda** (<a href="https://kpkoda.ee/koda/koik-kontaktid/" target="_blank" rel="noopener noreferrer">kpkoda.ee/koda/koik-kontaktid/</a>) | 1% | 1 / 70 | [Ajalugu](https://web.archive.org/web/*/https://kpkoda.ee/koda/koik-kontaktid/) |
+| **Eesti Rahvusraamatukogu** (<a href="https://rara.ee/kontakt/" target="_blank" rel="noopener noreferrer">rara.ee/kontakt/</a>) | 1% | 1 / 70 | [Ajalugu](https://web.archive.org/web/*/https://www.rara.ee/kontakt/) |
+| **Mustvee Vallavalitsus** (<a href="https://mustvee.ee/kontaktid/" target="_blank" rel="noopener noreferrer">mustvee.ee/kontaktid/</a>) | 2% | 2 / 67 | [Ajalugu](https://web.archive.org/web/*/https://mustvee.ee/kontaktid/) |
 
 <a id="kustutatud-koopiad"></a>
 
@@ -162,7 +163,10 @@ Lehed, mille eluea õnnestumine on **alla 80%** (vähemalt 3 katset). Tasub käs
 
 Kontrollitakse, kas iga lehe viimane arhiveeritud koopia on Internet Archive'i Wayback Machine'is endiselt olemas (ei ole sealt kustutatud ega eemaldatud). Allpool on koopiad, mida indeksist enam ei leitud.
 
-_Kustutatud koopiaid ei tuvastatud – kõik kontrollitud snapshotid on Wayback Machine'is endiselt olemas._
+| Leht | Eeldatav koopia (Wayback) | Kontrollitud (UTC) |
+|---|---|---|
+| **Eesti Kunstiakadeemia** (<a href="https://artun.ee/et/kontakt/" target="_blank" rel="noopener noreferrer">artun.ee/et/kontakt/</a>) | [20261228050930](https://web.archive.org/web/20261228050930/https://www.artun.ee/et/kontakt/) | 2026-12-29T06:46:40Z |
+| **Riigi Kaitseinvesteeringute Keskus** (<a href="https://kaitseinvesteeringud.ee/organisatsioon/kontaktid/" target="_blank" rel="noopener noreferrer">kaitseinvesteeringud.ee/organisatsioon/kontaktid/</a>) | [20261228035248](https://web.archive.org/web/20261228035248/https://www.kaitseinvesteeringud.ee/organisatsioon/kontaktid/) | 2026-12-29T06:46:40Z |
 
 ## Kogu arhiiv valdkondade kaupa
 
@@ -172,7 +176,7 @@ Täielik lehtede nimekiri on **eraldi failides** (üks fail valdkonna kohta), et
 
 | Valdkond | Lehti | 🟢 Värske | 🔴 Tõrge | Täielik nimekiri |
 |---|---:|---:|---:|---|
-| Eesti avalik veeb | 825 | 813 | 10 | [eesti-avalik-veeb.md](arhiiv/eesti-avalik-veeb.md) |
+| Eesti avalik veeb | 825 | 814 | 9 | [eesti-avalik-veeb.md](arhiiv/eesti-avalik-veeb.md) |
 
 ## Lisavaated uurimistööks
 
@@ -212,7 +216,7 @@ Link rot'i arhiiv: lehed, mis on korduvate tõrgete tõttu ajutiselt peatatud. V
 
 **Valmis viitelause (koosta kohe praeguste numbritega):**
 
-  > „Eesti veebiarhiveerija seisuga 29.12.2026 08:45 EET: jälgitavaid lehti 825, viimase jooksu õnnestumine 98% (651/662). Koopiad: Internet Archive'i Wayback Machine.“
+  > „Eesti veebiarhiveerija seisuga 29.12.2026 11:59 EET: jälgitavaid lehti 825, viimase jooksu õnnestumine 10% (1/10). Koopiad: Internet Archive'i Wayback Machine.“
 
 **Sõnastik:**
 
@@ -236,13 +240,13 @@ Link rot'i arhiiv: lehed, mis on korduvate tõrgete tõttu ajutiselt peatatud. V
 
 | Olek | Väärtus |
 |---|---|
-| Jooksu olek | Osaline – ajapiirang |
-| Kestus | 18215s (18215 / 18000s ehk ~101% 5 h eelarvest) |
-| Keskmine kiirus | ~27s lehe kohta |
+| Jooksu olek | Katkestatud – kaitselüliti |
+| Kestus | 960s (960 / 18000s ehk ~5% 5 h eelarvest) |
+| Keskmine kiirus | ~96s lehe kohta |
 | Hinnanguline mahutavus | ~514 URL-i jooksu kohta (DELAY 25s + ~10s/leht) |
 | Autentimine | JAH (autenditud) |
-| Jooksu logi | [Vaata GitHub Actions'i logi](https://github.com/accessone67/eesti-veebiarhiveerija/actions/runs/52427054621) |
-| Versioon | [`0f7bf84`](https://github.com/accessone67/eesti-veebiarhiveerija/commit/0f7bf8475e5effa1f4136bcd56ae0134a38b51da) |
+| Jooksu logi | [Vaata GitHub Actions'i logi](https://github.com/accessone67/eesti-veebiarhiveerija/actions/runs/52493381629) |
+| Versioon | [`2cdb31e`](https://github.com/accessone67/eesti-veebiarhiveerija/commit/2cdb31e6eacda6c89252e1560c13c3e0628caf3b) |
 | Masinloetav seis | [exports/status.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/status.json) |
 | Linkide failid | master.txt community.txt |
 | Ajakava | 01:41 ja 09:41 ja 17:41 UTC, Eestis 03:41 ja 11:41 ja 19:41 EET |
@@ -257,11 +261,11 @@ Link rot'i arhiiv: lehed, mis on korduvate tõrgete tõttu ajutiselt peatatud. V
 
 | Kuu | Jookse | Snapshotte | Keskmine õnnestumine % | Kestus kokku (s) |
 |---|---|---|---|---|
-| 2026-12 | 53 | 13315 | 63% | 543631 |
+| 2026-12 | 54 | 13316 | 62% | 544591 |
 
 </details>
 
 <sub>🟢 värskelt salvestatud · 🟡 eelmine kehtiv koopia · ⏳ järjekorras · 🔴 ajutine tõrge · ↪️ leht on ümber suunatud · Õnnestumine = õnnestunud arhiveerimiskatsed / katsed (%). Kõik koopiad on tasuta ja avalikult kättesaadavad Internet Archive'i Wayback Machine'is.</sub>
 
 ---
-_Aruanne genereeritakse automaatselt iga jooksu järel (GitHub Actions, 01:41 ja 09:41 ja 17:41 UTC ehk 03:41 ja 11:41 ja 19:41 EET). Viimane jooks: 29.12.2026 08:45 EET (2026-12-29T06:45:09Z UTC)._
+_Aruanne genereeritakse automaatselt iga jooksu järel (GitHub Actions, 01:41 ja 09:41 ja 17:41 UTC ehk 03:41 ja 11:41 ja 19:41 EET). Viimane jooks: 29.12.2026 11:59 EET (2026-12-29T09:59:32Z UTC)._
