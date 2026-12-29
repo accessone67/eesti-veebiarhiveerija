@@ -70,6 +70,24 @@ class PagesWorkflowTest(unittest.TestCase):
         self.assertIn("exports/changes-by-day.json", self.text)
 
 
+class DeadLinksAlertWorkflowTest(unittest.TestCase):
+    """`wayback-blocked` loendur peab jätma välja päeva lõpu jääkkordused."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = _read_workflow("dead-links-alert.yml")
+
+    def test_zero_run_counter_requires_meaningful_attempts(self):
+        # Ilma künniseta loeti 0/8 jääkkordused (8 URL-i 825-st) Waybacki
+        # blokeeringuks → vale Issue (vt Issue #9).
+        self.assertIn("zero_min", self.text)
+        self.assertIn("zero_min < 25", self.text)
+        self.assertIn('$5+0 >= min', self.text)
+
+    def test_zero_run_counter_has_time_window(self):
+        self.assertIn("cutoff", self.text)
+
+
 class ArchiveScriptDefaultsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

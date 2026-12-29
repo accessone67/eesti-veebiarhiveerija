@@ -250,6 +250,21 @@ class EeTimeTest(ArchiveFnTest):
         self.assertRegex(r.stdout, r"^01\.01\.2026 02:00")
 
 
+class ZeroRunMinTotalTest(ArchiveFnTest):
+    """0% õnnestumisega jooksu tuvastamise künnis (vt Issue #9 valehäire)."""
+
+    def test_uses_tenth_of_list(self):
+        self.assertEqual(self.run_fn('zero_run_min_total 825').stdout, "82")
+
+    def test_floor_is_25(self):
+        self.assertEqual(self.run_fn('zero_run_min_total 100').stdout, "25")
+        self.assertEqual(self.run_fn('zero_run_min_total 0').stdout, "25")
+        self.assertEqual(self.run_fn('zero_run_min_total ""').stdout, "25")
+
+    def test_non_numeric_input(self):
+        self.assertEqual(self.run_fn('zero_run_min_total "abc"').stdout, "25")
+
+
 class AuthStateTest(ArchiveFnTest):
     def test_expired(self):
         r = self.run_fn(

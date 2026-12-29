@@ -109,6 +109,26 @@ class AgeTest(unittest.TestCase):
         vals = self._run_age()
         self.assertEqual(vals["last_conclusion"], "failure")
 
+    def test_missing_runs_json_is_an_error(self):
+        # RUNS_JSON on kohustuslik: varem oli vaikeväärtuseks /tmp/runs.json
+        # (SonarCloud S5443 – kõigile kirjutatav kataloog).
+        e = dict(os.environ)
+        e.update({"GRACE_MINUTES": "120", "DATA_STALE_HOURS": "30"})
+        e.pop("RUNS_JSON", None)
+        buf = io.StringIO()
+        err = io.StringIO()
+        old = dict(os.environ)
+        try:
+            os.environ.clear()
+            os.environ.update(e)
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(err):
+                rc = watchdog.cmd_age()
+        finally:
+            os.environ.clear()
+            os.environ.update(old)
+        self.assertEqual(rc, 1)
+        self.assertIn("RUNS_JSON", err.getvalue())
+
 
 class BannerTest(unittest.TestCase):
     def setUp(self):

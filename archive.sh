@@ -608,6 +608,19 @@ is_fresh() {
   (( $(date -u +%s) - last_unix < FRESH_WINDOW ))
 }
 
+# Väikseim katsearv, millega 0% õnnestumisega jooks loetakse tõrkejooksuks
+# (Wayback blokeering). Päeva lõpus jääb järjekorda vaid üksikud kangekaelsed
+# lehed (nt 8 URL-i 825-st) – nende 0/8 on ootuspärane jääkkordus, mitte
+# blokeering. Sama reegel kehtib weekly_digest.py-s ja dead-links-alert.yml-is.
+zero_run_min_total() {
+  local watched="${1:-0}" m
+  [[ "${watched}" =~ ^[0-9]+$ ]] || watched=0
+  m=$(( watched / 10 ))
+  (( m < 25 )) && m=25
+  printf '%s' "${m}"
+  return 0
+}
+
 # Sündmuse tüübi inimloetav nimetus.
 event_human() {
   case "$1" in
@@ -1964,7 +1977,7 @@ write_status() {
   local empty_group_seen
   local g grp grp_total grp_fresh ug child coh
   local -a CAT_LIST url_list render_urls xlabels bars
-  local zero_runs hist_days attn p low_pct low_a low_ok u2 cat_i legend slug part_file part_tmp fail_cnt
+  local zero_runs hist_days zero_min attn p low_pct low_a low_ok u2 cat_i legend slug part_file part_tmp fail_cnt
   local -a ARHIIV_FILES=()
   local -a low=()
   local -a vahe_taastus=() vahe_katkes=() vahe_uued=()
@@ -2103,11 +2116,21 @@ write_status() {
     # ---------- 3b. Tähelepanu koondvaade ----------
     # Lugeja näeb kohe, kas midagi on katki, ilma et peaks tuhandeid ridu
     # läbi kerima. Kõik loendurid on siinkohal juba laetud.
-    zero_runs=0; hist_days=30
+    #
+    # "Täielikult ebaõnnestunud jooks" (tõrkejooks) = jooks, kus kõik katsed
+    # ebaõnnestusid JA mida tasuski üritada: katseid pidi olema arvestatav
+    # hulk (vähemalt 10% aktiivsest nimekirjast, kuid mitte alla 25).
+    # Päeva lõpus jääb järjekorda vaid üksikud kangekaelsed lehed (nt 8 URL-i
+    # 825-st): nende 0/8 on ootuspärane jääkkordus, mitte Waybacki blokeering.
+    hist_days=30
+    zero_min=$(zero_run_min_total "${TOTAL_ACTIVE}")
+    zero_runs=0
     for h in "${HISTORY_ROWS[@]}"; do
-      IFS=$'\t' read -r _ _ _ sc tot _ _ <<< "${h}"
+      IFS=$'\t' read -r h_iso _ _ sc tot _ _ <<< "${h}"
       [[ "${sc}" =~ ^[0-9]+$ && "${tot}" =~ ^[0-9]+$ ]] || continue
-      (( tot > 0 && sc == 0 )) && zero_runs=$((zero_runs+1))
+      h_ts=$(date -u -d "${h_iso}" +%s 2>/dev/null || echo 0)
+      (( h_ts > 0 && now_unix - h_ts <= hist_days * 86400 )) || continue
+      (( tot >= zero_min && sc == 0 )) && zero_runs=$((zero_runs+1))
     done
 
     echo '<a id="tahelepanu"></a>'

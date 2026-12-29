@@ -27,7 +27,10 @@ DEFAULT_SIZE_LIMIT = 500 * 1024          # 500 KB (GitHubi piir ~512 KB)
 ISO_UTC_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 ANCHOR_ID_RE = re.compile(r'<a\s+(?:id|name)="([^"]+)"')
-HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
+# NB! `\s+(.*)$` põhjustas SonarCloudi S8786 (superlineaarne tagasipöördumine):
+# `\s+` ja `(.*)` võivad mõlemad tühikuid neelata. `(\S.*)$` teeb jaotuse
+# üheselt määratuks (pealkirja tekst algab mitte-tühikuga).
+HEADING_RE = re.compile(r"^(#{1,6})\s+(\S.*)$")
 CODE_FENCE_RE = re.compile(r"^```")
 
 

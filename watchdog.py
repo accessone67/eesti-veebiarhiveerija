@@ -10,7 +10,9 @@ Kasutus (schedule-watchdog.yml):
     python3 watchdog.py banner  # STATUS.md hoiatusriba uuendus (env: STALE, AGE_HOURS, ...)
 
 `age` loeb:
-    RUNS_JSON          – `gh run list --json ...` väljund (vaikimisi /tmp/runs.json)
+    RUNS_JSON          – `gh run list --json ...` väljund (KOHUSTUSLIK; vt schedule-watchdog.yml,
+                         mis kirjutab selle runneri privaatsesse $RUNNER_TEMP kataloogi –
+                         mitte /tmp, mis on kõigile kirjutatav, SonarCloud S5443)
     GRACE_MINUTES      – armuaeg minutites
     DATA_STALE_HOURS   – andmete vanuse künnis tundides
     state/archive-history.tsv         – viimane edukas lõpetamine
@@ -48,7 +50,16 @@ def cmd_age() -> int:
             return None
 
 
-    with open(os.environ.get("RUNS_JSON", "/tmp/runs.json"), encoding="utf-8") as fh:
+    # NB! Varem oli siin vaikeväärtus "/tmp/runs.json" – see on turvarisk
+    # (SonarCloud S5443: kõigile kirjutatav kataloog, kuhu ründaja saab
+    # faili ette panna). Nüüd on RUNS_JSON kohustuslik ja selle annab ette
+    # töövoog, kirjutades privaatsesse $RUNNER_TEMP kataloogi.
+    runs_json = os.environ.get("RUNS_JSON", "").strip()
+    if not runs_json:
+        print("Viga: RUNS_JSON keskkonnamuutuja on määramata (vt schedule-watchdog.yml).",
+              file=sys.stderr)
+        return 1
+    with open(runs_json, encoding="utf-8") as fh:
         runs = json.load(fh)
     created = [t for t in (parse(r.get("createdAt")) for r in runs) if t]
     active = [r for r in runs if r.get("status") in active_states]

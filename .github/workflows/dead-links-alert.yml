@@ -64,9 +64,21 @@ jobs:
         run: |
           set -euo pipefail
 
-          zero="$(awk -F'\t' '!/^#/ && NF>=6 { if ($5+0 > 0 && $4+0 == 0) n++ } END { print n+0 }' state/archive-history.tsv 2>/dev/null || echo 0)"
+          # "Tõrkejooks" = jooks, kus kõik katsed ebaõnnestusid JA mida tasuski
+          # üritada (katseid vähemalt 10% nimekirjast, kuid mitte alla 25). Päeva
+          # lõpus jääb järjekorda vaid üksikud kangekaelsed lehed (nt 8 URL-i
+          # 825-st) – nende 0/8 on ootuspärane jääkkordus, mitte blokeering.
+          # Ilma selle künniseta täituks loendur igal õhtul valehäiretega.
+          watched="$(cat master.txt community.txt 2>/dev/null | grep -cvE '^[[:space:]]*(#|$)' || true)"
+          [[ "${watched}" =~ ^[0-9]+$ ]] || watched=0
+          zero_min=$(( watched / 10 )); (( zero_min < 25 )) && zero_min=25
+          cutoff="$(date -u -d '30 days ago' +%Y-%m-%dT%H:%M:%SZ)"
+
+          zero="$(awk -F'\t' -v min="${zero_min}" -v cutoff="${cutoff}" \
+            '!/^#/ && NF>=6 { if ($1 >= cutoff && $5+0 >= min && $4+0 == 0) n++ } END { print n+0 }' \
+            state/archive-history.tsv 2>/dev/null || echo 0)"
           [[ "${zero}" =~ ^[0-9]+$ ]] || zero=0
-          echo "0% õnnestumisega jookse: ${zero} (künnis: ${THRESHOLD})"
+          echo "0% õnnestumisega jookse: ${zero} (künnis: ${THRESHOLD}; min katseid: ${zero_min})"
 
           gh label create wayback-blocked \
             --description "Arhiveerimisjooksud ebaõnnestusid täielikult (tõenäoliselt Wayback blokeeris)" \

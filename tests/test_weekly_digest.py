@@ -54,7 +54,7 @@ class CollectTest(unittest.TestCase):
     def test_runs_window_and_averages(self):
         runs = [
             {"iso": (NOW - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), "success": 90, "total": 100, "pct": 90},
-            {"iso": (NOW - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ"), "success": 0, "total": 18, "pct": 0},
+            {"iso": (NOW - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ"), "success": 0, "total": 200, "pct": 0},
             {"iso": (NOW - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ"), "success": 10, "total": 10, "pct": 100},
         ]
         agg = weekly_digest.collect({}, {}, runs, [], NOW, 7)
@@ -68,9 +68,22 @@ class CollectTest(unittest.TestCase):
 
     def test_zero_run_is_flagged(self):
         runs = [{"iso": (NOW - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                 "success": 0, "total": 18, "pct": 0}]
+                 "success": 0, "total": 200, "pct": 0}]
         agg = weekly_digest.collect({}, {}, runs, [], NOW, 7)
         self.assertEqual(agg["runs_zero"], 1)
+
+    def test_leftover_retry_is_not_a_zero_run(self):
+        # Päeva lõpu jääkkordus (nt 8 URL-i 825-st) annab 0/8, kuid see ei ole
+        # Waybacki blokeeringuna loetav tõrkejooks.
+        runs = [{"iso": (NOW - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                 "success": 0, "total": 8, "pct": 0}]
+        agg = weekly_digest.collect({}, {"watched_urls": 825}, runs, [], NOW, 7)
+        self.assertEqual(agg["runs_zero"], 0)
+        self.assertEqual(agg["runs"], 1)
+
+    def test_zero_run_min_total_threshold(self):
+        self.assertEqual(weekly_digest.zero_run_min_total(825), 82)
+        self.assertEqual(weekly_digest.zero_run_min_total(0), 25)
 
 
 class RenderTest(unittest.TestCase):

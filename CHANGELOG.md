@@ -538,6 +538,29 @@ standardit.
 
 ### Parandatud
 
+- **Vale „0% õnnestumisega jooks” hoiatus (Issue #9).** Tõrkejooksu loendurid
+  (`archive.sh` `Tähelepanu`, `dead-links-alert.yml` `wayback-blocked` Issue,
+  `weekly_digest.py`) lugesid iga jooksu, kus `success = 0`, tõrkejooksuks.
+  Päeva lõpus jääb järjekorda aga vaid üksikud kangekaelsed lehed (nt 8 URL-i
+  825-st): nende 0/8 on ootuspärane jääkkordus ja täitis loenduri valehäiretega
+  (12-16…12-19 ja 12-27 0/8 jooksud → „7/9 arhiveerimisjooksu ebaõnnestus
+  täielikult”). Nüüd loetakse tõrkejooksuks ainult jooks, mis katab arvestatava
+  osa nimekirjast (`zero_run_min_total`: ≥ 10% nimekirjast, kuid mitte alla 25
+  katse) ja on viimase 30 päeva sees. `archive.sh` sai testitava abifunktsiooni
+  `zero_run_min_total`; `weekly_digest.py` sama künnise ja uue testimise.
+- **Isikkooseisu tuvastuse valehäire väikese valimiga.** `detect_isikkooseis.py`
+  `_emit_health_warnings` hoiatas „ebaõnnestus suur osa lehtedest (2/2 tõrkus)”,
+  kui päeva lõpus jäi järele vaid 2 lehte (754 oli juba kontrollitud). Lisatud
+  `HEALTH_MIN_SAMPLE = 10` – alla selle ei ole valim informatiivne.
+- **SonarCloud S5443 (avalikult kirjutatav kataloog).** `watchdog.py` luges
+  `gh run list` väljundi vaikimisi `/tmp/runs.json`-ist (maailma kirjutatav
+  kataloog, ründaja saab faili ette panna). `RUNS_JSON` on nüüd kohustuslik ja
+  `schedule-watchdog.yml` kirjutab selle runneri privaatsesse `$RUNNER_TEMP`
+  kataloogi.
+- **SonarCloud `new_coverage` künnis (18,1% < 80%).** `sonarcloud.yml` mõõtis
+  katvust vaid kolmes moodulis – uued failid (nt `watchdog.py`) jäid katvuseta.
+  Moodulite loend ühtlustati `test.yml`-iga (sama loend, mida katvustest juba
+  mõõdab).
 - **Ajakava järelevalve: `stale-run` Issue ei sulgunud automaatselt.** Sulgeva
   sammu tingimus nõudis `active == '0'` (ühtegi käimasolevat/järjekorras jooksu),
   kuid ajakava + väline ajastaja hoiavad jooksusid pidevalt (active 1–2) – seega

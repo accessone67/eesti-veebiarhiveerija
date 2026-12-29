@@ -967,6 +967,13 @@ class NetworkTest(unittest.TestCase):
         self.assertTrue(any("::warning::" in str(c) for c in print_.call_args_list))
 
     @mock.patch("builtins.print")
+    def test_no_health_warning_on_tiny_sample(self, print_):
+        # Päeva lõpus jäi järele 2 lehte ja mõlemad ebaõnnestusid (754 oli juba
+        # kontrollitud) – see ei ole „suur osa lehtedest" ja ei tohi hoiatada.
+        detect._emit_health_warnings(2, 754, 2)
+        print_.assert_not_called()
+
+    @mock.patch("builtins.print")
     def test_no_health_warning_when_healthy(self, print_):
         detect._emit_health_warnings(361, 56, 32)
         print_.assert_not_called()

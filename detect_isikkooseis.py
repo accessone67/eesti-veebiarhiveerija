@@ -123,6 +123,11 @@ DEFAULT_CATEGORY = "Eesti avalik veeb"
 # Avalik veebivaade (asutuse vaate sügavlinkide jaoks).
 SITE_URL = "https://accessone67.github.io/eesti-veebiarhiveerija"
 
+# Tervisehoiatuse miinimumvalim: kui jooks töötles vähem kui nii mitu lehte
+# (nt päeva lõpus jäi järele 2 lehte), ei ole 100% tõrge „suur osa lehtedest”
+# ega anna informatiivset hoiatust.
+HEALTH_MIN_SAMPLE = 10
+
 # Domeenid, mida vaikimisi ignoreeritakse (sama poliitika nagu allalaadimisskriptil).
 # Eesti.ee riigiportaal on SPA, mille kontaktandmed laetakse alles brauseris –
 # toor-Waybacki HTML on tühi ja sellest pole midagi võrrelda.
@@ -512,11 +517,16 @@ def _emit_health_warnings(processed: int, already_done: int, skipped: int) -> No
     Detect on töövoos `continue-on-error`, nii et need hoiatused on ainus koht,
     kus "detect vaikselt lakkas töötamast" tuleb nähtavale – ilma kogu jooksu
     punaseks tegemata.
+
+    Kui enamus lehti on sama päeva jooksul juba kontrollitud (nt 754/756), jääb
+    järele vaid üksikud lehed. Kui need üksikud (nt 2/2) peaksid ebaõnnestuma,
+    EI ole tegu „suure osa lehtedest" probleemiga – liiga väikese valimi korral
+    jätame hoiatuse tegemata (vt HEALTH_MIN_SAMPLE).
     """
     if processed == 0 and already_done == 0:
         print("::warning::Isikkooseisu tuvastus ei töödelnud ühtki lehte "
               "(jooks peatati kohe või tekkis viga).")
-    elif processed > 0 and skipped * 2 >= processed:
+    elif processed >= HEALTH_MIN_SAMPLE and skipped * 2 >= processed:
         print("::warning::Isikkooseisu tuvastusel ebaõnnestus suur osa lehtedest "
               "(%d/%d tõrkus)." % (skipped, processed))
 

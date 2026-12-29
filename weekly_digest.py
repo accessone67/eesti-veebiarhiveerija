@@ -92,6 +92,17 @@ def read_dead_domains(path: str) -> list[dict]:
     return [r for r in data.get("domeenid", []) if not r.get("ok")]
 
 
+def zero_run_min_total(watched: int) -> int:
+    """Väikseim katsearv, millega 0% õnnestumisega jooks loetakse tõrkejooksuks.
+
+    Päeva lõpus jääb järjekorda vaid üksikud kangekaelsed lehed (nt 8 URL-i
+    825-st): nende 0/8 on ootuspärane jääkkordus, mitte Waybacki blokeering.
+    Tõrkejooks peab katma arvestatava osa nimekirjast – sama reegel kehtib
+    `archive.sh`-is ja `dead-links-alert.yml`-is.
+    """
+    return max(25, int(watched) // 10)
+
+
 def collect(history: dict, status: dict, runs: list[dict], dead: list[dict] | dict,
             now: datetime, days: int = 7, watchlist: dict | None = None,
             dead_domains: list[dict] | None = None) -> dict:
@@ -120,7 +131,9 @@ def collect(history: dict, status: dict, runs: list[dict], dead: list[dict] | di
 
     window_runs = [r for r in runs if (_parse_iso(r.get("iso", "")) or now) >= start]
     ok_runs = [r for r in window_runs if int(r.get("total") or 0) > 0 and int(r.get("success") or 0) > 0]
-    zero_runs = [r for r in window_runs if int(r.get("total") or 0) > 0 and int(r.get("success") or 0) == 0]
+    _min_total = zero_run_min_total(int(status.get("watched_urls") or 0))
+    zero_runs = [r for r in window_runs
+                 if int(r.get("total") or 0) >= _min_total and int(r.get("success") or 0) == 0]
     ok, zero = len(ok_runs), len(zero_runs)
     # NB! Keskmine arvutatakse AINULT õnnestunud jooksudest. Kui 0% jooksud
     # (Waybacki blokeeringud) kaasa arvata, kukub keskmine nt 94% -> 57% ja

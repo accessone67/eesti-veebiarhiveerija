@@ -92,15 +92,18 @@ jobs:
 
           # Kõik arhiveerimistöövoo jooksud – vajame nii "kas midagi töötab",
           # "millal viimati midagi käivitus" kui ka "millal viimati lõppes".
+          # NB! Kirjutame RUNNER_TEMP-i (jooksuspetsiifiline privaatne kataloog),
+          # mitte /tmp-i, mis on kõigile kirjutatav (SonarCloud S5443).
+          export RUNS_JSON="${RUNNER_TEMP}/runs.json"
           gh run list --workflow "${WORKFLOW_FILE}" --limit 50 \
-            --json status,conclusion,createdAt > /tmp/runs.json
+            --json status,conclusion,createdAt > "${RUNS_JSON}"
 
-          : > /tmp/age.out
-          python3 watchdog.py age > /tmp/age.out
+          : > "${RUNNER_TEMP}/age.out"
+          python3 watchdog.py age > "${RUNNER_TEMP}/age.out"
 
-          cat /tmp/age.out >> "${GITHUB_OUTPUT}"
+          cat "${RUNNER_TEMP}/age.out" >> "${GITHUB_OUTPUT}"
           echo "--- järelevalve seis ---"
-          while IFS='=' read -r k v; do echo "${k}: ${v}"; done < /tmp/age.out
+          while IFS='=' read -r k v; do echo "${k}: ${v}"; done < "${RUNNER_TEMP}/age.out"
 
       - name: Käivita arhiveerimine (ajastatud jooks jäi vahele / andmed aegunud)
         id: dispatch
