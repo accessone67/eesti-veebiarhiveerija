@@ -538,6 +538,16 @@ standardit.
 
 ### Parandatud
 
+- **Nädalakokkuvõtte Issue suhteline link (404).** `weekly-digest.yml` postitas
+  `exports/weekly-digest.md` sisu muutmata kujul Issue kehana, kus GitHub
+  lahendab suhtelise linki URL-i tee suhtes – seega
+  `[ISIKKOOSEIS-MUUDATUSED.md](../ISIKKOOSEIS-MUUDATUSED.md)` oli Issue'is
+  katki (nii ka „Nädala kokkuvõte — 28.12.2026” puhul). Lisatud
+  `weekly_digest.absolutize_links()` + CLI `--issue-out` (suhtelised lingid →
+  `https://github.com/<repo>/blob/main/...`), kasutavad nii
+  `weekly-digest.yml` (Issue) kui ka `monthly-release.yml` (Release-kirjeldus).
+  Repo-failides (`exports/weekly-digest.md`, `digests/*.md`) jäävad suhtelised
+  lingid muutmata, sest need on repo sees õiged.
 - **Isikkooseisu kumulatiivse ajaloo kadu 27.12.2026 (taastatud).**
   `exports/roster-muudatused.json` kirjutasid kaks töövoogu (detect-isikkooseis
   ja backfill-timeline) ERINEVA JSON-vorminguga (`indent=2` vs `indent=1`).

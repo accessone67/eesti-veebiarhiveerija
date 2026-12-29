@@ -41,9 +41,13 @@ jobs:
           set -euo pipefail
           days="${DAYS:-7}"
           [[ "${days}" =~ ^[0-9]+$ ]] || days=7
+          # --issue-out: Issue keha jaoks suhtelised lingid absoluutseks
+          # (repo-failis on ../ISIKKOOSEIS-MUUDATUSED.md õige, aga Issue kehas
+          # lahendatakse see URL-i tee suhtes → 404).
           python3 weekly_digest.py --days "${days}" \
             --state state/weekly-digest-state.json \
-            --archive-dir digests
+            --archive-dir digests \
+            --issue-out "${RUNNER_TEMP}/weekly-issue.md"
 
       - name: Committi kokkuvõte
         id: commit
@@ -85,9 +89,9 @@ jobs:
             --color 0E8A16 >/dev/null 2>&1 || true
           title="Nädala kokkuvõte — $(date -u +%d.%m.%Y)"
           {
-            cat exports/weekly-digest.md
+            cat "${RUNNER_TEMP}/weekly-issue.md"
             echo ""
             echo "---"
             echo "Automaatne kokkuvõte (töövoog: ${RUN_URL})."
-          } > /tmp/issue.md
-          gh issue create --title "${title}" --label weekly-digest --body-file /tmp/issue.md
+          } > "${RUNNER_TEMP}/issue.md"
+          gh issue create --title "${title}" --label weekly-digest --body-file "${RUNNER_TEMP}/issue.md"

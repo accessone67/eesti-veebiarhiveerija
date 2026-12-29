@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 
 # Eesti aeg: suvel EEST (UTC+3), talvel EET (UTC+2). Varem oli siin kõva
@@ -301,6 +302,29 @@ def period_key(now: datetime, days: int) -> str:
     return "%s-W%02d" % (iso[0], iso[1])
 
 
+# Suhteline Markdown-link (mitte https://, mailto: ega #ankur).
+_REL_LINK_RE = re.compile(r"\]\((?!https?://|mailto:|#)([^)\s]+)\)")
+
+
+def absolutize_links(text: str, repo: str, ref: str = "main") -> str:
+    """Teisenda suhtelised Markdown-lingid absoluutseteks GitHubi URL-ideks.
+
+    `exports/weekly-digest.md` ja `digests/<periood>.md` on mõeldud repo sees
+    lugemiseks – seal on suhteline link (nt `../ISIKKOOSEIS-MUUDATUSED.md`)
+    õige. GitHub Issue ja Release kirjelduses lahendatakse suhteline link aga
+    URL-i tee suhtes (`.../issues/../ISIKKOOSEIS-MUUDATUSED.md` → 404), seega
+    Issue/Release keha jaoks tuleb link absoluutseks teha.
+    """
+    if not repo:
+        return text
+
+    def repl(m: "re.Match[str]") -> str:
+        rel = re.sub(r"^(?:\.\./)+|^\./", "", m.group(1))
+        return "](https://github.com/%s/blob/%s/%s)" % (repo, ref, rel)
+
+    return _REL_LINK_RE.sub(repl, text)
+
+
 def write_archive(archive_dir: str, key: str, title: str, text: str, agg: dict) -> None:
     """Salvestab kokkuvõtte perioodi failina ja uuendab indeksit."""
     os.makedirs(archive_dir, exist_ok=True)
@@ -375,6 +399,12 @@ def main() -> int:
                     help="perioodi arhiiv, nt digests (kirjutab <perioood>.md + indeksi)")
     ap.add_argument("--no-compare", action="store_true",
                     help="ära lisa võrdlust eelmise perioodiga")
+    ap.add_argument("--issue-out", default="",
+                    help="Issue/Release keha jaoks eraldi fail (suhtelised lingid absoluutseks), nt /tmp/issue.md")
+    ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""),
+                    help="GitHubi repo (omanik/nimi) linkide absolutiseerimiseks")
+    ap.add_argument("--ref", default=os.environ.get("GITHUB_REF_NAME", "main"),
+                    help="haru/ref absoluutsete linkide jaoks (vaikimisi main)")
     args = ap.parse_args()
 
     now = datetime.now(timezone.utc)
@@ -392,6 +422,12 @@ def main() -> int:
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as fh:
             fh.write(text)
+
+    # Issue / Release keha: suhtelised lingid absoluutseks (vt absolutize_links).
+    if args.issue_out:
+        os.makedirs(os.path.dirname(args.issue_out) or ".", exist_ok=True)
+        with open(args.issue_out, "w", encoding="utf-8") as fh:
+            fh.write(absolutize_links(text, args.repo, args.ref))
 
     # Perioodi arhiiv (iga nädal/kuu oma failina + indeks)
     if args.archive_dir:

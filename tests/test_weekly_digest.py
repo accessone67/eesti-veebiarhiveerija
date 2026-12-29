@@ -2,6 +2,7 @@
 """weekly_digest.py ühiktestid."""
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -112,6 +113,38 @@ class RenderTest(unittest.TestCase):
             {}, [], [], NOW, 7)
         md = weekly_digest.render(agg, [])
         self.assertIn("76 → 75 (−1)", md)
+
+
+class AbsolutizeLinksTest(unittest.TestCase):
+    """Issue/Release kehas ei tohi olla suhtelisi linke (need annavad 404)."""
+
+    REPO = "accessone67/eesti-veebiarhiveerija"
+
+    def test_relative_link_becomes_absolute(self):
+        text = "- Kogu register: [ISIKKOOSEIS-MUUDATUSED.md](../ISIKKOOSEIS-MUUDATUSED.md)"
+        out = weekly_digest.absolutize_links(text, self.REPO)
+        self.assertIn(
+            "](https://github.com/%s/blob/main/ISIKKOOSEIS-MUUDATUSED.md)" % self.REPO, out)
+        self.assertNotIn("](../ISIKKOOSEIS-MUUDATUSED.md)", out)
+
+    def test_absolute_and_anchor_links_untouched(self):
+        text = ("[a](https://naide.ee/x) [b](#ankur) [c](mailto:x@y.ee)")
+        self.assertEqual(weekly_digest.absolutize_links(text, self.REPO), text)
+
+    def test_no_repo_returns_text_unchanged(self):
+        text = "[x](../ISIKKOOSEIS-MUUDATUSED.md)"
+        self.assertEqual(weekly_digest.absolutize_links(text, ""), text)
+
+    def test_rendered_digest_has_no_broken_relative_links(self):
+        agg = weekly_digest.collect({"items": [_item(1)]}, {"watched_urls": 825}, [], [], NOW, 7)
+        md = weekly_digest.render(agg, [], site_url="https://accessone67.github.io/eesti-veebiarhiveerija")
+        out = weekly_digest.absolutize_links(md, self.REPO)
+        # Kõik lingid on kas absoluutsed või ankur-linkingid.
+        targets = re.findall(r"\]\(([^)\s]+)\)", out)
+        self.assertTrue(targets)
+        for t in targets:
+            self.assertTrue(t.startswith(("http://", "https://", "#")),
+                            "suhteline link jäi alles: %s" % t)
 
 
 class TimezoneTest(unittest.TestCase):

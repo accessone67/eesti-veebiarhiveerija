@@ -40,8 +40,10 @@ jobs:
         run: |
           set -euo pipefail
           days="${DAYS:-30}"; [[ "${days}" =~ ^[0-9]+$ ]] || days=30
+          # --issue-out: Release-kirjelduse jaoks suhtelised lingid absoluutseks.
           python3 weekly_digest.py --days "${days}" --out exports/monthly-digest.md \
-            --state state/monthly-digest-state.json --archive-dir digests
+            --state state/monthly-digest-state.json --archive-dir digests \
+            --issue-out "${RUNNER_TEMP}/monthly-notes.md"
 
       - name: Committi kuukokkuvõte
         run: |
@@ -81,11 +83,11 @@ jobs:
             exit 0
           fi
           {
-            cat exports/monthly-digest.md
+            cat "${RUNNER_TEMP}/monthly-notes.md"
             echo ""
             echo "---"
             echo "Manuses \`exports.zip\`: kõik masinloetavad ekspordid (CSV, JSON, RSS, skeemid) selle hetke seisuga."
-          } > /tmp/notes.md
+          } > "${RUNNER_TEMP}/notes.md"
           gh release create "${tag}" exports.zip \
             --title "Arhiivi seis — $(date -u +%m.%Y)" \
-            --notes-file /tmp/notes.md
+            --notes-file "${RUNNER_TEMP}/notes.md"
