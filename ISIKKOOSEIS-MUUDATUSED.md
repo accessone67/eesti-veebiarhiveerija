@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-29.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-173-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-825-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-29.12.2026-informational)
+![uuendatud](https://img.shields.io/badge/uuendatud-29.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-174-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-758-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-29.12.2026-informational)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,10 +9,10 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 29.12.2026 18:07 EET |
-| 📊 **Muudatusi kokku** | 173 |
+| 🕒 **Viimati uuendatud** | 29.12.2026 21:59 EET |
+| 📊 **Muudatusi kokku** | 174 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [JSON Feed](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
-| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (80) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (93) |
+| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (80) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (94) |
 | 📋 **Masinloetav register** | [JSON](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.json) · [CSV](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.csv) |
 | 🗂️ **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 🖥️ **Veebivaade** | [Otsitav vaade GitHub Pages'is](https://accessone67.github.io/eesti-veebiarhiveerija/) |
@@ -22,6 +22,8 @@
 
 ## 📌 Viimased muudatused
 
+- **29.12.2026 20:31** · 👥 **AS Eesti Liinirongid (Elron)** — koosseis muutus: 📉 19 → 17 (−2) — lisandus 0, lahkus 2 · [#e887153ddbf176ae](#e887153ddbf176ae)
+  - Arhiiv: [enne](https://web.archive.org/web/20261228110312/https://elron.ee/uldinfo/uldkontaktid) → [pärast](https://web.archive.org/web/20261229183106/https://elron.ee/uldinfo/uldkontaktid) · [Originaal](https://elron.ee/uldinfo/uldkontaktid)
 - **29.12.2026 07:48** · 👥 **Eesti Maaülikool** — koosseis muutus: 📉 1101 → 1100 (−1) — lisandus 0, lahkus 1 · [#989ae2ab3314e52a](#989ae2ab3314e52a)
   - Arhiiv: [enne](https://web.archive.org/web/20261228054407/https://www.emu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261229054807/https://www.emu.ee/kontaktid) · [Originaal](https://www.emu.ee/kontaktid)
 - **29.12.2026 07:36** · 👥 **Anija Vallavalitsus** — koosseis muutus: 📈 41 → 44 (+3) — lisandus 3, lahkus 0 · [#c7630c0e8975dca4](#c7630c0e8975dca4)
@@ -30,18 +32,16 @@
   - Arhiiv: [enne](https://web.archive.org/web/20261228061030/https://www.konkurentsiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261229051920/https://www.konkurentsiamet.ee/kontakt) · [Originaal](https://www.konkurentsiamet.ee/kontakt)
 - **29.12.2026 07:07** · 👥 **Kambja Vallavalitsus** — koosseis muutus: 📉 51 → 50 (−1) · [#2b9a4d3476770921](#2b9a4d3476770921)
   - Arhiiv: [enne](https://web.archive.org/web/20261228053727/https://www.kambja.ee/kontakt) → [pärast](https://web.archive.org/web/20261229050738/https://www.kambja.ee/kontakt) · [Originaal](https://www.kambja.ee/kontakt)
-- **29.12.2026 06:40** · 👥 **Saue Vallavalitsus** — koosseis muutus: 📈 117 → 125 (+8) · [#bc48fa6454718d39](#bc48fa6454718d39)
-  - Arhiiv: [enne](https://web.archive.org/web/20261228045357/https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad) → [pärast](https://web.archive.org/web/20261229044044/https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad) · [Originaal](https://sauevald.ee/asutus-uudised-ja-kontakt/saue-vald/uldkontaktid-ja-teenistujad)
 
 ## 📊 Kokkuvõte
 
 | Näitaja | Väärtus |
 |---|---|
-| Muudatusi kokku | **173** |
-| Asutusi, mille isikkooseis muutus | 113 |
-| Koosseisumuutused / ametikohamuutused | 158 / 15 |
-| Teadaolev lisandus / lahkumine | +86 / −80 isikut |
-| Viimane muutus | 29.12.2026 07:48 EET |
+| Muudatusi kokku | **174** |
+| Asutusi, mille isikkooseis muutus | 114 |
+| Koosseisumuutused / ametikohamuutused | 159 / 15 |
+| Teadaolev lisandus / lahkumine | +86 / −82 isikut |
+| Viimane muutus | 29.12.2026 20:31 EET |
 
 ### 🏆 Kõige aktiivsemad asutused
 
@@ -62,7 +62,7 @@
 
 `▄█▇▃`
 
-_173 muutust 4 nädala jooksul (2026-W50 … 2026-W53). Iga märk = üks nädal, uusim paremal._
+_174 muutust 4 nädala jooksul (2026-W50 … 2026-W53). Iga märk = üks nädal, uusim paremal._
 
 ## 📜 Kogu ajalugu
 
@@ -70,15 +70,16 @@ _Kirjed on kronoloogilises järjekorras (sündmuse aeg Eesti aja järgi). Klõps
 
 | Kuu | Kirjeid | Lisandus | Lahkus | Avatav plokk |
 |---|---:|---:|---:|---|
-| **detsember 2026** | 173 | +86 | −80 | [ava](#kuu-2026-12) |
+| **detsember 2026** | 174 | +86 | −82 | [ava](#kuu-2026-12) |
 
 <a id="kuu-2026-12"></a>
 
 <details>
-<summary><b>detsember 2026</b> — 173 muutust · +86 / −80 isikut</summary>
+<summary><b>detsember 2026</b> — 174 muutust · +86 / −82 isikut</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| <a name="e887153ddbf176ae"></a>29.12.2026 20:31 | [**AS Eesti Liinirongid (Elron)**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/as-eesti-liinirongid-elron) | 👥 koosseis | 📉 19 → 17 (−2) (lisandus 0, lahkus 2)<br><small>📄 −6 rida · ☎️ −7</small> | [enne](https://web.archive.org/web/20261228110312/https://elron.ee/uldinfo/uldkontaktid) → [pärast](https://web.archive.org/web/20261229183106/https://elron.ee/uldinfo/uldkontaktid) | [AS Eesti Liinirongid (Elron)](https://elron.ee/uldinfo/uldkontaktid) |
 | <a name="989ae2ab3314e52a"></a>29.12.2026 07:48 | [**Eesti Maaülikool**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/eesti-maaulikool) | 👥 koosseis | 📉 1101 → 1100 (−1) (lisandus 0, lahkus 1)<br><small>📄 −2 rida · ☎️ −68 · 🔗 −2</small> | [enne](https://web.archive.org/web/20261228054407/https://www.emu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261229054807/https://www.emu.ee/kontaktid) | [Eesti Maaülikool](https://www.emu.ee/kontaktid) |
 | <a name="c7630c0e8975dca4"></a>29.12.2026 07:36 | [**Anija Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/anija-vallavalitsus) | 👥 koosseis | 📈 41 → 44 (+3) (lisandus 3, lahkus 0)<br><small>📄 +6 rida · 🔗 +3</small> | [enne](https://web.archive.org/web/20261228064236/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) → [pärast](https://web.archive.org/web/20261229053647/https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) | [Anija Vallavalitsus](https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/) |
 | <a name="0b17cc8447020190"></a>29.12.2026 07:19 | [**Konkurentsiamet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/konkurentsiamet) | 📋 ametikohad | 📋 54 → 54 (ametikohamuutus 1)<br><small>📄 0 rida · ☎️ +12</small> | [enne](https://web.archive.org/web/20261228061030/https://www.konkurentsiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20261229051920/https://www.konkurentsiamet.ee/kontakt) | [Konkurentsiamet](https://www.konkurentsiamet.ee/kontakt) |
@@ -327,4 +328,4 @@ lisarea isikuks või jääb mõni muutus tuvastamata). Kui märkad viga:
 
 ---
 
-_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-29T16:07:21Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
+_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-29T19:59:25Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
