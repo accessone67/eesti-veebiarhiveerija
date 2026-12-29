@@ -538,6 +538,26 @@ standardit.
 
 ### Parandatud
 
+- **Isikkooseisu kumulatiivse ajaloo kadu 27.12.2026 (taastatud).**
+  `exports/roster-muudatused.json` kirjutasid kaks töövoogu (detect-isikkooseis
+  ja backfill-timeline) ERINEVA JSON-vorminguga (`indent=2` vs `indent=1`).
+  Kui backfill 27.12 kell 11:32 sama faili muutis, liitis detect'i commit'i
+  `git rebase -X theirs` faili **rida-rea haabul** → tulemus oli katkine
+  (1,8 kB, vigane JSON). Järgmine detect'i jooks (13:41) tegi
+  `load_history`-s „vigase faili varukoopia + jätka tühjalt" → salvestas
+  `items: []` ja **kustutas 162 ajaloosõnet**. Tagajärg: tühjenesid
+  `ISIKKOOSEIS-MUUDATUSED.md`, `exports/roster-muudatused.{json,xml,csv}`,
+  `exports/feed.json` ja valdkondlikud RSS-voogud; katki läksid nädalakokkuvõtte
+  `#muudatus/<id>` lingid. Parandused:
+  - `detect_isikkooseis.load_history()` ei nulli enam ajalugu: vigase faili
+    korral peatub selge `::error::`-iga ja jätab faili puutumata;
+  - `backfill_structure.py` kirjutab ajaloo `detect.save_history()`-ga (sama
+    `indent=2`), enam ei teki tervet faili katvat formaadikonflikti;
+  - kõigi kolme commit-sammu rebase-tsüklid salvestavad genereeritud väljundid
+    enne `git rebase`'i ja kirjutavad need pärast muutmata kujul tagasi ning
+    valideerivad kõik `exports/*.json` / `state/*.json` enne pushi;
+  - ajalugu taastati (162 vana + 17 uut = 179 kirjet) ja kõik väljundid
+    genereeriti uuesti; katkised `#muudatus/`-lingid on jälle terved.
 - **Vale „0% õnnestumisega jooks” hoiatus (Issue #9).** Tõrkejooksu loendurid
   (`archive.sh` `Tähelepanu`, `dead-links-alert.yml` `wayback-blocked` Issue,
   `weekly_digest.py`) lugesid iga jooksu, kus `success = 0`, tõrkejooksuks.

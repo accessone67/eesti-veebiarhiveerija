@@ -88,9 +88,35 @@ jobs:
             exit 0
           fi
           git commit -m "chore: täienda koosseisu ajajoont [$(date -u +%Y-%m-%dT%H:%M:%SZ)]"
+          # Kaitse: salvesta genereeritud väljundid enne rebase'i ja kirjuta pärast
+          # muutmata kujul tagasi – `git rebase -X theirs` tekstiline liitmine
+          # rikkus 27.12.2026 exports/roster-muudatused.json-i (vt detect job).
+          SAVE_DIR="${RUNNER_TEMP}/backfill-out"
+          mkdir -p "${SAVE_DIR}"
+          for f in "${existing[@]}"; do
+            if [[ -f "${f}" ]]; then
+              mkdir -p "${SAVE_DIR}/$(dirname "${f}")"
+              cp -a "${f}" "${SAVE_DIR}/${f}"
+            fi
+          done
           for i in 1 2 3; do
             git fetch origin "${{ github.ref_name }}" --depth=20 || true
             git rebase -X theirs "origin/${{ github.ref_name }}" || { git rebase --abort; exit 1; }
+            for f in "${existing[@]}"; do
+              if [[ -f "${SAVE_DIR}/${f}" ]]; then
+                mkdir -p "$(dirname "${f}")"
+                cp -a "${SAVE_DIR}/${f}" "${f}"
+              fi
+            done
+            git add -- "${existing[@]}"
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit -q
+            fi
+            for j in exports/*.json state/*.json; do
+              [[ -f "${j}" ]] || continue
+              python3 -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "${j}" \
+                || { echo "::error::Vigane JSON pärast rebase'i: ${j} – push peatatud."; exit 1; }
+            done
             if git push origin "HEAD:${{ github.ref_name }}"; then
               exit 0
             fi

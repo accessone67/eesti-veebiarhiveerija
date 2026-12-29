@@ -971,20 +971,24 @@ def load_history(path: str) -> dict:
         try:
             with open(path, encoding="utf-8") as fh:
                 data = json.load(fh)
-            if isinstance(data, dict) and isinstance(data.get("items"), list):
-                data.setdefault("hoiatused", {})
-                for it in data["items"]:
-                    _normalize_direction(it)
-                return data
+            if not (isinstance(data, dict) and isinstance(data.get("items"), list)):
+                raise ValueError("juurelement peab olema objekt väljaga 'items' (loend)")
         except Exception as e:
-            # Ära lase rikutud failil ajalugu vaikselt nullida – tee varukoopia
-            # (aastatepikkuse autonoomse töö puhul on ajalugu väärtuslik).
-            backup = path + ".corrupt"
-            try:
-                os.replace(path, backup)
-                sys.stderr.write("  ! ajalugu %s oli vigane (%s) – varukoopia: %s\n" % (path, e, backup))
-            except Exception:
-                sys.stderr.write("  ! ajalugu %s oli vigane (%s) – jätkatakse tühjalt\n" % (path, e))
+            # NB! Varem teisaldati vigane fail `*.corrupt`-iks ja jätkati TÜHJA
+            # ajalooga – järgmine salvestus KUSTUTAS kogu kumulatiivse registri
+            # (27.12.2026: 162 kirjet → 0; põhjuseks kahe töövoo vaheline
+            # tekstiline konfliktilahendus `git rebase -X theirs`).
+            # Nüüd PEATUME ja jätame faili puutumata (commit samm ei näe
+            # muudatusi) – ajalugu ei saa enam vaikselt kaduda.
+            sys.stderr.write(
+                "::error::Isikkooseisu ajalugu %s on vigane (%s) – PEATUN, et "
+                "ajalugu mitte nullida. Taasta fail varasemast commit'ist: "
+                "git checkout <hea-commit> -- %s\n" % (path, e, path))
+            raise SystemExit(3)
+        data.setdefault("hoiatused", {})
+        for it in data["items"]:
+            _normalize_direction(it)
+        return data
     return {"items": [], "hoiatused": {}}
 
 

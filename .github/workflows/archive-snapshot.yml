@@ -153,7 +153,19 @@ jobs:
 
           git commit -m "chore: uuenda arhiivi olekut ja staatust [$(date -u +%Y-%m-%dT%H:%M:%SZ)]"
 
-                    # 3-kordne fetch + rebase + push tsükkel.
+          # Kaitse: `git rebase -X theirs` liidab konfliktsed failid rida-rea haabul
+          # (vt detect jobi sama plokk). Genereeritud väljundid salvestatakse enne
+          # rebase'i ja kirjutatakse pärast muutmata kujul tagasi.
+          SAVE_DIR="${RUNNER_TEMP}/archive-out"
+          mkdir -p "${SAVE_DIR}"
+          for f in "${existing[@]}"; do
+            if [[ -e "${f}" ]]; then
+              mkdir -p "${SAVE_DIR}/$(dirname "${f}")"
+              cp -a "${f}" "${SAVE_DIR}/${f}"
+            fi
+          done
+
+          # 3-kordne fetch + rebase + push tsükkel.
           # `-X theirs` tähendab REBASE'i kontekstis: kohaliku (CI) haru muudatused
           # võidavad konflikti korral. STATUS.md, state/ ja exports/ regenereeritakse
           # igal jooksul, seega on CI versioon alati õige – ilma selleta põrkab rebase
@@ -170,6 +182,23 @@ jobs:
               git rebase --abort
               exit 1
             fi
+
+            for f in "${existing[@]}"; do
+              if [[ -e "${SAVE_DIR}/${f}" ]]; then
+                mkdir -p "$(dirname "${f}")"
+                cp -a "${SAVE_DIR}/${f}" "${f}"
+              fi
+            done
+            git add -- "${existing[@]}"
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit -q
+            fi
+
+            for j in exports/*.json state/*.json; do
+              [[ -f "${j}" ]] || continue
+              python3 -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "${j}" \
+                || { echo "::error::Vigane JSON pärast rebase'i: ${j} – push peatatud."; exit 1; }
+            done
 
             if git push origin "HEAD:${{ github.ref_name }}"; then
               pushed=1
@@ -345,7 +374,29 @@ jobs:
 
           git commit -m "chore: uuenda isikkooseisu muudatused [$(date -u +%Y-%m-%dT%H:%M:%SZ)]"
 
-                    # 3-kordne fetch + rebase + push tsükkel.
+          # Kaitse: `git rebase -X theirs` liidab konfliktsed failid RIDA-REA HAABUL.
+          # Kui kaks töövoogu kirjutavad sama genereeritud faili (nt backfill-timeline
+          # ja detect kirjutavad mõlemad exports/roster-muudatused.json-i), võib
+          # liitmine anda katkise JSON-i – nii hävis 27.12.2026 kogu isikkooseisu
+          # ajalugu (vt detect_isikkooseis.load_history). Seepärast salvesta oma
+          # genereeritud väljundid, pärast rebase'i kirjuta need muutmata kujul
+          # tagasi ja valideeri JSON-id enne pushi.
+          SAVE_DIR="${RUNNER_TEMP}/detect-out"
+          GEN_FILES=(exports/roster-muudatused.json exports/roster-muudatused.xml \
+                     exports/roster-muudatused.csv exports/feed.json \
+                     exports/roster-riik.xml exports/roster-maakonnad.xml \
+                     exports/koosseis-ajajoon.json ISIKKOOSEIS-MUUDATUSED.md \
+                     state/roster-baseline.tsv state/roster-structure.tsv \
+                     state/roster-timeline.tsv state/roster-cdx-cache.tsv)
+          mkdir -p "${SAVE_DIR}"
+          for f in "${GEN_FILES[@]}"; do
+            if [[ -f "${f}" ]]; then
+              mkdir -p "${SAVE_DIR}/$(dirname "${f}")"
+              cp -a "${f}" "${SAVE_DIR}/${f}"
+            fi
+          done
+
+          # 3-kordne fetch + rebase + push tsükkel.
           # `-X theirs` tähendab REBASE'i kontekstis: kohaliku (CI) haru muudatused
           # võidavad konflikti korral. STATUS.md, state/ ja exports/ regenereeritakse
           # igal jooksul, seega on CI versioon alati õige – ilma selleta põrkab rebase
@@ -362,6 +413,24 @@ jobs:
               git rebase --abort
               exit 1
             fi
+
+            # Taasta meie genereeritud väljundid (väldi tekstilise liitmise rikkumist).
+            for f in "${GEN_FILES[@]}"; do
+              if [[ -f "${SAVE_DIR}/${f}" ]]; then
+                mkdir -p "$(dirname "${f}")"
+                cp -a "${SAVE_DIR}/${f}" "${f}"
+              fi
+            done
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit -q
+            fi
+
+            for j in exports/*.json state/*.json; do
+              [[ -f "${j}" ]] || continue
+              python3 -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "${j}" \
+                || { echo "::error::Vigane JSON pärast rebase'i: ${j} – push peatatud."; exit 1; }
+            done
 
             if git push origin "HEAD:${{ github.ref_name }}"; then
               pushed=1

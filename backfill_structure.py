@@ -95,7 +95,11 @@ def main() -> int:
 
     if done:
         history["generated_at_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        detect._atomic_write_text(args.json, json.dumps(history, ensure_ascii=False, indent=1) + "\n")
+        # Kasuta SAMA kirjutajat kui detect_isikkooseis (indent=2): varem kirjutas
+        # see koht indent=1-ga, mis tekitas kogu faili ulatuses konflikti ja
+        # `git rebase -X theirs` tekstiiline liitmine rikkus JSON-i
+        # (27.12.2026 kaotati nii 162 ajaloosõnet – vt detect.load_history).
+        detect.save_history(args.json, history)
         # Tuleta väljundid uuesti (need sisaldavad struktuuri rida / veergu).
         _rerender(history)
     print("Struktuurne vahe: täidetud %d / %d kirjel (%d puudus)." % (

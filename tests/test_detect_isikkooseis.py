@@ -297,15 +297,25 @@ class PersistenceTest(unittest.TestCase):
             loaded = detect.load_history(p)
             self.assertEqual(loaded["items"], [{"id": "x"}])
 
-    def test_history_corrupt(self):
+    def test_history_corrupt_aborts_and_keeps_file(self):
+        # NB! Varem teisaldati vigane fail *.corrupt-iks ja jätkati TÜHJA
+        # ajalooga → järgmine salvestus kustutas kogu registri (27.12.2026).
+        # Nüüd: vigase ajaloo korral PEATUTAKSE ja faili ei puututa.
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "history.json")
             with open(p, "w", encoding="utf-8") as fh:
                 fh.write("{ see pole json")
-            loaded = detect.load_history(p)
-            self.assertEqual(loaded["items"], [])
-            # Rikutud fail teisaldati varukoopiaks.
-            self.assertTrue(os.path.exists(p + ".corrupt"))
+            with self.assertRaises(SystemExit) as cm:
+                detect.load_history(p)
+            self.assertNotEqual(cm.exception.code, 0)
+            # Fail jääb alles (ei teisaldata ega kustutata).
+            self.assertTrue(os.path.exists(p))
+            self.assertFalse(os.path.exists(p + ".corrupt"))
+
+    def test_history_missing_returns_empty(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "history.json")
+            self.assertEqual(detect.load_history(p)["items"], [])
 
     def test_change_id_deterministic(self):
         a = detect.change_id("https://naide.ee", "20260101120000", "koosseis")
