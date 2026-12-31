@@ -1,7 +1,7 @@
 # url<TAB>wayback_ts<TAB>checked_iso<TAB>status<TAB>detail
 # status: OK | DELETED | ERROR. Ainult viited ja olekud – lehe sisu ei salvestata.
 https://advokatuur.ee/et/advokatuurist/kontakt	20261221054025	2026-12-23T23:41:45Z	OK	
-https://agri.ee/kontakt	20261221091643	2026-12-23T23:41:45Z	OK	
+https://agri.ee/kontakt	20261230042138	2026-12-31T06:52:05Z	DELETED	snapshotit pole indeksis ajavahemikus 20261227042138–20270102042138
 https://airport.ee/kontaktid/	20261221072727	2026-12-23T23:41:45Z	OK	
 https://ajaloomuuseum.ee/kontakt	20261221080128	2026-12-23T23:41:45Z	OK	
 https://anija.ee/vald-uudised-ja-kontakt/valla-info/kontakt/	20261224112036	2026-12-25T12:29:09Z	OK	
@@ -45,19 +45,20 @@ https://kaitseliit.ee/et/kontakt/	20261218150916	2026-12-19T16:59:25Z	OK
 https://kanal2.ee/et	20261224220842	2026-12-26T00:37:30Z	OK	
 https://kanepi.ee/kontakt	20261218164730	2026-12-19T16:59:25Z	OK	
 https://kapo.ee/et/content/kontaktid/	20261217083920	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://keila.ee/kontakt	20261217045803	2026-12-19T06:37:32Z	OK	
+https://keila.ee/kontakt	20261230033416	2026-12-31T06:52:05Z	OK	
 https://keskkonnaagentuur.ee/kontakt	20261217092038	2026-12-19T06:37:32Z	OK	
 https://keskkonnaamet.ee/kontakt	20261217084112	2026-12-19T06:37:32Z	OK	
 https://kihnu.ee/juhtimine/vallavalitsus/kontaktid/	20261217045633	2026-12-19T06:37:32Z	OK	
 https://kik.ee/et/kontaktid	20261224111837	2026-12-25T12:29:09Z	OK	
-https://kpkoda.ee/koda/koik-kontaktid/	20261209122212	2026-12-30T06:46:54Z	OK	
-https://kra.ee/ametist/kontaktid/	20261224195904	2026-12-26T00:37:30Z	OK	
+https://kohtla-jarve.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261230030236	2026-12-31T06:52:05Z	OK	
+https://kpkoda.ee/koda/koik-kontaktid/	20261209122212	2026-12-31T06:52:05Z	OK	
+https://kra.ee/ametist/kontaktid/	20261230022606	2026-12-31T06:52:05Z	DELETED	snapshotit pole indeksis ajavahemikus 20261227022606–20270102022606
 https://kroonika.delfi.ee/	20261220201906	2026-12-26T00:37:30Z	OK	
 https://kuku.postimees.ee/	20261220202009	2026-12-26T00:37:30Z	ERROR	CDX päring ebaõnnestus
 https://kvak.ee/kontakt/	20261219000120	2026-12-20T07:25:33Z	OK	
 https://laaneharju.ee/kontakt	20261225200302	2026-12-26T21:23:26Z	OK	
-https://laanemaa.ee/	20261217044152	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://lennuakadeemia.ee/kontakt/tootajad/juhtkond	20261224114802	2026-12-25T12:29:09Z	OK	
+https://laanemaa.ee/	20261230063155	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
+https://lennuakadeemia.ee/kontakt/tootajad/juhtkond	20261230061157	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://levira.com/et-ee/contact-us	20261217064434	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://loksalinn.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/	20261217052105	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://lounapostimees.postimees.ee/	20261224220443	2026-12-26T00:37:30Z	ERROR	CDX päring ebaõnnestus
@@ -66,14 +67,15 @@ https://lyganuse.ee/vald-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/	20261217
 https://maakodu.delfi.ee/	20261220204537	2026-12-26T00:37:30Z	ERROR	CDX päring ebaõnnestus
 https://maaleht.delfi.ee/	20261220201538	2026-12-26T00:37:30Z	ERROR	CDX päring ebaõnnestus
 https://maardu.ee/kontakt	20261224201032	2026-12-26T00:37:30Z	OK	
-https://maaruum.ee/kontakt	20261224121813	2026-12-25T12:29:09Z	ERROR	CDX päring ebaõnnestus
+https://maaruum.ee/kontakt	20261230062731	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://marjamaa.ee/vald-uudised-kontakt-ettevotlus/kontaktid/uldkontaktid-teenistujad	20261225200323	2026-12-26T21:23:26Z	OK	
 https://meedialiit.ee/liikmed/	20261224212327	2026-12-26T00:37:30Z	OK	
 https://meremuuseum.ee/organisatsioonist/kontakt/	20261217062147	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://mes.ee/kontakt	20261217085954	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://mes.ee/kontakt	20261230033912	2026-12-31T06:52:05Z	DELETED	snapshotit pole indeksis ajavahemikus 20261227033912–20270102033912
 https://metk.agri.ee/kontakt	20261217071212	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://metrosert.ee/kontakt/	20261224121712	2026-12-25T12:29:09Z	ERROR	CDX päring ebaõnnestus
 https://mil.ee/kontakt/	20261217042618	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://mkm.ee/kontakt	20261230035439	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://muhu.ee/vald-uudised-ja-kontakt/kontakt/kontaktid/	20261223154515	2026-12-24T15:54:50Z	ERROR	CDX päring ebaõnnestus
 https://mulgivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/	20261225200421	2026-12-26T21:23:26Z	OK	
 https://mustvee.ee/kontaktid/	20261227092200	2026-12-30T23:14:45Z	OK	
@@ -81,7 +83,7 @@ https://narva-joesuu.ee/linn-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/	2026
 https://news.err.ee/	20261228072331	2026-12-29T10:00:54Z	OK	
 https://nvv.ee/kontakt	20261217051632	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://objektiiv.ee/	20261220205200	2026-12-25T05:08:45Z	OK	
-https://ojk.ee/kontakt	20261220025047	2026-12-21T10:06:30Z	OK	
+https://ojk.ee/kontakt	20261230063015	2026-12-31T06:52:05Z	OK	
 https://omamaitse.delfi.ee/	20261219164708	2026-12-24T15:54:50Z	OK	
 https://online.le.ee/	20261228112950	2026-12-30T23:14:45Z	OK	
 https://opera.ee/et/kontakt/	20261217063252	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -96,8 +98,8 @@ https://polva.ee/kontaktid/	20261217031037	2026-12-19T06:37:32Z	ERROR	CDX pärin
 https://president.ee/kontakt	20261217064132	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://pria.ee/teenistujad	20261218192442	2026-12-20T07:25:33Z	OK	
 https://raasiku.ee/vald-uudised-kontaktandmed/kontaktid-info/uldkontaktid-teenistujad	20261224113859	2026-12-25T12:29:09Z	ERROR	CDX päring ebaõnnestus
-https://rakverevald.ee/vald-kontakt-ja-uudised/kontakt-ja-info/kontakt/	20261224112333	2026-12-25T12:29:09Z	ERROR	CDX päring ebaõnnestus
-https://raplahaigla.ee/kontakt/	20261217065614	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://rakverevald.ee/vald-kontakt-ja-uudised/kontakt-ja-info/kontakt/	20261230062520	2026-12-31T06:52:05Z	OK	
+https://raplahaigla.ee/kontakt/	20261230063157	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://riigikantselei.ee/kontakt	20261218180641	2026-12-19T18:09:31Z	OK	
 https://riigilaevastik.ee/kontakt	20261219062514	2026-12-20T07:25:33Z	OK	
 https://rkas.ee/et/kontakt	20261224075138	2026-12-25T12:29:09Z	ERROR	CDX päring ebaõnnestus
@@ -123,16 +125,16 @@ https://tartu.postimees.ee/	20261220201830	2026-12-24T15:54:50Z	OK
 https://tartuteataja.ee/	20261220203022	2026-12-24T15:54:50Z	OK	
 https://tartuvald.ee/kontakt	20261217085912	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://tervisekassa.ee/tervisekassa/kontakt	20261218165302	2026-12-19T16:59:25Z	OK	
-https://tervisemuuseum.ee/meist/asutuse-andmed/	20261224112549	2026-12-25T12:29:09Z	OK	
+https://tervisemuuseum.ee/meist/asutuse-andmed/	20261230050528	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://transpordiamet.ee/kontakt	20261219000502	2026-12-20T07:25:33Z	OK	
 https://ttja.ee/kontakt	20261220024147	2026-12-21T10:06:30Z	OK	
 https://ut.ee/et/kontakt	20261224112200	2026-12-25T12:29:09Z	OK	
 https://uueduudised.ee/	20261219162848	2026-12-24T15:54:50Z	OK	
 https://v-maarja.ee/kontakt	20261223170432	2026-12-24T22:21:33Z	OK	
-https://vald.hiiumaa.ee/kontakt	20261217053805	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://vald.hiiumaa.ee/kontakt	20261230022439	2026-12-31T06:52:05Z	OK	
 https://valga.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261217032302	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://valgahaigla.ee/kontakt/	20261217063313	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://valisluureamet.ee/	20261217060739	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://valgahaigla.ee/kontakt/	20261230055002	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
+https://valisluureamet.ee/	20261230023025	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://vanemuine.ee/info/kontakt/	20261224115749	2026-12-25T12:29:09Z	OK	
 https://viljandi.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/	20261217085149	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://viljandihaigla.ee/kontaktid-ja-arveinfo/	20261217064606	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -140,7 +142,7 @@ https://vinnivald.ee/vald-uudised-ja-kontakt/valla-info/kontakt/	20261224113444	
 https://virol.ee/	20261224121244	2026-12-25T12:29:09Z	OK	
 https://virumaateataja.postimees.ee/	20261220204834	2026-12-24T15:54:50Z	OK	
 https://vm.ee/kontakt	20261217084900	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://vol.ee/kontakt/	20261226210508	2026-12-30T06:46:54Z	OK	
+https://vol.ee/kontakt/	20261226210508	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://vormsi.ee/valitsemine/vallavalitsus/kontaktid/	20261224113017	2026-12-25T12:29:09Z	OK	
 https://vorumaa.ee/meist/kontakt/	20261224112731	2026-12-25T12:29:09Z	OK	
 https://www.112.ee/et/haeirekeskus	20261223095901	2026-12-24T15:54:50Z	OK	
@@ -162,17 +164,19 @@ https://www.eans.ee/vota-meiega-uhendust	20261224120122	2026-12-25T12:29:09Z	OK
 https://www.eesti.ee/eraisik/et/kontaktid	20261217084735	2026-12-19T06:37:32Z	OK	
 https://www.eestiloto.ee/kontakt	20261224114429	2026-12-25T12:29:09Z	OK	
 https://www.eestinoorsooteater.ee/teater/kontakt/	20261224113630	2026-12-25T12:29:09Z	OK	
-https://www.eestipank.ee/kontakt	20261224082300	2026-12-25T12:29:09Z	OK	
+https://www.eestipank.ee/kontakt	20261230033542	2026-12-31T06:52:05Z	OK	
+https://www.egt.ee/kontakt	20261230023757	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://www.ehitusuudised.ee/	20261220202510	2026-12-24T15:54:50Z	OK	
 https://www.elering.ee/kontakt	20261217084709	2026-12-19T06:37:32Z	OK	
 https://www.elva.ee/kontaktid	20261224080211	2026-12-25T12:29:09Z	OK	
 https://www.emta.ee/kontakt	20261217071522	2026-12-19T06:37:32Z	OK	
+https://www.emu.ee/kontaktid	20261230055035	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://www.epa.ee/kontakt	20261224120258	2026-12-25T12:29:09Z	ERROR	CDX päring ebaõnnestus
-https://www.erm.ee/inimesed/	20261229025008	2026-12-30T06:46:54Z	OK	
+https://www.erm.ee/inimesed/	20261230030253	2026-12-31T06:52:05Z	OK	
 https://www.err.ee/	20261220201418	2026-12-25T05:08:45Z	OK	
 https://www.evr.ee/et/kontakt/uldkontaktid	20261223163253	2026-12-24T22:21:33Z	OK	
 https://www.fi.ee/et/finantsinspektsioon/kontaktid	20261224120026	2026-12-25T12:29:09Z	ERROR	CDX päring ebaõnnestus
-https://www.fin.ee/kontakt	20261223104547	2026-12-24T15:54:50Z	OK	
+https://www.fin.ee/kontakt	20261230042658	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://www.haljala.ee/kontakt	20261217053445	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.harku.ee/kontaktid	20261224111239	2026-12-25T12:29:09Z	ERROR	CDX päring ebaõnnestus
 https://www.hm.ee/kontakt	20261218165931	2026-12-19T18:09:31Z	OK	
@@ -181,9 +185,9 @@ https://www.imelineajalugu.ee/	20261220203315	2026-12-24T15:54:50Z	ERROR	CDX pä
 https://www.imelineteadus.ee/	20261220204236	2026-12-24T15:54:50Z	ERROR	CDX päring ebaõnnestus
 https://www.integratsioon.ee/kontaktid	20261224122014	2026-12-25T12:29:09Z	OK	
 https://www.jmh.ee/kontakt/	20261223103340	2026-12-24T15:54:50Z	ERROR	CDX päring ebaõnnestus
-https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/	20261217065151	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://www.johvi.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontaktid/	20261230030909	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://www.justdigi.ee/kontakt	20261217055259	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://www.kaitseinvesteeringud.ee/organisatsioon/kontaktid/	20261228035248	2026-12-29T06:46:40Z	DELETED	snapshotit pole indeksis ajavahemikus 20261225035248–20261231035248
+https://www.kaitseinvesteeringud.ee/organisatsioon/kontaktid/	20261230064334	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
 https://www.kambja.ee/kontakt	20261224113032	2026-12-25T12:29:09Z	OK	
 https://www.kastre.ee/vald-uudised-ja-kontakt/kontakt/	20261223111639	2026-12-24T15:54:50Z	OK	
 https://www.kbfi.ee/keaf/tootajad/	20261228111021	2026-12-29T21:31:47Z	OK	
