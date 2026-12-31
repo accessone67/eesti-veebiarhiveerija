@@ -1,6 +1,49 @@
 {
   "items": [
     {
+      "id": "fe063071c32bd501",
+      "avastatud_utc": "2026-12-31T23:06:35Z",
+      "staatus": "muutus",
+      "muutus": "koosseis",
+      "asutus": "Haridus- ja Noorteamet",
+      "nimetus": "Haridus- ja Noorteamet",
+      "url": "https://harno.ee/kontakt",
+      "final_url": "https://harno.ee/kontakt",
+      "isikuid_enne": 396,
+      "isikuid_parast": 393,
+      "lisandus": 1,
+      "lahkus": 4,
+      "ametikoht_muutus": 0,
+      "meetod": "struktuur",
+      "snapshot_enne_ts": "20261230095803",
+      "snapshot_enne_iso": "2026-12-30T09:58:03Z",
+      "snapshot_enne_url": "https://web.archive.org/web/20261230095803/https://harno.ee/kontakt",
+      "snapshot_parast_ts": "20261231124229",
+      "snapshot_parast_iso": "2026-12-31T12:42:29Z",
+      "snapshot_parast_url": "https://web.archive.org/web/20261231124229/https://harno.ee/kontakt",
+      "koosseisu_sha_enne": "0052d2059eca7c23b4b1eabc1da82a565800c7390fdb1dda18b7ce962f1f2a1f",
+      "koosseisu_sha_parast": "afc45624f2f7d53011a88a3839198eb4167778459ca640faca1b86edb43a01ec",
+      "ametite_sha_enne": "35005dbbe29239c0975aa8211cd2851b2792fab2b6cce9f207451825a33c22fa",
+      "ametite_sha_parast": "db0832b2b9dba59c9a40cf54cdf60b206d8a4ac3f1769c2ebbc0e4789ad88a2a",
+      "muudatused": {
+        "read_enne": 4407,
+        "read_parast": 4400,
+        "read": -7,
+        "epost_enne": 1,
+        "epost_parast": 1,
+        "epost": 0,
+        "telefon_enne": 1060,
+        "telefon_parast": 1095,
+        "telefon": 35,
+        "link_enne": 2120,
+        "link_parast": 2116,
+        "link": -4,
+        "pilt_enne": 5,
+        "pilt_parast": 5,
+        "pilt": 0
+      }
+    },
+    {
       "id": "3fc0f3f4734e951e",
       "avastatud_utc": "2026-12-31T17:54:51Z",
       "staatus": "muutus",
@@ -7947,5 +7990,5 @@
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
   "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2026-12-31T19:51:01Z"
+  "generated_at_utc": "2026-12-31T23:19:04Z"
 }

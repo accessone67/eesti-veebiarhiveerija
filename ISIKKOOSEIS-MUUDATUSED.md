@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-31.12.2026-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-197-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-758-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-31.12.2026-informational)
+![uuendatud](https://img.shields.io/badge/uuendatud-01.01.2027-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-198-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-758-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-31.12.2026-informational)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,10 +9,10 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 31.12.2026 21:51 EET |
-| 📊 **Muudatusi kokku** | 197 |
+| 🕒 **Viimati uuendatud** | 01.01.2027 01:19 EET |
+| 📊 **Muudatusi kokku** | 198 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [JSON Feed](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
-| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (90) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (107) |
+| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (90) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (108) |
 | 📋 **Masinloetav register** | [JSON](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.json) · [CSV](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.csv) |
 | 🗂️ **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 🖥️ **Veebivaade** | [Otsitav vaade GitHub Pages'is](https://accessone67.github.io/eesti-veebiarhiveerija/) |
@@ -22,6 +22,8 @@
 
 ## 📌 Viimased muudatused
 
+- **31.12.2026 14:42** · 👥 **Haridus- ja Noorteamet** — koosseis muutus: 📉 396 → 393 (−3) — lisandus 1, lahkus 4 · [#fe063071c32bd501](#fe063071c32bd501)
+  - Arhiiv: [enne](https://web.archive.org/web/20261230095803/https://harno.ee/kontakt) → [pärast](https://web.archive.org/web/20261231124229/https://harno.ee/kontakt) · [Originaal](https://harno.ee/kontakt)
 - **31.12.2026 14:01** · 👥 **AS Eesti Liinirongid (Elron)** — koosseis muutus: 📈 17 → 19 (+2) · [#3fc0f3f4734e951e](#3fc0f3f4734e951e)
   - Arhiiv: [enne](https://web.archive.org/web/20261230101454/https://elron.ee/uldinfo/uldkontaktid) → [pärast](https://web.archive.org/web/20261231120112/https://elron.ee/uldinfo/uldkontaktid) · [Originaal](https://elron.ee/uldinfo/uldkontaktid)
 - **31.12.2026 13:44** · 👥 **Põltsamaa Vallavalitsus** — koosseis muutus: 📉 44 → 41 (−3) · [#dc1e17ebd1a176b8](#dc1e17ebd1a176b8)
@@ -30,18 +32,16 @@
   - Arhiiv: [enne](https://web.archive.org/web/20261229183216/https://www.enefit.com/et/kontaktid) → [pärast](https://web.archive.org/web/20261231113635/https://www.enefit.com/et/kontaktid) · [Originaal](https://www.enefit.com/et/kontaktid)
 - **31.12.2026 12:40** · 👥 **Eesti Maaülikool** — koosseis muutus: 📉 1100 → 1077 (−23) · [#729fc4c97581c4f5](#729fc4c97581c4f5)
   - Arhiiv: [enne](https://web.archive.org/web/20261230055035/https://www.emu.ee/kontaktid) → [pärast](https://web.archive.org/web/20261231104058/https://www.emu.ee/kontaktid) · [Originaal](https://www.emu.ee/kontaktid)
-- **31.12.2026 08:09** · 👥 **Põllumajandus- ja Toiduamet** — koosseis muutus: 📈 358 → 359 (+1) · [#856355429f77b08d](#856355429f77b08d)
-  - Arhiiv: [enne](https://web.archive.org/web/20261230061007/https://pta.agri.ee/kontakt) → [pärast](https://web.archive.org/web/20261231060930/https://pta.agri.ee/kontakt) · [Originaal](https://pta.agri.ee/kontakt)
 
 ## 📊 Kokkuvõte
 
 | Näitaja | Väärtus |
 |---|---|
-| Muudatusi kokku | **197** |
+| Muudatusi kokku | **198** |
 | Asutusi, mille isikkooseis muutus | 115 |
-| Koosseisumuutused / ametikohamuutused | 181 / 16 |
-| Teadaolev lisandus / lahkumine | +93 / −88 isikut |
-| Viimane muutus | 31.12.2026 14:01 EET |
+| Koosseisumuutused / ametikohamuutused | 182 / 16 |
+| Teadaolev lisandus / lahkumine | +94 / −92 isikut |
+| Viimane muutus | 31.12.2026 14:42 EET |
 
 ### 🏆 Kõige aktiivsemad asutused
 
@@ -62,7 +62,7 @@
 
 `▄█▇▅`
 
-_197 muutust 4 nädala jooksul (2026-W50 … 2026-W53). Iga märk = üks nädal, uusim paremal._
+_198 muutust 4 nädala jooksul (2026-W50 … 2026-W53). Iga märk = üks nädal, uusim paremal._
 
 ## 📜 Kogu ajalugu
 
@@ -70,15 +70,16 @@ _Kirjed on kronoloogilises järjekorras (sündmuse aeg Eesti aja järgi). Klõps
 
 | Kuu | Kirjeid | Lisandus | Lahkus | Avatav plokk |
 |---|---:|---:|---:|---|
-| **detsember 2026** | 197 | +93 | −88 | [ava](#kuu-2026-12) |
+| **detsember 2026** | 198 | +94 | −92 | [ava](#kuu-2026-12) |
 
 <a id="kuu-2026-12"></a>
 
 <details>
-<summary><b>detsember 2026</b> — 197 muutust · +93 / −88 isikut</summary>
+<summary><b>detsember 2026</b> — 198 muutust · +94 / −92 isikut</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
+| <a name="fe063071c32bd501"></a>31.12.2026 14:42 | [**Haridus- ja Noorteamet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/haridus-ja-noorteamet) | 👥 koosseis | 📉 396 → 393 (−3) (lisandus 1, lahkus 4)<br><small>📄 −7 rida · ☎️ +35 · 🔗 −4</small> | [enne](https://web.archive.org/web/20261230095803/https://harno.ee/kontakt) → [pärast](https://web.archive.org/web/20261231124229/https://harno.ee/kontakt) | [Haridus- ja Noorteamet](https://harno.ee/kontakt) |
 | <a name="3fc0f3f4734e951e"></a>31.12.2026 14:01 | [**AS Eesti Liinirongid (Elron)**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/as-eesti-liinirongid-elron) | 👥 koosseis | 📈 17 → 19 (+2) | [enne](https://web.archive.org/web/20261230101454/https://elron.ee/uldinfo/uldkontaktid) → [pärast](https://web.archive.org/web/20261231120112/https://elron.ee/uldinfo/uldkontaktid) | [AS Eesti Liinirongid (Elron)](https://elron.ee/uldinfo/uldkontaktid) |
 | <a name="dc1e17ebd1a176b8"></a>31.12.2026 13:44 | [**Põltsamaa Vallavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/poltsamaa-vallavalitsus) | 👥 koosseis | 📉 44 → 41 (−3) | [enne](https://web.archive.org/web/20261230095452/https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) → [pärast](https://web.archive.org/web/20261231114433/https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) | [Põltsamaa Vallavalitsus](https://www.poltsamaa.ee/uldinfo-ja-juhtimine/uldinfo/uldkontaktid-ja-teenistujad) |
 | <a name="b9b007b3c92204ed"></a>31.12.2026 13:36 | [**Eesti Energia AS**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/eesti-energia-as) | 👥 koosseis | 📉 36 → 35 (−1) | [enne](https://web.archive.org/web/20261229183216/https://www.enefit.com/et/kontaktid) → [pärast](https://web.archive.org/web/20261231113635/https://www.enefit.com/et/kontaktid) | [Eesti Energia AS](https://www.enefit.com/et/kontaktid) |
@@ -351,4 +352,4 @@ lisarea isikuks või jääb mõni muutus tuvastamata). Kui märkad viga:
 
 ---
 
-_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-31T19:51:01Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
+_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2026-12-31T23:19:04Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
