@@ -162,6 +162,7 @@ ei salvestata).
 | `state/snapshot-verify.tsv` | Koopiate olemasolu kontrolli tulemused (OK / DELETED / ERROR). |
 | `state/watchlist-log.tsv` · `state/watchlist-state.tsv` | Nimekirjade muudatuste logi ja olek. |
 | `state/weekly-digest-state.json` | Eelmise nädala numbrid võrdluseks. |
+| `state/monthly-digest-state.json` | Eelmise kuu numbrid võrdluseks. |
 | `state/yearly-digest-state.json` | Eelmise aasta numbrid võrdluseks. |
 | `state/site-quality.json` | Lighthouse + axe tulemused. |
 
