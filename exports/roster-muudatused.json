@@ -1,6 +1,32 @@
 {
   "items": [
     {
+      "id": "2999181b9f7e36cc",
+      "avastatud_utc": "2027-01-01T19:09:20Z",
+      "staatus": "muutus",
+      "muutus": "koosseis",
+      "asutus": "Tallinna Halduskohus",
+      "nimetus": "Tallinna Halduskohus",
+      "url": "https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus",
+      "final_url": "https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus",
+      "isikuid_enne": 46,
+      "isikuid_parast": 45,
+      "lisandus": null,
+      "lahkus": null,
+      "ametikoht_muutus": null,
+      "meetod": "tabel",
+      "snapshot_enne_ts": "20261231053244",
+      "snapshot_enne_iso": "2026-12-31T05:32:44Z",
+      "snapshot_enne_url": "https://web.archive.org/web/20261231053244/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus",
+      "snapshot_parast_ts": "20270101103210",
+      "snapshot_parast_iso": "2027-01-01T10:32:10Z",
+      "snapshot_parast_url": "https://web.archive.org/web/20270101103210/https://www.kohus.ee/kohtute-kontaktid/halduskohtud/tallinna-halduskohus",
+      "koosseisu_sha_enne": "fb42a5e4dc322d8c127aa8560197b48c747065a85786918bc0934622fd8371f8",
+      "koosseisu_sha_parast": "7fbb28372c3b29cae212ac31d2f19afac36aac46b58844dbce3550e337e58063",
+      "ametite_sha_enne": "288e83238fc60b5359949d16d047bccd878a2c23f1c424009b20784cc471950c",
+      "ametite_sha_parast": "c24147ed4c27bfde448619733db8dc923a265e61322027083ad97e2229466229"
+    },
+    {
       "id": "ba188273d3fa3dd0",
       "avastatud_utc": "2027-01-01T18:11:01Z",
       "staatus": "muutus",
@@ -9170,5 +9196,5 @@
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
   "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2027-01-01T18:40:09Z"
+  "generated_at_utc": "2027-01-01T19:19:42Z"
 }
