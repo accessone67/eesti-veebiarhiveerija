@@ -1,6 +1,49 @@
 {
   "items": [
     {
+      "id": "e887153ddbf176ae",
+      "avastatud_utc": "2026-12-29T19:20:51Z",
+      "staatus": "muutus",
+      "muutus": "koosseis",
+      "asutus": "AS Eesti Liinirongid (Elron)",
+      "nimetus": "AS Eesti Liinirongid (Elron)",
+      "url": "https://elron.ee/uldinfo/uldkontaktid",
+      "final_url": "https://elron.ee/uldinfo/uldkontaktid",
+      "isikuid_enne": 19,
+      "isikuid_parast": 17,
+      "lisandus": 0,
+      "lahkus": 2,
+      "ametikoht_muutus": 0,
+      "meetod": "tabel",
+      "snapshot_enne_ts": "20261228110312",
+      "snapshot_enne_iso": "2026-12-28T11:03:12Z",
+      "snapshot_enne_url": "https://web.archive.org/web/20261228110312/https://elron.ee/uldinfo/uldkontaktid",
+      "snapshot_parast_ts": "20261229183106",
+      "snapshot_parast_iso": "2026-12-29T18:31:06Z",
+      "snapshot_parast_url": "https://web.archive.org/web/20261229183106/https://elron.ee/uldinfo/uldkontaktid",
+      "koosseisu_sha_enne": "7d76f8c5b0295f637d9331703b46db1183dff2f62011521135f1849073a65464",
+      "koosseisu_sha_parast": "daa76dc3fd3e45528d07b76314d396fa0fc3eb2aba59111ec62aebf089e4dd9c",
+      "ametite_sha_enne": "ccb06948de47ae5cb1a436b4c78555a1a0595c3034f0aedc39ab2d3a26df7eb6",
+      "ametite_sha_parast": "b69e702df268b90ff561fca547efcf9d62b58bc0fa5b4d7a630db4dc14f84ee6",
+      "muudatused": {
+        "read_enne": 154,
+        "read_parast": 148,
+        "read": -6,
+        "epost_enne": 1,
+        "epost_parast": 1,
+        "epost": 0,
+        "telefon_enne": 359,
+        "telefon_parast": 352,
+        "telefon": -7,
+        "link_enne": 86,
+        "link_parast": 86,
+        "link": 0,
+        "pilt_enne": 7,
+        "pilt_parast": 7,
+        "pilt": 0
+      }
+    },
+    {
       "id": "0cd96884d266443a",
       "avastatud_utc": "2026-12-29T10:11:51Z",
       "staatus": "muutus",
@@ -7220,6 +7263,6 @@
     }
   },
   "title": "Eesti avaliku veebi arhiiv – isikkooseisu muudatused",
-  "description": "Isikkoisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
-  "generated_at_utc": "2026-12-29T16:07:21Z"
+  "description": "Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.",
+  "generated_at_utc": "2026-12-29T21:45:42Z"
 }

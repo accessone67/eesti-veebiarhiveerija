@@ -21,7 +21,7 @@ https://filmi.ee/tegijale/instituut/noukogu/	20261231040220	137	4	41	153	3
 https://fiu.ee/kontakt	20261231051852	103	4	17	118	1
 https://haademeeste.ee/kontakt	20261231052401	502	0	138	347	32
 https://haapsalu.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261231051144	534	0	131	206	103
-https://harno.ee/kontakt	20261230095803	4407	1	1060	2120	5
+https://harno.ee/kontakt	20261231124229	4400	1	1095	2116	5
 https://hiiumaahaigla.ee/haigla.html	20261231052632	288	10	30	38	5
 https://icds.ee/et/kontakt/	20261231040626	62	0	1638	81	5
 https://info.err.ee/kontaktid	20261231022904	279	7	84	303	18
@@ -42,7 +42,7 @@ https://kihnu.ee/juhtimine/vallavalitsus/kontaktid/	20261231052947	355	0	75	193	
 https://kik.ee/et/kontaktid	20261231052106	384	0	97	236	8
 https://kliimaministeerium.ee/kontakt	20261231041929	4524	1	1077	1983	1
 https://kogu.ee/kontakt/	20261231113247	110	9	17	92	2
-https://kohila.ee/vald-uudised-ja-kontakt/valla-info/kontakt/	20261230054526	413	0	147	224	107
+https://kohila.ee/vald-uudised-ja-kontakt/valla-info/kontakt/	20261231041847	415	0	142	224	107
 https://kohtla-jarve.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261230030236	930	0	309	470	305
 https://kov.torva.ee/kontakt	20261231030841	565	0	139	292	32
 https://kpkoda.ee/koda/koik-kontaktid/	20261231123454	60	2	12	62	2
@@ -84,10 +84,10 @@ https://president.ee/kontakt	20261231032111	502	1	139	334	1
 https://pria.ee/teenistujad	20261231040351	1393	0	257	695	6
 https://pta.agri.ee/kontakt	20261231060930	5595	1	1129	2020	6
 https://raasiku.ee/vald-uudised-kontaktandmed/kontaktid-info/uldkontaktid-teenistujad	20261231044202	496	0	132	360	13
-https://rakvere.ee/kontakt	20261230100038	958	0	279	485	11
+https://rakvere.ee/kontakt	20261231113617	958	0	268	485	11
 https://rakverevald.ee/vald-kontakt-ja-uudised/kontakt-ja-info/kontakt/	20261231110229	477	0	146	288	71
 https://rapla.ee/vald-uudised-ja-kontakt/valla-info/kontakt/	20261231045316	497	1	119	251	51
-https://raplahaigla.ee/kontakt/	20261230063157	185	3	19	157	13
+https://raplahaigla.ee/kontakt/	20261231105525	185	3	19	156	13
 https://riigikantselei.ee/kontakt	20261231111923	1858	1	494	821	1
 https://riigilaevastik.ee/kontakt	20261231032930	2141	1	625	1133	5
 https://rkas.ee/et/kontakt	20261231020741	1044	233	457	651	1
@@ -113,7 +113,7 @@ https://v-maarja.ee/kontakt	20261231063011	573	0	168	360	5
 https://vald.hiiumaa.ee/kontakt	20261231102206	736	0	230	494	58
 https://valga.ee/vald-uudised-ja-kontakt/uudised-ja-kontakt/kontakt/	20261231051031	893	1	301	469	319
 https://valgahaigla.ee/kontakt/	20261231110422	338	1	117	226	2
-https://valisluureamet.ee/	20261230023025	39	0	2	31	2
+https://valisluureamet.ee/	20261231103948	39	0	2	31	2
 https://valitsus.ee/peaminister-ministrid/peaminister/peaministri-buroo	20261231025636	173	0	40	174	10
 https://vanemuine.ee/info/kontakt/	20261231035812	81	4	29	91	6
 https://vanglateenistus.ee/asutus-uudised-ja-kontaktid/kontakt/vanglate-osakond	20261231033439	209	0	51	190	1
@@ -154,7 +154,7 @@ https://www.endla.ee/inimesed/administratsioon	20261231051736	129	1	6	129	22
 https://www.enefit.com/et/kontaktid	20261231113635	278	32	130	129	0
 https://www.epa.ee/kontakt	20261231044112	1021	1	234	567	4
 https://www.erjk.ee/et/kontaktinfo	20261231034830	50	2	12	44	12
-https://www.erm.ee/inimesed/	20261230030253	762	0	115	465	11
+https://www.erm.ee/inimesed/	20261231112343	762	0	114	465	11
 https://www.evr.ee/et/kontakt/uldkontaktid	20261231031139	113	0	86	118	10
 https://www.fi.ee/et/finantsinspektsioon/kontaktid	20261231055031	274	0	23	228	2
 https://www.fin.ee/kontakt	20261231103353	3660	1	759	1626	1
@@ -258,7 +258,7 @@ https://www.politsei.ee/et/kontaktid/arendusosakond	20261231035257	61	0	53	60	0
 https://www.politsei.ee/et/kontaktid/arendusosakond/analyysibyroo	20261231114449	62	0	54	60	0
 https://www.politsei.ee/et/kontaktid/arendusosakond/analyysibyroo/analyysilahenduse_grupp	20261230095440	63	0	53	61	0
 https://www.politsei.ee/et/kontaktid/arendusosakond/analyysibyroo/piiriturvalisuse_ja_identiteedi_analyysi_grupp	20261231054058	61	0	54	60	0
-https://www.politsei.ee/et/kontaktid/arendusosakond/analyysibyroo/syytegude_ja_kogukonna_turvalisuse_analyysi_grupp	20261230022328	65	0	54	63	0
+https://www.politsei.ee/et/kontaktid/arendusosakond/analyysibyroo/syytegude_ja_kogukonna_turvalisuse_analyysi_grupp	20261231021108	65	0	53	63	0
 https://www.politsei.ee/et/kontaktid/arendusosakond/eelarvebyroo	20261230100153	63	0	53	61	0
 https://www.politsei.ee/et/kontaktid/arendusosakond/eelarvebyroo/majandamiskulude_ja_investeeringute_grupp	20261231031449	60	0	54	58	0
 https://www.politsei.ee/et/kontaktid/arendusosakond/ennetuse_ja_syyteomenetluse_byroo	20261231045808	60	0	54	58	0
@@ -336,7 +336,7 @@ https://www.politsei.ee/et/kontaktid/laane_prefektuur/haapsalu_politseijaoskond/
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/haapsalu_politseijaoskond/patrulligrupp_i	20261231032807	90	0	53	88	0
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/haapsalu_politseijaoskond/patrulligrupp_ii	20261231055701	90	0	55	88	0
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/haapsalu_politseijaoskond/piirkonnagrupp	20261231024652	74	0	54	72	0
-https://www.politsei.ee/et/kontaktid/laane_prefektuur/kardla_politseijaoskond	20261230041824	68	0	53	66	0
+https://www.politsei.ee/et/kontaktid/laane_prefektuur/kardla_politseijaoskond	20261231103514	68	0	53	66	0
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/kardla_politseijaoskond/merepaaste-_ja_patrulligrupp_i	20261231022937	81	0	54	78	0
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/kardla_politseijaoskond/merepaaste-_ja_patrulligrupp_ii	20261231023628	77	0	53	74	0
 https://www.politsei.ee/et/kontaktid/laane_prefektuur/kardla_politseijaoskond/piirkonna-_ja_menetlusgrupp	20261230024627	77	0	53	74	0
@@ -375,12 +375,12 @@ https://www.politsei.ee/et/kontaktid/laane_prefektuur/parnu_politseijaoskond/tee
 https://www.politsei.ee/et/kontaktid/louna_prefektuur	20261231050811	72	0	53	66	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond	20261231045450	82	0	54	81	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus	20261231105737	77	0	53	78	0
-https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/kagu_patrulligrupp	20261230055303	86	0	54	88	0
+https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/kagu_patrulligrupp	20261231110111	86	0	53	88	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/polva_patrulligrupp_i	20261231053605	94	0	53	96	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/polva_patrulligrupp_ii	20261231104454	92	0	55	94	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/valga_patrulligrupp_i	20261231030335	90	0	53	92	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/valga_patrulligrupp_ii	20261231032750	92	0	53	94	0
-https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/voru_patrulligrupp_i	20261230042446	92	0	54	94	0
+https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/voru_patrulligrupp_i	20261231033554	92	0	54	94	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/patrullitalitus/voru_patrulligrupp_ii	20261231041348	92	0	54	94	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/polva_piirkonnagrupp	20261231023510	83	0	53	84	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/kagu_politseijaoskond/uurimisgrupp_i	20261231110705	85	0	55	86	0
@@ -392,7 +392,7 @@ https://www.politsei.ee/et/kontaktid/louna_prefektuur/operatiivbyroo	20261231035
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/operatiivbyroo/juhtimiskeskus	20261231062705	66	0	53	64	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/operatiivbyroo/juhtimiskeskus/teabegrupp_i	20261231035506	81	0	53	80	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/operatiivbyroo/juhtimiskeskus/teabegrupp_ii	20261231054555	79	0	54	78	0
-https://www.politsei.ee/et/kontaktid/louna_prefektuur/operatiivbyroo/juhtimiskeskus/teabegrupp_iii	20261230051732	81	0	53	80	0
+https://www.politsei.ee/et/kontaktid/louna_prefektuur/operatiivbyroo/juhtimiskeskus/teabegrupp_iii	20261231041831	81	0	53	80	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/operatiivbyroo/juhtimiskeskus/teabegrupp_iv	20261231033502	81	0	54	80	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/piirivalvebyroo	20261231044135	68	0	54	69	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/piirivalvebyroo/kagu_piiripunkt	20261231111947	60	0	53	64	0
@@ -410,7 +410,7 @@ https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/men
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/menetlustalitus/uurimisgrupp_ii	20261231111236	91	0	54	92	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/menetlustalitus/uurimisgrupp_iii	20261231020747	91	0	53	92	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/menetlustalitus/uurimisgrupp_iv	20261231110442	91	0	53	92	0
-https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/patrullitalitus	20261230093104	83	0	53	83	0
+https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/patrullitalitus	20261231113950	83	0	53	83	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/patrullitalitus/liiklusgrupp_i	20261231060556	92	0	53	96	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/patrullitalitus/liiklusgrupp_ii	20261231015522	92	0	53	96	0
 https://www.politsei.ee/et/kontaktid/louna_prefektuur/tartu_politseijaoskond/patrullitalitus/patrulligrupp_i	20261231054857	90	0	53	94	0
@@ -505,7 +505,7 @@ https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/kinnipidam
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/piiri-_ja_migratsioonijarelevalvetalitus	20261231103449	62	0	53	62	0
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenetlustalitus	20261231111341	73	0	54	71	0
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenetlustalitus/ajutise_viibimise_ja_tootamise_grupp	20261231060336	89	0	55	88	0
-https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenetlustalitus/elamislubade_grupp	20261230035610	91	0	53	90	0
+https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenetlustalitus/elamislubade_grupp	20261231040331	91	0	53	90	0
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenetlustalitus/kodakondsusgrupp	20261231032314	75	0	53	74	0
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenetlustalitus/rahvusvahelise_kaitse_grupp	20261231025138	93	0	54	92	0
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/tallinna_piiripunkt	20261231105923	62	0	54	62	0
@@ -597,7 +597,7 @@ https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirk
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/jarvakandi_ja_marjamaa_yhendjuhtimine	20261231053524	55	0	872	59	0
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/jarvakandi_ja_marjamaa_yhendjuhtimine/jarvakandi_pk_2	20261231020405	62	0	873	64	0
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/jarvakandi_ja_marjamaa_yhendjuhtimine/marjamaa_pk_2	20261231032956	64	0	872	66	0
-https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/komando	20261230015923	49	0	872	57	0
+https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/komando	20261231103806	49	0	873	57	0
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/komando/aravete_pk_2	20261231051548	65	0	872	66	0
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/komando/koeru_pk_2	20261231113334	67	0	873	68	0
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/paide_ja_tyri_yhendjuhtimine	20261231054446	55	0	874	59	0
@@ -605,7 +605,7 @@ https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirk
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/paide_ja_tyri_yhendjuhtimine/tyri_pk_2	20261231044042	64	0	873	66	0
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/rapla_ja_kohila_yhendjuhtimine	20261231034942	55	0	872	59	0
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/rapla_ja_kohila_yhendjuhtimine/kohila_pk_2	20261231040442	62	0	873	64	0
-https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/rapla_ja_kohila_yhendjuhtimine/rapla_pk_2	20261230063506	64	0	872	66	0
+https://www.rescue.ee/et/kontaktid/laane_paastekeskus/rapla-jarvamaa_paastepiirkond/rapla_ja_kohila_yhendjuhtimine/rapla_pk_2	20261231104856	64	0	873	66	0
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/saaremaa_paastepiirkond	20261231021025	56	0	872	61	0
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/saaremaa_paastepiirkond/komando	20261231015612	52	0	872	58	0
 https://www.rescue.ee/et/kontaktid/laane_paastekeskus/saaremaa_paastepiirkond/komando/kihelkonna_pk_2	20261231040307	67	0	874	70	0
@@ -633,7 +633,7 @@ https://www.rescue.ee/et/kontaktid/louna_paastekeskus/tartu-jogevamaa_paastepiir
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/viljandi-valgamaa_paastepiirkond	20261231103322	58	0	874	62	0
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/viljandi-valgamaa_paastepiirkond/komando	20261231104611	55	0	872	61	0
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/viljandi-valgamaa_paastepiirkond/komando/abja-paluoja_pk_2	20261231035007	68	0	874	72	0
-https://www.rescue.ee/et/kontaktid/louna_paastekeskus/viljandi-valgamaa_paastepiirkond/komando/otepaa_pk_2	20261230063648	68	0	873	72	0
+https://www.rescue.ee/et/kontaktid/louna_paastekeskus/viljandi-valgamaa_paastepiirkond/komando/otepaa_pk_2	20261231105854	68	0	872	72	0
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/viljandi-valgamaa_paastepiirkond/komando/valga_pk_2	20261231024608	70	0	872	74	0
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/viljandi-valgamaa_paastepiirkond/komando/viljandi_pk_3	20261231113858	70	0	873	74	0
 https://www.rescue.ee/et/kontaktid/louna_paastekeskus/viljandi-valgamaa_paastepiirkond/komando/vohma_pk_2	20261231023845	68	0	872	72	0
@@ -725,7 +725,7 @@ https://www.rit.ee/kontakt	20261231114508	766	1	222	399	4
 https://www.rmit.ee/kontakt	20261231062612	214	1	65	159	1
 https://www.rtk.ee/kontakt	20261231045916	6146	1	1378	2475	2
 https://www.saaremaavald.ee/kontakt	20261231052013	2131	0	681	1634	190
-https://www.salmh.ee/kontakt/	20261230035952	328	0	57	71	15
+https://www.salmh.ee/kontakt/	20261231030316	328	0	57	71	15
 https://www.sillamae.ee/et/linn-uudised-kontakt/linnavalitsus/uldkontakt-teenistujad	20261231111129	678	0	209	371	44
 https://www.sisekaitse.ee/kontaktid	20261231055804	48	2	97	49	1
 https://www.siseministeerium.ee/kontakt	20261230101920	1360	1	390	690	2

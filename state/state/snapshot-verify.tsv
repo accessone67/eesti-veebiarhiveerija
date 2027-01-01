@@ -64,7 +64,7 @@ https://loksalinn.ee/linn-uudised-ja-kontakt/kontakt-ja-teated/kontakt/	20261217
 https://lounapostimees.postimees.ee/	20261224220443	2026-12-26T00:37:30Z	ERROR	CDX päring ebaõnnestus
 https://luunja.ee/vald-uudised-ja-kontakt/kontakt/	20261225200327	2026-12-26T21:23:26Z	OK	
 https://lyganuse.ee/vald-uudised-ja-kontakt/kontakt-ja-uudised/kontakt/	20261217084403	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://maakodu.delfi.ee/	20261220204537	2026-12-26T00:37:30Z	ERROR	CDX päring ebaõnnestus
+https://maakodu.delfi.ee/	20261231120352	2027-01-01T12:04:26Z	OK	
 https://maaleht.delfi.ee/	20261220201538	2026-12-26T00:37:30Z	ERROR	CDX päring ebaõnnestus
 https://maardu.ee/kontakt	20261224201032	2026-12-26T00:37:30Z	OK	
 https://maaruum.ee/kontakt	20261230062731	2026-12-31T06:52:05Z	ERROR	CDX päring ebaõnnestus
@@ -166,7 +166,7 @@ https://www.eesti.ee/eraisik/et/kontaktid	20261231051020	2027-01-01T06:45:47Z	OK
 https://www.eestiloto.ee/kontakt	20261224114429	2026-12-25T12:29:09Z	OK	
 https://www.eestinoorsooteater.ee/teater/kontakt/	20261224113630	2026-12-25T12:29:09Z	OK	
 https://www.eestipank.ee/kontakt	20261230033542	2026-12-31T06:52:05Z	OK	
-https://www.egt.ee/kontakt	20261231030058	2027-01-01T06:45:47Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228030058–20270103030058
+https://www.egt.ee/kontakt	20261231030058	2027-01-01T12:04:26Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228030058–20270103030058
 https://www.ehitusuudised.ee/	20261230103922	2026-12-31T12:47:04Z	DELETED	snapshotit pole indeksis ajavahemikus 20261227103922–20270102103922
 https://www.elering.ee/kontakt	20261217084709	2026-12-19T06:37:32Z	OK	
 https://www.elva.ee/kontaktid	20261224080211	2026-12-25T12:29:09Z	OK	
@@ -224,7 +224,7 @@ https://www.opleht.ee/	20261220201357	2026-12-25T05:08:45Z	OK
 https://www.otepaa.ee/kontakt	20261217085830	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.peipsivald.ee/kontakt	20261231064450	2027-01-01T06:45:47Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228064450–20270103064450
 https://www.ph.ee/et/kontaktid	20261218144143	2026-12-19T18:09:31Z	OK	
-https://www.pohja-sakala.ee/kontakt	20261231023410	2027-01-01T06:45:47Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228023410–20270103023410
+https://www.pohja-sakala.ee/kontakt	20261231023410	2027-01-01T12:04:26Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228023410–20270103023410
 https://www.politsei.ee/et/kontaktid	20261217043141	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/administratsioon	20261225195239	2026-12-26T21:23:26Z	OK	
 https://www.politsei.ee/et/kontaktid/administratsioon/kommunikatsioonibyroo/i_grupp	20261217085640	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -260,6 +260,7 @@ https://www.politsei.ee/et/kontaktid/administratsioon/teabehaldusbyroo/tolketali
 https://www.politsei.ee/et/kontaktid/administratsioon/teabehaldusbyroo/tolketalitus/tolkegrupp_iii	20261218180322	2026-12-19T18:09:31Z	OK	
 https://www.politsei.ee/et/kontaktid/arendusosakond	20261217060458	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/arendusosakond/analyysibyroo	20261229034143	2026-12-30T06:46:54Z	OK	
+https://www.politsei.ee/et/kontaktid/arendusosakond/analyysibyroo/analyysilahenduse_grupp	20261231111803	2027-01-01T12:04:26Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228111803–20270103111803
 https://www.politsei.ee/et/kontaktid/arendusosakond/analyysibyroo/syytegude_ja_kogukonna_turvalisuse_analyysi_grupp	20261217062448	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/arendusosakond/ennetuse_ja_syyteomenetluse_byroo	20261217062007	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/arendusosakond/ennetuse_ja_syyteomenetluse_byroo/it_arenduse_grupp	20261217064534	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -286,7 +287,7 @@ https://www.politsei.ee/et/kontaktid/ida_prefektuur	20261217061250	2026-12-19T06
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond	20261217065044	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/johvi_teenindus	20261218165553	2026-12-19T16:59:25Z	OK	
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/kohtla-jarve_piirkonnagrupp	20261217055647	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/lubadegrupp	20261218214700	2026-12-20T07:25:33Z	ERROR	CDX päring ebaõnnestus
+https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/lubadegrupp	20261231102025	2027-01-01T12:04:26Z	OK	
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/menetlusgrupp_i	20261225194135	2026-12-26T21:23:26Z	OK	
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/patrullitalitus/patrulligrupp_i	20261231015827	2027-01-01T06:45:47Z	OK	
 https://www.politsei.ee/et/kontaktid/ida_prefektuur/johvi_politseijaoskond/patrullitalitus/patrulligrupp_iii	20261231021150	2027-01-01T06:45:47Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228021150–20270103021150
@@ -440,6 +441,7 @@ https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenet
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenetlustalitus/ajutise_viibimise_ja_tootamise_grupp	20261217062246	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenetlustalitus/kodakondsusgrupp	20261217084502	2026-12-19T06:37:32Z	OK	
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/randemenetlustalitus/rahvusvahelise_kaitse_grupp	20261231025138	2027-01-01T06:45:47Z	OK	
+https://www.politsei.ee/et/kontaktid/pohja_prefektuur/piirivalvebyroo/tallinna_piiripunkt	20261231105923	2027-01-01T12:04:26Z	OK	
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/teabebyroo/menetluskvaliteedi_grupp	20261217063951	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/teabebyroo/radikaliseerumise_ennetamise_grupp	20261217043910	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.politsei.ee/et/kontaktid/pohja_prefektuur/teabebyroo/teenindustalitus/tammsaare_teenindus_i	20261217043025	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
@@ -566,16 +568,16 @@ https://www.rescue.ee/et/kontaktid/paasteamet/kriisivalmidus	20261217083818	2026
 https://www.rescue.ee/et/kontaktid/paasteamet/kriisivalmidus/kriisiosakond	20261229060501	2026-12-30T06:46:54Z	OK	
 https://www.rescue.ee/et/kontaktid/paasteamet/kriisivalmidus/kriisiosakond/kriisivalmiduse_talitus	20261217052639	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.rescue.ee/et/kontaktid/paasteamet/kriisivalmidus/paastetoo_osakond	20261217065953	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://www.rescue.ee/et/kontaktid/paasteamet/kriisivalmidus/paastetoo_osakond/planeerimise_talitus	20261217084918	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
+https://www.rescue.ee/et/kontaktid/paasteamet/kriisivalmidus/paastetoo_osakond/planeerimise_talitus	20261231112039	2027-01-01T12:04:26Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228112039–20270103112039
 https://www.rescue.ee/et/kontaktid/paasteamet/kriisivalmidus/rahvusvahelise_koostoo_osakond	20261217041241	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.rescue.ee/et/kontaktid/paasteamet/ohutuskultuur	20261218231815	2026-12-20T07:25:33Z	OK	
 https://www.rescue.ee/et/kontaktid/paasteamet/ohutuskultuur/eesti_tuletorjemuuseum	20261217070909	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.rescue.ee/et/kontaktid/paasteamet/ohutuskultuur/ennetustoo_osakond	20261217091102	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
 https://www.rescue.ee/et/kontaktid/paasteamet/ohutuskultuur/ohuteavituse_ja_kommunikatsiooni_osakond	20261217060122	2026-12-19T06:37:32Z	ERROR	CDX päring ebaõnnestus
-https://www.rescue.ee/et/kontaktid/paasteamet/ohutuskultuur/ohuteavituse_ja_kommunikatsiooni_osakond/kommunikatsioonitalitus	20261231063447	2027-01-01T06:45:47Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228063447–20270103063447
+https://www.rescue.ee/et/kontaktid/paasteamet/ohutuskultuur/ohuteavituse_ja_kommunikatsiooni_osakond/kommunikatsioonitalitus	20261231063447	2027-01-01T12:04:26Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228063447–20270103063447
 https://www.rescue.ee/et/kontaktid/paasteamet/ohutuskultuur/ohutusjarelevalve_osakond	20261217085456	2026-12-19T06:37:32Z	OK	
 https://www.rescue.ee/et/kontaktid/pohja_paastekeskus	20261218235245	2026-12-20T07:25:33Z	OK	
-https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/ennetusbyroo	20261217054635	2026-12-19T06:37:32Z	OK	
+https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/ennetusbyroo	20261231115639	2027-01-01T12:04:26Z	OK	
 https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/harjumaa_paastepiirkond	20261218230456	2026-12-20T07:25:33Z	OK	
 https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/harjumaa_paastepiirkond/keila_ja_paldiski_yhendjuhtimine/keila_pk_3	20261217040033	2026-12-19T06:37:32Z	OK	
 https://www.rescue.ee/et/kontaktid/pohja_paastekeskus/harjumaa_paastepiirkond/komando	20261231024631	2027-01-01T06:45:47Z	DELETED	snapshotit pole indeksis ajavahemikus 20261228024631–20270103024631
