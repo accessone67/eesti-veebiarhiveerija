@@ -32,6 +32,15 @@ permissions:
 
 jobs:
   sonarcloud:
+    # Secreteid (SONAR_TOKEN) EI jagata Dependaboti PR-idele ega fork'idest
+    # tulevatele PR-idele – sonar-scanner kukub siis „Not authorized or
+    # organization not found” veaga (vt run 53181917091). Jätame sellised
+    # PR-jooksud vahele; push'id main'i ja õigete PR-ide puhul analüüs toimub
+    # edasi. (Dependaboti PR-i sisu on nagunii ainult actions-viited.)
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
