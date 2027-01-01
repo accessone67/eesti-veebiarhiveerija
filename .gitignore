@@ -42,3 +42,6 @@ coverage.xml
 
 # Saidile deploy'itavad andmed (kopeeritakse pages.yml töövoo käigus)
 site/data/
+
+# Kuu väljaande pakk (loodud töövoo käigus, ei kuulu reposse)
+exports.zip
