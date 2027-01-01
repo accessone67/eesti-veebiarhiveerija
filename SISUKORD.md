@@ -187,7 +187,7 @@ ei salvestata).
 | **Wiki sünkroonimine** | [`wiki-sync.yml`](.github/workflows/wiki-sync.yml) | push `wiki/**` | Kopeerib `wiki/*.md` GitHub Wiki'sse. |
 | **PR-i URL-i kontroll** | [`pr-url-check.yml`](.github/workflows/pr-url-check.yml) | PR | Kontrollib uusi URL-e (vorming, duplikaadid). |
 | **archive.today peegeldamine** | [`mirror-archive-today.yml`](.github/workflows/mirror-archive-today.yml) | käsitsi (`workflow_dispatch`) + nädalane piiratud cron (laupäev 03:17, limit 10) | Peegeldab lehed archive.today'sse (archive.ph) ja uuendab koondfaili `exports/archive-today.tsv` (commititakse). |
-| **Dependabot automaatne liitmine** | [`dependabot-auto-merge.yml`](.github/workflows/dependabot-auto-merge.yml) | Dependaboti PR-id | Automaatne liitmine. |
+| **Dependabot automaatne liitmine** | [`dependabot-auto-merge.yml`](.github/workflows/dependabot-auto-merge.yml) | `pull_request` (ainult `dependabot[bot]` PR-id; vt märkus allpool) | Kinnitab ja lubab squash-liitmise (`--auto`); jätab vahele PR-id, mis muudavad seda töövoogu ennast. **NB! Varem `pull_request_target` – GitHub blokeerib selle avalikes repositooriumides alates 02.12.2026 (jooksud `startup_failure`).** |
 
 Ajastus on **ankurdatud UTC-le**: iga leht teeb ühe eduka kontrolli ööpäevas,
 kolm jooksu ööpäevas katavad kogu nimekirja. Ajastus ja `archive.sh`

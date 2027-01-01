@@ -553,6 +553,18 @@ standardit.
 
 ### Parandatud
 
+- **CI punane Dependaboti PR-idel (PR #13) – 3 põhjust, kõik parandatud:**
+  1. `state/monthly-digest-state.json` (loodi 1.01.2027 kuukokkuvõtte jooksus)
+     puudus `SISUKORD.md`-st → `test_docs.test_every_state_file_is_documented`
+     kukkus läbi („Testid“ ja „SonarCloud“ jooksud); lisatud SISUKORD-i;
+  2. `sonarcloud.yml` jooksis ka Dependaboti/fork PR-idel, kus `SONAR_TOKEN`
+     pole kättesaadav → „Not authorized or organization not found“; nüüd
+     jäetakse sellised PR-jooksud vahele (job-i `if:`);
+  3. `dependabot-auto-merge.yml` lõppes `startup_failure`-iga, sest GitHub
+     blokeerib avalikes repositooriumides `pull_request_target`-i alates
+     02.12.2026 → trigger vahetatud `pull_request`-i vastu, lisatud
+     ohutuskontroll (vahele jäävad PR-id, mis muudavad seda töövoogu ennast)
+     ning lubatud repositooriumis auto-merge (`allow_auto_merge`).
 - **archive.today peegeldus: CAPTCHA-loaga „200” loeti valeks õnnestumiseks.**
   archive.today/archive.ph vastab kaitselehele (CAPTCHA, „One more step”) HTTP
   200-ga – esimene peegeldusjooks (run 52564194633) märkis 10 URL-i „200 ok”,

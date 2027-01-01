@@ -1,7 +1,20 @@
 name: Dependabot automaatne liitmine
 
+# NB! Varem kasutas see töövoog `pull_request_target`-i. Alates 02.12.2026
+# blokeerib GitHub selle avalikes repositooriumides vaikimisi (Actionsi
+# sündmustepoliitika) – jooksud lõppesid `startup_failure`-iga, ilma et ükski
+# job ega samm oleks käivitunud (vt run 53179459428). Seepärast kasutame nüüd
+# `pull_request`-i ja anname GITHUB_TOKEN-ile õigused `permissions`-plokiga
+# (Dependaboti puhul on token vaikimisi ainult lugemisõigus – GitHubi dok:
+# "You can use the permissions key in your workflow to increase the access").
+#
+# `pull_request`-i puhul pärineb töövoo fail PR-i otsast. Kui Dependabot
+# muudab seda töövoogu ennast (nt bump'ib dependabot/fetch-metadata't), ei tohi
+# muudetud versioon saada kirjutusõigusega tokenit – seetõttu kontrollib
+# esimene samm PR-i muudetud faile ja jätab sellise PR-i vahele (fail-closed).
+
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
@@ -18,12 +31,33 @@ jobs:
       contents: write
       pull-requests: write
     steps:
+      - name: Ohutuskontroll – kas PR muudab seda töövoogu?
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if ! files="$(gh pr view "${PR_NUMBER}" --repo "${REPO}" --json files --jq '.files[].path')"; then
+            echo "::warning::PR-i failide nimekiri ei õnnestunud – automaatne liitmine jääb vahele."
+            echo "skip=1" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          if printf '%s\n' "${files}" | grep -qx '.github/workflows/dependabot-auto-merge.yml'; then
+            echo "PR muudab seda töövoogu ennast – automaatne liitmine jääb vahele (käsitsi ülevaatus)."
+            echo "skip=1" >> "${GITHUB_OUTPUT}"
+          else
+            echo "skip=0" >> "${GITHUB_OUTPUT}"
+          fi
+
       - name: Dependabot metadata
         id: metadata
+        if: steps.guard.outputs.skip == '0'
         uses: dependabot/fetch-metadata@v3
 
       - name: Kinnita ja luba squash-liitmine (ainult github-actions)
-        if: steps.metadata.outputs.package-ecosystem == 'github-actions'
+        if: steps.guard.outputs.skip == '0' && steps.metadata.outputs.package-ecosystem == 'github-actions'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
