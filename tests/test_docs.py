@@ -73,5 +73,22 @@ class ReadmeDocsTest(unittest.TestCase):
                             "README.md katkine suhteline link: %s" % target)
 
 
+class NoNestedCopiesTest(unittest.TestCase):
+    """Regressioonitest: genereeritud kataloogid ei tohi iseendasse pesastuda.
+
+    `cp -a SAVE/exports exports` (olemasolevasse kataloogi) tekitab
+    `exports/exports/...` – nii tekkisid 29.-30.12.2026 ahelad
+    `exports/exports/...`, `arhiiv/arhiiv/...`, `state/state/...` ja
+    exports.zip-i 13-kordne pesastus.
+    """
+
+    def test_no_self_nested_dirs(self):
+        for name in ("exports", "state", "arhiiv", "digests", "wiki", "schemas"):
+            nested = os.path.join(ROOT, name, name)
+            self.assertFalse(
+                os.path.exists(nested),
+                "pesastunud kataloog leitud: %s/%s" % (name, name))
+
+
 if __name__ == "__main__":
     unittest.main()

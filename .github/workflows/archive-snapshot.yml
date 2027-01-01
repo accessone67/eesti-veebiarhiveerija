@@ -184,7 +184,13 @@ jobs:
             fi
 
             for f in "${existing[@]}"; do
-              if [[ -e "${SAVE_DIR}/${f}" ]]; then
+              if [[ -d "${SAVE_DIR}/${f}" ]]; then
+                # KATALOOG: kopeeri SISU olemasolevasse kataloogi. Ilma selleta
+                # teeb `cp -a SAVE/exports exports` -> exports/exports (pesastub
+                # iga jooksuga; nii tekkis 29.-30.12 exports/exports/... ja
+                # arhiiv/arhiiv/... ning exports.zip-is 13-kordne pesastus).
+                cp -a "${SAVE_DIR}/${f}/." "${f}/"
+              elif [[ -f "${SAVE_DIR}/${f}" ]]; then
                 mkdir -p "$(dirname "${f}")"
                 cp -a "${SAVE_DIR}/${f}" "${f}"
               fi

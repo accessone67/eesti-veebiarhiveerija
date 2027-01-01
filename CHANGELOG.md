@@ -553,6 +553,18 @@ standardit.
 
 ### Parandatud
 
+- **Genereeritud kataloogide pesastumine (`exports/exports/…`, ka `exports.zip`).**
+  `archive-snapshot.yml` archive-jobi commit-samm taastas pärast `git rebase`'i
+  kataloogid käsuga `cp -a "${SAVE_DIR}/exports" exports` – kui sihtkataloog
+  on juba olemas, kopeerib `cp` allika selle SISSE (`exports/exports`). Iga
+  jooks lisas uue taseme: 29.–30.12.2026 tekkisid repos `exports/exports/…`
+  (310 faili), `state/state/…` (268) ja `arhiiv/arhiiv/…` (14) ning kuu
+  väljaande `exports.zip`-i 13-kordne `exports/exports/exports/…` ahel.
+  Parandused: kataloogide taastamine kasutab `cp -a "${SAVE_DIR}/${f}/." "${f}/"`
+  (ainult failide puhul jääb endine `cp -a`); pesastunud kataloogid eemaldati
+  repost; `monthly-release.yml` kustutab enne pakkimist vana `exports.zip`-i ja
+  kontrollib, et pakis pole `exports/…` kirjeid; regressioonitest
+  `tests/test_docs.py::NoNestedCopiesTest`.
 - **CI punane Dependaboti PR-idel (PR #13) – 3 põhjust, kõik parandatud:**
   1. `state/monthly-digest-state.json` (loodi 1.01.2027 kuukokkuvõtte jooksus)
      puudus `SISUKORD.md`-st → `test_docs.test_every_state_file_is_documented`
