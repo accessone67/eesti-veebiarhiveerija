@@ -2,7 +2,7 @@
 
 See leht näitab Eesti avaliku veebi automaatse arhiveerimise hetkeseisu. Iga lehekülje koopia salvestatakse Internet Archive'i Wayback Machine'i ja jääb kõigile tasuta, muutumatul kujul kättesaadavaks.
 
-![arhiivi seis](https://img.shields.io/badge/arhiivi%20seis-T%C3%A4ielik-green) ![uuendatud EET/EEST](https://img.shields.io/badge/uuendatud%20EET%2FEEST-01.01.2027%2020%3A04%20EET-blue) ![arhiveeritud ok/kokku](https://img.shields.io/badge/arhiveeritud%20ok%20%2F%20kokku%20%28%25%29-13%2F23%20%2856%25%29-yellow) ![järgmine kontroll EET/EEST](https://img.shields.io/badge/j%C3%A4rgmine%20kontroll%20EET%2FEEST-02.01.2027%2003%3A41%20EET-lightgrey) ![kustutatud koopiaid](https://img.shields.io/badge/Waybackist%20kustutatud%20koopiaid-32-red)
+![arhiivi seis](https://img.shields.io/badge/arhiivi%20seis-T%C3%A4ielik-green) ![uuendatud EET/EEST](https://img.shields.io/badge/uuendatud%20EET%2FEEST-01.01.2027%2021%3A02%20EET-blue) ![arhiveeritud ok/kokku](https://img.shields.io/badge/arhiveeritud%20ok%20%2F%20kokku%20%28%25%29-13%2F23%20%2856%25%29-yellow) ![järgmine kontroll EET/EEST](https://img.shields.io/badge/j%C3%A4rgmine%20kontroll%20EET%2FEEST-02.01.2027%2003%3A41%20EET-lightgrey) ![kustutatud koopiaid](https://img.shields.io/badge/Waybackist%20kustutatud%20koopiaid-32-red)
 
 <!-- ALGUS: ajakava hoiatus (haldab schedule-watchdog) -->
 <!-- LÕPP: ajakava hoiatus -->
@@ -13,7 +13,7 @@ See leht näitab Eesti avaliku veebi automaatse arhiveerimise hetkeseisu. Iga le
 | 🟢 Värskelt salvestatud | **13** |
 | 🔴 Viimasel kontrollil ei vastanud | **10** |
 | ✅ Viimase jooksu õnnestumine | **56%** (13/23) |
-| 🕒 Seis | 01.01.2027 20:04 EET · jooks: Täielik |
+| 🕒 Seis | 01.01.2027 21:02 EET · jooks: Täielik |
 
 ## Kiirtööriistad
 
@@ -47,7 +47,7 @@ _🪞 **archive.today peegeldus** (valikuline lisaarhiiv archive.ph-s): viimane 
 8. [Kuidas arhiivi kasutada ja artiklis viidata](#kuidas-arhiivi-kasutada-ja-artiklis-viidata)
 9. [⚙️ Tehniline info ja arendajatele](#tehniline-info)
 
-_Veebivaade: [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) — otsitav ja filtreeritav. See fail on sama info masinloetaval kujul: [exports/status.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/status.json). Genereritud: `2027-01-01T18:04:55Z`_
+_Veebivaade: [accessone67.github.io/eesti-veebiarhiveerija](https://accessone67.github.io/eesti-veebiarhiveerija/) — otsitav ja filtreeritav. See fail on sama info masinloetaval kujul: [exports/status.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/status.json). Genereritud: `2027-01-01T19:02:33Z`_
 
 > [!WARNING]
 > Mõni leht ei vastanud või jooks katkes enne lõppu. Kehtivad varasemad koopiad on endiselt allpool näha.
@@ -119,7 +119,7 @@ _Juba värske (selle jooksu jaoks vahele jäetud): 802 · veel ootel järgmistes
 ```mermaid
 xychart-beta
     title "Õnnestumise % viimased kontrollid"
-    x-axis [29.12 23h, 30.12 01h, 30.12 08h, 30.12 15h, 30.12 19h, 30.12 20h, 31.12 01h, 31.12 08h, 31.12 14h, 31.12 21h, 01.01 01h, 01.01 08h, 01.01 14h, 01.01 20h]
+    x-axis [29.12 23h, 30.12 01h, 30.12 08h, 30.12 15h, 30.12 19h, 30.12 20h, 31.12 01h, 31.12 08h, 31.12 14h, 31.12 21h, 01.01 01h, 01.01 08h, 01.01 14h, 01.01 21h]
     y-axis "Õnnestumine %" 0 --> 100
     bar [93, 8, 96, 94, 0, 0, 0, 85, 91, 72, 0, 90, 89, 56]
 ```
@@ -128,7 +128,7 @@ xychart-beta
 
 | Aeg (Eesti) | Olek | Õnnestumine | Õnnestunud / kokku | Kestus |
 |---|---|---:|---:|---:|
-| 01.01.2027 20:04 EET | Täielik | 56% | 13 / 23 | 23 min |
+| 01.01.2027 21:02 EET | Täielik | 56% | 13 / 23 | 21 min |
 | 01.01.2027 14:03 EET | Täielik | 89% | 200 / 223 | 118 min |
 | 01.01.2027 08:44 EET | Osaline – ajapiirang | 90% | 602 / 664 | 302 min |
 | 01.01.2027 01:05 EET | Täielik ⚠️ | 0% | 0 / 7 | 14 min |
@@ -247,7 +247,7 @@ Link rot'i arhiiv: lehed, mis on korduvate tõrgete tõttu ajutiselt peatatud. V
 
 **Valmis viitelause (koosta kohe praeguste numbritega):**
 
-  > „Eesti veebiarhiveerija seisuga 01.01.2027 20:04 EET: jälgitavaid lehti 825, viimase jooksu õnnestumine 56% (13/23). Koopiad: Internet Archive'i Wayback Machine.“
+  > „Eesti veebiarhiveerija seisuga 01.01.2027 21:02 EET: jälgitavaid lehti 825, viimase jooksu õnnestumine 56% (13/23). Koopiad: Internet Archive'i Wayback Machine.“
 
 **Sõnastik:**
 
@@ -272,11 +272,11 @@ Link rot'i arhiiv: lehed, mis on korduvate tõrgete tõttu ajutiselt peatatud. V
 | Olek | Väärtus |
 |---|---|
 | Jooksu olek | Täielik |
-| Kestus | 1387s (1387 / 18000s ehk ~7% 5 h eelarvest) |
-| Keskmine kiirus | ~60s lehe kohta |
+| Kestus | 1305s (1305 / 18000s ehk ~7% 5 h eelarvest) |
+| Keskmine kiirus | ~56s lehe kohta |
 | Hinnanguline mahutavus | ~514 URL-i jooksu kohta (DELAY 25s + ~10s/leht) |
 | Autentimine | JAH (autenditud) |
-| Jooksu logi | [Vaata GitHub Actions'i logi](https://github.com/accessone67/eesti-veebiarhiveerija/actions/runs/53174893428) |
+| Jooksu logi | [Vaata GitHub Actions'i logi](https://github.com/accessone67/eesti-veebiarhiveerija/actions/runs/53175008551) |
 | Versioon | [`ed22374`](https://github.com/accessone67/eesti-veebiarhiveerija/commit/ed22374c9182af880d2fb79d7d5452255a36ec42) |
 | Masinloetav seis | [exports/status.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/status.json) |
 | Linkide failid | master.txt community.txt |
@@ -293,11 +293,11 @@ Link rot'i arhiiv: lehed, mis on korduvate tõrgete tõttu ajutiselt peatatud. V
 | Kuu | Jookse | Snapshotte | Keskmine õnnestumine % | Kestus kokku (s) |
 |---|---|---|---|---|
 | 2026-12 | 65 | 15111 | 60% | 608236 |
-| 2027-01 | 3 | 815 | 78% | 26651 |
+| 2027-01 | 3 | 815 | 78% | 26569 |
 
 </details>
 
 <sub>🟢 värskelt salvestatud · 🟡 eelmine kehtiv koopia · ⏳ järjekorras · 🔴 ajutine tõrge · ↪️ leht on ümber suunatud · Õnnestumine = õnnestunud arhiveerimiskatsed / katsed (%). Kõik koopiad on tasuta ja avalikult kättesaadavad Internet Archive'i Wayback Machine'is.</sub>
 
 ---
-_Aruanne genereeritakse automaatselt iga jooksu järel (GitHub Actions, 01:41 ja 09:41 ja 17:41 UTC ehk 03:41 ja 11:41 ja 19:41 EET). Viimane jooks: 01.01.2027 20:04 EET (2027-01-01T18:04:32Z UTC)._
+_Aruanne genereeritakse automaatselt iga jooksu järel (GitHub Actions, 01:41 ja 09:41 ja 17:41 UTC ehk 03:41 ja 11:41 ja 19:41 EET). Viimane jooks: 01.01.2027 21:02 EET (2027-01-01T19:02:10Z UTC)._
