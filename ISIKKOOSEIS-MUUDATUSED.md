@@ -1,6 +1,6 @@
 # Isikkooseisu muudatuste logi
 
-![uuendatud](https://img.shields.io/badge/uuendatud-01.01.2027-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-226-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-758-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-01.01.2027-informational)
+![uuendatud](https://img.shields.io/badge/uuendatud-01.01.2027-blue) ![muudatusi kokku](https://img.shields.io/badge/muudatusi%20kokku-229-brightgreen) ![jälgitavaid lehti](https://img.shields.io/badge/j%C3%A4lgitavaid%20lehti-758-lightgrey) ![viimane muutus](https://img.shields.io/badge/viimane%20muutus-01.01.2027-informational)
 
 > Automaatne, **kumulatiivne** register avaliku sektori asutuste **isikkooseisu**
 > (personali) muutustest. Muutus tuvastatakse **Wayback Machine'i** arhiveeritud
@@ -9,10 +9,10 @@
 
 | | |
 |---|---|
-| 🕒 **Viimati uuendatud** | 01.01.2027 15:47 EET |
-| 📊 **Muudatusi kokku** | 226 |
+| 🕒 **Viimati uuendatud** | 01.01.2027 20:40 EET |
+| 📊 **Muudatusi kokku** | 229 |
 | 🔔 **RSS-voog** | [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · [JSON Feed](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/feed.json) · [tellimise juhend](https://github.com/accessone67/eesti-veebiarhiveerija/wiki/Isikkooseisu-muudatuste-jalgimine#kuidas-rss-voogu-tellida) |
-| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (93) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (133) |
+| 🗂️ **Valdkondlikud RSS-voogud** | [Maakonnad](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-maakonnad.xml) (94) · [Riik](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-riik.xml) (135) |
 | 📋 **Masinloetav register** | [JSON](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.json) · [CSV](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.csv) |
 | 🗂️ **Kõik arhiveeritud lehed** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | 🖥️ **Veebivaade** | [Otsitav vaade GitHub Pages'is](https://accessone67.github.io/eesti-veebiarhiveerija/) |
@@ -24,23 +24,23 @@
 
 - **01.01.2027 13:21** · 👥 **Haridus- ja Noorteamet** — koosseis muutus: 📉 393 → 390 (−3) — lisandus 0, lahkus 3 · [#5ce790b0e4c942bc](#5ce790b0e4c942bc)
   - Arhiiv: [enne](https://web.archive.org/web/20261231124229/https://harno.ee/kontakt) → [pärast](https://web.archive.org/web/20270101112108/https://harno.ee/kontakt) · [Originaal](https://harno.ee/kontakt)
+- **01.01.2027 13:20** · 👥 **Siseministeerium** — koosseis muutus: 📉 98 → 96 (−2) — lisandus 0, lahkus 2 · [#ebefd39635eac776](#ebefd39635eac776)
+  - Arhiiv: [enne](https://web.archive.org/web/20261230101920/https://www.siseministeerium.ee/kontakt) → [pärast](https://web.archive.org/web/20270101112008/https://www.siseministeerium.ee/kontakt) · [Originaal](https://www.siseministeerium.ee/kontakt)
+- **01.01.2027 13:13** · 📋 **Konkurentsiamet** — ametikohad muutusid: 📋 54 → 54 · [#48055fd243bf8537](#48055fd243bf8537)
+  - Arhiiv: [enne](https://web.archive.org/web/20261230055531/https://www.konkurentsiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20270101111317/https://www.konkurentsiamet.ee/kontakt) · [Originaal](https://www.konkurentsiamet.ee/kontakt)
 - **01.01.2027 12:37** · 👥 **Majandus- ja Kommunikatsiooniministeerium** — koosseis muutus: 📉 170 → 167 (−3) — lisandus 0, lahkus 3 · [#94087b7e08e567a2](#94087b7e08e567a2)
   - Arhiiv: [enne](https://web.archive.org/web/20261231103212/https://mkm.ee/kontakt) → [pärast](https://web.archive.org/web/20270101103734/https://mkm.ee/kontakt) · [Originaal](https://mkm.ee/kontakt)
-- **01.01.2027 08:20** · 👥 **Riigi Info- ja Kommunikatsioonitehnoloogia Keskus** — koosseis muutus: 📉 71 → 63 (−8) — lisandus 0, lahkus 8 · [#ab78744190ac4bd9](#ab78744190ac4bd9)
-  - Arhiiv: [enne](https://web.archive.org/web/20261231114508/https://www.rit.ee/kontakt) → [pärast](https://web.archive.org/web/20270101062046/https://www.rit.ee/kontakt) · [Originaal](https://www.rit.ee/kontakt)
-- **01.01.2027 08:19** · 👥 **Ohutusjuurdluse Keskus** — koosseis muutus: 📉 80 → 79 (−1) — lisandus 0, lahkus 1 · [#6570f14dc9cfbb2f](#6570f14dc9cfbb2f)
-  - Arhiiv: [enne](https://web.archive.org/web/20261231104944/https://ojk.ee/kontakt) → [pärast](https://web.archive.org/web/20270101061921/https://ojk.ee/kontakt) · [Originaal](https://ojk.ee/kontakt)
-- **01.01.2027 08:13** · 📋 **Muinsuskaitseamet** — ametikohad muutusid: 📋 85 → 85 · [#33ed83f7fcfb6225](#33ed83f7fcfb6225)
-  - Arhiiv: [enne](https://web.archive.org/web/20261231103350/https://www.muinsuskaitseamet.ee/kontakt) → [pärast](https://web.archive.org/web/20270101061354/https://www.muinsuskaitseamet.ee/kontakt) · [Originaal](https://www.muinsuskaitseamet.ee/kontakt)
+- **01.01.2027 12:32** · 👥 **Tartu Linnavalitsus** — koosseis muutus: 📉 277 → 274 (−3) — lisandus 0, lahkus 3 · [#ba188273d3fa3dd0](#ba188273d3fa3dd0)
+  - Arhiiv: [enne](https://web.archive.org/web/20261231050748/https://tartu.ee/kontaktid) → [pärast](https://web.archive.org/web/20270101103220/https://tartu.ee/kontaktid) · [Originaal](https://tartu.ee/kontaktid)
 
 ## 📊 Kokkuvõte
 
 | Näitaja | Väärtus |
 |---|---|
-| Muudatusi kokku | **226** |
+| Muudatusi kokku | **229** |
 | Asutusi, mille isikkooseis muutus | 121 |
-| Koosseisumuutused / ametikohamuutused | 208 / 18 |
-| Teadaolev lisandus / lahkumine | +145 / −183 isikut |
+| Koosseisumuutused / ametikohamuutused | 210 / 19 |
+| Teadaolev lisandus / lahkumine | +145 / −188 isikut |
 | Viimane muutus | 01.01.2027 13:21 EET |
 
 ### 🏆 Kõige aktiivsemad asutused
@@ -60,9 +60,9 @@
 
 ### 📈 Aktiivsus nädalate kaupa
 
-`▄█▇█`
+`▄█▆█`
 
-_226 muutust 4 nädala jooksul (2026-W50 … 2026-W53). Iga märk = üks nädal, uusim paremal._
+_229 muutust 4 nädala jooksul (2026-W50 … 2026-W53). Iga märk = üks nädal, uusim paremal._
 
 ## 📜 Kogu ajalugu
 
@@ -70,18 +70,21 @@ _Kirjed on kronoloogilises järjekorras (sündmuse aeg Eesti aja järgi). Klõps
 
 | Kuu | Kirjeid | Lisandus | Lahkus | Avatav plokk |
 |---|---:|---:|---:|---|
-| **jaanuar 2027** | 28 | +51 | −91 | [ava](#kuu-2027-01) |
+| **jaanuar 2027** | 31 | +51 | −96 | [ava](#kuu-2027-01) |
 | **detsember 2026** | 198 | +94 | −92 | [ava](#kuu-2026-12) |
 
 <a id="kuu-2027-01"></a>
 
 <details>
-<summary><b>jaanuar 2027</b> — 28 muutust · +51 / −91 isikut</summary>
+<summary><b>jaanuar 2027</b> — 31 muutust · +51 / −96 isikut</summary>
 
 | Kuupäev (Eesti aeg) | Asutus | Muutus | Isikuid (enne → pärast) | Arhiveeritud koopiad (Wayback) | Originaal |
 |---|---|---|---|---|---|
 | <a name="5ce790b0e4c942bc"></a>01.01.2027 13:21 | [**Haridus- ja Noorteamet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/haridus-ja-noorteamet) | 👥 koosseis | 📉 393 → 390 (−3) (lisandus 0, lahkus 3)<br><small>📄 −37 rida · ☎️ −15 · 🔗 −15</small> | [enne](https://web.archive.org/web/20261231124229/https://harno.ee/kontakt) → [pärast](https://web.archive.org/web/20270101112108/https://harno.ee/kontakt) | [Haridus- ja Noorteamet](https://harno.ee/kontakt) |
+| <a name="ebefd39635eac776"></a>01.01.2027 13:20 | [**Siseministeerium**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/siseministeerium) | 👥 koosseis | 📉 98 → 96 (−2) (lisandus 0, lahkus 2)<br><small>📄 −28 rida · ☎️ −11 · 🔗 −11</small> | [enne](https://web.archive.org/web/20261230101920/https://www.siseministeerium.ee/kontakt) → [pärast](https://web.archive.org/web/20270101112008/https://www.siseministeerium.ee/kontakt) | [Siseministeerium](https://www.siseministeerium.ee/kontakt) |
+| <a name="48055fd243bf8537"></a>01.01.2027 13:13 | [**Konkurentsiamet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/konkurentsiamet) | 📋 ametikohad | 📋 54 → 54 | [enne](https://web.archive.org/web/20261230055531/https://www.konkurentsiamet.ee/kontakt) → [pärast](https://web.archive.org/web/20270101111317/https://www.konkurentsiamet.ee/kontakt) | [Konkurentsiamet](https://www.konkurentsiamet.ee/kontakt) |
 | <a name="94087b7e08e567a2"></a>01.01.2027 12:37 | [**Majandus- ja Kommunikatsiooniministeerium**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/majandus-ja-kommunikatsiooniministeerium) | 👥 koosseis | 📉 170 → 167 (−3) (lisandus 0, lahkus 3)<br><small>📄 −30 rida · ☎️ −2 · 🔗 −12</small> | [enne](https://web.archive.org/web/20261231103212/https://mkm.ee/kontakt) → [pärast](https://web.archive.org/web/20270101103734/https://mkm.ee/kontakt) | [Majandus- ja Kommunikatsiooniministeerium](https://mkm.ee/kontakt) |
+| <a name="ba188273d3fa3dd0"></a>01.01.2027 12:32 | [**Tartu Linnavalitsus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/tartu-linnavalitsus) | 👥 koosseis | 📉 277 → 274 (−3) (lisandus 0, lahkus 3)<br><small>📄 −23 rida · ☎️ −26 · 🔗 −8</small> | [enne](https://web.archive.org/web/20261231050748/https://tartu.ee/kontaktid) → [pärast](https://web.archive.org/web/20270101103220/https://tartu.ee/kontaktid) | [Tartu Linnavalitsus](https://tartu.ee/kontaktid) |
 | <a name="ab78744190ac4bd9"></a>01.01.2027 08:20 | [**Riigi Info- ja Kommunikatsioonitehnoloogia Keskus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/riigi-info-ja-kommunikatsioonitehnoloogia-keskus) | 👥 koosseis | 📉 71 → 63 (−8) (lisandus 0, lahkus 8)<br><small>📄 −96 rida · ☎️ −41 · 🔗 −37</small> | [enne](https://web.archive.org/web/20261231114508/https://www.rit.ee/kontakt) → [pärast](https://web.archive.org/web/20270101062046/https://www.rit.ee/kontakt) | [Riigi Info- ja Kommunikatsioonitehnoloogia Keskus](https://www.rit.ee/kontakt) |
 | <a name="6570f14dc9cfbb2f"></a>01.01.2027 08:19 | [**Ohutusjuurdluse Keskus**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/ohutusjuurdluse-keskus) | 👥 koosseis | 📉 80 → 79 (−1) (lisandus 0, lahkus 1)<br><small>📄 −15 rida · ☎️ +33 · 🔗 −5</small> | [enne](https://web.archive.org/web/20261231104944/https://ojk.ee/kontakt) → [pärast](https://web.archive.org/web/20270101061921/https://ojk.ee/kontakt) | [Ohutusjuurdluse Keskus](https://ojk.ee/kontakt) |
 | <a name="33ed83f7fcfb6225"></a>01.01.2027 08:13 | [**Muinsuskaitseamet**](https://accessone67.github.io/eesti-veebiarhiveerija/#asutus/muinsuskaitseamet) | 📋 ametikohad | 📋 85 → 85 | [enne](https://web.archive.org/web/20261231103350/https://www.muinsuskaitseamet.ee/kontakt) → [pärast](https://web.archive.org/web/20270101061354/https://www.muinsuskaitseamet.ee/kontakt) | [Muinsuskaitseamet](https://www.muinsuskaitseamet.ee/kontakt) |
@@ -391,4 +394,4 @@ lisarea isikuks või jääb mõni muutus tuvastamata). Kui märkad viga:
 
 ---
 
-_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2027-01-01T13:47:09Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
+_Fail genereeritakse automaatselt arhiveerimisjooksu järel (`detect_isikkooseis.py`). · Genereeritud: `2027-01-01T18:40:09Z` · RSS: [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) · Alusandmed: [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv)_
