@@ -14,6 +14,20 @@
   "icon": "https://accessone67.github.io/eesti-veebiarhiveerija/icon.svg",
   "items": [
     {
+      "id": "fe063071c32bd501",
+      "url": "https://web.archive.org/web/20261231124229/https://harno.ee/kontakt",
+      "title": "31.12.2026 · Haridus- ja Noorteamet: koosseis 396 → 393 (−3)",
+      "content_html": "<p>Isikkooseis muutus: <strong>396 → 393</strong> isikut, lisandus 1, lahkus 4.</p><ul><li><strong>Arhiveeritud (Wayback):</strong> <a href=\"https://web.archive.org/web/20261230095803/https://harno.ee/kontakt\">enne (30.12.2026)</a> → <a href=\"https://web.archive.org/web/20261231124229/https://harno.ee/kontakt\">pärast (31.12.2026)</a></li><li><strong>Originaal:</strong> <a href=\"https://harno.ee/kontakt\">Haridus- ja Noorteamet</a></li><li><strong>Lehe struktuur (arvud):</strong> read −7 · telefon +35 · link −4</li><li><strong>Valdkond:</strong> Riik - Ametid ja inspektsioonid</li><li><strong>Praegune arhiiviseis:</strong> 🟢 Värskelt salvestatud · viimane koopia 31.12.2026 21:16 EET · õnnestumine 95% (19/20)</li></ul><hr><p><strong>Lingid:</strong> <a href=\"https://web.archive.org/web/20261231124229/https://harno.ee/kontakt\">Ava koopia</a> · <a href=\"https://web.archive.org/web/changes/https://harno.ee/kontakt\">Võrdle muudatusi</a> · <a href=\"https://web.archive.org/web/*/https://harno.ee/kontakt\">Ajalugu</a></p>",
+      "summary": "Isikkooseis muutus: 396 → 393 isikut, lisandus 1, lahkus 4.",
+      "date_published": "2026-12-31T12:42:29Z",
+      "date_modified": "2026-12-31T23:06:35Z",
+      "tags": [
+        "Riik - Ametid ja inspektsioonid",
+        "muutus:koosseis"
+      ],
+      "language": "et"
+    },
+    {
       "id": "3fc0f3f4734e951e",
       "url": "https://web.archive.org/web/20261231120112/https://elron.ee/uldinfo/uldkontaktid",
       "title": "31.12.2026 · AS Eesti Liinirongid (Elron): koosseis 17 → 19 (+2)",
