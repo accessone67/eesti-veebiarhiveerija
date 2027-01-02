@@ -1515,7 +1515,7 @@ collect_urls() {
 # -----------------------------------------------------------------------------
 build_queue() {
   local url file rec last_unix jitter sort_key tier qf c _sh now today_utc last_day
-  local vd wb_cur stale_verify
+  local vd wb_cur
   local -a PRIORITY_LAST_ARR=()
   now=$(date -u +%s)
   today_utc=$(date -u -d "@${now}" +%Y-%m-%d 2>/dev/null || true)
@@ -1548,12 +1548,10 @@ build_queue() {
     # Waybackist kadunud (DELETED), ei tohi lehte „täna tehtuks" lugeda – muidu
     # jääks ta kuni järgmise päevani arhiivimata. Selline leht läheb järjekorra
     # ette (last_unix=0).
-    stale_verify=0
     vd="${SNAP_VERIFY_DELETED[$url]:-}"
     if [[ -n "${vd}" && -n "${rec}" ]]; then
       wb_cur=$(printf '%s' "${rec}" | cut -f2)
       if [[ -n "${wb_cur}" && "${vd%%$'\t'*}" == "${wb_cur}" ]]; then
-        stale_verify=1
         last_unix=0
       fi
     fi
