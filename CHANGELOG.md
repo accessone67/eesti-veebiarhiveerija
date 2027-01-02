@@ -553,6 +553,36 @@ standardit.
 
 ### Parandatud
 
+- **Waybacki hetktõmmised jäid tegemata, kuigi SPN2 teatas „success" (25.12.2026–02.01.2027).**
+  Internet Archive'i Save Page Now 2 API lõpetas tööd staatusega
+  `status: "success"` ja tagastas ajatempli, kuid koopiat ei salvestatud
+  (IA koormus). `archive.sh` usaldas vastust: kirjutas `state/archive-last.tsv`-i
+  „täna tehtud" ja jättis lehe päeva järgmistes jooksudes vahele, seega jäi
+  leht hetktõmmiseta. Kontroll näitas: 02.01.2027 seisuga polnud nt
+  `agri.ee/kontakt`, `ut.ee/et/kontakt`, `www.jmh.ee/kontakt/`,
+  `www.riks.ee/meist/kontaktid` viimast koopiat CDX-indeksis (juhuslik valim:
+  ~40% „õnnestumisi" oli olematuid), samal ajal kui `STATUS.md` näitas
+  85–98% õnnestumist.
+  **Lahendus:**
+  - `archive.sh` **`verify_run_successes`** – jooksu lõpus kontrollitakse iga
+    väidetud koopia (`RUN_OK`) Waybacki CDX-indeksist (`cdx_ts_exists`,
+    puhtad abifunktsioonid `cdx_window_for_ts`, `cdx_body_has_ts`).
+    Kui koopiat indeksis pole, võetakse „edu" tagasi: `SUCCESS--`,
+    `FAILED++`, `url_stats_fail`, `RUN_OK` eemaldatud ja `LAST_OK` taastatud
+    eelmisele väärtusele (`PREV_LAST`) → leht on järgmises jooksus uuesti
+    järjekorras. `FAILCOUNT`-i ei puutu (pole lingi viga → link ei lähe
+    automaatselt väljakommenteerituks).
+  - Uus sündmus `SNAPSHOT_UNVERIFIED` (kord jooksu kohta) ja kokkuvõte logis.
+  - Uued seaded `CDX_VERIFY` (=1), `CDX_VERIFY_DELAY`, `CDX_VERIFY_WINDOW`,
+    `CDX_VERIFY_TOL`, `CDX_VERIFY_BUDGET` (põhitsükkel lõpeb `LOOP_RUNTIME_MAX`
+    = `MAX_RUNTIME − CDX_VERIFY_BUDGET` võrra varem, et 330-minutiline jobi
+    piir ei katkestaks jooksu kirjutamise eel), `CDX_VERIFY_TRIES`,
+    `CDX_VERIFY_RETRY_WAIT` (kordab, kui CDX vastab 429/HTML-iga).
+  - `build_queue`: kui `verify_snapshots.py` on märkinud koopia `DELETED`,
+    ei loeta lehte „täna tehtuks" – see läheb kohe järjekorra ette
+    (`load_snapshot_verify` käivitub nüüd enne järjekorra koostamist).
+  - Testid: `tests/test_archive_sh.py::CdxVerifyTest` (CDX JSON-i tõlgendus:
+    leitud/tolerants/puudub/tühi/HTML → teadmata) ja `CdxVerifyWiringTest`.
 - **Genereeritud kataloogide pesastumine (`exports/exports/…`, ka `exports.zip`).**
   `archive-snapshot.yml` archive-jobi commit-samm taastas pärast `git rebase`'i
   kataloogid käsuga `cp -a "${SAVE_DIR}/exports" exports` – kui sihtkataloog

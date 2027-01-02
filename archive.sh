@@ -86,6 +86,23 @@
 #   MAX_DEAD_RETRIES_PER_RUN– mitu surnud linki tohib ühes jooksus proovida (vaikimisi: 15)
 #   CAPTURE_ALL             – 1 = saada capture_all=1 (vaikimisi: 0)
 #   IF_NOT_ARCHIVED_WITHIN  – valikuline SPN2 parameeter (saadetakse vaid kui täidetud)
+#   CDX_VERIFY              – 1 = kontrolli iga SPN2 „success" Waybacki CDX-
+#                             indeksist enne õnnestumiseks lugemist (vaikimisi: 1).
+#                             SPN2 võib teatada „status: success" + ajatempli ka
+#                             siis, kui koopiat tegelikult ei salvestatud (IA
+#                             koormus). Ilma kontrollita loeb skript olematu koopia
+#                             õnnestumiseks, märgib lehe päevaseks tehtuks ja leht
+#                             jääbki arhiivimata (juhtus 25.12.2026–02.01.2027).
+#   CDX_VERIFY_DELAY        – paus CDX-päringute vahel sekundites (vaikimisi: 1)
+#   CDX_VERIFY_WINDOW       – CDX-otsingu aken ümber ajatempli, ± sekundit
+#                             (vaikimisi: 1800 = 30 min)
+#   CDX_VERIFY_TOL          – ajatemplite võrdluse tolerants ± sekundit (vaikimisi: 600)
+#   CDX_VERIFY_TRIES        – mitu korda CDX-päringut korrata, kui vastus pole
+#                             korralik JSON (429/HTML/tühjus) (vaikimisi: 3)
+#   CDX_VERIFY_RETRY_WAIT   – ooteaeg korduskatse eel sekundites (kasvab ×katse;
+#                             vaikimisi: 10 → 10s, 20s)
+#   CDX_VERIFY_BUDGET       – kontrollile kuluv maks. aeg jooksu kohta sekundites
+#                             (vaikimisi: 1200 = 20 min)
 #   DRY_RUN                 – 1 = ei tee curl päringuid ega muuda linkide faile
 #   DRY_RUN_WRITE           – 1 = kirjuta oleku-/aruandefailid ka DRY_RUN korral
 #   REPORT_ONLY             – 1 = taasesita ainult STATUS.md olemasolevatest
@@ -181,6 +198,12 @@ STATUS_POLL_INTERVAL="${STATUS_POLL_INTERVAL:-10}"
 STATUS_MAX_WAIT="${STATUS_MAX_WAIT:-180}"
 MAX_FAILURES="${MAX_FAILURES:-6}"
 MAX_RUNTIME="${MAX_RUNTIME:-18000}"
+# Pärast põhitsüklit kulub aega veel taastamiskatsele ja CDX-kontrollile
+# (verify_run_successes, CDX_VERIFY_BUDGET). Et jobi 330-minutiline kõva piir
+# ei katkestaks jooksu enne kirjutamist, peab põhitsükkel lõppema varem.
+CDX_VERIFY_BUDGET="${CDX_VERIFY_BUDGET:-1200}"
+LOOP_RUNTIME_MAX=$(( MAX_RUNTIME - CDX_VERIFY_BUDGET ))
+(( LOOP_RUNTIME_MAX < 60 )) && LOOP_RUNTIME_MAX=60
 CHECKPOINT_INTERVAL="${CHECKPOINT_INTERVAL:-1800}"   # oleku kontrollpunkti intervall (s)
 SNAPSHOT_MIN_INTERVAL="${SNAPSHOT_MIN_INTERVAL:-0}"
 FRESH_WINDOW="${FRESH_WINDOW:-86400}"
@@ -218,6 +241,13 @@ PPA_PARENT_GROUP=""
 MAX_DEAD_RETRIES_PER_RUN="${MAX_DEAD_RETRIES_PER_RUN:-15}"
 CAPTURE_ALL="${CAPTURE_ALL:-0}"
 IF_NOT_ARCHIVED_WITHIN="${IF_NOT_ARCHIVED_WITHIN:-}"
+# SPN2 „success" kontroll CDX-indeksist (vt verify_run_successes).
+CDX_VERIFY="${CDX_VERIFY:-1}"
+CDX_VERIFY_DELAY="${CDX_VERIFY_DELAY:-1}"
+CDX_VERIFY_WINDOW="${CDX_VERIFY_WINDOW:-1800}"
+CDX_VERIFY_TOL="${CDX_VERIFY_TOL:-600}"
+CDX_VERIFY_TRIES="${CDX_VERIFY_TRIES:-3}"
+CDX_VERIFY_RETRY_WAIT="${CDX_VERIFY_RETRY_WAIT:-10}"
 DRY_RUN="${DRY_RUN:-0}"
 DRY_RUN_WRITE="${DRY_RUN_WRITE:-0}"
 # Aruanderežiim: taasesitab ainult STATUS.md olemasolevast olekust, ilma
@@ -286,6 +316,13 @@ for pair in \
   "CIRCUIT_BREAKER_LIMIT:${CIRCUIT_BREAKER_LIMIT}" \
   "MAX_DEAD_RETRIES_PER_RUN:${MAX_DEAD_RETRIES_PER_RUN}" \
   "CAPTURE_ALL:${CAPTURE_ALL}" \
+  "CDX_VERIFY:${CDX_VERIFY}" \
+  "CDX_VERIFY_DELAY:${CDX_VERIFY_DELAY}" \
+  "CDX_VERIFY_WINDOW:${CDX_VERIFY_WINDOW}" \
+  "CDX_VERIFY_TOL:${CDX_VERIFY_TOL}" \
+  "CDX_VERIFY_BUDGET:${CDX_VERIFY_BUDGET}" \
+  "CDX_VERIFY_TRIES:${CDX_VERIFY_TRIES}" \
+  "CDX_VERIFY_RETRY_WAIT:${CDX_VERIFY_RETRY_WAIT}" \
   "DRY_RUN:${DRY_RUN}" \
   "DRY_RUN_WRITE:${DRY_RUN_WRITE}" \
   "DEAD_RETRY_AFTER:${DEAD_RETRY_AFTER}" \
@@ -356,6 +393,7 @@ declare -A DEAD=()          # url -> unix-aeg, millal link kommenteeriti välja
 declare -A LAST_OK=()       # url -> "last_unix_ts<TAB>wayback_ts<TAB>final_url"
 declare -A ACTIVE_URLS=()   # url -> fail (aktiivsete linkide mälus-dedup)
 declare -A RUN_OK=()        # url -> "wayback_ts<TAB>final_url" (selle jooksu edu)
+declare -A PREV_LAST=()     # url -> eelmine LAST_OK kirje (CDX-kontrolli tagasivõtmiseks)
 declare -A URL_CATEGORY=()  # url -> sektsiooni pealkiri (inimloetav kategooria)
 declare -A URL_GROUP=()     # url -> alarühma pealkiri (sektsiooni sees)
 declare -A URL_COHORT=()    # url -> koondgrupi pealkiri ('# === X ===' sees)
@@ -634,6 +672,7 @@ event_human() {
     AUTH_EXPIRED) echo "Autentimine aegus (HTTP 401)" ;;
     AUTH_RECOVERED) echo "Autentimine taastus" ;;
     CIRCUIT_BREAKER) echo "Kaitselüliti seiskas jooksu" ;;
+    SNAPSHOT_UNVERIFIED) echo 'SPN2 „success", kuid koopiat indeksis pole' ;;
     *) echo "$1" ;;
   esac
 }
@@ -688,6 +727,145 @@ find_snapshot_path() {
   fi
   G_TS=""
   return 1
+}
+
+# -----------------------------------------------------------------------------
+# SPN2 „success" kontroll CDX-indeksist
+#
+# Internet Archive'i Save Page Now 2 API võib lõpetada staatusega
+# status="success" ja anda ajatempli, ilma et koopiat tegelikult salvestataks
+# (IA koormus / kiirabi). Skript luges sellise vastuse õnnestumiseks, kirjutas
+# LAST_OK-i „täna tehtud" ja jättis lehe järgmistes jooksudes vahele – nii jäi
+# 25.12.2026–02.01.2027 sadu lehti Waybackis hetktõmmiseta, kuigi STATUS.md ja
+# ajalugu näitasid 90%+ õnnestumist. Lahendus: iga väidetud koopia
+# kontrollitakse CDX-indeksist; kui seda seal pole, võetakse „edu" tagasi ja
+# leht on järgmises jooksus uuesti järjekorras.
+#
+#   cdx_window_for_ts()  – ajatempli ± CDX_VERIFY_WINDOW aken (from<TAB>to)
+#   cdx_body_has_ts()    – puhtfunktsioon: kas CDX JSON sisaldab ajatemplit
+#   cdx_ts_exists()      – pärib CDX API-t ja annab 0/1/2
+#   verify_run_successes() – jooksu lõpus kõigi RUN_OK kirjete kontroll
+# Tagastuskoodid: 0 = leitud, 1 = kindlasti puudub, 2 = teadmata (võrk/429/HTML).
+# -----------------------------------------------------------------------------
+cdx_window_for_ts() {
+  local ts="$1" sec
+  [[ "${ts}" =~ ^[0-9]{14}$ ]] || return 1
+  sec=$(TZ=UTC date -u -d "${ts:0:4}-${ts:4:2}-${ts:6:2} ${ts:8:2}:${ts:10:2}:${ts:12:2} UTC" +%s 2>/dev/null) || return 1
+  [[ "${sec}" =~ ^[0-9]+$ ]] || return 1
+  printf '%s\t%s\n' \
+    "$(date -u -d "@$(( sec - CDX_VERIFY_WINDOW ))" +%Y%m%d%H%M%S)" \
+    "$(date -u -d "@$(( sec + CDX_VERIFY_WINDOW ))" +%Y%m%d%H%M%S)"
+}
+
+cdx_body_has_ts() {
+  # $1 = otsitav wayback_ts (14 kohta), CDX JSON stdin'ist.
+  local ts="$1" body lo hi t
+  body=$(cat)
+  [[ "${ts}" =~ ^[0-9]{14}$ ]] || return 2
+  # CDX vastus (output=json) algab alati '[' – HTML/429-leht vm = teadmata.
+  [[ "${body:0:1}" == "[" ]] || return 2
+  printf '%s' "${body}" | jq -e 'type == "array"' >/dev/null 2>&1 || return 2
+  lo=$(( 10#${ts} - CDX_VERIFY_TOL ))
+  hi=$(( 10#${ts} + CDX_VERIFY_TOL ))
+  while IFS= read -r t; do
+    [[ "${t}" =~ ^[0-9]{14}$ ]] || continue
+    if (( 10#${t} >= lo && 10#${t} <= hi )); then
+      return 0
+    fi
+  done < <(printf '%s' "${body}" | jq -r '.[1:][]? | if type == "array" then .[0] else empty end' 2>/dev/null)
+  return 1
+}
+
+cdx_ts_exists() {
+  local url="$1" ts="$2" win from to body rc attempt=1
+  win=$(cdx_window_for_ts "${ts}") || return 2
+  from="${win%%$'\t'*}"
+  to="${win#*$'\t'}"
+  while :; do
+    body=$(curl -sS --connect-timeout "${CONNECT_TIMEOUT}" --max-time "${CURL_TIMEOUT}" \
+        -H "Accept: application/json" -H "User-Agent: ${USER_AGENT}" \
+        "https://web.archive.org/cdx/search/cdx?url=$(url_encode "${url}")&from=${from}&to=${to}&output=json&fl=timestamp&limit=200" 2>/dev/null) || body=""
+    rc=2
+    if [[ -n "${body}" ]]; then
+      printf '%s' "${body}" | cdx_body_has_ts "${ts}"
+      rc=$?
+    fi
+    # rc 0/1 = vastus olemas ja otsustatav. rc 2 = CDX ei vastanud korralikult
+    # (429/HTML/tühjus) → korrata taganemisega, sest muidu jääks vale-„success"
+    # lihtsalt kontrollimata.
+    if (( rc != 2 || attempt >= CDX_VERIFY_TRIES )); then
+      return "${rc}"
+    fi
+    smart_sleep $(( attempt * CDX_VERIFY_RETRY_WAIT ))
+    attempt=$((attempt + 1))
+  done
+}
+
+# Kontrollib jooksu lõpus kõik RUN_OK kirjed CDX-indeksist ja võtab vale-
+# õnnestumised tagasi (loendurid, URL_STATS, RUN_OK, LAST_OK).
+# Puuduvad lehed ei lähe FAILCOUNT-i (see pole lingi viga) – LAST_OK taastatakse
+# eelmisele väärtusele, seega on leht järgmises jooksus automaatselt uuesti järjes.
+verify_run_successes() {
+  local url rec ts fin rc checked=0 absent=0 unknown=0 start_ts example=""
+  local -a urls=()
+  (( CDX_VERIFY == 1 )) || return 0
+  (( ${#RUN_OK[@]} > 0 )) || return 0
+  start_ts=$SECONDS
+  echo ""
+  echo "---------- Koopiate kontroll CDX-indeksist ----------"
+  # Deterministlik järjekord (assotsiatiivse massiivi järjekord pole garanteeritud).
+  mapfile -t urls < <(printf '%s\n' "${!RUN_OK[@]}" | LC_ALL=C sort)
+  for url in "${urls[@]}"; do
+    if (( STOP_REQUESTED == 1 )); then
+      echo "  Katkestatud – jätan kontrolli pooleli."
+      break
+    fi
+    if (( SECONDS - start_ts >= CDX_VERIFY_BUDGET )); then
+      echo "  CDX-kontrolli eelarve (${CDX_VERIFY_BUDGET}s) täis – ülejäänud jäävad kontrollimata."
+      break
+    fi
+    rec="${RUN_OK[${url}]:-}"
+    [[ -n "${rec}" ]] || continue
+    ts="${rec%%$'\t'*}"
+    fin="${rec#*$'\t'}"
+    checked=$((checked + 1))
+    cdx_ts_exists "${fin:-${url}}" "${ts}"
+    rc=$?
+    if (( rc == 2 )) && [[ -n "${fin}" && "${fin}" != "${url}" ]]; then
+      # Ümbersuunamise korral võib koopia olla indeksis teise URL-i nime all.
+      cdx_ts_exists "${url}" "${ts}"
+      rc=$?
+    fi
+    case "${rc}" in
+      0) ;;
+      2) unknown=$((unknown + 1)) ;;
+      *)
+        absent=$((absent + 1))
+        echo "  PUUDUB: ${url} (SPN2 väitis ${ts})"
+        SUCCESS=$((SUCCESS - 1))
+        FAILED=$((FAILED + 1))
+        unset "RUN_OK[${url}]"
+        url_stats_fail "${url}"
+        if [[ -n "${PREV_LAST[${url}]:-}" ]]; then
+          LAST_OK["${url}"]="${PREV_LAST[${url}]}"
+        else
+          unset "LAST_OK[${url}]"
+        fi
+        unset "FAIL_SET[${url}]"
+        [[ -z "${example}" ]] && example="${url}"
+        ;;
+    esac
+    if (( CDX_VERIFY_DELAY > 0 )); then
+      smart_sleep "${CDX_VERIFY_DELAY}"
+    fi
+  done
+  echo "Kontrollitud ${checked} koopiat: kinnitatud $((checked - absent - unknown)), puudub ${absent}, teadmata ${unknown}."
+  if (( absent > 0 )); then
+    echo "  NB! ${absent} SPN2 „success\" ei olnud indeksis – lehed jäid selle jooksu osas tegemata ja proovitakse järgmises jooksus uuesti (nt ${example})."
+    add_event "SNAPSHOT_UNVERIFIED" "-" "-" \
+      "${absent}/${checked} SPN2 „success\" ei leitud CDX-indeksist (nt ${example})"
+  fi
+  return 0
 }
 
 # -----------------------------------------------------------------------------
@@ -990,6 +1168,22 @@ archive_url() {
   wait_for_status "${G_JOB_ID}" "${url}"
 }
 
+# Võtab tagasi õnnestumise loenduri: attempts jääb alles, successes - 1.
+# Kasutatakse, kui CDX-kontroll selgub, et SPN2 teatatud „success" ei
+# salvestunudki (vt verify_run_successes) – katse toimus, aga tulemust pole.
+url_stats_fail() {
+  local url="$1" rec attempts successes
+  rec="${URL_STATS[$url]:-}"
+  [[ -n "${rec}" ]] || return 0
+  attempts="${rec%%$'\t'*}"
+  successes="${rec#*$'\t'}"
+  [[ "${attempts}" =~ ^[0-9]+$ ]] || attempts=0
+  [[ "${successes}" =~ ^[0-9]+$ ]] || successes=0
+  (( 10#${successes} > 0 )) && successes=$((10#${successes} - 1))
+  attempts=$((10#${attempts}))
+  URL_STATS["${url}"]="${attempts}"$'\t'"${successes}"
+}
+
 # -----------------------------------------------------------------------------
 # Kirjutab ühe URL-i arhiveerimistulemuse jooksu olekusse.
 # Tagastuskoodid: 0 = edu, 1 = ajutine taristuviga, 2 = püsiv lingiviga,
@@ -1016,6 +1210,9 @@ record_result() {
         add_event "REDIRECT_CHANGED" "${file}" "${url}" "${prev_final} -> ${new_final}"
       fi
       unset "FAILCOUNT[$url]"
+      # Jäta meelde eelmine kirje: kui CDX-kontroll selgub hiljem, et SPN2
+      # „success" ei salvestunudki, taastatakse vana väärtus (vt verify_run_successes).
+      PREV_LAST["${url}"]="${LAST_OK[${url}]:-}"
       RUN_OK["${url}"]="${G_TS:-}"$'\t'"${G_FINAL:-${url}}"
       LAST_OK["${url}"]="$(date -u +%s)"$'\t'"${G_TS:-}"$'\t'"${G_FINAL:-${url}}"
       url_stats_add "${url}" 1
@@ -1318,6 +1515,7 @@ collect_urls() {
 # -----------------------------------------------------------------------------
 build_queue() {
   local url file rec last_unix jitter sort_key tier qf c _sh now today_utc last_day
+  local vd wb_cur stale_verify
   local -a PRIORITY_LAST_ARR=()
   now=$(date -u +%s)
   today_utc=$(date -u -d "@${now}" +%Y-%m-%d 2>/dev/null || true)
@@ -1346,6 +1544,19 @@ build_queue() {
     # jõutakse tsükli lõppu, ja osa lehti võiks seetõttu üldse tegemata jääda.
     # Kalendripäeva ankur garanteerib, et iga leht on täna tehtud siis, kui
     # tema viimane koopia jääb tänasesse UTC päeva.
+    # Kui verify_snapshots.py on tuvastanud, et JUST SEE arhiveeritud koopia on
+    # Waybackist kadunud (DELETED), ei tohi lehte „täna tehtuks" lugeda – muidu
+    # jääks ta kuni järgmise päevani arhiivimata. Selline leht läheb järjekorra
+    # ette (last_unix=0).
+    stale_verify=0
+    vd="${SNAP_VERIFY_DELETED[$url]:-}"
+    if [[ -n "${vd}" && -n "${rec}" ]]; then
+      wb_cur=$(printf '%s' "${rec}" | cut -f2)
+      if [[ -n "${wb_cur}" && "${vd%%$'\t'*}" == "${wb_cur}" ]]; then
+        stale_verify=1
+        last_unix=0
+      fi
+    fi
     if (( last_unix > 0 )); then
       last_day=$(date -u -d "@${last_unix}" +%Y-%m-%d 2>/dev/null || true)
       if [[ -n "${today_utc}" && -n "${last_day}" && "${last_day}" == "${today_utc}" ]]; then
@@ -3101,6 +3312,9 @@ if (( FOUND_ANY == 0 )); then
   exit 1
 fi
 
+# Waybackist kadunud (DELETED) koopiate vahemälu – build_queue vajab seda, et
+# selliseid lehti mitte „täna tehtuks" lugeda.
+load_snapshot_verify
 build_queue
 TOTAL_URLS=${#ENTRIES[@]}
 TOTAL_ACTIVE=${#ACTIVE_URLS[@]}
@@ -3141,7 +3355,7 @@ while :; do
     RUN_STATUS="Katkestatud – signaal"
     break
   fi
-  if (( SECONDS >= MAX_RUNTIME )); then
+  if (( SECONDS >= LOOP_RUNTIME_MAX )); then
     RUN_STATUS="Osaline – ajapiirang"
     break
   fi
@@ -3272,6 +3486,9 @@ if (( ${#RETRY_ONCE[@]} > 0 )); then
     fi
   done
 fi
+
+# SPN2 „success" kontroll CDX-indeksist (vt verify_run_successes).
+verify_run_successes
 
 # Rakenda automaatsed väljakommenteerimised (kõik failid, ilma break-ita).
 if (( ${#COMMENT_OUT[@]} > 0 )); then

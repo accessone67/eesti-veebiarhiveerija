@@ -579,6 +579,18 @@ DRY_RUN=1 DRY_RUN_WRITE=1 bash archive.sh
 Skript vajab `bash`, `curl`, `jq` ja `awk`. Olulisemad
 keskkonnamuutujad (kõik valikulised):
 
+**SPN2 valeteadu („success" ilma koopiata).** Internet Archive'i Save Page Now 2
+API võib lõpetada staatusega `status: "success"` ja anda ajatempli, ilma et
+koopiat tegelikult salvestataks. Kuni 24.12.2026 usaldas skript seda vastust:
+leht loeti „täna tehtuks" ja jäi järgmistes jooksudes vahele, kuigi Waybackis
+polnud koopiat (25.12.2026–02.01.2027 jäi nii sadu lehti hetktõmmiseta, samal
+ajal kui `STATUS.md` näitas 90%+ õnnestumist). Nüüd kontrollib skript iga
+väidetud koopia CDX-indeksist (`cdx_ts_exists`, `verify_run_successes`): kui
+koopiat seal pole, võetakse „edu" tagasi (loendurid, `exports/url-stats`,
+`state/archive-last.tsv`) ja leht läheb järgmises jooksus uuesti järjekorda.
+Teine kaitsekiht on `verify_snapshots.py`: kui see on märkinud mõne koopia
+`DELETED`, ei loe `archive.sh` seda lehte „täna tehtuks" (vt `build_queue`).
+
 | Muutuja | Vaikimisi | Kirjeldus |
 |---|---|---|
 | `LINKS_FILES` | `master.txt community.txt` | Linkide failid tühikuga eraldatult. |
@@ -595,6 +607,11 @@ keskkonnamuutujad (kõik valikulised):
 | `DRY_RUN_WRITE` | `0` | `1` = kirjuta oleku-/aruandefailid ka DRY_RUN korral. |
 | `REPORT_ONLY` | `0` | `1` = taasesita ainult `STATUS.md` olemasolevatest andmetest (arhiveerimata). |
 | `RUN_OK_SEED_FILE` | *(tühi)* | `REPORT_ONLY` korral: `URL<TAB>wayback_ts<TAB>final_url` seemnefail „värskendatud" oleku taastamiseks. |
+| `CDX_VERIFY` | `1` | Kontrolli iga SPN2 „success" Waybacki CDX-indeksist enne õnnestumiseks lugemist. SPN2 võib teatada edust ka siis, kui koopiat ei salvestatud (vt allpool „SPN2 valeteadu"). |
+| `CDX_VERIFY_DELAY` | `1` | Paus CDX-päringute vahel (s). |
+| `CDX_VERIFY_WINDOW` / `CDX_VERIFY_TOL` | `1800` / `600` | CDX-otsingu aken ja ajatemplite võrdluse tolerants (± s). |
+| `CDX_VERIFY_BUDGET` | `1200` | Kontrollile kuluv maks. aeg jooksu kohta (s); põhitsükkel lõpeb selle võrra varem. |
+| `CDX_VERIFY_TRIES` / `CDX_VERIFY_RETRY_WAIT` | `3` / `10` | Korduskatsed ja ooteaeg, kui CDX ei vasta korralikult (429/HTML). |
 
 Kogu seadistuste loetelu koos selgitustega on `archive.sh` päises.
 

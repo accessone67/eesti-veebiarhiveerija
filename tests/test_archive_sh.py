@@ -569,5 +569,93 @@ class MigrateStateTest(ArchiveFnTest):
             self.assertEqual(r.stdout.strip(), "MOVED")
 
 
+
+class CdxVerifyTest(ArchiveFnTest):
+    """SPN2 „success" kontroll CDX-indeksist (vt archive.sh verify_run_successes)."""
+
+    def test_cdx_window_around_ts(self):
+        out = self.run_fn(
+            'cdx_window_for_ts 20270102030036',
+            env={"CDX_VERIFY_WINDOW": "1800"})
+        self.assertEqual(out.stdout.strip(), "20270102023036\t20270102033036")
+
+    def test_cdx_window_rejects_bad_ts(self):
+        out = self.run_fn('cdx_window_for_ts "ei-ole-ts"; echo $?')
+        self.assertEqual(out.stdout.strip(), "1")
+
+    def _body_rc(self, body, ts="20270102030036"):
+        out = self.run_fn(
+            'printf %s "${BODY}" | cdx_body_has_ts "${TS}"; echo $?',
+            env={"BODY": body, "TS": ts})
+        return out.stdout.strip().splitlines()[-1]
+
+    def test_cdx_body_timestamp_found(self):
+        self.assertEqual(
+            self._body_rc('[["timestamp"],["20270102030036"]]'), "0")
+
+    def test_cdx_body_timestamp_found_within_tolerance(self):
+        # CDX-i ajatempel võib SPN2 omast veidi erineda (revisit-kirjed).
+        self.assertEqual(
+            self._body_rc('[["timestamp"],["20270102030500"]]'), "0")
+
+    def test_cdx_body_timestamp_absent(self):
+        # Päis + mõni muu päeva ajatempel, kuid mitte otsitav.
+        self.assertEqual(
+            self._body_rc('[["timestamp"],["20270102000000"],["20270102090000"]]'), "1")
+
+    def test_cdx_body_empty_result_is_absent(self):
+        self.assertEqual(self._body_rc('[]'), "1")
+
+    def test_cdx_body_html_rate_limit_is_unknown(self):
+        self.assertEqual(self._body_rc('<html><h1>429 Too Many Requests</h1></html>'), "2")
+
+    def test_cdx_body_empty_is_unknown(self):
+        self.assertEqual(self._body_rc(''), "2")
+
+    def test_cdx_body_bad_json_is_unknown(self):
+        self.assertEqual(self._body_rc('[["timestamp"'), "2")
+
+    def test_url_stats_fail_keeps_attempts(self):
+        out = self.run_fn(
+            'URL_STATS["https://a.ee/"]="3\t2"; url_stats_fail "https://a.ee/"; '
+            'printf "%s" "${URL_STATS[https://a.ee/]}"')
+        self.assertEqual(out.stdout, "3\t1")
+
+    def test_url_stats_fail_does_not_go_negative(self):
+        out = self.run_fn(
+            'URL_STATS["https://a.ee/"]="1\t0"; url_stats_fail "https://a.ee/"; '
+            'printf "%s" "${URL_STATS[https://a.ee/]}"')
+        self.assertEqual(out.stdout, "1\t0")
+
+
+class CdxVerifyWiringTest(unittest.TestCase):
+    """Kontroll, et CDX-verifitseerimine on põhivooks päriselt küljes."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(ARCHIVE, encoding="utf-8") as fh:
+            cls.text = fh.read()
+
+    def test_verify_switched_on_by_default(self):
+        self.assertIn('CDX_VERIFY="${CDX_VERIFY:-1}"', self.text)
+
+    def test_verify_runs_after_retry_pass(self):
+        i_retry = self.text.index("# Taastamiskatse: proovi üks kord uuesti")
+        i_call = self.text.index("\nverify_run_successes\n")
+        self.assertGreater(i_call, i_retry)
+
+    def test_verify_rolls_back_false_success(self):
+        i = self.text.index("verify_run_successes() {")
+        body = self.text[i:i + 6000]
+        for needle in ("SUCCESS=$((SUCCESS - 1))", "FAILED=$((FAILED + 1))",
+                       'unset "RUN_OK[${url}]"', "url_stats_fail",
+                       'LAST_OK["${url}"]="${PREV_LAST[${url}]}"'):
+            self.assertIn(needle, body)
+
+    def test_prev_last_saved_before_overwrite(self):
+        i = self.text.index("record_result() {")
+        body = self.text[i:i + 2500]
+        self.assertIn('PREV_LAST["${url}"]="${LAST_OK[${url}]:-}"', body)
+
 if __name__ == "__main__":
     unittest.main()
