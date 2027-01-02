@@ -182,7 +182,7 @@ ei salvestata).
 | **Saidi kvaliteet** | [`site-quality.yml`](.github/workflows/site-quality.yml) | push/PR `site/**` + nädalane cron (teisipäev 06:27) | axe-core + Lighthouse → `state/site-quality.json`. |
 | **Tervisekontroll (nädalane)** | [`health-check.yml`](.github/workflows/health-check.yml) | `31 5 * * 3` (kolmapäev) | Nädalane ühiktestide + `check_md.py` + JSON-ide kontroll (bot-commit'id ei käivita CI-d): rikke korral avab/uuendab ühe `health-check` Issue, kõik korras → sulgeb selle. |
 | **Lint ja kontroll** | [`lint.yml`](.github/workflows/lint.yml) | push/PR | bash -n, ShellCheck, ruff, mypy, `check_md.py`, cron'i ühtsus, YAML, nimekirjad, wiki, dedupe, suitsutest. |
-| **Testid** | [`test.yml`](.github/workflows/test.yml) | push/PR | 436 ühiktesti + katvus (lävend 70%). |
+| **Testid** | [`test.yml`](.github/workflows/test.yml) | push/PR | 448 ühiktesti + katvus (lävend 70%). |
 | **SonarCloud** | [`sonarcloud.yml`](.github/workflows/sonarcloud.yml) | push (koodimuudatused) | Staatiline analüüs. |
 | **Wiki sünkroonimine** | [`wiki-sync.yml`](.github/workflows/wiki-sync.yml) | push `wiki/**` | Kopeerib `wiki/*.md` GitHub Wiki'sse. |
 | **PR-i URL-i kontroll** | [`pr-url-check.yml`](.github/workflows/pr-url-check.yml) | PR | Kontrollib uusi URL-e (vorming, duplikaadid). |

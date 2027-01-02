@@ -1003,11 +1003,18 @@
       doc.querySelectorAll("item").forEach(function (it) {
         var t = (it.querySelector("title") || {}).textContent || "";
         var link = (it.querySelector("link") || {}).textContent || "";
+        // RSS-i <link> on Waybacki aadress (…/web/<ts>/<originaal>) – lehe
+        // päris aadress tuleb sealt välja võtta, muidu näitaks vaade
+        // originaal-lingina Waybacki URL-i ja asutuse otsing ei taba.
+        var orig = link;
+        var wm = /\/web\/\d+\/(https?:\/\/.*)$/.exec(link);
+        if (wm) orig = wm[1];
         items.push({
           title: t,
           link: link,
           asutus: t.split(" · ").slice(1).join(" · ").split(":")[0] || link,
-          final_url: link,
+          final_url: orig,
+          url: orig,
           muutus: /koosseis/.test(t) ? "koosseis" : "ametikohad",
           pubDate: (it.querySelector("pubDate") || {}).textContent || "",
           desc: (it.querySelector("description") || {}).textContent || ""
@@ -1060,6 +1067,42 @@
       .replace(/[õäöüšž]/g, function (c) { return ({ "õ": "o", "ä": "a", "ö": "o", "ü": "u", "š": "s", "ž": "z" })[c]; })
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   }
+  // Asutuse slug peab olema UNIKAALNE: nimesid on korduvaid (nt „Komando” ×10,
+  // „Ennetusbüroo” ×4) ja ilma eristajata liitusid nende ajaloovood üheks ning
+  // #asutus/<slug> ei suutnud neid eristada. Kui sama slugi all on mitu eri URL-i,
+  // lisatakse URL-i lühiräsi (FNV-1a 32-bitine, 6 kohta).
+  var slugCollisions = null;
+  function shortHash(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+    }
+    return ("0000000" + h.toString(16)).slice(-6);
+  }
+  function buildSlugCollisions() {
+    var seen = {};
+    function add(name, url) {
+      var base = slugify(name || "");
+      if (!base || !url) return;
+      if (!seen[base]) seen[base] = {};
+      seen[base][normUrl(url)] = 1;
+    }
+    records.forEach(function (r) { add(r.nimetus, r.final_url || r.url); });
+    rosterItems.forEach(function (it) { add(it.asutus || it.nimetus, it.final_url || it.url); });
+    asutusedData.forEach(function (o) { add(o.nimi, o.url); });
+    var coll = {};
+    Object.keys(seen).forEach(function (k) {
+      if (Object.keys(seen[k]).length > 1) coll[k] = 1;
+    });
+    slugCollisions = coll;
+  }
+  function orgSlug(name, url) {
+    var base = slugify(name || "");
+    if (!base) return base;
+    if (slugCollisions && slugCollisions[base] && url) return base + "-" + shortHash(normUrl(url));
+    return base;
+  }
   function hostOf(u) {
     try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
   }
@@ -1096,8 +1139,11 @@
 
   function load() {
     return Promise.all([
-      fetchJSON("status.json", "exports/status.json"),
-      fetchText("snapshots.csv", "exports/snapshots.csv"),
+      // NB! status.json ja snapshots.csv olid ainsad ilma .catch'ita päringud –
+      // kui kumbki ebaõnnestus (404, võrguviga), kukkus kogu Promise.all ja
+      // leht jäi tühjaks, kuigi kõik muu oli laadimiseks valmis.
+      fetchJSON("status.json", "exports/status.json").catch(function () { return null; }),
+      fetchText("snapshots.csv", "exports/snapshots.csv").catch(function () { return ""; }),
       fetchText("master.txt", "master.txt").catch(function () { return ""; }),
       fetchText("community.txt", "community.txt").catch(function () { return ""; }),
       fetchJSON("coverage.json", "exports/coverage.json").catch(function () { return null; }),
@@ -1239,9 +1285,10 @@
 
       // Asutuse register (asutuse vaate ja otselinkide jaoks).
       orgIndex = {};
+      buildSlugCollisions();
       rosterItems.forEach(function (it) {
         var name = it.asutus || it.nimetus || "";
-        var slug = slugify(name);
+        var slug = orgSlug(name, it.final_url || it.url || "");
         if (!slug) return;
         if (!orgIndex[slug]) orgIndex[slug] = { name: name, items: [], url: it.final_url || it.url || "" };
         orgIndex[slug].items.push(it);
@@ -1394,7 +1441,7 @@
     });
     rows.forEach(function (r) {
       var changed = isRecentChange(r.final_url || r.url);
-      var slug = slugify(r.nimetus);
+      var slug = orgSlug(r.nimetus, r.final_url || r.url);
       h += '<li class="leaf"><span class="dot ' + dotClass(r.olek) + '" title="' + esc(r.olek || "") + '"></span>' +
         '<a class="lname" href="' + esc(r.ava_koopia_url || r.url) + '" target="_blank" rel="noopener">' +
         hl(r.nimetus, q) + '</a>' +
@@ -1480,7 +1527,11 @@
   function deltaPill(it) {
     // K-anonüümsus: maskitud arv on `null` – seda EI tohi näidata 0-na
     // (muidu tekiks väljamõeldud „0 → 18 (+18)").
+    // Kas arv puudub sootuks (nt RSS-varuvariant) või on maskitud (k-anonüümsus)?
     if (it.muutus === "koosseis" && (it.isikuid_enne == null || it.isikuid_parast == null)) {
+      if (it.isikuid_enne === undefined && it.isikuid_parast === undefined) {
+        return '<span class="pill">📋 koosseis</span>';
+      }
       return '<span class="pill">🔒 kaitstud künnis</span>';
     }
     var enne = +it.isikuid_enne || 0, parast = +it.isikuid_parast || 0;
@@ -1530,7 +1581,7 @@
       var d = itemDate(it);
       var when = d ? d.toLocaleDateString("et-EE") : "–";
       var name = it.asutus || it.title || "(tundmatu)";
-      var slug = slugify(name);
+      var slug = orgSlug(name, it.final_url || it.url || "");
       var nm = it.muutus === "sündmus"
         ? hl(name, q)
         : '<button type="button" class="linklike" data-org="' + esc(slug) + '">' + hl(name, q) + '</button>';
@@ -1609,7 +1660,7 @@
         var d = itemDate(it);
         var when = d ? d.toLocaleString("et-EE") : "";
         var name = it.asutus || it.title || "(tundmatu)";
-        var slug = slugify(name);
+        var slug = orgSlug(name, it.final_url || it.url || "");
         var head = it.muutus === "sündmus"
           ? '<span>' + hl(name, muutusedFilter.q) + '</span>'
           : '<button type="button" class="linklike" data-org="' + esc(slug) + '">' + hl(name, muutusedFilter.q) + '</button>' + deltaPill(it);
@@ -1639,7 +1690,7 @@
       // ikkagi avaneks (varem oli selline asutus mitteklikitav).
       var match = null;
       asutusedData.forEach(function (o) {
-        if (!match && slugify(o.nimi || "") === slug) match = o;
+        if (!match && orgSlug(o.nimi || "", o.url || "") === slug) match = o;
       });
       if (match) org = { name: match.nimi || "", items: [], url: match.url || "" };
     }
@@ -1747,10 +1798,14 @@
     var end = new Date(); end.setHours(0, 0, 0, 0);
     var start = new Date(end.getTime() - (weeks * 7 - 1) * 86400000);
     var wd = (start.getDay() + 6) % 7;                    // 0 = esmaspäev
-    start = new Date(start.getTime() - wd * 86400000);
+    // NB! Kuupäevi tuleb liita KALENDRIPÄEVADE kaupa, mitte +86400000 ms kaupa:
+    // suve-/talveaja üleminekul on ööpäev 23 või 25 tundi ja 86 400 000 ms samm
+    // luges sama kohaliku kuupäeva kaks korda (kordas päeva ja paisutas summat).
+    start = new Date(start.getFullYear(), start.getMonth(), start.getDate() - wd);
     var cols = [], col = [], total = 0;
-    for (var ts = start.getTime(); ts <= end.getTime(); ts += 86400000) {
-      var d = new Date(ts);
+    for (var day = new Date(start.getTime()); day.getTime() <= end.getTime();
+         day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1)) {
+      var d = day;
       var key = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
       var n = days[key] || 0;
       total += n;
@@ -2107,7 +2162,7 @@
       return '<th class="' + c[2] + '" tabindex="0" data-osort="' + c[0] + '" aria-sort="' + sort + '">' + esc(c[1]) + '</th>';
     }).join("");
     var rows = list.map(function (o) {
-      var slug = slugify(o.nimi || "");
+      var slug = orgSlug(o.nimi || "", o.url || "");
       var dd = o.viimane_muutus ? new Date(o.viimane_muutus) : null;
       var when = (dd && !isNaN(dd.getTime())) ? dd.toLocaleDateString("et-EE") : "–";
       var pts = o.ajajoon || [];

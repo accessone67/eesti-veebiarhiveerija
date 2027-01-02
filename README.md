@@ -500,7 +500,7 @@ veel, et jooks ei tööta.
 | [`wiki/`](https://github.com/accessone67/eesti-veebiarhiveerija/wiki) | Käsiraamatu lähtelehed – sünkroonitakse automaatselt GitHub Wiki-sse. |
 | [`site/`](site) | GitHub Pages'i veebivaade: `index.html` (viis vahekaarti), `kontrolli.html` (räsi-/allkirjakontroll), `sw.js` + `manifest.webmanifest` (PWA), `sitemap.xml`, `robots.txt`, `icon.svg`. |
 | [`state/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/state) | Masinloetavad olekufailid (jooksu ajalugu, sündmused, loendurid, isikkooseisu aegread `roster-timeline.tsv`). |
-| [`.github/workflows/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/workflows) | Töövood: [`archive-snapshot.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml) (arhiveerimine), [`schedule-watchdog.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/schedule-watchdog.yml) (ajakava järelevalve), [`dead-links-alert.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/dead-links-alert.yml) (surnud linkide hoiatus), `lint.yml` (bash/python + ShellCheck + ruff + mypy), `test.yml` (436 testi + katvus, lävend 70%), `sonarcloud.yml`, `wiki-sync.yml`, `pages.yml`, `weekly-digest.yml` (nädalakokkuvõte + Issue), `yearly-digest.yml` (aastakokkuvõte + Issue), `site-quality.yml` (axe-core + Lighthouse → `state/site-quality.json`; iganädalane cron), `backfill-timeline.yml` (ajajoone täitmine), `pr-url-check.yml` (PR-i URL-i kontroll), `monthly-release.yml` (kuukokkuvõte + Release), `dependabot-auto-merge.yml`, `health-check.yml` (nädalane tervisekontroll – bot-commit'id ei käivita CI-d). **`archive-snapshot.yml` koosneb kolmest jobist:** `archive` (arhiveerimine), `detect-isikkooseis` (isikkooseisu tuvastus) ja `verify-snapshots` (koopiate olemasolu kontroll, best-effort). Kuna `github-actions[bot]`-i commit'id `GITHUB_TOKEN`-iga ei käivita uusi töövooge, käivitavad `archive` ja `detect-isikkooseis` pärast commit'i **`pages.yml` deploy eraldi `workflow_dispatch`-iga** (`gh workflow run pages.yml`). |
+| [`.github/workflows/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/workflows) | Töövood: [`archive-snapshot.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/archive-snapshot.yml) (arhiveerimine), [`schedule-watchdog.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/schedule-watchdog.yml) (ajakava järelevalve), [`dead-links-alert.yml`](https://github.com/accessone67/eesti-veebiarhiveerija/actions/workflows/dead-links-alert.yml) (surnud linkide hoiatus), `lint.yml` (bash/python + ShellCheck + ruff + mypy), `test.yml` (448 testi + katvus, lävend 70%), `sonarcloud.yml`, `wiki-sync.yml`, `pages.yml`, `weekly-digest.yml` (nädalakokkuvõte + Issue), `yearly-digest.yml` (aastakokkuvõte + Issue), `site-quality.yml` (axe-core + Lighthouse → `state/site-quality.json`; iganädalane cron), `backfill-timeline.yml` (ajajoone täitmine), `pr-url-check.yml` (PR-i URL-i kontroll), `monthly-release.yml` (kuukokkuvõte + Release), `dependabot-auto-merge.yml`, `health-check.yml` (nädalane tervisekontroll – bot-commit'id ei käivita CI-d). **`archive-snapshot.yml` koosneb kolmest jobist:** `archive` (arhiveerimine), `detect-isikkooseis` (isikkooseisu tuvastus) ja `verify-snapshots` (koopiate olemasolu kontroll, best-effort). Kuna `github-actions[bot]`-i commit'id `GITHUB_TOKEN`-iga ei käivita uusi töövooge, käivitavad `archive` ja `detect-isikkooseis` pärast commit'i **`pages.yml` deploy eraldi `workflow_dispatch`-iga** (`gh workflow run pages.yml`). |
 | [`.github/ISSUE_TEMPLATE/`](https://github.com/accessone67/eesti-veebiarhiveerija/tree/main/.github/ISSUE_TEMPLATE) | Vormid: uue lehe soovitamine (`lisa-url.yml`) ja eemaldamistaotlus (`eemaldamistaotlus.yml`). |
 | [`archive.sh`](archive.sh) | Peamine arhiveerimisskript. |
 | [`detect_isikkooseis.py`](detect_isikkooseis.py) | Isikkooseisu muutuste tuvastamine Waybacki hetktõmmistelt (käivitatakse arhiveerimisjooksu järel). |
@@ -518,7 +518,7 @@ veel, et jooks ei tööta.
 | [`pr_url_check.py`](pr_url_check.py) | Kontrollib PR-is lisatud URL-e (vastab? duplikaat? Wayback?) – `pr-url-check.yml` kommenteerib tulemuse PR-i. |
 | [`watchdog.py`](watchdog.py) | Ajakava järelevalve arvutus (`age`) ja `STATUS.md` hoiatusriba (`banner`) – `schedule-watchdog.yml` kasutab seda. |
 | [`schemas/`](schemas) | JSON-skeemid ekspordifailidele (draft 2020-12). |
-| [`tests/`](tests) | Ühiktestid (**436 testi**: `archive.sh`, `detect_isikkooseis.py`, `roster_extract.py`, `verify_snapshots.py`, `coverage_report.py`, `build_api.py`, `weekly_digest.py`, `dns_check.py`, `watchlist_log.py`, `backfill_timeline.py`, `pr_url_check.py`, `watchdog.py`, skeemid, `site/index.html`, `dedupe.sh`, dokumentatsiooni- ja töövood-testid) – CI töövoog `test.yml`. |
+| [`tests/`](tests) | Ühiktestid (**448 testi**: `archive.sh`, `detect_isikkooseis.py`, `roster_extract.py`, `verify_snapshots.py`, `coverage_report.py`, `build_api.py`, `weekly_digest.py`, `dns_check.py`, `watchlist_log.py`, `backfill_timeline.py`, `pr_url_check.py`, `watchdog.py`, skeemid, `site/index.html`, `dedupe.sh`, dokumentatsiooni- ja töövood-testid) – CI töövoog `test.yml`. |
 | [`TEAVITUSED.md`](TEAVITUSED.md) | Vabatahtlike teavituste logi – kellele ja millal on projekti olemasolust teavitatud (ainult originaalrepositooriumi autori tegevuse kohta). |
 | [`AUTORLUS.md`](AUTORLUS.md) | Autorluse tõend – GPG-allkirjastatav deklaratsioon autorlusest. |
 | [`verify_autorsus.sh`](verify_autorsus.sh) | Autorluse tõendi kontrollskript (GPG-allkiri + commit'ide allkirjad). |
@@ -617,9 +617,14 @@ Kogu seadistuste loetelu koos selgitustega on `archive.sh` päises.
 **HMAC-räsimine (valikuline):** isikkooseisu räsid arvutatakse võtmega, kui
 GitHub Actions'i secret `ROSTER_HMAC_KEY` on seatud (väärtus nt
 `openssl rand -hex 32`). Võtmeta jääb käitumine varasemaga samaks.
-**NB!** Võtme sisselülitamisel kustuta `state/roster-baseline.tsv`, et basseinid
-taastuksid HMAC-räsides (muidu tekib ühekordne „kõik lehed muutusid" signaal).
-Loe lähemalt: `OIGUSLIK-ANALUUS.md` p 8.4.
+Baasfaili päisesse kirjutatakse räskeem (`sha256` / `hmac-sha256`), seega võtme
+sisse- või väljalülitamisel (ega ka normaliseerimisloogika muutumisel) ei teki
+massilist valehäiret: skript loeb baasi tühjaks ja baasib lehed vaikselt uuesti.
+Käsitsi `state/roster-baseline.tsv` kustutada ei ole enam vaja; kui soovid
+kohe „nullist" alata, kustuta fail ning **räsi saab ise üle kontrollida**
+`kontrolli.html`-i isikkooseisu räsi kalkulaatoriga (kleebi nimede nimekiri →
+sama normaliseerimine → SHA-256 / HMAC-SHA-256). Loe lähemalt:
+`OIGUSLIK-ANALUUS.md` p 8.4.
 
 **Väline käivitamine (cron-job.org):** kuna GitHubi `schedule`-trigger võib
 jooksud tunde hiljaks jätta või sootuks vahele jätta, käivitab tootmisajakava

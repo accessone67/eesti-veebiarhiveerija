@@ -153,7 +153,12 @@ SECURITY_MIN_ROSTER = 15
 # Välisluureamet, Kaitseliit, PPA staap, pääste/kriisihaldus, õiguskaitse ja
 # justiits) kui ka maakondlikud "Politsei" ja "Pääste" harud (prefektuurid,
 # jaoskonnad, komandod, talitused ja grupid).
-SECURITY_GROUP_MARKERS = ("Jõustruktuurid ja staabid", "Politsei", "Pääste")
+# NB! Võrdlus on NIHUTAMATU (väiketähtedega alamstring kogu alarühmast), mitte
+# täpne komponendivõrdlus: kui keegi nimetab master.txt-s pealkirja ümber
+# (nt „Politsei" → „Politsei ja piirivalve"), langes varem lävi KÕRGELT (15)
+# tagasi üldisele (5) ja politsei-/päästeüksuste väikearvud hakkasid avalduma.
+SECURITY_GROUP_MARKERS = ("jõustruktuur", "politsei", "pääste", "piirivalve",
+                          "kaitsevägi", "vangla")
 
 
 def is_ignored_domain(url: str) -> bool:
@@ -162,22 +167,26 @@ def is_ignored_domain(url: str) -> bool:
     return any(host == d or host.endswith("." + d) for d in IGNORED_DOMAINS)
 
 
+def _has_marker(subgroup: str, markers: tuple) -> bool:
+    """Kas alarühma tekst sisaldab mõnda märksõna (väiketäht, alamstring)."""
+    low = (subgroup or "").lower()
+    return any(m.lower() in low for m in markers)
+
+
 def is_media_group(subgroup: str) -> bool:
     """Kas alarühm märgib meediaväljaannet (nt 'Riik - Meedia - ...')."""
-    parts = [p.strip() for p in (subgroup or "").split("-")]
-    return any(p in MEDIA_GROUP_MARKERS for p in parts)
+    return _has_marker(subgroup, MEDIA_GROUP_MARKERS)
 
 
 def is_security_group(subgroup: str) -> bool:
     """Kas alarühm märgib julgeoleku-/jõustruktuuri üksust (politsei, pääste, ...).
 
-    Katab nii „Riik - Jõustruktuurid ja staabid" kui ka maakondlikud „Politsei"
-    ja „Pääste" harud. Väärtuse „Politsei-" algusega komponendid (nt
-    „Politsei- ja Piirivalveamet (Staap)") lagunevad sidekriipsu kohalt, mistõttu
-    „Politsei" tabab neid samuti.
+    Katab nii „Riik - Jõustruktuurid ja staabid" haru kui ka maakondlikud
+    „Politsei" ja „Pääste" harud (prefektuurid, jaoskonnad, komandod, talitused,
+    grupid). Võrdlus on NIHUTAMATU alamstring: pealkirja ümbernimetamine
+    („Politsei" → „Politsei ja piirivalve") ei langeta enam k-anonüümsuse läve.
     """
-    parts = [p.strip() for p in (subgroup or "").split("-")]
-    return any(p in SECURITY_GROUP_MARKERS for p in parts)
+    return _has_marker(subgroup, SECURITY_GROUP_MARKERS)
 
 
 def publishable_roster_count(count: int | None, min_roster: int = K_ANONYMITY) -> int | None:
@@ -891,6 +900,15 @@ def classify(prev: dict, cur: dict, min_roster: int = K_ANONYMITY) -> str | None
 # -----------------------------------------------------------------------------
 # Baseline (state/roster-baseline.tsv) – ainult hashid + arvud + viited
 # -----------------------------------------------------------------------------
+BASELINE_SCHEME_PREFIX = "# skeem: "
+BASELINE_SEC_PREFIX = "# julgeoleku_urle: "
+
+# Kui julgeolekurühmade arv kukub järsult (nt keegi nimetas master.txt-s
+# pealkirja ümber niivõrd, et märksõna ei taba), lülitub skript KÕIGI lehtede
+# jaoks kõrgemale privaatsuslävele (SECURITY_MIN_ROSTER) kuni olukord paraneb.
+_FORCE_STRICT = False
+_SECURITY_URL_COUNT = 0
+
 BASELINE_HEADER = (
     "# final_url<TAB>wayback_ts<TAB>iso<TAB>koosseisu_sha<TAB>ametite_sha"
     "<TAB>isikute_arv<TAB>meetod<TAB>viimane_kontroll_iso\n"
@@ -900,9 +918,69 @@ BASELINE_HEADER = (
 )
 
 
+def baseline_scheme_of(path: str) -> str:
+    """Loe baasfaili päisest räskeem (puuduv päis = vana fail = „sha256")."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith(BASELINE_SCHEME_PREFIX):
+                    return line[len(BASELINE_SCHEME_PREFIX):].strip()
+                if not line.startswith("#"):
+                    break
+    except OSError:
+        return ""
+    return "sha256"
+
+
+def baseline_security_count(path: str) -> int:
+    """Baasfaili päisesse kirja pandud julgeoleku-URL-ide arv (0 = teadmata)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith(BASELINE_SEC_PREFIX):
+                    try:
+                        return int(line[len(BASELINE_SEC_PREFIX):].strip())
+                    except ValueError:
+                        return 0
+                if not line.startswith("#"):
+                    break
+    except OSError:
+        return 0
+    return 0
+
+
+def check_security_coverage(sec_now: int, sec_prev: int) -> bool:
+    """Kas julgeolekurühmade hulk on usutav (ei kukkunud üle 20%)?
+
+    Kui kukkus, on tõenäoline, et pealkirja ümbernimetamise tõttu ei taba
+    märksõna enam kõiki üksusi – siis lülitub skript kõigile kõrgemale lävele.
+    """
+    global _FORCE_STRICT
+    if sec_prev >= 20 and sec_now * 5 < sec_prev * 4:
+        _FORCE_STRICT = True
+        print("::warning::Julgeolekurühmade URL-e on nüüd %d (varem %d) – "
+              "kohaldan KÕIGILE lehtedele kõrgemat privaatsusläve (%d) kuni see paraneb. "
+              "Kontrolli master.txt pealkirju (märksõnad: %s)."
+              % (sec_now, sec_prev, SECURITY_MIN_ROSTER, ", ".join(SECURITY_GROUP_MARKERS)),
+              file=sys.stderr)
+        return False
+    return True
+
+
 def load_baseline(path: str) -> dict[str, dict]:
     out: dict[str, dict] = {}
     if not os.path.exists(path):
+        return out
+    # Skeemimuudatus (nt HMAC-võtme sisse- või väljalülitamine, normaliseerimise
+    # muutus): vanad räsid ei ole uutega võrreldavad. Selle asemel et teatada
+    # ~825 valemuutusest, loeme baasi tühjaks → iga leht lihtsalt baasitakse
+    # uuesti (muutusi ei emiteerita).
+    want = roster_extract.fingerprint_scheme()
+    have = baseline_scheme_of(path)
+    if have and have != want:
+        print("::warning::Baasfaili räskeem %r erineb praegusest %r – "
+              "loen baasi tühjaks ja baasin lehed uuesti (muutusi ei emiteerita)."
+              % (have, want), file=sys.stderr)
         return out
     with open(path, encoding="utf-8") as fh:
         for line in fh:
@@ -932,6 +1010,8 @@ def save_baseline(path: str, data: dict[str, dict]) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(BASELINE_SCHEME_PREFIX + roster_extract.fingerprint_scheme() + "\n")
+        fh.write(BASELINE_SEC_PREFIX + str(_SECURITY_URL_COUNT) + "\n")
         fh.write(BASELINE_HEADER)
         for url in sorted(data):
             b = data[url]
@@ -2400,6 +2480,26 @@ def analyze_entry(entry: dict, baseline: dict, previous: dict, args, limiter) ->
 # -----------------------------------------------------------------------------
 # Pealoogika
 # -----------------------------------------------------------------------------
+def dedupe_entries(entries: list[dict]) -> tuple[list[dict], int]:
+    """Jäta iga final_url-i kohta ainult ESIMENE kirje.
+
+    Kaks sissekannet, mis suunavad samale lõpp-URL-ile (nt http:// ja https://
+    variant), tekitaksid kaks kirjet: teine võrdleks esimese just kirjutatud
+    baasrida vastu ja emiteeriks vale „muutuse". Tagastab (kirjed, vahele jäetud).
+    """
+    seen: set = set()
+    out: list[dict] = []
+    dropped = 0
+    for entry in entries:
+        url = entry.get("final_url") or ""
+        if url in seen:
+            dropped += 1
+            continue
+        seen.add(url)
+        out.append(entry)
+    return out, dropped
+
+
 def merge_items(new_items: list[dict], old_items: list[dict]) -> list[dict]:
     """Uued kirjed + varasem ajalugu, id järgi deduplikeeritult (uusimad ees)."""
     seen: set = set()
@@ -2527,9 +2627,21 @@ def main() -> int:
             args.snapshots_csv, args.category,
             skip_ignored=not args.no_default_ignore,
             skip_media=not args.include_media)
+        current, _dups = dedupe_entries(current)
+        if _dups:
+            print("Hoiatus: %d kirjel oli sama final_url (nt kaks sissekannet, mis "
+                  "suunavad samale lehele) – jätsin hilisemad vahele." % _dups)
         previous = {}
 
     total_watched = len(current)
+
+    # Julgeolekurühmade katvuse kontroll (vt check_security_coverage): kui
+    # pealkirjade ümbernimetamise tõttu kukub tabavus järsult, lülitub kõigile
+    # lehtedele kõrgem privaatsuslävi.
+    global _SECURITY_URL_COUNT
+    _SECURITY_URL_COUNT = sum(1 for e in current
+                              if is_security_group(e.get("alarühm") or ""))
+    check_security_coverage(_SECURITY_URL_COUNT, baseline_security_count(args.baseline))
 
     if args.limit > 0:
         current = current[:args.limit]
@@ -2607,7 +2719,7 @@ def main() -> int:
         # (nt 3–10-liikmelisi politseijaoskondi, komandosid, talitusi) üldse ei
         # võrrelda ega avaldata. Sama läve järgi maskeeritakse baasfaili arv.
         min_roster = (SECURITY_MIN_ROSTER
-                      if is_security_group(entry.get("alarühm") or "")
+                      if (_FORCE_STRICT or is_security_group(entry.get("alarühm") or ""))
                       else K_ANONYMITY)
 
         # Lehe struktuursed loendurid (ainult arvud) – salvesta iga laetud
@@ -2835,6 +2947,17 @@ def main() -> int:
                 history["hoiatused"].pop(u, None)
             if h_stale:
                 print("Hoiatuskirjete prügikoristus: eemaldatud %d vananenud rida." % len(h_stale))
+
+    # Kaitseplokk: kui ühel jooksul „muutub" enamik lehti (> 50% ja vähemalt 25
+    # lehte), on peaaegu kindlasti tegu skeemi/parseri muutusega, mitte päris
+    # sündmusega. Siis EI avaldata midagi (baas on juba uuendatud → järgmine jooks
+    # on vaikselt korras) – muidu läheks aastasse üks massiline valehäire.
+    if processed >= 25 and changed > processed * 0.5:
+        print("::warning::%d/%d lehel „muutus\" ühes jooksus – kahtlustan skeemi/"
+              "parseri muutust, EI avalda neid kirjeid (baas uuendatud)."
+              % (changed, processed), file=sys.stderr)
+        new_items = []
+        changed = 0
 
     # 3b) Kumulatiivne ajalugu: uued (uusimad ees) + vanad alles, id järgi
     # deduplikeeritult (sama loogika kui kontrollpunktis, vt merge_items).

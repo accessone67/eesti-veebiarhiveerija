@@ -737,6 +737,89 @@ class MaskedCountRenderTest(unittest.TestCase):
         self.assertIn("Asutus", feed)
 
 
+
+class SchemeAndPrivacyGuardTest(unittest.TestCase):
+    """Räskeemi tunnus, duplikaatsed URL-id ja julgeolekurühmade kaitse."""
+
+    def test_scheme_written_and_read(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "baas.tsv")
+            detect.save_baseline(path, {})
+            self.assertEqual(detect.baseline_scheme_of(path),
+                             detect.roster_extract.fingerprint_scheme())
+
+    def test_missing_scheme_means_legacy_sha256(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "baas.tsv")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("# vana päis\nhttps://a.ee/\t1\tiso\tsha\tsha\t5\tjson\t\n")
+            self.assertEqual(detect.baseline_scheme_of(path), "sha256")
+
+    def test_scheme_change_resets_baseline(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "baas.tsv")
+            detect.save_baseline(path, {"https://a.ee/": {
+                "wayback_ts": "1", "iso": "x", "koosseisu_sha": "a", "ametite_sha": "b",
+                "isikute_arv": 10, "meetod": "json", "viimane_kontroll_iso": "y"}})
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            text = text.replace("# skeem: ", "# skeem: hmac-sha256\n# vana: ")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            # skeem erineb → baas loetakse tühjaks (muutusi ei emiteerita)
+            with mock.patch.object(detect.roster_extract, "fingerprint_scheme",
+                                   return_value="sha256"):
+                self.assertEqual(detect.load_baseline(path), {})
+
+    def test_security_count_roundtrip(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "baas.tsv")
+            detect._SECURITY_URL_COUNT = 505
+            detect.save_baseline(path, {})
+            self.assertEqual(detect.baseline_security_count(path), 505)
+            detect._SECURITY_URL_COUNT = 0
+
+    def test_security_drop_forces_strict_mode(self):
+        detect._FORCE_STRICT = False
+        try:
+            ok = detect.check_security_coverage(10, 505)
+            self.assertFalse(ok)
+            self.assertTrue(detect._FORCE_STRICT)
+        finally:
+            detect._FORCE_STRICT = False
+        self.assertTrue(detect.check_security_coverage(500, 505))
+
+    def test_security_count_missing_or_garbage(self):
+        self.assertEqual(detect.baseline_security_count("/puudub/baas.tsv"), 0)
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "baas.tsv")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("# julgeoleku_urle: palju\n")
+            self.assertEqual(detect.baseline_security_count(path), 0)
+
+    def test_no_baseline_count_does_not_trigger_strict(self):
+        detect._FORCE_STRICT = False
+        self.assertTrue(detect.check_security_coverage(0, 0))
+        self.assertFalse(detect._FORCE_STRICT)
+
+    def test_security_group_survives_heading_rename(self):
+        for sub in ("Maakonnad - Tartumaa - Politsei ja piirivalve - jaoskond",
+                    "Riik - Päästeamet - osakond",
+                    "Riik - Jõustruktuurid - Kaitsevägi",
+                    "Riik - Vanglad - osakond"):
+            self.assertTrue(detect.is_security_group(sub), sub)
+        self.assertFalse(detect.is_security_group("Riik - Ministeeriumid - kontakt"))
+
+    def test_dedupe_entries_keeps_first_per_final_url(self):
+        entries = [
+            {"final_url": "https://a.ee/", "nimetus": "A1"},
+            {"final_url": "https://a.ee/", "nimetus": "A2"},
+            {"final_url": "https://b.ee/", "nimetus": "B"},
+        ]
+        out, dropped = detect.dedupe_entries(entries)
+        self.assertEqual(dropped, 1)
+        self.assertEqual([e["nimetus"] for e in out], ["A1", "B"])
+
 class CheckpointAndPruneTest(unittest.TestCase):
     """Kontrollpunkt kirjutab ajaloo enne baasi; CDX-vahemälu koristus."""
 

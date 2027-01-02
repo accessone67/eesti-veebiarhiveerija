@@ -207,6 +207,16 @@ def _roster_hmac_key() -> bytes | None:
     return key.encode('utf-8') if key else None
 
 
+def fingerprint_scheme() -> str:
+    """Sõrmejälje skeemi tunnus (läheb baasfaili päisesse).
+
+    Räsid sõltuvad nii normaliseerimisloogikast kui võtmest. Ilma tunnuseta ei
+    saaks vahet teha „päris muudatusel" ja „skeem muutus" vahel – viimane
+    tekitaks ühepäevase massilise valehäire (kõik lehed korraga „muutus").
+    """
+    return "hmac-sha256" if _roster_hmac_key() else "sha256"
+
+
 def sha(obj) -> str:
     if isinstance(obj, (list, tuple)):
         obj = '\n'.join(sorted(obj))

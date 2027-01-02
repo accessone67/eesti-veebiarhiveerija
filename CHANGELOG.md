@@ -553,6 +553,41 @@ standardit.
 
 ### Parandatud
 
+- **Viimased teadaolevad vead parandatud (veebivaade, k-anonüümsus, räskeem).**
+  - `site/index.html`: asutuse slug oli `slugify(nimi)` – korduvate nimede korral
+    („Komando” ×10, „Ennetusbüroo” ×4; kokku 51 kokkulangevust 825 asutuse peal)
+    liitusid nende ajaloovood üheks ja `#asutus/<slug>` ei eristanud neid. Nüüd
+    `orgSlug(nimi, url)`: kokkulangevuse korral lisatakse URL-i 6-kohaline räsi;
+  - `site/index.html`: kuumakaart liitis kuupäevi `+86400000 ms` sammuga → suve-/
+    talveaja üleminekul loeti sama päev kaks korda; nüüd kalendripäevade kaupa;
+  - `site/index.html`: `status.json` ja `snapshots.csv` olid ainsad päringud ilma
+    `.catch`-ita – üks tõrge kustutas kogu lehe; nüüd degradeerub leht ilusti;
+  - `site/index.html`: RSS-varuvariandi kirjetel oli `final_url` Waybacki URL ja
+    puudusid arvud (`isikuid_*`) → nüüd võetakse originaal-URL `<link>`-ist välja
+    ja tundmatu arv näidatakse „📋 koosseis” märkena, mitte „0 → 0”;
+  - `site/kontrolli.html`: **uus isikkooseisu räsi kalkulaator** (`koosseisu_sha`):
+    kleebi nimede nimekiri → sama normaliseerimine nagu `roster_extract.py`
+    (NFC, väiketähed, sidekriips→tühik, kirjavahemärgid välja, sorteerimine,
+    `\n`-liitmine) → SHA-256 või HMAC-SHA-256 (võtmega). Varem sai lehel arvutada
+    ainult toore teksti räsi, mis ei saanudki meie räsiga kattuda;
+  - `detect_isikkooseis.py`: **k-anonüümsuse lävi sõltus `master.txt` pealkirjade
+    täpsest tekstist** – pealkirja ümbernimetamine („Politsei” → „Politsei ja
+    piirivalve”) oleks lasknud politsei-/päästeüksuste läve 15 → 5 ja avanud
+    väikeüksuste arvud. Nüüd nihtumatu alamstring-võrdlus (jõustruktuur, politsei,
+    pääste, piirivalve, kaitsevägi, vangla; sama meedia märksõnale) **ja**
+    kaitseplokk: kui julgeoleku-URL-ide arv kukub üle 20%, lülitub kogu jooksule
+    kõrgem privaatsuslävi ja logitakse hoiatus;
+  - `detect_isikkooseis.py`: baasfaili päisesse kirjutatakse nüüd **räskeem**
+    (`sha256` / `hmac-sha256`) ja julgeoleku-URL-ide arv. Skeemi muutumisel
+    (HMAC-võtme sisse-/väljalülitamine, normaliseerimise muudatus) loetakse baas
+    tühjaks ja lehed baasitakse uuesti – varem oleks see andnud ~825 valemuutust
+    ühes jooksus; lisaks **massilise valehäire kaitse**: kui ühes jooksus „muutub”
+    üle 50% lehtedest (≥ 25), ei avaldata neid kirjeid (baas on juba uuendatud);
+  - `detect_isikkooseis.py`: duplikaatsed `final_url`-id (nt http:// ja https://
+    sissekanne, mis suunavad samale lehele) tekitaksid kaks kirjet, kus teine
+    võrdleb esimese just kirjutatud baasrida vastu → vale „muutus”. Nüüd jäetakse
+    iga URL-i kohta alles esimene kirje.
+
 - **Isikkooseisu tuvastuse ja veebivaate audit** – parandatud:
   - `detect_isikkooseis.py`: **kontrollpunkt kirjutas enne baasi, ajalugu hiljem** –
     kui protsess tapeti (SIGKILL/OOM/ajaummutus), jättis järgmine jooks need lehed
