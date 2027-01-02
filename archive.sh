@@ -740,6 +740,16 @@ find_snapshot_path() {
   return 1
 }
 
+# Prindib assotsiatiivse massiivi võtmed sorditult, üks rea kohta.
+# Tühi massiiv annab TÜHJA väljundi – erinevalt `printf '%s\n' "${!arr[@]}"`-ist,
+# mis annab ühe tühja rea ja viib `for u in ...; do ... "${arr[$u]}"`-s
+# „bad array subscript" veani (tühi subscript) `set -u` all.
+assoc_keys_sorted() {
+  local -n _aks_arr="$1"
+  (( ${#_aks_arr[@]} )) || return 0
+  printf '%s\n' "${!_aks_arr[@]}" | LC_ALL=C sort
+}
+
 # -----------------------------------------------------------------------------
 # SPN2 „success" kontroll CDX-indeksist
 #
@@ -2564,7 +2574,7 @@ write_status() {
       echo "|---|---|---|"
       # NB! mapfile + "${_us[@]}" (mitte `for u in $(printf ...)`): URL-is
       # olev `*`/`?` ei tohi failinimedeks laieneda (vt valid_url).
-      mapfile -t _us < <(printf '%s\n' "${!FAIL_SET[@]}" | LC_ALL=C sort)
+      mapfile -t _us < <(assoc_keys_sorted FAIL_SET)
       for u in "${_us[@]}"; do
         name="${URL_LABEL[$u]:-$(default_label "$u")}"
         reason="${FAIL_SET[$u]}"
@@ -2606,7 +2616,7 @@ write_status() {
     fcnt=0
     # NB! mapfile + "${_us[@]}" (mitte `for u in $(printf ...)`): URL-is
     # olev `*`/`?` ei tohi failinimedeks laieneda (vt valid_url).
-    mapfile -t _us < <(printf '%s\n' "${!FAILCOUNT[@]}" | LC_ALL=C sort)
+    mapfile -t _us < <(assoc_keys_sorted FAILCOUNT)
     for u in "${_us[@]}"; do
       n="${FAILCOUNT[$u]:-0}"; (( n >= 1 )) || continue
       name="${URL_LABEL[$u]:-$(default_label "$u")}"
@@ -2758,7 +2768,7 @@ write_status() {
       echo "|---|---|---|"
       # NB! mapfile + "${_us[@]}" (mitte `for u in $(printf ...)`): URL-is
       # olev `*`/`?` ei tohi failinimedeks laieneda (vt valid_url).
-      mapfile -t _us < <(printf '%s\n' "${!SNAP_VERIFY_DELETED[@]}" | LC_ALL=C sort)
+      mapfile -t _us < <(assoc_keys_sorted SNAP_VERIFY_DELETED)
       for u in "${_us[@]}"; do
         name="${URL_LABEL[$u]:-$(default_label "$u")}"
         rec="${SNAP_VERIFY_DELETED[$u]}"
@@ -3007,7 +3017,7 @@ write_status() {
   redir=0
   # NB! mapfile + "${_us[@]}" (mitte `for u in $(printf ...)`): URL-is
   # olev `*`/`?` ei tohi failinimedeks laieneda (vt valid_url).
-  mapfile -t _us < <(printf '%s\n' "${!ACTIVE_URLS[@]}" | LC_ALL=C sort)
+  mapfile -t _us < <(assoc_keys_sorted ACTIVE_URLS)
   for u in "${_us[@]}"; do
     final="$u"
     if [[ -n "${RUN_OK[$u]:-}" ]]; then
@@ -3037,7 +3047,7 @@ write_status() {
   paused=0
   # NB! mapfile + "${_us[@]}" (mitte `for u in $(printf ...)`): URL-is
   # olev `*`/`?` ei tohi failinimedeks laieneda (vt valid_url).
-  mapfile -t _us < <(printf '%s\n' "${!DEAD[@]}" | LC_ALL=C sort)
+  mapfile -t _us < <(assoc_keys_sorted DEAD)
   for u in "${_us[@]}"; do
     dead_ts="${DEAD[$u]}"
     retry_unix=$((dead_ts + DEAD_RETRY_AFTER))
