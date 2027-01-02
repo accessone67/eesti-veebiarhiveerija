@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import sys
 from datetime import datetime, timezone
 
 import coverage_report
@@ -115,6 +116,16 @@ def run(lists: list[str], state_path: str, log_path: str, iso: str | None = None
     for row in coverage_report.parse_lists(lists):
         current.setdefault(row["url"], "")
     state = read_state(state_path)
+    # Kaitse: tühi või katkine nimekiri ei tohi olekut üle kirjutada. Ilma selleta
+    # logiks üks katkine jooks kõik ~825 URL-i „eemaldus"-ena, kirjutaks
+    # state/watchlist-state.tsv tühjaks ja kaotaks kõik lisamise ajad jäädavalt.
+    if not current:
+        print("Hoiatus: nimekiri on tühi või loetamatu – olekut ei muudeta.", file=sys.stderr)
+        return []
+    if state and len(current) * 2 < len(state):
+        print("Hoiatus: nimekiri kahanes %d → %d URL-i (üle poole) – olekut ei muudeta."
+              % (len(state), len(current)), file=sys.stderr)
+        return []
     entries, new_state = diff_lists(current, state, iso)
     write_state(state_path, new_state)
     append_log(log_path, entries)

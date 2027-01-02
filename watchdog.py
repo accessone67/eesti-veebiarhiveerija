@@ -66,13 +66,24 @@ def cmd_age() -> int:
 
     # Viimane LÕPETATUD jooks ja selle tulemus. Värske tõrke korral ei tohi
     # järelevalve igal tunnil uuesti käivitada (muidu tekib tõrketsükkel).
+    def _finished_at(r):
+        """Jooksu lõpphetk: eelistame updatedAt (lõpetamisaeg), muidu createdAt.
+
+        NB! Varem mõõdeti „värsket tõrget" käivitamisajast (createdAt). Kuna
+        arhiveerimisjooks kestab kuni ~5,5 h, oli 6-h piirang tegelikult ainult
+        ~1 h pikkune ja tõrketsükkel (nt Waybacki blokeering) kordus iga 6 h.
+        """
+        t = parse(r.get("updatedAt")) or parse(r.get("createdAt"))
+        return t
+
     completed = [r for r in runs
                  if r.get("status") == "completed" and parse(r.get("createdAt"))]
     last_completed = max(completed, key=lambda r: parse(r.get("createdAt"))) if completed else None
     last_conclusion = (last_completed or {}).get("conclusion") or "-"
     lc_age_h = None
     if last_completed:
-        lc_age_h = (now - parse(last_completed["createdAt"])).total_seconds() / 3600.0
+        fin = _finished_at(last_completed) or parse(last_completed["createdAt"])
+        lc_age_h = (now - fin).total_seconds() / 3600.0
     recent_failure = 1 if (last_conclusion in failing and lc_age_h is not None and lc_age_h < recent_failure_h) else 0
 
     # Viimane EDUKAS lõpetamine ajaloo failist (uusim rida, sõltumata järjekorrast).
@@ -90,14 +101,13 @@ def cmd_age() -> int:
 
     # Ajakava cron loetakse otse arhiveerimistöövoo failist – nii on see
     # alati sama, mis tegelik ajakava (üks tõeallikas, mitte kolm).
-    cron = None
+    crons = []
     wf = pathlib.Path(".github/workflows/archive-snapshot.yml")
     if wf.is_file():
         for line in wf.read_text(encoding="utf-8", errors="replace").splitlines():
             m = re.match(r'^\s*-\s*cron:\s*[\'"]([^\'"]+)[\'"]', line)
             if m:
-                cron = m.group(1)
-                break
+                crons.append(m.group(1))
 
 
     def parse_cron(cron):
@@ -114,11 +124,16 @@ def cmd_age() -> int:
         return int(parts[0]), hours
 
 
-    minute = hours = None
+    # Kõik cron-read läbi ja parim (hiliseim) viimane ajahetk. Varem loeti
+    # ainult ESIMENE `- cron:` rida ja tundmatu vorm (nt vahemik või */N) lülitas
+    # vahelejäänud jooksu tuvastuse vaikselt välja.
     last_slot = None
-    if cron:
+    parsed_any = False
+    for cron in crons:
         minute, hours = parse_cron(cron)
-    if minute is not None and hours:
+        if minute is None or not hours:
+            continue
+        parsed_any = True
         base = now.replace(hour=0, minute=0, second=0, microsecond=0)
         cands = []
         for day in (0, -1):
@@ -127,7 +142,13 @@ def cmd_age() -> int:
                 cands.append(d.replace(hour=h, minute=minute))
         past = [c for c in cands if c <= now]
         if past:
-            last_slot = max(past)
+            slot = max(past)
+            if last_slot is None or slot > last_slot:
+                last_slot = slot
+    if crons and not parsed_any:
+        print("Hoiatus: archive-snapshot.yml cron'i ei suudetud parsida (%s) – "
+              "vahelejäänud ajastatud jooksu tuvastus on välja lülitatud." % ", ".join(crons),
+              file=sys.stderr)
 
     after_grace = False
     has_run_since_slot = False
@@ -217,9 +238,22 @@ def cmd_banner() -> int:
 
     path = pathlib.Path("STATUS.md")
     text = path.read_text(encoding="utf-8")
-    if start not in text or end not in text:
-        print("::warning::STATUS.md märgised puuduvad – hoiatusriba ei muudeta.")
-        sys.exit(0)
+    if end not in text:
+        # Isetervendus: kui lõpumärgis on kadunud (käsitsi muudetud/katkine
+        # fail), lisa märgised ise tagasi – muidu ei saaks hoiatusriba enam
+        # kunagi kirjutada ja hoiatust ei näidataks kellelegi.
+        print("::warning::STATUS.md lõpumärgis puudus – lisan märgised tagasi.")
+        lines = text.splitlines()
+        insert_at = 1 if lines and lines[0].startswith("#") else 0
+        block = [start, end]
+        lines[insert_at:insert_at] = block
+        text = "\n".join(lines) + ("\n" if text.endswith("\n") else "")
+    if start not in text:
+        print("::warning::STATUS.md algusmärgis puudus – lisan märgised tagasi.")
+        lines = text.splitlines()
+        insert_at = 1 if lines and lines[0].startswith("#") else 0
+        lines[insert_at:insert_at] = [start, end]
+        text = "\n".join(lines) + ("\n" if text.endswith("\n") else "")
 
     failing = {"failure", "timed_out", "startup_failure"}
     if stale:

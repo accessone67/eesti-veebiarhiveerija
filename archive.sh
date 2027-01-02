@@ -97,6 +97,8 @@
 #   CDX_VERIFY_WINDOW       – CDX-otsingu aken ümber ajatempli, ± sekundit
 #                             (vaikimisi: 1800 = 30 min)
 #   CDX_VERIFY_TOL          – ajatemplite võrdluse tolerants ± sekundit (vaikimisi: 600)
+#   CDX_VERIFY_MIN_AGE      – nooremaid koopiaid (s) ei kontrollita, sest CDX-i
+#                             indeks võib jääda salvestusest maha (vaikimisi: 1800)
 #   CDX_VERIFY_TRIES        – mitu korda CDX-päringut korrata, kui vastus pole
 #                             korralik JSON (429/HTML/tühjus) (vaikimisi: 3)
 #   CDX_VERIFY_RETRY_WAIT   – ooteaeg korduskatse eel sekundites (kasvab ×katse;
@@ -247,6 +249,7 @@ CDX_VERIFY_DELAY="${CDX_VERIFY_DELAY:-1}"
 CDX_VERIFY_WINDOW="${CDX_VERIFY_WINDOW:-1800}"
 CDX_VERIFY_TOL="${CDX_VERIFY_TOL:-600}"
 CDX_VERIFY_TRIES="${CDX_VERIFY_TRIES:-3}"
+CDX_VERIFY_MIN_AGE="${CDX_VERIFY_MIN_AGE:-1800}"
 CDX_VERIFY_RETRY_WAIT="${CDX_VERIFY_RETRY_WAIT:-10}"
 DRY_RUN="${DRY_RUN:-0}"
 DRY_RUN_WRITE="${DRY_RUN_WRITE:-0}"
@@ -321,6 +324,7 @@ for pair in \
   "CDX_VERIFY_WINDOW:${CDX_VERIFY_WINDOW}" \
   "CDX_VERIFY_TOL:${CDX_VERIFY_TOL}" \
   "CDX_VERIFY_BUDGET:${CDX_VERIFY_BUDGET}" \
+  "CDX_VERIFY_MIN_AGE:${CDX_VERIFY_MIN_AGE}" \
   "CDX_VERIFY_TRIES:${CDX_VERIFY_TRIES}" \
   "CDX_VERIFY_RETRY_WAIT:${CDX_VERIFY_RETRY_WAIT}" \
   "DRY_RUN:${DRY_RUN}" \
@@ -373,6 +377,7 @@ STILL_DEAD=0
 QUEUED=0
 UNPROCESSED=0
 NOT_DUE=0
+SHARD_ACTIVE=0   # selle shardi aktiivsete URL-ide arv (vt build_queue)
 RUN_STATUS="Täielik"
 STOP_REQUESTED=0
 CIRCUIT_FAILURES=0
@@ -721,8 +726,14 @@ find_snapshot_path() {
     p=$(awk '{ if (match($0, /\/web\/[0-9]+\/https?:\/\/[^"<>[:space:]]*/)) { print substr($0, RSTART, RLENGTH); exit } }' "${BODY_FILE}")
   fi
   if [[ -n "${p}" ]]; then
-    G_TS=$(printf '%s' "${p}" | sed -E 's#^.*/web/([0-9]+)/.*$#\1#')
-    G_FINAL=$(printf '%s' "${p}" | sed -E 's#^.*/web/[0-9]+/(https?://.*)$#\1#')
+    # NB! ESIMENE /web/<ts>/ (mitte ahne `^.*/web/`): kui URL ise sisaldab
+    # /web/<n>/ lõiku, haaras vana sed selle viimase otsa ja G_TS oli vale.
+    G_TS=$(printf '%s' "${p}" | awk '{ if (match($0, /\/web\/[0-9]+\//)) { print substr($0, RSTART + 5, RLENGTH - 6); exit } }')
+    G_FINAL=$(printf '%s' "${p}" | awk '{ if (match($0, /\/web\/[0-9]+\/https?:\/\//)) { print substr($0, RSTART + RLENGTH - 8); exit } }')
+    if [[ -z "${G_TS}" ]]; then
+      G_TS=""
+      return 1
+    fi
     return 0
   fi
   G_TS=""
@@ -747,11 +758,18 @@ find_snapshot_path() {
 #   verify_run_successes() – jooksu lõpus kõigi RUN_OK kirjete kontroll
 # Tagastuskoodid: 0 = leitud, 1 = kindlasti puudub, 2 = teadmata (võrk/429/HTML).
 # -----------------------------------------------------------------------------
-cdx_window_for_ts() {
+# 14-kohaline UTC ajatempel (YYYYMMDDHHMMSS) → unix-aeg sekundites.
+ts_to_epoch() {
   local ts="$1" sec
   [[ "${ts}" =~ ^[0-9]{14}$ ]] || return 1
   sec=$(TZ=UTC date -u -d "${ts:0:4}-${ts:4:2}-${ts:6:2} ${ts:8:2}:${ts:10:2}:${ts:12:2} UTC" +%s 2>/dev/null) || return 1
   [[ "${sec}" =~ ^[0-9]+$ ]] || return 1
+  printf '%s' "${sec}"
+}
+
+cdx_window_for_ts() {
+  local ts="$1" sec
+  sec=$(ts_to_epoch "${ts}") || return 1
   printf '%s\t%s\n' \
     "$(date -u -d "@$(( sec - CDX_VERIFY_WINDOW ))" +%Y%m%d%H%M%S)" \
     "$(date -u -d "@$(( sec + CDX_VERIFY_WINDOW ))" +%Y%m%d%H%M%S)"
@@ -759,17 +777,22 @@ cdx_window_for_ts() {
 
 cdx_body_has_ts() {
   # $1 = otsitav wayback_ts (14 kohta), CDX JSON stdin'ist.
-  local ts="$1" body lo hi t
+  # NB! Tolerantsi EI tohi liita/lahutada YYYYMMDDHHMMSS-stringilt (see muudaks
+  # sekundite asemel minuteid ja üle kesköö annaks vigase piiri) – teisendame
+  # mõlemad unix-aega ja võrdleme sekundeid.
+  local ts="$1" body lo hi t sec
   body=$(cat)
   [[ "${ts}" =~ ^[0-9]{14}$ ]] || return 2
   # CDX vastus (output=json) algab alati '[' – HTML/429-leht vm = teadmata.
   [[ "${body:0:1}" == "[" ]] || return 2
   printf '%s' "${body}" | jq -e 'type == "array"' >/dev/null 2>&1 || return 2
-  lo=$(( 10#${ts} - CDX_VERIFY_TOL ))
-  hi=$(( 10#${ts} + CDX_VERIFY_TOL ))
+  sec=$(ts_to_epoch "${ts}") || return 2
+  lo=$(( sec - CDX_VERIFY_TOL ))
+  hi=$(( sec + CDX_VERIFY_TOL ))
   while IFS= read -r t; do
     [[ "${t}" =~ ^[0-9]{14}$ ]] || continue
-    if (( 10#${t} >= lo && 10#${t} <= hi )); then
+    t=$(ts_to_epoch "${t}") || continue
+    if (( t >= lo && t <= hi )); then
       return 0
     fi
   done < <(printf '%s' "${body}" | jq -r '.[1:][]? | if type == "array" then .[0] else empty end' 2>/dev/null)
@@ -806,11 +829,18 @@ cdx_ts_exists() {
 # Puuduvad lehed ei lähe FAILCOUNT-i (see pole lingi viga) – LAST_OK taastatakse
 # eelmisele väärtusele, seega on leht järgmises jooksus automaatselt uuesti järjes.
 verify_run_successes() {
-  local url rec ts fin rc checked=0 absent=0 unknown=0 start_ts example=""
+  local url rec ts fin rc checked=0 absent=0 unknown=0 start_ts example="" age secs
+  local deadline
   local -a urls=()
   (( CDX_VERIFY == 1 )) || return 0
+  (( DRY_RUN == 0 )) || return 0
   (( ${#RUN_OK[@]} > 0 )) || return 0
   start_ts=$SECONDS
+  # Absoluutne lõpptähtaeg: kogu jooks (põhitsükkel + taastamine + see kontroll)
+  # peab mahtuma MAX_RUNTIME'i sisse, muidu katkestab 330-minutiline jobi piir
+  # jooksu enne tulemuste kirjutamist.
+  deadline=$(( START_TS + MAX_RUNTIME ))
+  (( start_ts + CDX_VERIFY_BUDGET < deadline )) && deadline=$(( start_ts + CDX_VERIFY_BUDGET ))
   echo ""
   echo "---------- Koopiate kontroll CDX-indeksist ----------"
   # Deterministlik järjekord (assotsiatiivse massiivi järjekord pole garanteeritud).
@@ -820,8 +850,8 @@ verify_run_successes() {
       echo "  Katkestatud – jätan kontrolli pooleli."
       break
     fi
-    if (( SECONDS - start_ts >= CDX_VERIFY_BUDGET )); then
-      echo "  CDX-kontrolli eelarve (${CDX_VERIFY_BUDGET}s) täis – ülejäänud jäävad kontrollimata."
+    if (( SECONDS >= deadline )); then
+      echo "  CDX-kontrolli eelarve täis – ülejäänud jäävad kontrollimata."
       break
     fi
     rec="${RUN_OK[${url}]:-}"
@@ -829,6 +859,19 @@ verify_run_successes() {
     ts="${rec%%$'\t'*}"
     fin="${rec#*$'\t'}"
     checked=$((checked + 1))
+    # Väga värsket koopiat (alla CDX_VERIFY_MIN_AGE) ei kontrollita: CDX-i
+    # indekseerimine jääb salvestusest mõne minuti taha ja puuduv kirje ei
+    # tõesta siis veel midagi. Loeme sellise „teadmata" hulka (edu jääb alles).
+    if secs=$(ts_to_epoch "${ts}" 2>/dev/null) && (( secs > 0 )); then
+      age=$(( $(date -u +%s) - secs ))
+      if (( age >= 0 && age < CDX_VERIFY_MIN_AGE )); then
+        unknown=$((unknown + 1))
+        continue
+      fi
+    else
+      unknown=$((unknown + 1))
+      continue
+    fi
     cdx_ts_exists "${fin:-${url}}" "${ts}"
     rc=$?
     if (( rc == 2 )) && [[ -n "${fin}" && "${fin}" != "${url}" ]]; then
@@ -851,7 +894,9 @@ verify_run_successes() {
         else
           unset "LAST_OK[${url}]"
         fi
-        unset "FAIL_SET[${url}]"
+        # Põhjus läheb ka kirja, et „🔴 Viimasel kontrollil ei vastanud" tabel ja
+        # FAILED-loendur näitaksid sama asja (varem jäi FAIL_SET tühjaks).
+        FAIL_SET["${url}"]="CDX-kontroll: SPN2 teatas edu (${ts}), kuid koopiat indeksis pole"
         [[ -z "${example}" ]] && example="${url}"
         ;;
     esac
@@ -944,6 +989,15 @@ submit_capture() {
             if [[ "${status}" != "error" && -n "${job_id}" ]]; then
               G_JOB_ID="${job_id}"
               echo "    Job esitatud: ${job_id}"
+              return 0
+            elif [[ "${status}" == "success" && -n "$(jq -r '.timestamp // empty' "${BODY_FILE}")" ]]; then
+              # Otsene tulemus ilma job_id-ta (nt if_not_archived_within lühis):
+              # SPN2 tagastab kohe olemasoleva koopia ajatempli.
+              G_JOB_ID=""
+              G_TS=$(jq -r '.timestamp // empty' "${BODY_FILE}")
+              G_FINAL=$(jq -r '.original_url // empty' "${BODY_FILE}")
+              [[ -z "${G_FINAL}" ]] && G_FINAL="${url}"
+              echo "    Kohe valmis (ilma job_id-ta): ${G_TS}"
               return 0
             else
               status_ext=$(jq -r '.status_ext // empty' "${BODY_FILE}")
@@ -1531,6 +1585,7 @@ build_queue() {
       _sh=$((16#${_sh} % SHARD_TOTAL))
       (( _sh == SHARD_INDEX )) || continue
     fi
+    SHARD_ACTIVE=$((SHARD_ACTIVE + 1))
     file="${ACTIVE_URLS[$url]}"
     rec="${LAST_OK[$url]:-}"
     last_unix=0
@@ -2029,7 +2084,7 @@ write_json() {
 render_link_row() {
   local u="$1" icon name short final wayback unix fresh redirect time_disp links rec rest
   local srec attempts successes pct pct_disp name_cell
-  icon="–"; name="${URL_LABEL[$u]:-$(default_label "$u")}"; short=$(default_label "$u")
+  icon=""; name="${URL_LABEL[$u]:-$(default_label "$u")}"; short=$(default_label "$u")
   # Klikitav nimetus: inimloetav nimi paksus kirjas; kui seda pole, siis puhas
   # domeen/tee ilma rõhutuseta. Link viib alati algsele aadressile.
   if [[ "${name}" == "${short}" ]]; then
@@ -2042,18 +2097,23 @@ render_link_row() {
     name_cell="${name_cell} ${ROSTER_CHANGED[$u]}"
   fi
   final="$u"; wayback=""; unix=""; fresh=0
+  # Viimase katse olek on ikooni jaoks määravam kui vana koopia olemasolu:
+  # 🔴 tõrge / ⏳ ootel kuvatakse ka siis, kui lehel on varasem koopia.
+  if [[ -n "${FAIL_SET[$u]:-}" ]]; then
+    icon="🔴 tõrge"
+  elif [[ -n "${QUEUE_SET[$u]:-}" ]]; then
+    icon="⏳ ootel"
+  fi
   if [[ -n "${LAST_OK[$u]:-}" ]]; then
     rec="${LAST_OK[$u]}"; unix="${rec%%$'\t'*}"; rest="${rec#*$'\t'}"; wayback="${rest%%$'\t'*}"; final="${rest#*$'\t'}"; [[ -z "$final" ]] && final="$u"
     if is_fresh "${u}"; then
-      fresh=1; icon="🟢 värske"
+      fresh=1
+      [[ -z "${icon:-}" ]] && icon="🟢 värske"
     else
-      icon="🟡 vana"
+      [[ -z "${icon:-}" ]] && icon="🟡 vana"
     fi
-  elif [[ -n "${QUEUE_SET[$u]:-}" ]]; then
-    icon="⏳ ootel"
-  elif [[ -n "${FAIL_SET[$u]:-}" ]]; then
-    icon="🔴 tõrge"
   fi
+  [[ -n "${icon:-}" ]] || icon="–"
   redirect=""
   [[ "${final}" != "${u}" ]] && redirect=" ↪️"
   time_disp=""
@@ -2114,12 +2174,16 @@ emit_vahe_list() {
 # Lehe olekukood lühidalt (kasutatakse „Viimase jooksu vahe” võrdluses).
 url_status_code() {
   local u="$1"
-  if [[ -n "${LAST_OK[$u]:-}" ]]; then
-    if is_fresh "${u}"; then printf 'ok'; else printf 'warn'; fi
+  # Järjekord on tähtis: FAIL_SET/QUEUE_SET käivad VIIMASE katse kohta ja
+  # peavad olema LAST_OK-i ees – muidu ei näitaks vana (korras) koopia taga
+  # olev leht kunagi „🔴 tõrge" ega „⏳ ootel" olekut (ja „⚠️ Katkes" vahe
+  # jääks igavesti tühjaks).
+  if [[ -n "${FAIL_SET[$u]:-}" ]]; then
+    printf 'fail'
   elif [[ -n "${QUEUE_SET[$u]:-}" ]]; then
     printf 'todo'
-  elif [[ -n "${FAIL_SET[$u]:-}" ]]; then
-    printf 'fail'
+  elif [[ -n "${LAST_OK[$u]:-}" ]]; then
+    if is_fresh "${u}"; then printf 'ok'; else printf 'warn'; fi
   else
     printf 'none'
   fi
@@ -2498,7 +2562,10 @@ write_status() {
       echo ""
       echo "| Leht | Põhjus | Eelmine koopia |"
       echo "|---|---|---|"
-      for u in $(printf '%s\n' "${!FAIL_SET[@]}" | LC_ALL=C sort); do
+      # NB! mapfile + "${_us[@]}" (mitte `for u in $(printf ...)`): URL-is
+      # olev `*`/`?` ei tohi failinimedeks laieneda (vt valid_url).
+      mapfile -t _us < <(printf '%s\n' "${!FAIL_SET[@]}" | LC_ALL=C sort)
+      for u in "${_us[@]}"; do
         name="${URL_LABEL[$u]:-$(default_label "$u")}"
         reason="${FAIL_SET[$u]}"
         prev="–"
@@ -2537,7 +2604,10 @@ write_status() {
     echo "| Leht | Ebaõnnestumisi | Progress |"
     echo "|---|---|---|"
     fcnt=0
-    for u in $(printf '%s\n' "${!FAILCOUNT[@]}" | LC_ALL=C sort); do
+    # NB! mapfile + "${_us[@]}" (mitte `for u in $(printf ...)`): URL-is
+    # olev `*`/`?` ei tohi failinimedeks laieneda (vt valid_url).
+    mapfile -t _us < <(printf '%s\n' "${!FAILCOUNT[@]}" | LC_ALL=C sort)
+    for u in "${_us[@]}"; do
       n="${FAILCOUNT[$u]:-0}"; (( n >= 1 )) || continue
       name="${URL_LABEL[$u]:-$(default_label "$u")}"
       bar=$(progress_bar "$n" "$MAX_FAILURES")
@@ -2686,7 +2756,10 @@ write_status() {
     if (( ${#SNAP_VERIFY_DELETED[@]} > 0 )); then
       echo "| Leht | Eeldatav koopia (Wayback) | Kontrollitud (UTC) |"
       echo "|---|---|---|"
-      for u in $(printf '%s\n' "${!SNAP_VERIFY_DELETED[@]}" | LC_ALL=C sort); do
+      # NB! mapfile + "${_us[@]}" (mitte `for u in $(printf ...)`): URL-is
+      # olev `*`/`?` ei tohi failinimedeks laieneda (vt valid_url).
+      mapfile -t _us < <(printf '%s\n' "${!SNAP_VERIFY_DELETED[@]}" | LC_ALL=C sort)
+      for u in "${_us[@]}"; do
         name="${URL_LABEL[$u]:-$(default_label "$u")}"
         rec="${SNAP_VERIFY_DELETED[$u]}"
         wb="${rec%%$'\t'*}"
@@ -2932,7 +3005,10 @@ write_status() {
     echo "|---|---|---|"
   } >> "${tmp}"
   redir=0
-  for u in $(printf '%s\n' "${!ACTIVE_URLS[@]}" | LC_ALL=C sort); do
+  # NB! mapfile + "${_us[@]}" (mitte `for u in $(printf ...)`): URL-is
+  # olev `*`/`?` ei tohi failinimedeks laieneda (vt valid_url).
+  mapfile -t _us < <(printf '%s\n' "${!ACTIVE_URLS[@]}" | LC_ALL=C sort)
+  for u in "${_us[@]}"; do
     final="$u"
     if [[ -n "${RUN_OK[$u]:-}" ]]; then
       final="${RUN_OK[$u]#*$'\t'}"; [[ -z "$final" ]] && final="$u"
@@ -2959,7 +3035,10 @@ write_status() {
     echo "|---|---|---|---|"
   } >> "${tmp}"
   paused=0
-  for u in $(printf '%s\n' "${!DEAD[@]}" | LC_ALL=C sort); do
+  # NB! mapfile + "${_us[@]}" (mitte `for u in $(printf ...)`): URL-is
+  # olev `*`/`?` ei tohi failinimedeks laieneda (vt valid_url).
+  mapfile -t _us < <(printf '%s\n' "${!DEAD[@]}" | LC_ALL=C sort)
+  for u in "${_us[@]}"; do
     dead_ts="${DEAD[$u]}"
     retry_unix=$((dead_ts + DEAD_RETRY_AFTER))
     retry_eet=$(ee_time "$retry_unix")
@@ -3024,7 +3103,11 @@ write_status() {
     echo "| Olek | Väärtus |"
     echo "|---|---|"
     echo "| Jooksu olek | ${RUN_STATUS} |"
-    echo "| Kestus | ${DUR_SEC}s (${DUR_SEC} / ${MAX_RUNTIME}s ehk ~$(( DUR_SEC * 100 / MAX_RUNTIME ))% 5 h eelarvest) |"
+    if (( MAX_RUNTIME > 0 )); then
+      echo "| Kestus | ${DUR_SEC}s (${DUR_SEC} / ${MAX_RUNTIME}s ehk ~$(( DUR_SEC * 100 / MAX_RUNTIME ))% ajaeelarvest) |"
+    else
+      echo "| Kestus | ${DUR_SEC}s |"
+    fi
     if (( PROCESSED > 0 )); then
       echo "| Keskmine kiirus | ~$(( DUR_SEC / PROCESSED ))s lehe kohta |"
     fi
@@ -3090,7 +3173,7 @@ write_status() {
 # Surnud linkide taastamiskatse
 # -----------------------------------------------------------------------------
 retry_dead_links() {
-  local now url ts tried=0 skipped=0 rc f handled reason
+  local now url ts tried=0 skipped=0 rc f handled reason _cdx_rc
   (( ${#DEAD[@]} > 0 )) || return 0
   now=$(date -u +%s)
 
@@ -3102,7 +3185,7 @@ retry_dead_links() {
       RUN_STATUS="Katkestatud – signaal"
       break
     fi
-    if (( SECONDS >= MAX_RUNTIME )); then
+    if (( SECONDS >= LOOP_RUNTIME_MAX )); then
       RUN_STATUS="Osaline – ajapiirang"
       break
     fi
@@ -3146,6 +3229,24 @@ retry_dead_links() {
     rc=$?
 
     if (( rc == 0 )); then
+      # Enne taastamist kontrolli, et koopia on TEgelikult indeksis (SPN2 võib
+      # teatada „success" ilma salvestamata – sama viga, mille vastu
+      # verify_run_successes mõeldud on). Teadmata tulemus (CDX maas/429) ei
+      # blokeeri taastamist, kindel puudumine küll.
+      if (( CDX_VERIFY == 1 )) && [[ -n "${G_TS:-}" ]]; then
+        cdx_ts_exists "${G_FINAL:-${url}}" "${G_TS}"
+        _cdx_rc=$?
+        if (( _cdx_rc == 1 )) && [[ -n "${G_FINAL:-}" && "${G_FINAL}" != "${url}" ]]; then
+          cdx_ts_exists "${url}" "${G_TS}"
+          _cdx_rc=$?
+        fi
+        if (( _cdx_rc == 1 )); then
+          echo "    SPN2 teatas edu (${G_TS}), kuid koopiat indeksis pole – linki ei taastata."
+          DEAD["${url}"]=$((now))
+          smart_sleep "${DELAY}"
+          continue
+        fi
+      fi
       # Taasta link failis AINULT siis, kui arhiveerimine õnnestus.
       handled=0
       for f in "${FILES_ARR[@]}"; do
@@ -3449,6 +3550,18 @@ while :; do
   smart_sleep 2
 done
 
+# Lendus olevad SPN2 tööd katkestamise/ajapiirangu/kaitselüliti hetkel: ilma
+# selleta kaoksid nad kõigist loenduritest (PROCESSED lihtsalt kahaneb) ja
+# nende koopiad, mis IA-s võib-olla valmisid, ei jõua kunagi olekusse.
+if (( ${#POOL_ID[@]} > 0 )); then
+  echo ""
+  echo "Lendus oli ${#POOL_ID[@]} pooleli olevat tööd – loen need järjekorda jäänuks."
+  for _pi in "${!POOL_URL[@]}"; do
+    record_result "${POOL_URL[$_pi]}" "${POOL_FILE[$_pi]}" 3
+  done
+  POOL_ID=(); POOL_URL=(); POOL_FILE=(); POOL_DEADLINE=()
+fi
+
 i=$next_idx
 UNPROCESSED=$(( TOTAL_URLS - i ))
 
@@ -3459,7 +3572,7 @@ if (( ${#RETRY_ONCE[@]} > 0 )); then
   echo ""
   echo "---------- Taastamiskatse (ajutised tõrked) ----------"
   for url in "${RETRY_ONCE[@]}"; do
-    if (( STOP_REQUESTED == 1 )) || (( SECONDS >= MAX_RUNTIME )); then
+    if (( STOP_REQUESTED == 1 )) || (( SECONDS >= LOOP_RUNTIME_MAX )); then
       break
     fi
     [[ -n "${ACTIVE_URLS[$url]:-}" ]] || continue
@@ -3520,7 +3633,24 @@ else
   retry_dead_links
 fi
 
+# Kaitse ajaloo hävimise vastu: kui nimekiri on ootamatult tühi või kahanes
+# järsult (katkine/trunkeeritud master.txt, vigane merge, LINKS_FILES'i trükiviga),
+# EI kustutata olekufailidest ühtegi kirjet – need on ainus koopia ajaloost.
+# Ilma selleta kaoks ühe katkise jooksu järel kogu LAST_OK/URL_STATS/FAILCOUNT
+# (821 rida) ja kõik „Ava koopia" lingid STATUS.md-s.
+if (( ${#ACTIVE_URLS[@]} == 0 )); then
+  echo "::error::Aktiivseid URL-e on 0 – nimekirjad on tühjad või katkised. Olekut EI muudeta." >&2
+  exit 1
+fi
+_purge_guard=0
+_loaded_last=${#LAST_OK[@]}
+if (( _loaded_last > 10 && ${#ACTIVE_URLS[@]} * 5 < _loaded_last * 4 )); then
+  echo "::warning::Nimekiri kahanes ${_loaded_last} → ${#ACTIVE_URLS[@]} URL-i (üle 20%) – ajalugu ei kustutata."
+  _purge_guard=1
+fi
+
 # Puhasta FAILCOUNT / LAST_OK kirjetest, mida enam ACTIVE_URLS-is pole.
+if (( _purge_guard == 0 )); then
 for key in "${!FAILCOUNT[@]}"; do
   [[ -n "${ACTIVE_URLS[$key]:-}" ]] || unset "FAILCOUNT[$key]"
 done
@@ -3537,6 +3667,7 @@ for key in "${!URL_STATS[@]}"; do
     unset "URL_STATS[$key]"
   fi
 done
+fi   # _purge_guard == 0
 fi   # REPORT_ONLY == 0
 
 # -----------------------------------------------------------------------------
@@ -3672,7 +3803,7 @@ echo "Ekspordid: ${CSV_FILE} | ${XML_FILE} | ${JSON_FILE}"
 # punaseks minna: need lehed proovitakse järgmises jooksus uuesti ja STATUS.md
 # kajastab tõrget niikuinii. (Jälgime seda, sest punane jooks pärsib ka
 # schedule-watchdog'i taastamist ~6 tunniks.)
-if (( TOTAL_URLS > 0 && SUCCESS == 0 && QUEUED == 0 && TOTAL_URLS == TOTAL_ACTIVE )); then
+if (( TOTAL_URLS > 0 && SUCCESS == 0 && QUEUED == 0 && TOTAL_URLS == ${SHARD_ACTIVE:-$TOTAL_ACTIVE} )); then
   echo "::error::Arhiveerimine ebaõnnestus täielikult: ${TOTAL_URLS} URL-i, 0 õnnestumist (olek: ${RUN_STATUS})." >&2
   exit 1
 fi

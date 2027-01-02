@@ -611,6 +611,7 @@ Teine kaitsekiht on `verify_snapshots.py`: kui see on märkinud mõne koopia
 | `CDX_VERIFY_DELAY` | `1` | Paus CDX-päringute vahel (s). |
 | `CDX_VERIFY_WINDOW` / `CDX_VERIFY_TOL` | `1800` / `600` | CDX-otsingu aken ja ajatemplite võrdluse tolerants (± s). |
 | `CDX_VERIFY_BUDGET` | `1200` | Kontrollile kuluv maks. aeg jooksu kohta (s); põhitsükkel lõpeb selle võrra varem. |
+| `CDX_VERIFY_MIN_AGE` | `1800` | Nooremaid koopiaid ei kontrollita (CDX-i indekseerimine jääb salvestusest maha). |
 | `CDX_VERIFY_TRIES` / `CDX_VERIFY_RETRY_WAIT` | `3` / `10` | Korduskatsed ja ooteaeg, kui CDX ei vasta korralikult (429/HTML). |
 
 Kogu seadistuste loetelu koos selgitustega on `archive.sh` päises.

@@ -95,8 +95,11 @@ jobs:
           # NB! Kirjutame RUNNER_TEMP-i (jooksuspetsiifiline privaatne kataloog),
           # mitte /tmp-i, mis on kõigile kirjutatav (SonarCloud S5443).
           export RUNS_JSON="${RUNNER_TEMP}/runs.json"
+          # updatedAt = jooksu lõpphetk; watchdog.py arvutab „värske tõrke" vanuse
+          # sellest (mitte käivitamisajast), muidu lükkub tõrketsükli piirang
+          # kuni 5,5-h jooksu puhul tühjaks.
           gh run list --workflow "${WORKFLOW_FILE}" --limit 50 \
-            --json status,conclusion,createdAt > "${RUNS_JSON}"
+            --json status,conclusion,createdAt,updatedAt > "${RUNS_JSON}"
 
           : > "${RUNNER_TEMP}/age.out"
           python3 watchdog.py age > "${RUNNER_TEMP}/age.out"

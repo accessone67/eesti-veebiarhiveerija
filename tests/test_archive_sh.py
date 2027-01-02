@@ -657,5 +657,85 @@ class CdxVerifyWiringTest(unittest.TestCase):
         body = self.text[i:i + 2500]
         self.assertIn('PREV_LAST["${url}"]="${LAST_OK[${url}]:-}"', body)
 
+
+class StatusPriorityTest(ArchiveFnTest):
+    """Viimase katse olek peab olema vana koopia taga nähtav (🔴/⏳)."""
+
+    def test_fail_beats_old_ok(self):
+        out = self.run_fn(
+            'LAST_OK["https://a.ee/"]="1\\t20261220000000\\thttps://a.ee/"; '
+            'FAIL_SET["https://a.ee/"]="tõrge"; '
+            'url_status_code "https://a.ee/"')
+        self.assertEqual(out.stdout.strip(), "fail")
+
+    def test_queue_beats_old_ok(self):
+        out = self.run_fn(
+            'LAST_OK["https://a.ee/"]="1\\t20261220000000\\thttps://a.ee/"; '
+            'QUEUE_SET["https://a.ee/"]=1; '
+            'url_status_code "https://a.ee/"')
+        self.assertEqual(out.stdout.strip(), "todo")
+
+    def test_ok_when_only_last_ok(self):
+        out = self.run_fn(
+            'LAST_OK["https://a.ee/"]="1\\t20261220000000\\thttps://a.ee/"; '
+            'url_status_code "https://a.ee/"')
+        self.assertIn(out.stdout.strip(), ("warn", "ok"))
+
+
+class CdxToleranceMidnightTest(ArchiveFnTest):
+    def _rc(self, body, ts):
+        out = self.run_fn(
+            'printf %s "${BODY}" | cdx_body_has_ts "${TS}"; echo $?',
+            env={"BODY": body, "TS": ts})
+        return out.stdout.strip().splitlines()[-1]
+
+    def test_tolerance_spans_midnight(self):
+        # 00:01:00 vs eelmise päeva 23:51:00 = 600 s → tolerantsi piiril sees.
+        self.assertEqual(
+            self._rc('[["timestamp"],["20270101235100"]]', "20270102000100"), "0")
+
+    def test_tolerance_outside(self):
+        # 00:01:00 vs 23:41:00 = 1200 s → väljas.
+        self.assertEqual(
+            self._rc('[["timestamp"],["20270101234100"]]', "20270102000100"), "1")
+
+
+class VerifyFreshSkipTest(ArchiveFnTest):
+    """Väga värsket koopiat ei kontrollita (CDX viivis) – edu jääb alles."""
+
+    def test_fresh_capture_not_rolled_back(self):
+        import time
+        fresh = time.strftime("%Y%m%d%H%M%S", time.gmtime())
+        script = (
+            "CDX_VERIFY=1; CDX_VERIFY_DELAY=0; CDX_VERIFY_MIN_AGE=1800; "
+            "START_TS=$(date -u +%s); MAX_RUNTIME=18000; SUCCESS=1; FAILED=0; "
+            "RUN_OK=(); LAST_OK=(); PREV_LAST=(); URL_STATS=(); ACTIVE_URLS=(); EVENTS=(); "
+            "T=$(printf '\\t'); "
+            "LAST_OK['https://a.ee/']=\"1${T}20261220000000${T}https://a.ee/\"; "
+            "PREV_LAST['https://a.ee/']=\"${LAST_OK[https://a.ee/]}\"; "
+            "RUN_OK['https://a.ee/']=\"" + fresh + "${T}https://a.ee/\"; "
+            "cdx_ts_exists() { return 1; }; "
+            "verify_run_successes >/dev/null 2>&1; "
+            "echo \"${SUCCESS}/${FAILED}/${#RUN_OK[@]}\""
+        )
+        out = self.run_fn(script)
+        self.assertEqual(out.stdout.strip().splitlines()[-1], "1/0/1")
+
+    def test_old_missing_capture_rolled_back(self):
+        script = (
+            "CDX_VERIFY=1; CDX_VERIFY_DELAY=0; CDX_VERIFY_MIN_AGE=1800; "
+            "START_TS=$(date -u +%s); MAX_RUNTIME=18000; SUCCESS=1; FAILED=0; "
+            "RUN_OK=(); LAST_OK=(); PREV_LAST=(); URL_STATS=(); ACTIVE_URLS=(); EVENTS=(); "
+            "T=$(printf '\\t'); "
+            "LAST_OK['https://a.ee/']=\"1${T}20261220000000${T}https://a.ee/\"; "
+            "PREV_LAST['https://a.ee/']=\"${LAST_OK[https://a.ee/]}\"; "
+            "RUN_OK['https://a.ee/']=\"20261225000000${T}https://a.ee/\"; "
+            "cdx_ts_exists() { return 1; }; "
+            "verify_run_successes >/dev/null 2>&1; "
+            "echo \"${SUCCESS}/${FAILED}/${#RUN_OK[@]}/${FAIL_SET[https://a.ee/]:+on}\""
+        )
+        out = self.run_fn(script)
+        self.assertEqual(out.stdout.strip().splitlines()[-1], "0/1/0/on")
+
 if __name__ == "__main__":
     unittest.main()

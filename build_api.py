@@ -272,10 +272,19 @@ def build_changes_by_day(roster_path: str) -> dict:
 def build_trend(rows: list[dict], runs: list[dict]) -> dict:
     """Aegread: lehtede arv valdkondade kaupa + peatatud lingid + jooksude õnnestumine."""
     paevad = [r["paev"] for r in rows]
+    # Iga valdkonna rida peab olema täpselt sama pikk kui `paevad` ja joonduma
+    # päevadega. Varem lisati väärtus ainult neil päevil, kus valdkond esines,
+    # nii et lühem rida joonistus päevade ALGUSESSE (vale aegrida). Nüüd
+    # koostatakse iga päev eraldi (puuduv päev = 0) – kui valdkond on hiljem
+    # lisandunud, on varasemad päevad ausalt nullid.
     valdkonnad: dict[str, list[int]] = {}
     for r in rows:
-        for k, v in (r.get("valdkonnad") or {}).items():
-            valdkonnad.setdefault(k, []).append(int(v))
+        for k in (r.get("valdkonnad") or {}):
+            valdkonnad.setdefault(k, [])
+    for r in rows:
+        vk = r.get("valdkonnad") or {}
+        for k in valdkonnad:
+            valdkonnad[k].append(int(vk.get(k, 0) or 0))
     return {
         "schema": "eesti-veebiarhiiv/trend",
         "schema_version": SCHEMA_VERSION,

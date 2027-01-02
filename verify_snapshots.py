@@ -139,6 +139,18 @@ def save_cache(path: str, cache: dict[str, dict]) -> None:
     os.replace(tmp, path)
 
 
+# Jagatud kiiruspiirang: kõik CDX-päringud käivad ühest limiterist läbi, et
+# 429 (rate-limit) korral aeglustuks kogu kontroll, mitte ei pommitataks edasi.
+CDX_LIMITER = None
+
+
+def _limiter(delay: float):
+    global CDX_LIMITER
+    if CDX_LIMITER is None:
+        CDX_LIMITER = detect.RateLimiter(delay)
+    return CDX_LIMITER
+
+
 def cdx_has_snapshot(url: str, from_ts: str, to_ts: str) -> bool | None:
     """Tagastab True/False/None (None = kontroll ebaõnnestus)."""
     q = urllib.parse.urlencode({
@@ -146,7 +158,8 @@ def cdx_has_snapshot(url: str, from_ts: str, to_ts: str) -> bool | None:
         "limit": "1", "output": "json",
     })
     cdx_url = "%s?%s" % (CDX, q)
-    data = detect.http_get(cdx_url, TIMEOUT, retries=2, delay=1.0, limiter=None, budget=BUDGET)
+    data = detect.http_get(cdx_url, TIMEOUT, retries=2, delay=1.0,
+                           limiter=_limiter(DELAY), budget=BUDGET)
     if data is None:
         return None
     try:
@@ -185,11 +198,14 @@ def main() -> int:
     ap.add_argument("--delay", type=float, default=DELAY, help="paus päringute vahel (s)")
     ap.add_argument("--limit", type=int, default=0, help="max URL-ide arv (0 = kõik)")
     args = ap.parse_args()
+    global CDX_LIMITER
+    CDX_LIMITER = detect.RateLimiter(max(0.0, args.delay))
 
-    entries = read_last(args.last)
-    if not entries:
+    all_entries = read_last(args.last)
+    if not all_entries:
         print("archive-last.tsv on tühi – pole midagi kontrollida.")
         return 0
+    entries = all_entries
     if args.limit > 0:
         entries = entries[: args.limit]
 
@@ -250,7 +266,9 @@ def main() -> int:
         time.sleep(args.delay)
 
     # Prügikoristus: eemalda vahemälust URL-id, mida enam archive-last.tsv-s pole.
-    active = {e["url"] for e in entries}
+    # NB! Kasuta KOGU nimekirja (all_entries), mitte --limit-iga lõigatud loendit –
+    # muidu kustutaks --limit iga kord vahemälust kõik ülejäänud URL-id.
+    active = {e["url"] for e in all_entries}
     for url in list(cache):
         if url not in active:
             del cache[url]

@@ -21,6 +21,7 @@ import argparse
 import json
 import os
 import socket
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from urllib.parse import urlparse
@@ -52,23 +53,39 @@ def collect_hosts(files: list[str]) -> dict[str, dict]:
 
 
 def check_host(host: str, timeout: float = 5.0) -> dict:
-    """Resolvib domeeni. Tagastab {domeen, ok, viga}."""
-    old = socket.getdefaulttimeout()
-    try:
-        socket.setdefaulttimeout(timeout)
-        socket.getaddrinfo(host, 80, proto=socket.IPPROTO_TCP)
-        return {"domeen": host, "ok": True, "viga": ""}
-    except socket.gaierror as e:
-        code = e.args[0] if e.args else 0
-        if code in TEMPORARY_CODES:
-            return {"domeen": host, "ok": True, "viga": "ajutine võrguviga"}
-        if code in PERMANENT_CODES:
-            return {"domeen": host, "ok": False, "viga": "domeen ei resolvi (NXDOMAIN)"}
-        return {"domeen": host, "ok": False, "viga": str(e)}
-    except OSError as e:
-        return {"domeen": host, "ok": True, "viga": "ajutine viga: %s" % e}
-    finally:
-        socket.setdefaulttimeout(old)
+    """Resolvib domeeni. Tagastab {domeen, ok, viga}.
+
+    NB! `socket.setdefaulttimeout()` EI mõjuta `socket.getaddrinfo()`-t (C-kutse
+    ei kasuta Pythoni socketi ajapiirangut) ja ühise globaali muutmine 8 lõime
+    vahel oli võidujooks. Seetõttu jooksutame päringu eraldi lõimes ja ootame
+    selle tulemust `timeout` sekundit – aeglane resolver ei blokeeri enam
+    töölõime määramata ajaks.
+    """
+    result: dict = {}
+
+    def _resolve() -> None:
+        try:
+            socket.getaddrinfo(host, 80, proto=socket.IPPROTO_TCP)
+            result.update({"domeen": host, "ok": True, "viga": ""})
+        except socket.gaierror as e:
+            code = e.args[0] if e.args else 0
+            if code in TEMPORARY_CODES:
+                result.update({"domeen": host, "ok": True, "viga": "ajutine võrguviga"})
+            elif code in PERMANENT_CODES:
+                result.update({"domeen": host, "ok": False, "viga": "domeen ei resolvi (NXDOMAIN)"})
+            else:
+                result.update({"domeen": host, "ok": False, "viga": str(e)})
+        except OSError as e:
+            result.update({"domeen": host, "ok": True, "viga": "ajutine viga: %s" % e})
+
+    t = threading.Thread(target=_resolve, daemon=True)
+    t.start()
+    t.join(timeout)
+    if t.is_alive() or not result:
+        # Aeglane/rippunud resolver – loeme ajutiseks võrguveaks, mitte surnud
+        # domeeniks (vale „surnud link" oleks hullem kui hilinenud kontroll).
+        return {"domeen": host, "ok": True, "viga": "DNS-vastus ei mahtunud %ss ajaaknasse" % timeout}
+    return result
 
 
 def run(files: list[str], workers: int = 8, timeout: float = 5.0,

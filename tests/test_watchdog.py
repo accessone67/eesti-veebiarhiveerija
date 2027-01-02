@@ -184,6 +184,17 @@ class BannerTest(unittest.TestCase):
         self.assertIn("> [!WARNING]", text)
         self.assertIn("ebaõnnestus", text)
 
+    def test_missing_markers_are_restored(self):
+        # Isetervendus: kui märgised on STATUS.md-st kadunud, lisab watchdog
+        # need ise tagasi ja kirjutab hoiatuse (muidu ei näidataks hoiatust).
+        with open("STATUS.md", "w", encoding="utf-8") as fh:
+            fh.write("# Pealkiri\n\nSisu ilma märgisteta.\n")
+        text = self._run_banner()
+        self.assertIn(BANNER_START, text)
+        self.assertIn(BANNER_END, text)
+        self.assertIn("> [!WARNING]", text)
+        self.assertIn("Sisu ilma märgisteta.", text)
+
 
 class MainTest(unittest.TestCase):
     def test_usage_on_unknown_command(self):

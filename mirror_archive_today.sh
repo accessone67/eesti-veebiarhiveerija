@@ -57,8 +57,20 @@ done
 total=${#urls[@]}
 echo "Leitud $total unikaalset URL-i."
 if [[ "$MIRROR_LIMIT" -gt 0 && "$total" -gt "$MIRROR_LIMIT" ]]; then
-  urls=("${urls[@]:0:$MIRROR_LIMIT}")
-  echo "Piiratud $MIRROR_LIMIT URL-ile."
+  # Rotatsioon: varem võeti alati nimekirja ESIMESED URL-id, nii et 825-st
+  # lehest jõudis archive.today-sse igavesti ainult 10 esimest. Nüüd valitakse
+  # need, mida on KÕIGE KAUEM (või üldse mitte) proovitud – vt MIRROR_OUT.
+  mapfile -t urls < <(
+    for u in "${urls[@]}"; do
+      last=""
+      if [[ -f "$MIRROR_OUT" ]]; then
+        last=$(awk -F'\t' -v u="$u" '$1 == u { print $2; exit }' "$MIRROR_OUT")
+      fi
+      [[ -n "$last" ]] || last="0000-00-00T00:00:00Z"
+      printf '%s\t%s\n' "$last" "$u"
+    done | LC_ALL=C sort -t$'\t' -k1,1 -k2,2 | cut -f2 | head -n "$MIRROR_LIMIT"
+  )
+  echo "Piiratud $MIRROR_LIMIT URL-ile (rotatsioon: kõige kauem proovimata esimesena)."
   total=${#urls[@]}
 fi
 if [[ "$total" -eq 0 ]]; then
@@ -80,7 +92,10 @@ for url in "${urls[@]}"; do
   # seega 200 EI tõenda, et koopia tekkis. Tuvastame CAPTCHA lehe sisu järgi
   # (muidu loeksime blokeeringu valeks õnnestumiseks).
   olek="viga"
-  if grep -qiE 'security check|captcha|one more step' "$BODY_FILE" 2>/dev/null; then
+  # CAPTCHA-tunnuseid otsime ainult vastuse ALGUSEST (esimesed 4 KB): kui
+  # skaneerida kogu keha, sattus märksõna „captcha" ka arhiveeritava lehe enda
+  # sisusse ja tavaline õnnestunud peegeldus loeti valesti blokeeringuks.
+  if head -c 4096 "$BODY_FILE" 2>/dev/null | grep -qiE 'security check|recaptcha|h-captcha|one more step|cf-browser-verification'; then
     olek="captcha"
   elif [[ "$code" =~ ^(2|3) ]]; then
     olek="ok"

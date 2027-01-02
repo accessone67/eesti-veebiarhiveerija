@@ -553,6 +553,51 @@ standardit.
 
 ### Parandatud
 
+- **Auditi parandused (autonoomne töö järgmiseks aastaks).** Üle vaadatud viimase kuu
+  jooksud ja kogu koodibaas; parandatud leitud vead ja lisatud isetervendavaid kaitseid:
+  - `archive.sh`: ajaeelarve (`LOOP_RUNTIME_MAX` nüüd ka taastamiskatses ja surnud linkide
+    katses; CDX-kontrollil absoluutne tähtaeg) – varem võis jooks koos uue kontrolliga
+    ületada 330-minutilise jobi piiri ja jääda enne tulemuste kirjutamist katki;
+  - `archive.sh`: **ajaloo hävimise kaitse** – kui nimekiri on tühi või kahaneb üle 20%,
+    ei kustutata `state/archive-last.tsv` / `archive-url-stats.tsv` / `archive-state.tsv`
+    kirjeid (varem oleks üks katkine `master.txt` kustutanud kogu 821-realine ajaloo);
+  - `archive.sh`: CDX-kontroll ei kontrolli alla `CDX_VERIFY_MIN_AGE` (1800 s) vanuseid
+    koopiaid (CDX-i viivis), puuduva koopia korral täidetakse ka `FAIL_SET` (loendur ja
+    „🔴 ei vastanud" tabel on nüüd kooskõlas); `DRY_RUN` ei käivita CDX-kontrolli;
+  - `archive.sh`: CDX-ajatemplite tolerants arvutatakse nüüd unix-aegadega (varem
+    lahutati `CDX_VERIFY_TOL` otse `YYYYMMDDHHMMSS`-stringist → ±6 min ja üle kesköö
+    vigane piir); `ts_to_epoch` abifunktsioon;
+  - `archive.sh`: pooleli olevad SPN2 tööd katkestamise hetkel loetakse järjekorda
+    jäänuks (varem kadusid nad kõigist loenduritest); SPN2 otsene `success` vastus ilma
+    `job_id`-ta (nt `if_not_archived_within`) loetakse nüüd õnnestumiseks;
+  - `archive.sh`: `url_status_code`/`render_link_row` – `FAIL_SET`/`QUEUE_SET` on nüüd
+    `LAST_OK`-i ees, seega 🔴/⏳ ikoonid ja „⚠️ Katkes" vahe töötavad ka vana koopiaga
+    lehtede puhul (varem jäid need harud praktiliselt kättesaamatuks);
+  - `archive.sh`: `mapfile` + tsitaaditud massiiv `for u in $(... sort)` asemel (URL-is
+    olev `*`/`?` ei laiene enam failinimedeks); nulliga jagamise kaitse (`MAX_RUNTIME=0`);
+    sharding'u puhul võrreldakse „kõik ebaõnnestus" kontrolli shardi suurusega;
+    `find_snapshot_path` võtab ESIMESE `/web/<ts>/` lõigu (mitte ahne regex'i viimast);
+    surnud lingi taastamine kontrollib enne linki taastamist CDX-indeksist;
+  - `dedupe.sh`: viimane rida ilma reavahetuseta ei kao enam (andmekadu);
+  - `weekly_digest.py`: keskmine õnnestumine on nüüd **kaalutud** (lehed/katsed), mitte
+    protsentide keskmine (7-päeva kokkuvõttes 75% → õige 93%); `digests/index.json` ja
+    `README.md` kirjutatakse atomaarselt ning katkine indeks taastatakse `digests/*.md`
+    failidest;
+  - `watchdog.py`: „värske tõrke" vanus arvutatakse lõpetamisajast (`updatedAt`, vt ka
+    `schedule-watchdog.yml`), loetakse KÕIK cron-read ja parsimise viga ei lülita enam
+    vaikselt vahelejäänud jooksu tuvastust välja; STATUS.md puuduvad hoiatusriba märgised
+    lisatakse ise tagasi;
+  - `watchlist_log.py`: tühi või üle poole kahanenud nimekiri ei kirjuta olekut üle;
+  - `verify_snapshots.py`: `--limit` ei kustuta enam vahemälu ülejäänud kirjeid; CDX-päringud
+    käivad jagatud kiiruspiirangu (`RateLimiter`) kaudu;
+  - `mirror_archive_today.sh`: rotatsioon (kõige kauem proovimata URL-id esimesena – varem
+    jõudis kogu nimekirjast archive.today-sse igavesti ainult esimesed 10); CAPTCHA-tunnuseid
+    otsitakse ainult vastuse algusest (lehe enda sisu „captcha" ei loeta blokeeringuks);
+  - `dns_check.py`: päris ajapiirang ühe domeeni kohta (lõim + `join(timeout)`; varem oli
+    `socket.setdefaulttimeout` mõjutu ja ühise globaali muutmine võidujooks);
+  - `build_api.py`: `trend.json` valdkondade aegread on joondatud päevadega (puuduv päev = 0);
+  - `archive-snapshot.yml`: `max_runtime` sisendi kirjeldus parandatud (vaikimisi 18000, mitte 20000).
+
 - **Waybacki hetktõmmised jäid tegemata, kuigi SPN2 teatas „success" (25.12.2026–02.01.2027).**
   Internet Archive'i Save Page Now 2 API lõpetas tööd staatusega
   `status: "success"` ja tagastas ajatempli, kuid koopiat ei salvestatud

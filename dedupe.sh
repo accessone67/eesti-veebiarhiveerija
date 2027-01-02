@@ -111,7 +111,7 @@ for f in "${FILES_ARR[@]}"; do
 
   if (( CHECK_ONLY )); then
     # Mitte-destruktiivne režiim: ainult skaneeri.
-    while IFS= read -r line; do
+    while IFS= read -r line || [[ -n "${line}" ]]; do
       t=$(printf '%s' "${line}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
       t="${t%$'\r'}"
       [[ -z "${t}" || "${t}" == \#* ]] && continue
@@ -130,7 +130,7 @@ for f in "${FILES_ARR[@]}"; do
 
   tmp="$(mktemp "${f}.tmp.XXXXXX")"
 
-  while IFS= read -r line; do
+  while IFS= read -r line || [[ -n "${line}" ]]; do
     t=$(printf '%s' "${line}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
     t="${t%$'\r'}"
     if [[ -z "${t}" || "${t}" == \#* ]]; then

@@ -26,6 +26,7 @@ import argparse
 import json
 import os
 import re
+import tempfile
 from datetime import datetime, timedelta, timezone
 
 # Eesti aeg: suvel EEST (UTC+3), talvel EET (UTC+2). Varem oli siin kõva
@@ -177,10 +178,15 @@ def collect(history: dict, status: dict, runs: list[dict], dead: list[dict] | di
     # NB! Keskmine arvutatakse AINULT õnnestunud jooksudest. Kui 0% jooksud
     # (Waybacki blokeeringud) kaasa arvata, kukub keskmine nt 94% -> 57% ja
     # jätab arhiivist eksliku mulje.
+    # NB! Kaalutud keskmine (õnnestunud lehed / katsed), MITTE protsentide
+    # aritmeetiline keskmine: muidu annaks 3/12 jooks (25%) sama kaalu kui
+    # 610/620 jooks (98%) ja näit 7-päeva kokkuvõttes kukkus 93% -> 75%.
     avg = 0
     if ok_runs:
-        pcts = [int(r.get("pct") or 0) for r in ok_runs]
-        avg = round(sum(pcts) / len(pcts))
+        _succ = sum(int(r.get("success") or 0) for r in ok_runs)
+        _tot = sum(int(r.get("total") or 0) for r in ok_runs)
+        if _tot > 0:
+            avg = round(100 * _succ / _tot)
 
     return {
         "start": start,
@@ -358,25 +364,67 @@ def absolutize_links(text: str, repo: str, ref: str = "main") -> str:
     return _REL_LINK_RE.sub(repl, text)
 
 
+def _atomic_write(path: str, text: str) -> None:
+    """Kirjutab faili atomaarselt (tmp + os.replace) – katkine kirjutus ei jää alles."""
+    d = os.path.dirname(path) or "."
+    fd, tmp = tempfile.mkstemp(prefix="." + os.path.basename(path) + ".", dir=d)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def _rebuild_entries(archive_dir: str) -> dict:
+    """Taastab indeksi kirjed olemasolevatest kokkuvõttefailidest.
+
+    Kui index.json on katki (katkestatud kirjutus, rebase'i konflikt), ei tohi
+    kogu ajalugu kaduda – failid digests/*.md on alles ja indeks taastatakse
+    nende pealt (pealkiri = esimene `# ` rida).
+    """
+    entries: dict = {}
+    try:
+        names = os.listdir(archive_dir)
+    except OSError:
+        return entries
+    for name in names:
+        if not name.endswith(".md") or name == "README.md":
+            continue
+        key = name[:-3]
+        title = key
+        try:
+            with open(os.path.join(archive_dir, name), encoding="utf-8") as fh:
+                for line in fh:
+                    if line.startswith("# "):
+                        title = line[2:].strip()
+                        break
+        except OSError:
+            continue
+        entries[key] = {"pealkiri": title, "muudatusi": 0, "asutusi": 0, "peatatud": 0}
+    return entries
+
+
 def write_archive(archive_dir: str, key: str, title: str, text: str, agg: dict) -> None:
     """Salvestab kokkuvõtte perioodi failina ja uuendab indeksit."""
     os.makedirs(archive_dir, exist_ok=True)
     path = os.path.join(archive_dir, key + ".md")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(text)
+    _atomic_write(path, text)
     index_path = os.path.join(archive_dir, "index.json")
     try:
         with open(index_path, encoding="utf-8") as fh:
             index = json.load(fh)
     except (OSError, ValueError):
+        # Katkine või puuduv indeks – taasta olemasolevatest .md failidest.
         index = {}
     entries = index.get("perioodid") if isinstance(index, dict) else None
-    entries = entries or {}
+    if not isinstance(entries, dict) or not entries:
+        entries = _rebuild_entries(archive_dir)
     entries[key] = {"pealkiri": title, "muudatusi": len(agg["items"]),
                     "asutusi": len(agg["asutused"]), "peatatud": agg["paused"]}
-    with open(index_path, "w", encoding="utf-8") as fh:
-        json.dump({"perioodid": entries}, fh, ensure_ascii=False, indent=1)
-        fh.write("\n")
+    _atomic_write(index_path,
+                  json.dumps({"perioodid": entries}, ensure_ascii=False, indent=1) + "\n")
     # Inimloetav indeks
     lines = ["# Kokkuvõtete arhiiv", "",
              "Iga nädala, kuu ja aasta kokkuvõte eraldi failina.", "",
@@ -386,8 +434,7 @@ def write_archive(archive_dir: str, key: str, title: str, text: str, agg: dict) 
         lines.append("| %s | %d | %d | [%s.md](%s.md) |" % (
             k, e.get("muudatusi", 0), e.get("asutusi", 0), k, k))
     lines += ["", "_Uuendatud: `%s`_" % datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ""]
-    with open(os.path.join(archive_dir, "README.md"), "w", encoding="utf-8") as fh:
-        fh.write("\n".join(lines))
+    _atomic_write(os.path.join(archive_dir, "README.md"), "\n".join(lines))
 
 
 def _read_runs(path: str) -> list[dict]:
