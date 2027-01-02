@@ -51,10 +51,15 @@ jobs:
           # kvaliteediväravate võrdluseks eelmiste analüüsidega.
           fetch-depth: 0
 
+      - name: Sea Pythoni versioon
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
       - name: Testide katvus (SonarCloud jaoks)
         run: |
           set -euo pipefail
-          pip install --quiet coverage
+          python3 -m pip install --quiet 'coverage==7.*'
           # NB! Sama moodulite loend kui test.yml-is – muidu jäävad uued
           # failid (nt watchdog.py) katvuseta ja uue koodi katvus kukub alla
           # kvaliteedivärava piiri (vt SISUKORD.md / kvaliteedivärav).

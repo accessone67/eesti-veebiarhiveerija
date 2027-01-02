@@ -61,6 +61,44 @@ def fill_item(it: dict, timeout: int, delay: float, limiter,
     return bool(it["muudatused"])
 
 
+ATTEMPTS_FILE = "state/backfill-structure-attempts.tsv"
+MAX_ATTEMPTS = 5
+
+
+def _item_key(it: dict) -> str:
+    return "%s\t%s" % (it.get("snapshot_parast_iso") or "", it.get("final_url") or "")
+
+
+def load_attempts(path: str) -> dict[str, int]:
+    out: dict[str, int] = {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.rstrip("\n")
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) >= 3:
+                    key = parts[0] + "\t" + parts[1]
+                    try:
+                        out[key] = int(parts[2])
+                    except ValueError:
+                        continue
+    except OSError:
+        pass
+    return out
+
+
+def save_attempts(path: str, attempts: dict[str, int]) -> None:
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write("# snapshot_parast_iso<TAB>final_url<TAB>katsed\n")
+        for key in sorted(attempts):
+            fh.write("%s\t%d\n" % (key, attempts[key]))
+    os.replace(tmp, path)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Täida vanemate muudatuste struktuurne vahe.")
     ap.add_argument("--json", default="exports/roster-muudatused.json")
@@ -68,6 +106,8 @@ def main() -> int:
     ap.add_argument("--delay", type=float, default=3.0)
     ap.add_argument("--timeout", type=int, default=20)
     ap.add_argument("--max-runtime", type=int, default=900)
+    ap.add_argument("--attempts", default=ATTEMPTS_FILE,
+                    help="katseloendur (URL-i kohta), et mitte kinni jääda korduvalt ebaõnnestuvatesse kirjetesse")
     args = ap.parse_args()
 
     if not os.path.isfile(args.json):
@@ -79,7 +119,25 @@ def main() -> int:
     items = [i for i in history.get("items", [])
              if i.get("staatus") == "muutus" and not i.get("muudatused")
              and i.get("snapshot_enne_url") and i.get("snapshot_parast_url")]
-    items.sort(key=lambda i: str(i.get("snapshot_parast_iso") or ""), reverse=True)
+
+    # Katseloendur: kui sama kirje ebaõnnestub korduvalt (nt Wayback ei anna
+    # selle URL-i hetktõmmist), ei tohi ta igavesti järjekorra ette jääda ja
+    # vanemate kirjete täitmist blokeerida (varem valiti alati 10 uusimat).
+    attempts = load_attempts(args.attempts)
+    skipped = 0
+    candidates = []
+    for it in items:
+        key = _item_key(it)
+        n = attempts.get(key, 0)
+        if n >= MAX_ATTEMPTS:
+            skipped += 1
+            continue
+        candidates.append((n, it))
+    # Vähem proovitud ette; sama arvu juures uuemad ette (nagu enne).
+    candidates.sort(key=lambda pair: (pair[0], -float(
+        (pair[1].get("snapshot_parast_iso") or "0").replace("-", "").replace(":", "")
+        .replace("T", "").replace("Z", "")[:14] or 0)))
+    items = [it for _, it in candidates]
 
     limiter = detect.RateLimiter(args.delay)
     started = time.time()
@@ -90,8 +148,16 @@ def main() -> int:
             break
         ok = fill_item(it, args.timeout, args.delay, limiter)
         done += 1 if ok else 0
+        key = _item_key(it)
+        if ok:
+            attempts.pop(key, None)
+        else:
+            attempts[key] = attempts.get(key, 0) + 1
         print("  %s: %s" % (it.get("asutus") or it.get("final_url"),
                             json.dumps(it.get("muudatused"), ensure_ascii=False) if ok else "–"))
+
+    if args.attempts:
+        save_attempts(args.attempts, attempts)
 
     if done:
         history["generated_at_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -102,8 +168,8 @@ def main() -> int:
         detect.save_history(args.json, history)
         # Tuleta väljundid uuesti (need sisaldavad struktuuri rida / veergu).
         _rerender(history)
-    print("Struktuurne vahe: täidetud %d / %d kirjel (%d puudus)." % (
-        done, min(args.limit, len(items)), len(items)))
+    print("Struktuurne vahe: täidetud %d / %d kirjel (%d puudus, %d jäetud kõrvale pärast %d katset)." % (
+        done, min(args.limit, len(items)), len(items), skipped, MAX_ATTEMPTS))
     return 0
 
 

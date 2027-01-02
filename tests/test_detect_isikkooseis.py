@@ -711,6 +711,31 @@ class RenderTest(unittest.TestCase):
         self.assertIn("⚠️ kahtlane", md)
 
 
+
+class MaskedCountRenderTest(unittest.TestCase):
+    """K-anonüümsuse mask (isikuid_* = None) ei tohi voogude renderdamist tappa."""
+
+    def test_item_body_handles_none_counts(self):
+        it = {"muutus": "koosseis", "isikuid_enne": None, "isikuid_parast": 18,
+              "lisandus": None, "lahkus": None, "ametikoht_muutus": None}
+        html, text = detect._item_body(it, None)
+        self.assertIn("— → 18", text)
+        self.assertIn("— → 18", html)
+
+    def test_rss_and_feed_render_masked_item(self):
+        hist = {"items": [{
+            "id": "x", "avastatud_utc": "2027-01-02T00:00:00Z", "staatus": "muutus",
+            "muutus": "koosseis", "asutus": "Asutus", "nimetus": "Asutus",
+            "url": "https://a.ee/", "final_url": "https://a.ee/",
+            "isikuid_enne": None, "isikuid_parast": 18, "lisandus": None, "lahkus": None,
+            "ametikoht_muutus": None, "snapshot_enne_url": "", "snapshot_parast_url": "",
+            "snapshot_parast_ts": "20270102000000", "meetod": "json",
+        }]}
+        rss = detect.render_rss(hist, "https://x/feed.xml", "https://github.com/o/r")
+        self.assertIn("<rss", rss)
+        feed = detect.render_json_feed(hist, "https://x/feed.json", "https://github.com/o/r")
+        self.assertIn("Asutus", feed)
+
 class StructureDiffTest(unittest.TestCase):
     def test_structure_diff_counts_only(self):
         prev = {"struktuur": {"read": 10, "epost": 2, "telefon": 1, "link": 5, "pilt": 3}}

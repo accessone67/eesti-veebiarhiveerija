@@ -56,8 +56,7 @@
 7. **Kogu projekti vastavusaudit (29.12.2026).** Üle vaadati ka kõik hilisemad
    komponendid, mis esialgses analüüsis puudusid: avalik andme-API, veebivaade,
    nädala-/kuu-/aastakokkuvõtted, ajajoone ja struktuuri tagantjärele täitmine,
-   DNS-/snapshotikontroll, järelevalve, PR-i URL-i kontroll ja archive.today
-   peegeldus (ptk 3.5–3.9, 5.8–5.9). Audit tuvastas **kolm kõrvalekaldet
+   DNS-/snapshotikontroll, järelevalve, PR-i URL-i kontroll    peegeldus (ptk 3.5–3.9, 5.8–5.9). Audit tuvastas **kolm kõrvalekaldet
    projektile endale seatud k-anonüümsuse reeglist** (künnisealused arvud
    võrdlusbaasis, 6 ajaloolist kirjet registris, künnisealused arvud
    „kahtlaste tuvastuste" tabelis); need kõrvaldati 29.12.2026 (ptk 5.2,
@@ -83,7 +82,6 @@ Käesolev analüüs:
   - `weekly_digest.py` (nädala-/kuu-/aastakokkuvõtted, `digests/`),
   - `watchdog.py` (ajakava järelevalve),
   - `pr_url_check.py` (PR-is lisatud URL-ide kontroll),
-  - `mirror_archive_today.sh` (valikuline archive.today peegeldus),
   - `check_md.py`, `coverage_report.py` (sisemised kvaliteedikontrollid),
   - `.github/workflows/*.yml` (käivitus- ja õigusloogika),
   - `master.txt`, `community.txt` (jälgitavad aadressid),
@@ -256,37 +254,15 @@ linke (repo-failis jäävad suhtelised lingid kehtima).
 - **`pr_url_check.py`** – vt ptk 3.9.
 - **`check_md.py`, `coverage_report.py`** – sisemised kvaliteedi-/katvus-
   kontrollid (ei töötle isikuandmeid).
-- **`mirror_archive_today.sh`** – vt ptk 3.9.
 
 ### 3.9 Ainus otsene päring originaalserverile: PR-i URL-i kontroll (`pr_url_check.py`)
 
-Kogu põhipipeline (arhiveerimine ja isikkooseisu tuvastus) teeb päringuid
-**ainult `web.archive.org`-i vastu**. Ainus erand on `pr-url-check.yml` töövoog:
-
-- käivitub **ainult pull requesti puhul**, kui PR muudab `master.txt`-i või
-  `community.txt`-i (st kui keegi pakub uut URL-i nimekirja);
-- teeb iga **lisatud URL-i** kohta **ühe** HTTP-päringu (kontrollib, kas URL
-  vastab, ja loeb ümbersuunamise sihi) ning küsib lisaks Internet Archive'i
-  olemasolu-API-lt (`archive.org/wayback/available`), kas koopia on olemas;
-- tulemus postitatakse PR-i kommentaarina (Markdown-tabel). Tulemust
-  repositooriumi ei salvestata.
-
-Õiguslikult on tegemist üksiku, inimese algatatud kontrollpäringuga, mis on
-võrreldav tavalise brauseri lehe avamisega (ei salvesta ega töötle sisu; ei
-mööda `robots.txt`-ist ega ligipääsupiirangutest, sest päring on üks ja
-avaliku URL-i vastu). Sama kehtib valikulise `mirror_archive_today.sh` kohta:
-see saadab URL-i **käsitsi käivitatuna** (või nädalase piiratud cron'iga)
-kolmandale osapoolele (archive.today / archive.ph), ei ole põhipipeline'i osa
-ega kirjuta repositooriumisse lehe sisu; kui teenus ei vasta või küsib
-CAPTCHA-t, ei juhtu midagi.
-
-Peegelduse tulemus salvestatakse **koondfaili `exports/archive-today.tsv`**
-(URL, viimane katse ISO-ajaga, HTTP-kood ja olek `ok`/`captcha`/`viga`) – ainult
-need neli välja, ilma lehe sisu, pealkirja ega isikuandmeteta. Fail on väike
-(üks rida URL-i kohta, varasemad read säilivad) ja `STATUS.md` kuvab selle
-põhjal lühikese märke (viimane katse, õnnestumiste arv).
-
----
+> **Märkus (02.01.2027):** archive.today peegeldus (`mirror_archive_today.sh`,
+> töövoog `mirror-archive-today.yml`, fail `exports/archive-today.tsv`) on
+> **eemaldatud** – archive.today vastas kõigile päringutele CAPTCHA-lehega
+> ega lasknud ühelgi peegeldusel tekkida (0/10 õnnestus). Projekt kasutab
+> ainult Internet Archive'i Wayback Machine'i, mille kasutustingimused
+> lubavad avalikku arhiveerimist API kaudu.
 
 ## 4. Õiguslik raamistik (Avaliku teabe seadus)
 

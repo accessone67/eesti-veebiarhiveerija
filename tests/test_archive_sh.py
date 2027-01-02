@@ -250,33 +250,6 @@ class EeTimeTest(ArchiveFnTest):
         self.assertRegex(r.stdout, r"^01\.01\.2026 02:00")
 
 
-class ArchiveTodayLoadTest(ArchiveFnTest):
-    """archive.today koondfaili (exports/archive-today.tsv) lugemine."""
-
-    def test_loads_counts_and_last(self):
-        import tempfile
-        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
-                                         encoding="utf-8") as fh:
-            fh.write("# url<TAB>viimane_katse_iso<TAB>http_kood<TAB>olek\n")
-            fh.write("https://a.ee/\t2026-12-01T10:00:00Z\t200\tok\n")
-            fh.write("https://b.ee/\t2026-12-20T11:00:00Z\t429\tviga\n")
-            path = fh.name
-        try:
-            r = self.run_fn(
-                'MIRROR_FILE="%s"; load_archive_today; '
-                'echo "$MIRROR_TOTAL $MIRROR_OK $MIRROR_FAIL $MIRROR_LAST"' % path)
-            self.assertEqual(r.stdout.strip(),
-                             "2 1 1 2026-12-20T11:00:00Z")
-        finally:
-            os.unlink(path)
-
-    def test_missing_file_gives_zeros(self):
-        r = self.run_fn(
-            'MIRROR_FILE="/puudub/archive-today.tsv"; load_archive_today; '
-            'echo "$MIRROR_TOTAL-$MIRROR_OK-$MIRROR_FAIL-$MIRROR_LAST"')
-        self.assertEqual(r.stdout.strip(), "0-0-0-")
-
-
 class ZeroRunMinTotalTest(ArchiveFnTest):
     """0% õnnestumisega jooksu tuvastamise künnis (vt Issue #9 valehäire)."""
 

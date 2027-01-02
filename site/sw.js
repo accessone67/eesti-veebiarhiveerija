@@ -8,7 +8,7 @@
  *   - ikoonid jm staatiline → cache-first.
  * Väliseid domeene (raw.githubusercontent.com, web.archive.org) see ei puutu.
  */
-var CACHE = "veebiarhiiv-v1";
+var CACHE = "veebiarhiiv-v2";   // v2: ainult edukad vastused vahemällu (vt allpool)
 var SHELL = ["./", "./index.html", "./icon.svg", "./manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
@@ -37,12 +37,20 @@ self.addEventListener("fetch", function (event) {
   if (isData || req.mode === "navigate") {
     event.respondWith(
       fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        // NB! Ainult edukad vastused vahemällu: varem pandi ka 404/500 kirja
+        // andmefaili võtme alla ja järgmine offline-kasutus sai katkise JSON-i.
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
         return res;
       }).catch(function () {
         return caches.match(req).then(function (hit) {
-          return hit || caches.match("./index.html");
+          if (hit) return hit;
+          // Andmefaili jaoks EI tohi tagastada index.html-i (HTML-i parsib
+          // JSON.parse katki) – anna aus 503, et leht näitaks viga.
+          if (isData) return new Response("{}", { status: 503, headers: { "Content-Type": "application/json" } });
+          return caches.match("./index.html");
         });
       })
     );

@@ -727,7 +727,9 @@ def cdx_previous(final_url: str, current_ts: str, timeout: int,
     key = strip_fragment(final_url)
     with _CDX_CACHE_LOCK:
         cached = _CDX_CACHE.get(key)
-    if cached is not None:
+    # Vahemälu kirje peab olema PÄRISELT varasem kui current_ts – muidu võib
+    # ajaloost kadunud baasirea korral „enne" viidata hilisemale/valesse koopiasse.
+    if cached is not None and cached[0] < current_ts:
         return cached
 
     from_domain = _cdx_from_domain(key, current_ts, timeout, delay, limiter)
@@ -1645,7 +1647,10 @@ def _render_md_summary(items: list[dict]) -> list[str]:
         dt = _iso_dt(_chrono_key(it))
         if not dt:
             continue
-        key = "%s-W%s" % (dt.isocalendar()[0], dt.isocalendar()[1])
+        # Kahekohaline nädal (W05, mitte W5): varem sorteeris `sorted(weeks)`
+        # lekseemiliselt ja W5..W9 läksid W46..W52 JÄRELE (aastavahetusel
+        # segamini sparkline ja vale „N nädala jooksul" silt).
+        key = "%s-W%02d" % (dt.isocalendar()[0], dt.isocalendar()[1])
         weeks[key] = weeks.get(key, 0) + 1
     if weeks:
         keys = sorted(weeks)
@@ -2039,13 +2044,19 @@ def _item_body(it: dict, status: dict | None) -> tuple[str, str]:
     """RSS/JSON-i kirje sisu: (HTML, lihttekstiline kokkuvõte)."""
     detail = _direction_detail(it)
     if it.get("muutus") == "koosseis":
-        lead = "Isikkooseis muutus: <strong>%d → %d</strong> isikut" % (
-            int(it["isikuid_enne"]), int(it["isikuid_parast"]))
-        lead_text = "Isikkooseis muutus: %d → %d isikut" % (
-            int(it["isikuid_enne"]), int(it["isikuid_parast"]))
+        # NB! isikuid_enne/parast võib olla None (k-anonüümsuse mask) – int(None)
+        # viskas siin erindi ja külmutas KOGU voo renderdamise (RSS, feed.json,
+        # CSV, MD) igaveseks, sest katkine kirje jäi ajalukku alles.
+        def _pv(v: object) -> str:
+            return "—" if v is None else str(int(str(v)))
+
+        lead = "Isikkooseis muutus: <strong>%s → %s</strong> isikut" % (
+            _pv(it.get("isikuid_enne")), _pv(it.get("isikuid_parast")))
+        lead_text = "Isikkooseis muutus: %s → %s isikut" % (
+            _pv(it.get("isikuid_enne")), _pv(it.get("isikuid_parast")))
     else:
-        lead = "Ametikohad muutusid (isikuid: <strong>%d</strong>" % int(it["isikuid_parast"])
-        lead_text = "Ametikohad muutusid (isikuid: %d" % int(it["isikuid_parast"])
+        lead = "Ametikohad muutusid (isikuid: <strong>%d</strong>" % int(it.get("isikuid_parast") or 0)
+        lead_text = "Ametikohad muutusid (isikuid: %d" % int(it.get("isikuid_parast") or 0)
     if detail:
         lead += ", %s" % detail
         lead_text += ", %s" % detail
@@ -2137,10 +2148,16 @@ def _item_body(it: dict, status: dict | None) -> tuple[str, str]:
     return body, "\n".join([lead_text] + ["- " + r for r in text_rows])
 
 
+FEED_MAX_ITEMS = 100
+
+
 def render_rss(history: dict, feed_url: str, repo_url: str,
                status_lookup: dict | None = None,
                channel_title: str = "", channel_desc: str = "") -> str:
-    items = _sorted_muutused(history)
+    # Voogudes hoitakse ainult viimased N kirjet (kumulatiivne ajalugu jääb
+    # JSON-i/MD-sse): ilma piiranguta kasvaksid RSS/JSON-feed aastaga mitme
+    # megabaidini ja lugejad ei jõua neid enam parsida.
+    items = _sorted_muutused(history)[:FEED_MAX_ITEMS]
     status_lookup = status_lookup or {}
     now = datetime.now(timezone.utc)
     # Kuupäev pealkirja alguses, et hiljem oleks kohe näha, mis kuupäeva seis
@@ -2223,7 +2240,7 @@ def render_json_feed(history: dict, feed_url: str, repo_url: str,
     Kaasaegsem ja rangem formaat kui RSS: struktuur on JSON, seega ei ole
     XML-eskeipimise ja CDATA probleeme ning tarbija saab kirjeid otse töödelda.
     """
-    items = _sorted_muutused(history)
+    items = _sorted_muutused(history)[:FEED_MAX_ITEMS]
     status_lookup = status_lookup or {}
     now = datetime.now(timezone.utc)
     out_items: list[dict] = []
@@ -2531,16 +2548,38 @@ def main() -> int:
             except (ValueError, OSError):
                 pass
 
+    def _merged_items() -> list[dict]:
+        """Uued kirjed + varasem ajalugu, id järgi deduplikeeritult."""
+        merged = new_items + list(history.get("items", []))
+        seen: set = set()
+        out: list[dict] = []
+        for it in merged:
+            iid = it.get("id")
+            if iid in seen:
+                continue
+            seen.add(iid)
+            out.append(it)
+        return out
+
     def checkpoint() -> None:
-        """Salvesta senine baas/ajalugu kettale (aatomiliselt)."""
+        """Salvesta senine baas/ajalugu kettale (aatomiliselt).
+
+        NB! Ajalugu kirjutatakse ENNE baasi ja koos seni kogutud uute kirjetega.
+        Varem salvestati esimesena baas (milles on juba uus `wayback_ts` ja
+        `viimane_kontroll_iso`), aga uued kirjed lisati ajalukku alles jooksu
+        lõpus – kui protsess tapeti (SIGKILL/OOM/ajaummutus) pärast
+        kontrollpunkti, jättis järgmine jooks need lehed vahele
+        (`_skip_if_checked_today`) ja tuvastatud muutused kadusid jäädavalt.
+        """
         if args.dry_run:
             return
+        history["items"] = _merged_items()
         try:
-            save_baseline(args.baseline, baseline)
+            save_history(args.json, history)
         except Exception:
             pass
         try:
-            save_history(args.json, history)
+            save_baseline(args.baseline, baseline)
         except Exception:
             pass
 
@@ -2601,8 +2640,11 @@ def main() -> int:
         muutus = classify(prev, cur, min_roster=min_roster)
         if muutus is None:
             # Nt alla k-anonüümsuse läve jääv leht või tundlik väikeüksus –
-            # uuenda baas, aga ära emiteeri.
+            # uuenda baas, aga ära emiteeri. Varasem „kahtlane tuvastus" hoiatus
+            # kustub: leht võrdles nüüd korralikult (varem jäid hoiatused päriselt
+            # kinni – nt 13 hoiatus 09./17.12 seisuga oli veel jaanuaris üleval).
             baseline[key] = baseline_row(key, entry["wayback_ts"], cur, min_roster)
+            history.get("hoiatused", {}).pop(key, None)
             return False, False
 
         # Suunaarvud (lisandus/lahkus/ametikohamuutus) – ainult agregaatarvud,
@@ -2679,6 +2721,7 @@ def main() -> int:
 
         # Päris muutus: uuenda baas ja lisa kumulatiivsesse ajalukku.
         baseline[key] = baseline_row(key, entry["wayback_ts"], cur, min_roster)
+        history.get("hoiatused", {}).pop(key, None)
         if record["id"] not in existing_ids:
             new_items.append(record)
             existing_ids.add(record["id"])
@@ -2769,7 +2812,13 @@ def main() -> int:
             st_stale = [u for u in _STRUCTURE if u not in watched]
             for u in st_stale:
                 del _STRUCTURE[u]
-            # Sama koristus ka hoiatuskirjetele, et needki lõputult ei koguneks.
+            # Sama koristus CDX-vahemälule (kasvaks muidu aastaga tuhandete
+            # ridadeni) ja hoiatuskirjetele.
+            c_stale = [u for u in list(_CDX_CACHE) if u not in watched]
+            for u in c_stale:
+                _CDX_CACHE.pop(u, None)
+            if c_stale:
+                print("CDX-vahemälu prügikoristus: eemaldatud %d vananenud rida." % len(c_stale))
             h_stale = [u for u in history.get("hoiatused", {}) if u not in watched]
             for u in h_stale:
                 history["hoiatused"].pop(u, None)
@@ -2858,10 +2907,10 @@ def main() -> int:
                 if muutused:
                     fh.write("\n### Tuvastatud muutused\n\n")
                     for it in muutused:
-                        fh.write("- **%s** – %s (%d → %d isikut) — [Wayback](%s) · [Originaal](%s)\n" % (
+                        fh.write("- **%s** – %s (%s → %s isikut) — [Wayback](%s) · [Originaal](%s)\n" % (
                             it["asutus"],
                             "koosseis muutus" if it["muutus"] == "koosseis" else "ametikohad muutusid",
-                            it["isikuid_enne"], it["isikuid_parast"],
+                            it.get("isikuid_enne"), it.get("isikuid_parast"),
                             it["snapshot_parast_url"], it["final_url"]))
                 fh.write("\n")
         except Exception:

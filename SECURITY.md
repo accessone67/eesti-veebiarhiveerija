@@ -59,8 +59,7 @@ Vastan nii kiiresti kui võimalik ja kinnitan paranduse enne avalikustamist.
   `state/roster-baseline.tsv`, `exports/roster-muudatused.json`).
 - **Skript ei käivita välist koodi** – see töötleb ainult URL-ide nimekirju.
   Põhipipeline suhtleb üksnes `web.archive.org` API-ga (arhiveerimine ja
-  isikkooseisu võrdlus); valikuline `mirror_archive_today.sh` suhtleb eraldi
-  archive.today-sse (mitteametlik sisestuspunkt, ei mõjuta põhipipeline'i).
+  isikkooseisu võrdlus); kõik ühendused on kirjeldatud ülal.
 
 Projekti tegevuse õiguslik alus Avaliku teabe seaduse (AvTS) järgi on kirjeldatud
 failis [`OIGUSLIK-ANALUUS.md`](OIGUSLIK-ANALUUS.md) ja inimkeelselt Wiki lehel

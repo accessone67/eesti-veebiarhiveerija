@@ -9,7 +9,11 @@ name: Kuukokkuvõte ja väljaanne
 
 on:
   schedule:
+    # Teine rida = VARUKATSE (2. kuupäev): GitHubi `schedule` võib 1. kuupäeva
+    # kõrge koormuse ajal vahele jääda ja siis jääks terve kuu väljaandeta.
+    # Kordusjooks on idempotentne (`--skip-if-archived`).
     - cron: '41 6 1 * *'
+    - cron: '43 7 2 * *'
   workflow_dispatch:
     inputs:
       days:
@@ -20,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  actions: write        # gh workflow run pages.yml
 
 concurrency:
   group: monthly-release
@@ -39,11 +44,21 @@ jobs:
           DAYS: ${{ inputs.days }}
         run: |
           set -euo pipefail
-          days="${DAYS:-30}"; [[ "${days}" =~ ^[0-9]+$ ]] || days=30
+          # Aken = EELMISE KALENDRIKUU pikkus (28–31 päeva), mitte kõva 30:
+          # 30 päevaga jäi 31-päevaste kuude esimene päev katvusest välja ja
+          # veebruar kattis osaliselt jaanuari.
+          if [[ -z "${DAYS}" ]]; then
+            days="$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%d)"; days=$((10#${days}))
+          else
+            days="${DAYS}"; [[ "${days}" =~ ^[0-9]+$ ]] || days=30
+          fi
+          echo "Kuukokkuvõtte aken: ${days} päeva"
+          extra=()
+          [[ "${GITHUB_EVENT_NAME}" == "schedule" ]] && extra+=(--skip-if-archived)
           # --issue-out: Release-kirjelduse jaoks suhtelised lingid absoluutseks.
           python3 weekly_digest.py --days "${days}" --out exports/monthly-digest.md \
             --state state/monthly-digest-state.json --archive-dir digests \
-            --issue-out "${RUNNER_TEMP}/monthly-notes.md"
+            --issue-out "${RUNNER_TEMP}/monthly-notes.md" "${extra[@]}"
 
       - name: Committi kuukokkuvõte
         run: |
@@ -77,6 +92,14 @@ jobs:
             echo "::error::exports.zip sisaldab pesastunud exports/ kirjeid – katkestan." >&2
             exit 1
           fi
+
+      - name: Käivita GitHub Pages uuendus
+        # bot-commit ei käivita ise ühtegi töövoogu – deploy tuleb dispatch'ida.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --ref "${{ github.ref_name }}" \
+            || echo "::warning::Pages deploy käivitamine ebaõnnestus (pages.yml)."
 
       - name: Ava GitHub Release
         env:

@@ -23,13 +23,18 @@ jobs:
       - name: Lae repositoorium alla
         uses: actions/checkout@v7
 
+      - name: Sea Pythoni versioon
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
       - name: Pythoni ühiktestid (archive.sh, detect_isikkooseis, roster_extract, coverage_report, build_api, weekly_digest, skeemid, site JS, dedupe)
         run: python3 -m unittest discover -s tests -v
 
       - name: Testide katvus
         run: |
           set -euo pipefail
-          pip install --quiet coverage
+          python3 -m pip install --quiet 'coverage==7.*'
           python3 -m coverage run --source=detect_isikkooseis,roster_extract,coverage_report,verify_snapshots,build_api,weekly_digest,dns_check,watchlist_log,check_md,backfill_timeline,backfill_structure,pr_url_check,watchdog \
             -m unittest discover -s tests
           # Lävend 70%: praegune katvus ~79% (2026-12-26), annab regressioonidele piiri

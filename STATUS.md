@@ -23,14 +23,12 @@ See leht näitab Eesti avaliku veebi automaatse arhiveerimise hetkeseisu. Iga le
 | 👥 Isikkooseisu muudatused | [Vaata ISIKKOOSEIS-MUUDATUSED.md](./ISIKKOOSEIS-MUUDATUSED.md) |
 | 🔔 Isikkooseisu RSS | [Telli roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) |
 | 🔔 RSS/Atom teavitused | [Telli events.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/events.xml) |
-| 🪞 archive.today peegeldus | [archive-today.tsv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/archive-today.tsv) · viimane katse 29.12.2026 18:35 EET · 0/10 õnnestus · 10 CAPTCHA |
 | 🧾 Masinloetav register (JSON) | [roster-muudatused.json](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.json) |
 | 📑 Muudatuste register (CSV) | [roster-muudatused.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.csv) |
 | 🖥️ Otsitav veebivaade | [Ava GitHub Pages](https://accessone67.github.io/eesti-veebiarhiveerija/) |
 | ➕ Uue lehe soovitamine | [Täida veebivorm](https://github.com/accessone67/eesti-veebiarhiveerija/issues/new?template=lisa-url.yml) |
 | 📖 Käsiraamat ajakirjanikele ja kogukonnale | [Ava Wiki](https://github.com/accessone67/eesti-veebiarhiveerija/wiki) |
 
-_🪞 **archive.today peegeldus** (valikuline lisaarhiiv archive.ph-s): viimane katse 29.12.2026 18:35 EET – 0/10 URL-i õnnestus, 10 ebaõnnestus (neist 10 blokeeris archive.today CAPTCHA/kaitsetäht – koopiat ei tekkinud). Üksikasjad: [archive-today.tsv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/archive-today.tsv)._
 
 > [!TIP]
 > Otsi sellest lehest kiirelt: vajuta **Ctrl + F** (Windows) või **Cmd + F** (Mac) ja kirjuta asutuse nimi või aadress.

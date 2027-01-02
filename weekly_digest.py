@@ -478,6 +478,9 @@ def main() -> int:
                     help="eelmise perioodi numbrid (võrdluse jaoks), nt state/weekly-digest-state.json")
     ap.add_argument("--archive-dir", default="",
                     help="perioodi arhiiv, nt digests (kirjutab <perioood>.md + indeksi)")
+    ap.add_argument("--skip-if-archived", action="store_true",
+                    help="ära kirjuta midagi, kui selle perioodi arhiivifail on juba olemas "
+                         "(muudab korduskatse/ajastatud varukäivituse idempotentseks)")
     ap.add_argument("--no-compare", action="store_true",
                     help="ära lisa võrdlust eelmise perioodiga")
     ap.add_argument("--issue-out", default="",
@@ -489,6 +492,16 @@ def main() -> int:
     args = ap.parse_args()
 
     now = datetime.now(timezone.utc)
+
+    # Idempotentsus: kui selle perioodi arhiivifail on juba olemas (nt eilne
+    # ajastatud jooks õnnestus ja täna jookseb varukatse), ei kirjutata midagi –
+    # muidu tekiks iga kord uus commit ja uus Issue.
+    if args.skip_if_archived and args.archive_dir:
+        _existing = os.path.join(args.archive_dir, period_key(now, args.days) + ".md")
+        if os.path.isfile(_existing):
+            print("Perioodi kokkuvõte on juba olemas (%s) – midagi ei muudeta." % _existing)
+            return 0
+
     dead_payload = _load_json(args.link_rot)
     dead = dead_payload.get("lingid", []) if isinstance(dead_payload, dict) else []
     start = now - timedelta(days=args.days)

@@ -13,7 +13,11 @@ name: Aasta kokkuvõte
 
 on:
   schedule:
+    # Teine rida = VARUKATSE (2. jaanuar): 1. jaanuar on GitHubi schedule'i jaoks
+    # üks kõige koormatumatest aegadest – kui jooks jääb vahele, jääks aasta
+    # kokkuvõte tegemata terveks aastaks. Kordus on idempotentne.
     - cron: '43 6 1 1 *'
+    - cron: '47 7 2 1 *'
   workflow_dispatch:
     inputs:
       days:
@@ -25,6 +29,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write        # gh workflow run pages.yml
 
 concurrency:
   group: yearly-digest
@@ -44,8 +49,16 @@ jobs:
           DAYS: ${{ inputs.days }}
         run: |
           set -euo pipefail
-          days="${DAYS:-365}"
-          [[ "${days}" =~ ^[0-9]+$ ]] || days=365
+          # Aken = EELMISE KALENDRIAASTA pikkus (365 või 366): kõva 365 jättis
+          # liigaasta järel 1. jaanuari katvusest välja ja nihutas perioodi algust.
+          if [[ -z "${DAYS}" ]]; then
+            days="$(date -u -d "$(date -u +%Y-01-01) -1 day" +%j)"; days=$((10#${days}))
+          else
+            days="${DAYS}"; [[ "${days}" =~ ^[0-9]+$ ]] || days=365
+          fi
+          echo "Aastakokkuvõtte aken: ${days} päeva"
+          extra=()
+          [[ "${GITHUB_EVENT_NAME}" == "schedule" ]] && extra+=(--skip-if-archived)
           # --issue-out: Issue keha jaoks suhtelised lingid absoluutseks
           # (repo-failis on ../ISIKKOOSEIS-MUUDATUSED.md õige, aga Issue kehas
           # lahendatakse see URL-i tee suhtes → 404).
@@ -53,7 +66,7 @@ jobs:
             --out exports/yearly-digest.md \
             --state state/yearly-digest-state.json \
             --archive-dir digests \
-            --issue-out "${RUNNER_TEMP}/yearly-issue.md"
+            --issue-out "${RUNNER_TEMP}/yearly-issue.md" "${extra[@]}"
 
       - name: Committi kokkuvõte
         id: commit
@@ -81,6 +94,14 @@ jobs:
           done
           echo "::error::git push ebaõnnestus pärast 3 katset."
           exit 1
+
+      - name: Käivita GitHub Pages uuendus
+        if: steps.commit.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --ref "${{ github.ref_name }}" \
+            || echo "::warning::Pages deploy käivitamine ebaõnnestus (pages.yml)."
 
       - name: Ava aasta Issue
         if: steps.commit.outputs.changed == '1'

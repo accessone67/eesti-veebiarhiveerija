@@ -553,6 +553,79 @@ standardit.
 
 ### Parandatud
 
+- **Isikkooseisu tuvastuse ja veebivaate audit** – parandatud:
+  - `detect_isikkooseis.py`: **kontrollpunkt kirjutas enne baasi, ajalugu hiljem** –
+    kui protsess tapeti (SIGKILL/OOM/ajaummutus), jättis järgmine jooks need lehed
+    vahele (`_skip_if_checked_today`) ja tuvastatud muutused kadusid jäädavalt.
+    Nüüd kirjutatakse ajalugu (koos seni kogutud kirjetega) ENNE baasi;
+  - `detect_isikkooseis.py`: `_item_body` int(`isikuid_enne`) → krahh, kui
+    k-anonüümsuse mask (`null`) satub kirjesse (nt `prev_eff` laaditakse uuesti ja
+    osutub alla läve) – katkine kirje jäi ajalukku ja **külmutas KOGU voo
+    renderdamise igaveseks**. Nüüd näidatakse `—` ja step-summary ei kasuta `%d`-d;
+  - `detect_isikkooseis.py`: „kahtlane tuvastus" hoiatused ei kadunud kunagi, kui
+    leht hiljem korralikult võrdles (13 hoiatus 09./17.12 seisuga oli veel
+    jaanuaris üleval) → nüüd eemaldatakse;
+  - `detect_isikkooseis.py`: ISO-nädala võti ilma kahekohalise numeratsioonita
+    (`W5…W9` sorteerus `W46…W52` järele) → nüüd `W05`;
+  - `detect_isikkooseis.py`: RSS/JSON-feed piiratud 100 viimase kirjega (kumulatiivne
+    ajalugu jääb JSON-i/MD-sse; muidu kasvasid vood aastaga mitme MB-ni),
+    `state/roster-cdx-cache.tsv` koristatakse koos ülejäänud olekuga ja vahemälu
+    kirjet ei usaldata, kui selle ajatempel pole `current_ts`-ist varasem;
+  - `archive.sh`: sündmuste Atom-`content` HTML – dünaamilised väärtused (URL
+    nimekirjast, ümbersuunamise siht) HTML-eskEipitakse enne HTML-i panekut
+    (varem sai URL-is olev `<script>` lehel päris skriptiks);
+  - `site/index.html`: k-anonüümsuse mask (`null`) ei muutu enam 0-ks
+    („0 → 18 (+18)" asemel „🔒 kaitstud künnis");
+  - `site/sw.js`: vahemällu lähevad ainult edukad vastused (varem ka 404/500) ja
+    andmefaili päring ei tagasta offline'is `index.html`-i (JSON.parse krahh);
+    vahemälu versioon `veebiarhiveerija-v2`.
+
+- **archive.today peegeldus eemaldatud.** `mirror_archive_today.sh`, töövoog
+  `mirror-archive-today.yml`, fail `exports/archive-today.tsv` ja selle test on
+  kustutatud: archive.today vastas kõigile päringutele CAPTCHA-lehega ega
+  lasknud ainsatki peegeldust tekkida (viimane jooks 0/10 õnnestus). `archive.sh`
+  ei hoia enam `MIRROR_*` loendureid ega kirjuta `STATUS.md`-s archive.today
+  rida; `lint.yml`, `README.md`, `SISUKORD.md`, `CONTRIBUTING.md`, `SECURITY.md`
+  ja `OIGUSLIK-ANALUUS.md` on ajakohastatud.
+- **Töövoogude audit (autonoomne töö järgmiseks aastaks)** – parandatud:
+  - `site-quality.yml`: nädalase cron'i tulemus visati ära (commit-samm käivitus
+    ainult `push`'il) ja ebaõnnestunud audit **kirjutas tühja tulemuse üle hea
+    skoori** → nüüd committakse ka `schedule`/`workflow_dispatch` korral ja
+    tühja tulemust ei kirjutata;
+  - `schedule-watchdog.yml`: `STATUS.md` hoiatusriba jäi praktiliselt kunagi
+    kirjutamata (`active == '0'` ei saabu kunagi) → kirjutatakse alati, kui
+    andmed on aegunud;
+  - `backfill-timeline.yml`: vahesammud `continue-on-error` + commit-samm
+    `if: always()` (varem kaotas `timeout`/CDX-viga kogu jooksu tulemuse);
+  - `lint.yml` / `test.yml` / `sonarcloud.yml`: fikseeritud Python 3.13
+    (`actions/setup-python@v7`) ja fikseeritud tööriistaversioonid
+    (`ruff==0.17.*`, `mypy==2.4.*`, `coverage==7.*`) – uus tööriista- või
+    runneri versioon ei muuda enam lint'i punaseks ilma koodimuudatuseta;
+  - `weekly-digest.yml` / `monthly-release.yml` / `yearly-digest.yml`:
+    **varukatse-cron** (teine aeg järgmisel päeval) + `--skip-if-archived`
+    (idempotentne: kui esimene jooks õnnestus, ei tehta uut commit'i/Issue't);
+    kuu aken = eelmise kalendrikuu pikkus (28–31 päeva, mitte kõva 30) ja aasta
+    aken = eelmise kalendriaasta pikkus (365/366, mitte kõva 365);
+  - `weekly-digest.yml`: üks avatud nädala-Issue korraga (vana suletakse, sama
+    pealkirjaga ei looda uuesti) – varem kogunes aastaga ~52 avatud Issue't;
+  - `pages.yml`: `cancel-in-progress: false` (katkestus enne deploy'd võib jätta
+    saidi katki), `exports/weekly-digest.md` duplikaat eemaldatud, lisatud
+    `monthly-digest.md` ja `yearly-digest.md`;
+  - nädala-/kuu-/aasta-kokkuvõte ja `backfill-timeline.yml` käivitavad pärast
+    commit'i `pages.yml` deploy (`gh workflow run pages.yml`) – bot-commit ei
+    käivita ise ühtegi töövoogu;
+  - `pr-url-check.yml`: uuendatakse õiget kommentaari (markeriga kommentaar
+    `gh api PATCH`-iga), mitte „viimast boti kommentaari";
+  - **uus töövoog `health-check.yml`** (kolmapäeviti 05:31 UTC): bot-commit'id ei
+    käivita CI-d, seega kord nädalas kontrollitakse ühikteste, `check_md.py`-d ja
+    kõiki JSON-e; rikke korral avatakse/uuendatakse üks `health-check` Issue,
+    kõik korras → suletakse automaatselt;
+  - `archive-snapshot.yml`: vigane JSON pärast `git rebase`'i **taastatakse**
+    `origin` versioonist (hoiatus) selle asemel, et kogu push peatada;
+  - `backfill_structure.py`: katseloendur `state/backfill-structure-attempts.tsv`
+    – pärast 5 ebaõnnestunud katset jäetakse kirje kõrvale (varem jäi korduvalt
+    ebaõnnestuv kirje igavesti 10 uusima sekka ja blokeeris vanemate täitmise).
+
 - **Auditi parandused (autonoomne töö järgmiseks aastaks).** Üle vaadatud viimase kuu
   jooksud ja kogu koodibaas; parandatud leitud vead ja lisatud isetervendavaid kaitseid:
   - `archive.sh`: ajaeelarve (`LOOP_RUNTIME_MAX` nüüd ka taastamiskatses ja surnud linkide

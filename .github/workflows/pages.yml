@@ -25,8 +25,12 @@ permissions:
   id-token: write
 
 concurrency:
+  # EI tühista käimasolevat deploy'd: katkestus upload-pages-artifact'i ja
+  # deploy-pages'i vahel võib jätta saidi katki. Jooksud on lühikesed, seega on
+  # järjekorda ootamine odavam kui katkine deploy (ametlik Pages'i näidis teeb
+  # samuti `cancel-in-progress: false`).
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -55,8 +59,10 @@ jobs:
                    exports/roster-muudatused.csv exports/feed.json exports/events.xml \
                    exports/index.json exports/asutused.json exports/link-rot.json \
                    exports/changes-by-day.json \
-                   exports/koosseis-ajajoon.json exports/weekly-digest.md \
-                   exports/weekly-digest.md exports/badge.json exports/summary.json \
+                   exports/koosseis-ajajoon.json \
+                   exports/weekly-digest.md exports/monthly-digest.md \
+                   exports/yearly-digest.md \
+                   exports/badge.json exports/summary.json \
                    exports/trend.json exports/watchlist.json exports/dns-status.json \
                    master.txt community.txt; do
             [[ -f "${f}" ]] && cp "${f}" "site/data/$(basename "${f}")"

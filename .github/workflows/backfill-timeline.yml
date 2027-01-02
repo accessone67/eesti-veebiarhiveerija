@@ -31,6 +31,7 @@ on:
 
 permissions:
   contents: write
+  actions: write        # gh workflow run pages.yml (veebivaate värskendus)
 
 concurrency:
   group: backfill-timeline
@@ -46,6 +47,9 @@ jobs:
           fetch-depth: 1
 
       - name: Täida ajajoont ajalooliste hetktõmmistega
+        # `timeout`-iga piiratud samm võib lõppeda koodiga 124 (või CDX viga) –
+        # sel juhul tuleb juba saadud tulemused ikka commit'ida, mitte kaotada.
+        continue-on-error: true
         env:
           LIMIT: ${{ inputs.limit }}
           DAYS: ${{ inputs.days }}
@@ -59,6 +63,7 @@ jobs:
             --limit "${limit}" --days "${days}" --max-runtime "${budget}"
 
       - name: Täida vanemate muudatuste struktuurne vahe (arvud)
+        continue-on-error: true
         env:
           LIMIT: ${{ inputs.limit }}
         run: |
@@ -69,12 +74,14 @@ jobs:
           timeout 900 python3 backfill_structure.py --limit "${limit}" --max-runtime 600
 
       - name: Committi ajajoon
+        if: always()
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           existing=()
-          for f in state/roster-timeline.tsv exports/koosseis-ajajoon.json \
+          for f in state/roster-timeline.tsv state/backfill-structure-attempts.tsv \
+                   exports/koosseis-ajajoon.json \
                    exports/roster-muudatused.json exports/roster-muudatused.xml \
                    exports/roster-muudatused.csv exports/feed.json \
                    exports/roster-riik.xml exports/roster-maakonnad.xml \
@@ -123,3 +130,13 @@ jobs:
           done
           echo "::error::git push ebaõnnestus pärast 3 katset."
           exit 1
+
+      - name: Käivita GitHub Pages uuendus
+        # bot-commit (GITHUB_TOKEN) ei käivita ise push-triggeriga töövooge, seega
+        # tuleb Pages deploy eraldi dispatch'ida – muidu jõuavad värsked
+        # koosseisu RSS-void ja ajajoon saidile alles tunde hiljem.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --ref "${{ github.ref_name }}" \
+            || echo "::warning::Pages deploy käivitamine ebaõnnestus (pages.yml)."

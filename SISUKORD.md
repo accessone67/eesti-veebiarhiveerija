@@ -53,7 +53,6 @@ joosta.
 | `exports/monthly-digest.md` | Kuukokkuvõte (30 päeva). | `weekly_digest.py` | 1. kuupäev 06:41 UTC |
 | `exports/yearly-digest.md` | Aastakokkuvõte (365 päeva). | `weekly_digest.py` | 1. jaanuar 06:43 UTC |
 | [**exports/snapshots.csv**](exports/snapshots.csv) | Kõigi lehtede hetkeseis tabelina: olek, ajatemplid, Waybacki viited (ava/võrdle/ajalugu), õnnestumise % ja lehe struktuursed loendurid (`struktuur_read`, `struktuur_epost`, `struktuur_telefon`, `struktuur_link`, `struktuur_pilt`). | `archive.sh` | iga jooks |
-| [exports/archive-today.tsv](exports/archive-today.tsv) | archive.today peegelduse koondfail: URL-i kohta viimane katse (ISO aeg), HTTP-kood ja olek (`ok` / `captcha` / `viga`; archive.today vastab CAPTCHA-lehele HTTP 200-ga). | `mirror_archive_today.sh` | iga peegeldusjooksu järel |
 | [exports/events.xml](exports/events.xml) | Arhiivisündmused (ümbersuunamised, peatatud lingid, DNS), Atom-voog. | `archive.sh` | iga jooks |
 | [exports/status.json](exports/status.json) | Hetkeseis masinloetavalt: viimane jooks, järgmine kontroll (`next_check_eest`), koondarvud. | `archive.sh` | iga jooks |
 | `exports/summary.json` | Koondarvud (märgiste ja noscript-vaate jaoks). | `build_api.py` | iga jooks |
@@ -132,7 +131,6 @@ autentimist ega API-võtit ei ole. Sama sisu on saadaval GitHub Pages'i alt:
 | [`exports/changes-by-day.json`](exports/changes-by-day.json) | Muudatuste arv päevade kaupa | [`schemas/changes-by-day.schema.json`](schemas/changes-by-day.schema.json) |
 | [`exports/snapshots.csv`](exports/snapshots.csv) | Kõigi lehtede hetkeseis | – |
 | [`exports/coverage.json`](exports/coverage.json) | Katvus valdkondade kaupa | [`schemas/coverage.schema.json`](schemas/coverage.schema.json) |
-| [`exports/archive-today.tsv`](exports/archive-today.tsv) | archive.today peegelduse koondfail (URL, aeg, HTTP-kood, olek) | – |
 
 Igas JSON-failis on väli `schema_version`; skeemidele vastavust kontrollib CI
 (`tests/test_schemas.py`). Veebivaates kuvatavate kirjete sisu (kirjeldused,
@@ -157,6 +155,7 @@ ei salvestata).
 | `state/archive-status-prev.tsv` | Eelmise jooksu olek „viimase jooksu vahe" võrdluseks. |
 | `state/roster-baseline.tsv` | Isikkooseisu sõrmejäljed (räsi + arv + viide) iga lehe kohta; isikute arv on maskitud (tühi), kui see jääb alla k-anonüümsuse künnise. |
 | `state/roster-timeline.tsv` | Asutuse isikute arv ajas (k-anonüümsuse läve ületavad arvud). |
+| `state/backfill-structure-attempts.tsv` | Katseloendur (kirje kohta), mille abil `backfill_structure.py` ei jää kinni korduvalt ebaõnnestuvatesse kirjetesse (pärast 5 katset jäetakse kõrvale). |
 | `state/roster-cdx-cache.tsv` | Waybacki CDX vahemälu (URL + ajatempel). |
 | `state/roster-structure.tsv` | Lehe struktuursed loendurid URL-i kohta (read, epost, telefon, link, pilt) `snapshots.csv` struktuuriveergude jaoks. |
 | `state/snapshot-verify.tsv` | Koopiate olemasolu kontrolli tulemused (OK / DELETED / ERROR). |
@@ -175,18 +174,18 @@ ei salvestata).
 | **Wayback arhiveerimine** | [`archive-snapshot.yml`](.github/workflows/archive-snapshot.yml) | `41 1,9,17 * * *` → 01:41, 09:41, 17:41 (3× päevas) + väline ajastaja `workflow_dispatch` | 3 jobi: **`archive`** (arhiveerib, uuendab `STATUS.md`, `arhiiv/`, `exports/`, `state/`), **`detect-isikkooseis`** (isikkooseisu tuvastus → `ISIKKOOSEIS-MUUDATUSED.md`, `roster-*`, `feed.json`, `koosseis-ajajoon.json`), **`verify-snapshots`** (koopiate olemasolu, `state/snapshot-verify.tsv`). |
 | **Ajakava järelevalve** | [`schedule-watchdog.yml`](.github/workflows/schedule-watchdog.yml) | `23 * * * *` (iga tund) | Kontrollib, kas ajastatud jooks käivitus; käivitab vahelejäänu; haldab `stale-run` Issue't ja `STATUS.md` hoiatusriba; koristab vanad jooksulogid. |
 | **Surnud linkide ja tõrkejooksude hoiatus** | [`dead-links-alert.yml`](.github/workflows/dead-links-alert.yml) | `41 5 * * *` (iga päev) | Avab/sulgab `wayback-blocked` Issue, kui 0%-õnnestumisega jooksusid on ≥ 3 (või < 3). Tõrkejooksuks loetakse vaid jooks, mis katab ≥ 10% nimekirjast (min 25 katset) – päeva lõpu jääkkordused (nt 0/8) ei ole blokeering. |
-| **Nädala kokkuvõte** | [`weekly-digest.yml`](.github/workflows/weekly-digest.yml) | `7 6 * * 1` (esmaspäev) | `exports/weekly-digest.md`, `digests/<periood>.md` + `digests/index.json`, Issue. |
-| **Kuukokkuvõte ja väljaanne** | [`monthly-release.yml`](.github/workflows/monthly-release.yml) | `41 6 1 * *` (1. kuupäev) | `exports/monthly-digest.md`, `digests/<YYYY-MM>.md`, GitHub Release + `exports.zip`. |
-| **Aasta kokkuvõte** | [`yearly-digest.yml`](.github/workflows/yearly-digest.yml) | `43 6 1 1 *` (1. jaanuar) | `exports/yearly-digest.md`, `digests/<aasta>.md` (akna alguse aasta), Issue. |
+| **Nädala kokkuvõte** | [`weekly-digest.yml`](.github/workflows/weekly-digest.yml) | `7 6 * * 1` (esmaspäev) + varukatse `17 7 * * 2` | `exports/weekly-digest.md`, `digests/<periood>.md` + `digests/index.json`, Issue. |
+| **Kuukokkuvõte ja väljaanne** | [`monthly-release.yml`](.github/workflows/monthly-release.yml) | `41 6 1 * *` (1. kuupäev) + varukatse `43 7 2 * *` | `exports/monthly-digest.md`, `digests/<YYYY-MM>.md`, GitHub Release + `exports.zip`. |
+| **Aasta kokkuvõte** | [`yearly-digest.yml`](.github/workflows/yearly-digest.yml) | `43 6 1 1 *` (1. jaanuar) + varukatse `47 7 2 1 *` | `exports/yearly-digest.md`, `digests/<aasta>.md` (akna alguse aasta), Issue. |
 | **Ajajoone tagantjärele täitmine** | [`backfill-timeline.yml`](.github/workflows/backfill-timeline.yml) | `17 4 * * 0` (pühapäev) | Täidab ajaloolised koosseisu ajajoone punktid (`state/roster-timeline.tsv`). |
 | **GitHub Pages** | [`pages.yml`](.github/workflows/pages.yml) | push (paths) + `workflow_dispatch` | `build_api.py --prerender site/index.html`, kopeerib ekspordid `site/data/`, avaldab saidi. |
 | **Saidi kvaliteet** | [`site-quality.yml`](.github/workflows/site-quality.yml) | push/PR `site/**` + nädalane cron (teisipäev 06:27) | axe-core + Lighthouse → `state/site-quality.json`. |
+| **Tervisekontroll (nädalane)** | [`health-check.yml`](.github/workflows/health-check.yml) | `31 5 * * 3` (kolmapäev) | Nädalane ühiktestide + `check_md.py` + JSON-ide kontroll (bot-commit'id ei käivita CI-d): rikke korral avab/uuendab ühe `health-check` Issue, kõik korras → sulgeb selle. |
 | **Lint ja kontroll** | [`lint.yml`](.github/workflows/lint.yml) | push/PR | bash -n, ShellCheck, ruff, mypy, `check_md.py`, cron'i ühtsus, YAML, nimekirjad, wiki, dedupe, suitsutest. |
-| **Testid** | [`test.yml`](.github/workflows/test.yml) | push/PR | 367 ühiktesti + katvus (lävend 70%). |
+| **Testid** | [`test.yml`](.github/workflows/test.yml) | push/PR | 424 ühiktesti + katvus (lävend 70%). |
 | **SonarCloud** | [`sonarcloud.yml`](.github/workflows/sonarcloud.yml) | push (koodimuudatused) | Staatiline analüüs. |
 | **Wiki sünkroonimine** | [`wiki-sync.yml`](.github/workflows/wiki-sync.yml) | push `wiki/**` | Kopeerib `wiki/*.md` GitHub Wiki'sse. |
 | **PR-i URL-i kontroll** | [`pr-url-check.yml`](.github/workflows/pr-url-check.yml) | PR | Kontrollib uusi URL-e (vorming, duplikaadid). |
-| **archive.today peegeldamine** | [`mirror-archive-today.yml`](.github/workflows/mirror-archive-today.yml) | käsitsi (`workflow_dispatch`) + nädalane piiratud cron (laupäev 03:17, limit 10) | Peegeldab lehed archive.today'sse (archive.ph) ja uuendab koondfaili `exports/archive-today.tsv` (commititakse). |
 | **Dependabot automaatne liitmine** | [`dependabot-auto-merge.yml`](.github/workflows/dependabot-auto-merge.yml) | `pull_request` (ainult `dependabot[bot]` PR-id; vt märkus allpool) | Kinnitab ja lubab squash-liitmise (`--auto`); jätab vahele PR-id, mis muudavad seda töövoogu ennast. **NB! Varem `pull_request_target` – GitHub blokeerib selle avalikes repositooriumides alates 02.12.2026 (jooksud `startup_failure`).** |
 
 Ajastus on **ankurdatud UTC-le**: iga leht teeb ühe eduka kontrolli ööpäevas,

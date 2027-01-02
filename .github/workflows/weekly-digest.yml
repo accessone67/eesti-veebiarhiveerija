@@ -8,7 +8,12 @@ name: Nädala kokkuvõte
 
 on:
   schedule:
+    # Teine rida on VARUKATSE (teisipäev): GitHubi `schedule` võib harva ka
+    # sootuks vahele jääda. Kordusjooks on idempotentne – kui esmaspäevane
+    # õnnestus, on `digests/<periood>.md` olemas ja `--skip-if-archived`
+    # lõpetab enne ühegi faili muutmist (vt samm „Koosta nädalakokkuvõte").
     - cron: '7 6 * * 1'
+    - cron: '17 7 * * 2'
   workflow_dispatch:
     inputs:
       days:
@@ -20,6 +25,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write        # gh workflow run pages.yml (veebivaate värskendus)
 
 concurrency:
   group: weekly-digest
@@ -44,10 +50,13 @@ jobs:
           # --issue-out: Issue keha jaoks suhtelised lingid absoluutseks
           # (repo-failis on ../ISIKKOOSEIS-MUUDATUSED.md õige, aga Issue kehas
           # lahendatakse see URL-i tee suhtes → 404).
+          extra=()
+          [[ "${GITHUB_EVENT_NAME}" == "schedule" ]] && extra+=(--skip-if-archived)
           python3 weekly_digest.py --days "${days}" \
             --state state/weekly-digest-state.json \
             --archive-dir digests \
-            --issue-out "${RUNNER_TEMP}/weekly-issue.md"
+            --out exports/weekly-digest.md \
+            --issue-out "${RUNNER_TEMP}/weekly-issue.md" "${extra[@]}"
 
       - name: Committi kokkuvõte
         id: commit
@@ -76,6 +85,17 @@ jobs:
           echo "::error::git push ebaõnnestus pärast 3 katset."
           exit 1
 
+      - name: Käivita GitHub Pages uuendus
+        # github-actions[bot] commit'id (GITHUB_TOKEN) ei käivita push'i peale
+        # uusi töövooge – deploy tuleb eraldi dispatch'ida, muidu jääb
+        # veebivaade vanaks.
+        if: steps.commit.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --ref "${{ github.ref_name }}" \
+            || echo "::warning::Pages deploy käivitamine ebaõnnestus (pages.yml)."
+
       - name: Ava või uuenda nädala Issue
         if: steps.commit.outputs.changed == '1'
         env:
@@ -94,4 +114,17 @@ jobs:
             echo "---"
             echo "Automaatne kokkuvõte (töövoog: ${RUN_URL})."
           } > "${RUNNER_TEMP}/issue.md"
+          # Üks avatud nädalakokkuvõtte Issue korraga: sama pealkirjaga avatud
+          # Issue'd ei looda uuesti (kordusjooks) ja vanad suletakse enne uue
+          # loomist (muidu koguneks aastaga ~52 avatud Issue't).
+          if gh issue list --label weekly-digest --state open --json title \
+               --jq '.[].title' | grep -qxF "${title}"; then
+            echo "Sama pealkirjaga Issue on juba avatud – uut ei loo."
+            exit 0
+          fi
+          gh issue list --label weekly-digest --state open --json number --jq '.[].number' \
+            | while read -r num; do
+                gh issue close "${num}" \
+                  --comment "Asendatud uuema nädalakokkuvõttega." >/dev/null 2>&1 || true
+              done
           gh issue create --title "${title}" --label weekly-digest --body-file "${RUNNER_TEMP}/issue.md"

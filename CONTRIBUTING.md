@@ -73,8 +73,8 @@ Enne PR-i esitamist kontrolli oma muudatus lokaalselt:
 bash dedupe.sh --check
 
 # 2. Lint (käivitab ka CI-s – .github/workflows/lint.yml)
-bash -n archive.sh dedupe.sh mirror_archive_today.sh verify_autorsus.sh
-shellcheck --severity=warning archive.sh dedupe.sh mirror_archive_today.sh verify_autorsus.sh
+bash -n archive.sh dedupe.sh verify_autorsus.sh
+shellcheck --severity=warning archive.sh dedupe.sh verify_autorsus.sh
 ruff check --select E4,E7,E9,F detect_isikkooseis.py roster_extract.py coverage_report.py
 mypy --ignore-missing-imports --follow-imports=skip detect_isikkooseis.py roster_extract.py coverage_report.py
 
@@ -89,7 +89,7 @@ python3 -m coverage report -m
 CI töövoog [`lint.yml`](.github/workflows/lint.yml) kontrollib iga PR-i korral:
 
 - Bashi süntaksit (`bash -n`) ja ShellChecki (`--severity=warning`) kõigi
-  nelja skripti kohta (`archive.sh`, `dedupe.sh`, `mirror_archive_today.sh`,
+  kolme skripti kohta (`archive.sh`, `dedupe.sh`,
   `verify_autorsus.sh`),
 - Pythoni süntaksit (`python3 -m py_compile`) kolme skripti kohta
   (`detect_isikkooseis.py`, `roster_extract.py`, `coverage_report.py`),

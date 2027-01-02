@@ -1478,6 +1478,11 @@
 
   // ---------- muutused ----------
   function deltaPill(it) {
+    // K-anonüümsus: maskitud arv on `null` – seda EI tohi näidata 0-na
+    // (muidu tekiks väljamõeldud „0 → 18 (+18)").
+    if (it.muutus === "koosseis" && (it.isikuid_enne == null || it.isikuid_parast == null)) {
+      return '<span class="pill">🔒 kaitstud künnis</span>';
+    }
     var enne = +it.isikuid_enne || 0, parast = +it.isikuid_parast || 0;
     var net = parast - enne;
     if (it.muutus !== "koosseis") return '<span class="pill">📋 ametikohad</span>';

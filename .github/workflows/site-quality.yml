@@ -119,6 +119,13 @@ jobs:
           except OSError:
               pass
 
+          # Kui mõlemad auditid ebaõnnestusid (Lighthouse/axe ei andnud midagi),
+          # EI kirjutata tühja tulemust üle varasema hea skoori – muidu näitaks
+          # veebivaade ja Pagesi deploy tühja kvaliteedihinnet.
+          if not cats and violations is None:
+              print("Hoiatus: auditid ei andnud tulemust – state/site-quality.json jäetakse muutmata.")
+              raise SystemExit(0)
+
           payload = {
               "schema": "eesti-veebiarhiiv/site-quality",
               "schema_version": 1,
@@ -134,7 +141,9 @@ jobs:
           PY
 
       - name: Committi kvaliteeditulemus
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        # Ka nädalane ajastatud kontroll (schedule) ja käsitsi käivitus peavad
+        # tulemuse commit'ima – muidu visati iga teisipäevane cron'i tulemus ära.
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         continue-on-error: true
         run: |
           set -euo pipefail

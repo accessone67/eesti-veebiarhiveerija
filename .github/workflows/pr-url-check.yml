@@ -44,7 +44,7 @@ jobs:
             --github-output "${GITHUB_OUTPUT}"
 
       - name: Postita või uuenda kommentaari
-        if: steps.check.outputs.urls != '0'
+        if: steps.check.outputs.urls != '' && steps.check.outputs.urls != '0'
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
@@ -59,10 +59,16 @@ jobs:
             echo "_Automaatne kontroll (töövoog pr-url-check.yml). Probleeme: ${PROBLEMS}._"
           } > /tmp/comment.md
 
-          existing="$(gh pr view "${PR}" --json comments --jq '.comments[] | select(.body | contains("<!-- pr-url-check -->")) | .url' | head -n1 || true)"
-          if [[ -n "${existing}" ]]; then
-            gh pr comment "${PR}" --body-file /tmp/comment.md --edit-last || \
-              gh pr comment "${PR}" --body-file /tmp/comment.md
+          # Otsi ÜLES meie enda kommentaar (markeriga) ja uuenda just seda.
+          # Varem kasutati `--edit-last`, mis muutis viimast boti kommentaari
+          # (võis olla mõni muu kommentaar) ja fallback postitas duplikaadi.
+          comment_id="$(gh pr view "${PR}" --json comments \
+            --jq '.comments[] | select(.body | contains("<!-- pr-url-check -->")) | .databaseId' \
+            | head -n1 || true)"
+          if [[ -n "${comment_id}" ]]; then
+            gh api -X PATCH "/repos/${GITHUB_REPOSITORY}/issues/comments/${comment_id}" \
+              -F "body=@/tmp/comment.md" >/dev/null
+            echo "Uuendatud kommentaar #${comment_id}."
           else
             gh pr comment "${PR}" --body-file /tmp/comment.md
           fi

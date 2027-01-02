@@ -1,0 +1,122 @@
+name: Tervisekontroll (nädalane)
+
+# Miks see töövoog olemas on:
+# automaatsed commit'id teeb `github-actions[bot]` GITHUB_TOKEN-iga ja sellised
+# commit'id EI käivita push-triggeriga töövooge (lint.yml, test.yml). Kui
+# automaatne jooks rikub midagi, mis CI-s muidu kinni jääks (katkine JSON,
+# katkine suhteline link üle 500 KB Markdownis, ühiktesti regressioon), ei jää
+# sellest märki – kuni keegi käsitsi vaatab.
+#
+# See töövoog jookseb kord nädalas ja kontrollib kogu olekut:
+#   - ühiktestid (`tests/`),
+#   - genereeritud Markdowni kontroll (`check_md.py`),
+#   - kõigi `exports/*.json` ja `state/*.json` valiidsus.
+# Tulemus: kui kõik on korras, sulgeb avatud `health-check` Issue (isetervendus);
+# kui midagi on katki, avab või uuendab ÜHE Issue sildiga `health-check`.
+# Töövoog ei muuda repositooriumi sisu (ainult Issue'd) – parandused teevad
+# põhivood ise.
+
+on:
+  schedule:
+    - cron: '31 5 * * 3'      # kolmapäeviti 05:31 UTC (07:31 Eesti aeg)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Lae repositoorium alla
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Sea Pythoni versioon
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Kontrolli olekut
+        id: check
+        run: |
+          set -uo pipefail
+          log="${RUNNER_TEMP}/health.log"
+          : > "${log}"
+          fail=0
+
+          run_check() {
+            local name="$1"; shift
+            echo "## ${name}" >> "${log}"
+            if "$@" >> "${log}" 2>&1; then
+              echo "OK: ${name}"
+            else
+              echo "FAIL: ${name}"
+              fail=1
+            fi
+            echo "" >> "${log}"
+          }
+
+          run_check "Ühiktestid" python3 -m unittest discover -s tests
+          run_check "Markdowni kontroll" python3 check_md.py
+          run_check "JSON-failide valiidsus" bash -c '
+            for j in exports/*.json state/*.json; do
+              [[ -f "${j}" ]] || continue
+              python3 -c "import json,sys; json.load(open(sys.argv[1], encoding=\"utf-8\"))" "${j}" \
+                || { echo "Vigane JSON: ${j}"; exit 1; }
+            done'
+
+          echo "fail=${fail}" >> "${GITHUB_OUTPUT}"
+          # Issue keha jaoks viimane osa logist (testide väljund võib olla pikk).
+          tail -c 6000 "${log}" > "${RUNNER_TEMP}/health-tail.log"
+
+      - name: Ava või uuenda health-check Issue
+        if: steps.check.outputs.fail == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh label create health-check \
+            --description "Nädalane tervisekontroll leidis probleemi" \
+            --color B60205 >/dev/null 2>&1 || true
+          {
+            echo "Nädalane tervisekontroll leidis probleemi (jooks: ${RUN_URL})."
+            echo ""
+            echo '```'
+            cat "${RUNNER_TEMP}/health-tail.log"
+            echo '```'
+            echo ""
+            echo "Kontrollib: ühiktestid, \`check_md.py\`, JSON-failide valiidsus."
+            echo "Töövoog: \`.github/workflows/health-check.yml\`."
+          } > "${RUNNER_TEMP}/issue.md"
+          existing="$(gh issue list --label health-check --state open --json number --jq '.[0].number // empty')"
+          if [[ -n "${existing}" ]]; then
+            gh issue edit "${existing}" --body-file "${RUNNER_TEMP}/issue.md" >/dev/null
+            echo "Uuendasin olemasolevat Issue'd #${existing}."
+          else
+            gh issue create \
+              --title "Tervisekontroll: probleem leitud ($(date -u +%d.%m.%Y))" \
+              --label health-check \
+              --body-file "${RUNNER_TEMP}/issue.md"
+          fi
+
+      - name: Sulge health-check Issue (kõik korras)
+        if: steps.check.outputs.fail == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh issue list --label health-check --state open --json number --jq '.[].number' \
+            | while read -r n; do
+                [[ -n "${n}" ]] || continue
+                gh issue close "${n}" --comment "Tervisekontroll on jälle korras." >/dev/null 2>&1 || true
+              done
+          echo "Kõik kontrollid läbisid edukalt."
