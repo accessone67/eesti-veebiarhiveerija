@@ -576,6 +576,10 @@ standardit.
     (varem sai URL-is olev `<script>` lehel päris skriptiks);
   - `site/index.html`: k-anonüümsuse mask (`null`) ei muutu enam 0-ks
     („0 → 18 (+18)" asemel „🔒 kaitstud künnis");
+  - **testid**: uued testid kontrollpunkti järjekorrale (ajalugu enne baasi + baasi
+    kirjutamise viga ei kaota ajalugu), CDX-vahemälu koristusele, backfill'i
+    katseloendurile ja `--skip-if-archived` idempotentsusele; `detect_isikkooseis.py`
+    päästik-otsast-lõpuni kohalik jooks (436 testi kokku, uue koodi katvus ~88%).
   - `site/sw.js`: vahemällu lähevad ainult edukad vastused (varem ka 404/500) ja
     andmefaili päring ei tagasta offline'is `index.html`-i (JSON.parse krahh);
     vahemälu versioon `veebiarhiveerija-v2`.

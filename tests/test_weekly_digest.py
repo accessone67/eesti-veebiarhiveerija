@@ -250,6 +250,28 @@ class MainTest(unittest.TestCase):
                 text = fh.read()
             self.assertIn("Nädala kokkuvõte", text)
 
+    def test_skip_if_archived_is_idempotent(self):
+        """Kordusjooks (varukatse) ei kirjuta midagi, kui perioodi fail on olemas."""
+        with tempfile.TemporaryDirectory() as d:
+            arch = os.path.join(d, "digests")
+            os.makedirs(arch)
+            key = weekly_digest.period_key(datetime.now(timezone.utc), 7)
+            with open(os.path.join(arch, key + ".md"), "w", encoding="utf-8") as fh:
+                fh.write("# olemas\n")
+            out = os.path.join(d, "digest.md")
+            old = sys.argv
+            sys.argv = ["weekly_digest.py", "--history", os.path.join(d, "puudub.json"),
+                        "--status", os.path.join(d, "puudub.json"),
+                        "--runs", os.path.join(d, "puudub.tsv"),
+                        "--link-rot", os.path.join(d, "puudub.json"),
+                        "--out", out, "--archive-dir", arch, "--days", "7",
+                        "--skip-if-archived"]
+            try:
+                self.assertEqual(weekly_digest.main(), 0)
+            finally:
+                sys.argv = old
+            self.assertFalse(os.path.exists(out))
+
     def test_read_runs_ignores_garbage(self):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "runs.tsv")

@@ -99,6 +99,30 @@ def save_attempts(path: str, attempts: dict[str, int]) -> None:
     os.replace(tmp, path)
 
 
+def order_candidates(items: list[dict], attempts: dict[str, int]) -> tuple[list[dict], int]:
+    """Järjestab kirjed: vähem proovitud ette, sama arvu juures uuemad ette.
+
+    Katseloendur kaitseb kinni jäämise eest: kui sama kirje ebaõnnestub korduvalt
+    (nt Wayback ei anna selle URL-i hetktõmmist), ei tohi ta igavesti järjekorra
+    ette jääda ja vanemate kirjete täitmist blokeerida (varem valiti alati
+    10 uusimat ja üks vigane kirje peatas kogu täitmise).
+
+    Tagastab (järjestatud kirjed, kõrvale jäetud arv).
+    """
+    candidates = []
+    skipped = 0
+    for it in items:
+        n = attempts.get(_item_key(it), 0)
+        if n >= MAX_ATTEMPTS:
+            skipped += 1
+            continue
+        candidates.append((n, it))
+    # Uuemad ette (stabiilne sort), siis vähem proovitud ette.
+    candidates.sort(key=lambda pair: str(pair[1].get("snapshot_parast_iso") or ""), reverse=True)
+    candidates.sort(key=lambda pair: pair[0])
+    return [it for _, it in candidates], skipped
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Täida vanemate muudatuste struktuurne vahe.")
     ap.add_argument("--json", default="exports/roster-muudatused.json")
@@ -120,24 +144,8 @@ def main() -> int:
              if i.get("staatus") == "muutus" and not i.get("muudatused")
              and i.get("snapshot_enne_url") and i.get("snapshot_parast_url")]
 
-    # Katseloendur: kui sama kirje ebaõnnestub korduvalt (nt Wayback ei anna
-    # selle URL-i hetktõmmist), ei tohi ta igavesti järjekorra ette jääda ja
-    # vanemate kirjete täitmist blokeerida (varem valiti alati 10 uusimat).
     attempts = load_attempts(args.attempts)
-    skipped = 0
-    candidates = []
-    for it in items:
-        key = _item_key(it)
-        n = attempts.get(key, 0)
-        if n >= MAX_ATTEMPTS:
-            skipped += 1
-            continue
-        candidates.append((n, it))
-    # Vähem proovitud ette; sama arvu juures uuemad ette (nagu enne).
-    candidates.sort(key=lambda pair: (pair[0], -float(
-        (pair[1].get("snapshot_parast_iso") or "0").replace("-", "").replace(":", "")
-        .replace("T", "").replace("Z", "")[:14] or 0)))
-    items = [it for _, it in candidates]
+    items, skipped = order_candidates(items, attempts)
 
     limiter = detect.RateLimiter(args.delay)
     started = time.time()

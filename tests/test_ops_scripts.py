@@ -160,6 +160,92 @@ class BackfillTest(unittest.TestCase):
         self.assertEqual(backfill_timeline.min_roster_for("Riik - Ametid"), detect.K_ANONYMITY)
 
 
+
+class BackfillStructureAttemptsTest(unittest.TestCase):
+    """Katseloendur: korduvalt ebaõnnestuv kirje ei tohi backfill'i blokeerida."""
+
+    def test_save_and_load_roundtrip(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "katsed.tsv")
+            attempts = {"20260101120000\thttps://a.ee/": 2}
+            backfill_structure.save_attempts(path, attempts)
+            got = backfill_structure.load_attempts(path)
+            self.assertEqual(got, attempts)
+
+    def test_load_missing_and_garbage(self):
+        self.assertEqual(backfill_structure.load_attempts("/puudub/katsed.tsv"), {})
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "katsed.tsv")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("# päis\nprügi\n\nurl\t1\tmitte-arv\n")
+            self.assertEqual(backfill_structure.load_attempts(path), {})
+
+    def test_order_candidates_prefers_fewer_attempts(self):
+        items = [
+            {"final_url": "https://uus.ee/", "snapshot_parast_iso": "2026-03-01T00:00:00Z"},
+            {"final_url": "https://vana.ee/", "snapshot_parast_iso": "2026-01-01T00:00:00Z"},
+        ]
+        attempts = {backfill_structure._item_key(items[0]): 2}
+        ordered, skipped = backfill_structure.order_candidates(items, attempts)
+        self.assertEqual(skipped, 0)
+        self.assertEqual([i["final_url"] for i in ordered],
+                         ["https://vana.ee/", "https://uus.ee/"])
+
+    def test_order_candidates_drops_exhausted(self):
+        it = {"final_url": "https://halb.ee/", "snapshot_parast_iso": "2026-01-01T00:00:00Z"}
+        ordered, skipped = backfill_structure.order_candidates(
+            [it], {backfill_structure._item_key(it): backfill_structure.MAX_ATTEMPTS})
+        self.assertEqual((ordered, skipped), ([], 1))
+
+    def test_item_key_uses_ts_and_url(self):
+        it = {"snapshot_parast_iso": "2026-01-01T12:00:00Z", "final_url": "https://a.ee/"}
+        self.assertEqual(backfill_structure._item_key(it),
+                         "2026-01-01T12:00:00Z\thttps://a.ee/")
+
+    def test_main_skips_exhausted_items_and_counts_attempts(self):
+        items = []
+        for i in range(3):
+            items.append({
+                "staatus": "muutus", "asutus": "Asutus %d" % i,
+                "final_url": "https://a%d.ee/" % i,
+                "snapshot_parast_iso": "2026-01-%02dT00:00:00Z" % (i + 1),
+                "snapshot_enne_url": "https://web.archive.org/web/1/x",
+                "snapshot_parast_url": "https://web.archive.org/web/2/x",
+            })
+        with tempfile.TemporaryDirectory() as d:
+            json_path = os.path.join(d, "muudatused.json")
+            att_path = os.path.join(d, "katsed.tsv")
+            with open(json_path, "w", encoding="utf-8") as fh:
+                json.dump({"items": items}, fh)
+            # esimene kirje on juba 5 korda ebaõnnestunud → jäetakse kõrvale
+            backfill_structure.save_attempts(
+                att_path, {backfill_structure._item_key(items[0]): 5})
+
+            seen = []
+
+            def fake_fill(it, timeout, delay, limiter, **kw):
+                seen.append(it["final_url"])
+                return False
+
+            old_fill = backfill_structure.fill_item
+            backfill_structure.fill_item = fake_fill
+            try:
+                old_argv = sys.argv
+                sys.argv = ["backfill_structure.py", "--json", json_path,
+                            "--attempts", att_path, "--limit", "2", "--delay", "0"]
+                try:
+                    self.assertEqual(backfill_structure.main(), 0)
+                finally:
+                    sys.argv = old_argv
+            finally:
+                backfill_structure.fill_item = old_fill
+
+            # vähem proovitud ette; sama arvu juures uuemad (a2) enne
+            self.assertEqual(seen, ["https://a2.ee/", "https://a1.ee/"])
+            got = backfill_structure.load_attempts(att_path)
+            self.assertEqual(got[backfill_structure._item_key(items[1])], 1)
+            self.assertEqual(got[backfill_structure._item_key(items[2])], 1)
+
 class PrUrlCheckSafetyTest(unittest.TestCase):
     """Argument injection (SonarCloud pythonsecurity:S8705) kaitse testid.
 

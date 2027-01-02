@@ -2400,6 +2400,48 @@ def analyze_entry(entry: dict, baseline: dict, previous: dict, args, limiter) ->
 # -----------------------------------------------------------------------------
 # Pealoogika
 # -----------------------------------------------------------------------------
+def merge_items(new_items: list[dict], old_items: list[dict]) -> list[dict]:
+    """Uued kirjed + varasem ajalugu, id järgi deduplikeeritult (uusimad ees)."""
+    seen: set = set()
+    out: list[dict] = []
+    for it in list(new_items) + list(old_items):
+        iid = it.get("id")
+        if iid in seen:
+            continue
+        seen.add(iid)
+        out.append(it)
+    return out
+
+
+def write_checkpoint(baseline_path: str, json_path: str, baseline: dict,
+                     history: dict, new_items: list[dict]) -> None:
+    """Kontrollpunkt: kirjutab AJALOO (koos seni kogutud kirjetega) ja baasi.
+
+    NB! Ajalugu kirjutatakse ENNE baasi. Varem salvestati esimesena baas (milles
+    on juba uus `wayback_ts` ja `viimane_kontroll_iso`), aga uued kirjed lisati
+    ajalukku alles jooksu lõpus – kui protsess tapeti (SIGKILL/OOM/ajaummutus)
+    pärast kontrollpunkti, jättis järgmine jooks need lehed vahele
+    (`_skip_if_checked_today`) ja tuvastatud muutused kadusid jäädavalt.
+    """
+    history["items"] = merge_items(new_items, history.get("items", []))
+    try:
+        save_history(json_path, history)
+    except Exception:
+        pass
+    try:
+        save_baseline(baseline_path, baseline)
+    except Exception:
+        pass
+
+
+def prune_cdx_cache(cache: dict, watched: set) -> int:
+    """Eemalda CDX-vahemälust URL-id, mida enam ei jälgita. Tagastab eemaldatute arvu."""
+    stale = [u for u in list(cache) if u not in watched]
+    for u in stale:
+        cache.pop(u, None)
+    return len(stale)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Tuvasta isikkooseisu muutused Waybacki hetktõmmistelt.")
     ap.add_argument("--snapshots-csv", default="exports/snapshots.csv")
@@ -2548,40 +2590,11 @@ def main() -> int:
             except (ValueError, OSError):
                 pass
 
-    def _merged_items() -> list[dict]:
-        """Uued kirjed + varasem ajalugu, id järgi deduplikeeritult."""
-        merged = new_items + list(history.get("items", []))
-        seen: set = set()
-        out: list[dict] = []
-        for it in merged:
-            iid = it.get("id")
-            if iid in seen:
-                continue
-            seen.add(iid)
-            out.append(it)
-        return out
-
     def checkpoint() -> None:
-        """Salvesta senine baas/ajalugu kettale (aatomiliselt).
-
-        NB! Ajalugu kirjutatakse ENNE baasi ja koos seni kogutud uute kirjetega.
-        Varem salvestati esimesena baas (milles on juba uus `wayback_ts` ja
-        `viimane_kontroll_iso`), aga uued kirjed lisati ajalukku alles jooksu
-        lõpus – kui protsess tapeti (SIGKILL/OOM/ajaummutus) pärast
-        kontrollpunkti, jättis järgmine jooks need lehed vahele
-        (`_skip_if_checked_today`) ja tuvastatud muutused kadusid jäädavalt.
-        """
+        """Salvesta senine baas/ajalugu kettale (aatomiliselt)."""
         if args.dry_run:
             return
-        history["items"] = _merged_items()
-        try:
-            save_history(args.json, history)
-        except Exception:
-            pass
-        try:
-            save_baseline(args.baseline, baseline)
-        except Exception:
-            pass
+        write_checkpoint(args.baseline, args.json, baseline, history, new_items)
 
     def apply_result(entry: dict, cur: dict | None, prev: dict | None, prev_ts: str | None) -> tuple[bool, bool]:
         """Võrdleb ühe lehe tulemust, uuendab baasi/ajalugu. Tagastab (muutus, vahele jäetud)."""
@@ -2814,28 +2827,18 @@ def main() -> int:
                 del _STRUCTURE[u]
             # Sama koristus CDX-vahemälule (kasvaks muidu aastaga tuhandete
             # ridadeni) ja hoiatuskirjetele.
-            c_stale = [u for u in list(_CDX_CACHE) if u not in watched]
-            for u in c_stale:
-                _CDX_CACHE.pop(u, None)
-            if c_stale:
-                print("CDX-vahemälu prügikoristus: eemaldatud %d vananenud rida." % len(c_stale))
+            c_removed = prune_cdx_cache(_CDX_CACHE, watched)
+            if c_removed:
+                print("CDX-vahemälu prügikoristus: eemaldatud %d vananenud rida." % c_removed)
             h_stale = [u for u in history.get("hoiatused", {}) if u not in watched]
             for u in h_stale:
                 history["hoiatused"].pop(u, None)
             if h_stale:
                 print("Hoiatuskirjete prügikoristus: eemaldatud %d vananenud rida." % len(h_stale))
 
-    # 3b) Kumulatiivne ajalugu: uued (uusimad ees) + vanad alles.
-    history["items"] = new_items + history.get("items", [])[:]
-    # Eemalda võimalikud täpsed duplikaadid id järgi.
-    seen = set()
-    deduped = []
-    for it in history["items"]:
-        if it.get("id") in seen:
-            continue
-        seen.add(it["id"])
-        deduped.append(it)
-    history["items"] = deduped
+    # 3b) Kumulatiivne ajalugu: uued (uusimad ees) + vanad alles, id järgi
+    # deduplikeeritult (sama loogika kui kontrollpunktis, vt merge_items).
+    history["items"] = merge_items(new_items, history.get("items", []))
     history["title"] = "Eesti avaliku veebi arhiiv – isikkooseisu muudatused"
     history["description"] = ("Isikkooseisu muutuste logi. Ainult viited Wayback Machine'i "
                               "arhiveeritud koopiatele ja originaallehtedele – nimesid ei salvestata.")

@@ -736,6 +736,104 @@ class MaskedCountRenderTest(unittest.TestCase):
         feed = detect.render_json_feed(hist, "https://x/feed.json", "https://github.com/o/r")
         self.assertIn("Asutus", feed)
 
+
+class CheckpointAndPruneTest(unittest.TestCase):
+    """Kontrollpunkt kirjutab ajaloo enne baasi; CDX-vahemälu koristus."""
+
+    def test_merge_items_dedupes_by_id(self):
+        new = [{"id": "a"}, {"id": "b"}]
+        old = [{"id": "b"}, {"id": "c"}]
+        merged = detect.merge_items(new, old)
+        self.assertEqual([i["id"] for i in merged], ["a", "b", "c"])
+
+    def test_write_checkpoint_merges_new_items_into_history(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = os.path.join(d, "baas.tsv")
+            js = os.path.join(d, "ajalugu.json")
+            history = {"items": [{"id": "vana"}]}
+            detect.write_checkpoint(base, js, {"https://a.ee/": {}}, history, [{"id": "uus"}])
+            with open(js, encoding="utf-8") as fh:
+                saved = json.load(fh)
+            self.assertEqual([i["id"] for i in saved["items"]], ["uus", "vana"])
+
+    def test_write_checkpoint_survives_baseline_failure(self):
+        # Kui baasi kirjutamine ebaõnnestub, peab ajalugu ikkagi kirjas olema
+        # (muidu kaoksid tuvastatud muutused jäädavalt).
+        with tempfile.TemporaryDirectory() as d:
+            js = os.path.join(d, "ajalugu.json")
+            with mock.patch.object(detect, "save_baseline", side_effect=OSError("ketas täis")):
+                detect.write_checkpoint(os.path.join(d, "baas.tsv"), js, {}, {"items": []},
+                                        [{"id": "uus"}])
+            with open(js, encoding="utf-8") as fh:
+                self.assertEqual([i["id"] for i in json.load(fh)["items"]], ["uus"])
+
+    def test_prune_cdx_cache_removes_unwatched(self):
+        cache = {"https://a.ee/": ("20260101000000", "https://a.ee/"),
+                 "https://b.ee/": ("20260101000000", "https://b.ee/")}
+        removed = detect.prune_cdx_cache(cache, {"https://a.ee/"})
+        self.assertEqual(removed, 1)
+        self.assertEqual(list(cache), ["https://a.ee/"])
+
+
+class MainLocalRunTest(unittest.TestCase):
+    """Päästik-otsast-lõpuni kohalikus režiimis (ilma võrguta)."""
+
+    @staticmethod
+    def _html(n: int) -> str:
+        return "".join(
+            '<div data-employee-name="Isik %d" data-position-name="Spetsialist"></div>' % i
+            for i in range(n))
+
+    def _argv(self, d: str, cur: str) -> list[str]:
+        return [
+            "--local-current", cur,
+            "--baseline", os.path.join(d, "baas.tsv"),
+            "--json", os.path.join(d, "ajalugu.json"),
+            "--rss", os.path.join(d, "rss.xml"),
+            "--json-feed", os.path.join(d, "feed.json"),
+            "--csv", os.path.join(d, "muudatused.csv"),
+            "--changelog", os.path.join(d, "MUUDATUSED.md"),
+            "--timeline", os.path.join(d, "ajajoon.tsv"),
+            "--timeline-json", os.path.join(d, "ajajoon.json"),
+            "--structure", os.path.join(d, "struktuur.tsv"),
+            "--cdx-cache", os.path.join(d, "cdx.tsv"),
+            "--snapshots-csv", os.path.join(d, "puudub.csv"),
+            "--delay", "0", "--timeout", "5", "--checkpoint-interval", "1",
+            "--max-runtime", "60",
+        ]
+
+    def test_change_detected_between_two_runs(self):
+        with tempfile.TemporaryDirectory() as d:
+            cur = os.path.join(d, "cur")
+            os.makedirs(cur)
+            with open(os.path.join(cur, "0001_Riigikohus_20270101120000_aaaa.html"),
+                      "w", encoding="utf-8") as fh:
+                fh.write(self._html(20))
+            with open(os.path.join(cur, "0002_Asutus_20270101120000_bbbb.html"),
+                      "w", encoding="utf-8") as fh:
+                fh.write(self._html(30))
+            old_argv = sys.argv
+            try:
+                sys.argv = ["detect_isikkooseis.py"] + self._argv(d, cur)
+                self.assertEqual(detect.main(), 0)
+
+                # teine päev: Riigikohus sai ühe inimese juurde, Asutus ei muutunud
+                os.remove(os.path.join(cur, "0001_Riigikohus_20270101120000_aaaa.html"))
+                with open(os.path.join(cur, "0001_Riigikohus_20270102120000_cccc.html"),
+                          "w", encoding="utf-8") as fh:
+                    fh.write(self._html(21))
+                sys.argv = ["detect_isikkooseis.py"] + self._argv(d, cur)
+                self.assertEqual(detect.main(), 0)
+            finally:
+                sys.argv = old_argv
+
+            with open(os.path.join(d, "ajalugu.json"), encoding="utf-8") as fh:
+                hist = json.load(fh)
+            self.assertEqual(len(hist["items"]), 1)
+            self.assertEqual(hist["items"][0]["nimetus"], "Riigikohus")
+            self.assertTrue(os.path.isfile(os.path.join(d, "muudatused.csv")))
+            self.assertTrue(os.path.isfile(os.path.join(d, "ajalugu.json")))
+
 class StructureDiffTest(unittest.TestCase):
     def test_structure_diff_counts_only(self):
         prev = {"struktuur": {"read": 10, "epost": 2, "telefon": 1, "link": 5, "pilt": 3}}
