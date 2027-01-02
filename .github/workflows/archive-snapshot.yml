@@ -139,6 +139,14 @@ jobs:
             exit 0
           fi
 
+          # Kaitsevõrk (defense in depth): eemalda igasugune iseendasse
+          # pesastunud kataloog (X/X, nt arhiiv/arhiiv või exports/exports), mis
+          # võib tekkida `cp -a`-laadsetest taastekäskudest, enne `git add`-i.
+          # Vt regressioonitesti tests/test_docs.py::NoNestedCopiesTest.
+          for d in state exports arhiiv digests wiki schemas; do
+            [[ -d "${d:?}/${d:?}" ]] && { echo "Eemaldan pesastunud ${d:?}/${d:?}"; rm -rf "${d:?}/${d:?}"; }
+          done
+
           git add -- "${existing[@]}"
 
           # Ränne state/ alla: eemalda vanad juurkataloogi olekufailid,
@@ -371,6 +379,14 @@ jobs:
           # `git add` unustas need välja ja jättis töökataloogi mustaks →
           # `git rebase` ebaõnnestus "unstaged changes" tõttu. `git add -A`
           # on ka tulevikukindel: uued väljundfailid committitakse automaatselt.
+          # Kaitsevõrk (defense in depth): eemalda igasugune iseendasse
+          # pesastunud kataloog (X/X, nt arhiiv/arhiiv või exports/exports), mis
+          # võib tekkida `cp -a`-laadsetest taastekäskudest, enne `git add`-i.
+          # Vt regressioonitesti tests/test_docs.py::NoNestedCopiesTest.
+          for d in state exports arhiiv digests wiki schemas; do
+            [[ -d "${d:?}/${d:?}" ]] && { echo "Eemaldan pesastunud ${d:?}/${d:?}"; rm -rf "${d:?}/${d:?}"; }
+          done
+
           git add -A
 
           if git diff --cached --quiet; then

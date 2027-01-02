@@ -564,7 +564,13 @@ standardit.
   (ainult failide puhul jääb endine `cp -a`); pesastunud kataloogid eemaldati
   repost; `monthly-release.yml` kustutab enne pakkimist vana `exports.zip`-i ja
   kontrollib, et pakis pole `exports/…` kirjeid; regressioonitest
-  `tests/test_docs.py::NoNestedCopiesTest`.
+  `tests/test_docs.py::NoNestedCopiesTest`. Lisaks **kaitsevõrk** archive- ja
+  detect-jobi commit-sammus: enne `git add`-i kustutatakse automaatselt iga
+  pesastunud kataloog (`state/state`, `exports/exports`, `arhiiv/arhiiv`,
+  `digests/digests`, `wiki/wiki`, `schemas/schemas`). Pesastus oli 02.01.2027
+  veel korraks tagasi (commit 31ded54), sest enne parandust (17:42Z) alanud
+  archive-jooks kasutas veel vana töövoo koodi – uue koodi jooksud (02.01
+  06:44 jt) enam ühtegi pesastunud faili ei lisanud.
 - **CI punane Dependaboti PR-idel (PR #13) – 3 põhjust, kõik parandatud:**
   1. `state/monthly-digest-state.json` (loodi 1.01.2027 kuukokkuvõtte jooksus)
      puudus `SISUKORD.md`-st → `test_docs.test_every_state_file_is_documented`
