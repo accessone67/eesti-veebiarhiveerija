@@ -1,4 +1,5 @@
 # iso_utc<TAB>event<TAB>file<TAB>url<TAB>detail (uusimad eespool).
+2027-01-02T11:38:17Z	SNAPSHOT_UNVERIFIED	-	-	66/132 SPN2 „success" ei leitud CDX-indeksist (nt https://agri.ee/kontakt)
 2026-12-29T09:50:47Z	CIRCUIT_BREAKER	-	-	kaitselüliti seiskas jooksu (10 järjestikust taristuviga)
 2026-12-26T18:09:20Z	AUTH_RECOVERED	-	-	autentimine toimib taas
 2026-12-26T12:49:00Z	AUTH_EXPIRED	-	-	Internet Archive API võtmed aegunud (HTTP 401)
